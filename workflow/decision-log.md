@@ -14,3 +14,4 @@
 | 10 | 2026-12-25 | Update the directions before choosing one | Designer | The first set was too vague and unclear to choose from |
 | 11 | 2026-12-25 | New agents may be opened. The Coordinator briefs them and keeps the project log | Designer | Clear roles, and a way back to each decision |
 | 12 | 2026-12-25 | Research transit apps and the business before proposing UX directions. Airbnb, Uber and Bolt guide the look and UI only | Designer | UX directions must fit the niche and the business |
+| 13 | 2026-12-25 | Approve the state matrix as drafted: 24 states, build priorities and the six answers under "Decide first" | Designer | Reviewed, no edits |

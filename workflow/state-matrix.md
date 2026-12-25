@@ -1,14 +1,14 @@
 # State matrix
 
-**Draft for the designer's edits.** To change scope, edit the Build column: `P0`, `P1`, `Notes` or `Cut`. The words for each state are in [copy.md](copy.md).
+**Approved by the designer on December 25, 2026.** Record any later scope change in the [decision log](decision-log.md), then edit the Build column: `P0`, `P1`, `Notes` or `Cut`. The words for each state are in [copy.md](copy.md).
 
-The direction (A, B or C) is still open. Only section 12 of the copy depends on it.
+The direction is still open. Only section 12 of the copy depends on it.
 
 ## Decide first
 
-The draft already uses the answers below. Change any you disagree with.
+The designer accepted these answers with the matrix.
 
-| # | Question | Draft assumes | Why |
+| # | Question | Answer | Why |
 |---|---|---|---|
 | 1 | Do we call the trip "cancelled"? | No, "disrupted" | The brief's disruption record has no field for cancelled or late. The phase 1 sketches said "cancelled" |
 | 2 | When do we say a disruption has ended? | Only when an update confirms it | The record has an estimated end only. The time passing proves nothing |

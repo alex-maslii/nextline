@@ -21,7 +21,7 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | # | Decision | Tag | Needed before | Suggested date | Status |
 |---|---|---|---|---|---|
 | 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` | Build | Dec 26 | **Open.** New set comes after the transit and business research |
-| 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Open.** Draft saved |
+| 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | States approved, no edits. **Copy still open** |
 | 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | Moodboard being finished |
 | 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Not started |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
@@ -50,7 +50,7 @@ Approved by the designer on December 25, with one change: update the directions 
 | Agent | Job | Edits | Status | Chat ID |
 |---|---|---|---|---|
 | Coordinator | Tracks the others, sets tags, briefs each agent | This file | Running | `13f7b8e7-9ecc-4247-8b46-6659c142b23f` |
-| States + copy | Phase 2: states, edge cases, wording | `state-matrix.md`, `copy.md`, prompts 03 and 04, check script | Waiting for decisions 1 and 2 | `79dfa1c8-a448-431e-b6b5-95e5e9df2cc5` |
+| States + copy | Phase 2: states, edge cases, wording | `state-matrix.md`, `copy.md`, prompts 03 and 04, check script | Waiting for the copy review and decision 1 | `79dfa1c8-a448-431e-b6b5-95e5e9df2cc5` |
 | Visual direction | The look and UI, then research into transit apps and the business, then new UX directions | Slides, `visual-direction.md`, `directions.md` | Running | `7c406e9a-d213-450e-8f68-9a7dda730fa1` |
 | Builder | Phase 3: working prototype and tests | `src/` | Starts after decisions 1, 2 and 3 | |
 | Auditor | Phase 4: checks the build against the brief and WCAG. A new agent that has not seen the build work | Its report only | Starts after decision 4 | |
@@ -75,10 +75,11 @@ The phase 1 chat is `c66d0931-435b-4d5a-9fb4-1bd246513568`. Resume it from the o
 | Dec 25, 19:42 | Phase 1 finished: research summary, 16 reference screens, three directions | Plan | Decision 1 opened. Saved in commit `1005858` |
 | Dec 25, 19:49 | `workflow/` goes to GitHub. The plan had kept it local | Designer's choice | The process has a history. Raw inputs and quotes stay out |
 | Dec 25, 19:57 | Added a visual direction based on Airbnb, Uber and Bolt, with a moodboard in slides | Designer's request | Decision 3 added. The plan had assumed standard iOS styling |
-| Dec 25, 20:00 | Draft wording says "disrupted", not "cancelled" | The disruption record cannot tell us a train is cancelled | The sketches under `directions` still say "cancelled". Confirm at decision 2 |
+| Dec 25, 20:00 | Draft wording says "disrupted", not "cancelled" | The disruption record cannot tell us a train is cancelled | The sketches under `directions` still say "cancelled". Confirmed with the state matrix |
 | Dec 25, 20:03 | Coordinator added, agents renamed, this log started | Designer's request | One place to see status and return to a decision |
 | Dec 25, 20:07 | Phase 2 draft finished: 24 states, 124 pieces of copy | Plan | Decision 2 opened. Saved in commit `ff4a0d9`. A second agent working blind found gaps, now filled |
 | Dec 25, 20:12 | New UX directions will be based on research into transit apps and the business. Airbnb, Uber and Bolt guide the look only | The designer found the first set too vague | Visual direction does the research, then replaces `directions.md`. Decision 1 waits for it |
+| Dec 25, 20:17 | State matrix approved: 24 states and the six starting answers | Designer's review | Scope is set. The copy still needs a review |
 
 ## Open issues
 
