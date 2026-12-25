@@ -166,8 +166,11 @@ def read_chat(path, agent, started_by):
                         for reply in DECLINED.findall(output):
                             add(row, "Designer", f"*Stopped the agent's next step and wrote:*\n\n{reply}")
                     for mail in MAIL.findall(output):
-                        sender = "Message from an agent" if agent == "Coordinator" else "Coordinator"
-                        add(row, sender, re.sub(r"^  ", "", mail, flags=re.M))
+                        mail = re.sub(r"^  ", "", mail, flags=re.M).strip()
+                        if agent == "Coordinator":  # only the subject: the agent's own page has the report
+                            add(row, "Report from an agent", mail.split("\n")[0])
+                        else:
+                            add(row, "Coordinator", mail)
             add_prompt(row, content, from_person)
         elif attachment.get("type") == "queued_command":
             sent_by_person = (attachment.get("origin") or {}).get("kind") == "human"

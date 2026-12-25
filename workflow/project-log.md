@@ -74,15 +74,15 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 25, 20:30 | Chats can be exported as readable pages | The designer wants to pass the project to another person | Pages stay on the designer's Mac until decision 6 |
 | Dec 25, 20:35 | Approved work is merged into `main` after every decision. Chats are synced to the branch `conversations` every hour | Designer's request | The front page of the repository shows the current state. Replaces the row above |
 | Dec 25, 20:38 | Prototype build finished part 1: setup, approved text, trip rules and example data for all 24 states | Plan | 181 tests pass. It found cases without approved text and two open questions about alerts, listed below |
+| Dec 25, 20:50 | Quality check finished its checklist before any screen exists: 171 checks | Plan | 43 checks wait for a decision. It also found four rules without an answer |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
 | Direction is not chosen. It holds up the build and the last section of the copy | Visual direction proposes a new set after its research. Then the designer chooses one and gives the reason |
-| An alert may promise an arrival by a later train that only runs if the disrupted line is back | Designer decides. Suggestion: name only journeys that do not depend on it |
-| After a switch, the rider gets no alert when a first journey is found for the new trip | Designer decides. Suggestion: alert, the same as for the first trip |
-| Some alerts and screen reader texts have no approved wording | Drafted in [copy additions](copy-additions.md): 17 new texts. Designer reviews |
+| Prototype build and Quality check found six rules without an answer, and texts without approved wording | All are in [copy additions](copy-additions.md) with a suggestion. Designer reviews |
+| If a direction puts one suggested journey first, it can break the approved order, earliest arrival first | Check when the new directions arrive |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | Keep the slides private for now. Credit and link every screen. Designer decides before sharing |
 | The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |

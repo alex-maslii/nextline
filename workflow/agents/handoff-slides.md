@@ -7,7 +7,7 @@
 
 ## Makes
 
-1. **Engineering notes**, one page, as PDF or Word. The video and prototype links come first. Then the flow, states, rules, key wording, interactions, accessibility, open data questions, and a short statement on AI tools and confidentiality.
+1. **Engineering notes**, one page, as PDF or Word. The video and prototype links come first. Then the flow, states, rules, key wording, interactions, accessibility, how to measure success, what changes on Android, what is out of scope, open data questions, and a short statement on AI tools and confidentiality.
 2. **Slides**, about 10, as a `.pptx` file. The designer uploads it to their own Google account.
 3. **Video outline**, about 5 minutes. The designer records the video.
 
