@@ -21,7 +21,7 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | # | Decision | Tag | Needed before | Suggested date | Status |
 |---|---|---|---|---|---|
 | 1 | Direction: A cards, B one suggestion or C timeline | `directions` | Look, build | Dec 26 | **Open.** Options saved |
-| 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | Draft being checked, not saved yet |
+| 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Open.** Draft saved |
 | 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | References being collected |
 | 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Not started |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
@@ -47,14 +47,14 @@ claude --resume <chat ID> --fork-session
 
 **Proposed on December 25. Waiting for the designer's approval.**
 
-| Agent | Job | Edits | Starts | Chat ID |
+| Agent | Job | Edits | Status | Chat ID |
 |---|---|---|---|---|
 | Coordinator | Tracks the others, sets tags, briefs each agent | This file | Running | `13f7b8e7-9ecc-4247-8b46-6659c142b23f` |
-| States + copy | Phase 2: states, edge cases, wording | `state-matrix.md`, `copy.md`, prompts 03 and 04, check script | Running | `79dfa1c8-a448-431e-b6b5-95e5e9df2cc5` |
+| States + copy | Phase 2: states, edge cases, wording | `state-matrix.md`, `copy.md`, prompts 03 and 04, check script | Waiting for decisions 1 and 2 | `79dfa1c8-a448-431e-b6b5-95e5e9df2cc5` |
 | Visual direction | Reference board and a look for the app | Slides, then `visual-direction.md` | Running | `7c406e9a-d213-450e-8f68-9a7dda730fa1` |
-| Builder | Phase 3: working prototype and tests | `src/` | After decisions 1, 2 and 3 | |
-| Auditor | Phase 4: checks the build against the brief and WCAG. A new agent that has not seen the build work | Its report only | After decision 4 | |
-| Notes + slides | Phase 5: engineering notes, slides, video outline | Notes, slides | After decision 5 | |
+| Builder | Phase 3: working prototype and tests | `src/` | Starts after decisions 1, 2 and 3 | |
+| Auditor | Phase 4: checks the build against the brief and WCAG. A new agent that has not seen the build work | Its report only | Starts after decision 4 | |
+| Notes + slides | Phase 5: engineering notes, slides, video outline | Notes, slides | Starts after decision 5 | |
 
 The phase 1 chat is `c66d0931-435b-4d5a-9fb4-1bd246513568`. Resume it from the old project folder.
 
@@ -76,6 +76,7 @@ The phase 1 chat is `c66d0931-435b-4d5a-9fb4-1bd246513568`. Resume it from the o
 | Dec 25, 19:57 | Added a visual direction based on Airbnb, Uber and Bolt, with a moodboard in slides | Designer's request | Decision 3 added. The plan had assumed standard iOS styling |
 | Dec 25, 20:00 | Draft wording says "disrupted", not "cancelled" | The disruption record cannot tell us a train is cancelled | The sketches under `directions` still say "cancelled". Confirm at decision 2 |
 | Dec 25, 20:03 | Coordinator added, agents renamed, this log started | Designer's request | One place to see status and return to a decision |
+| Dec 25, 20:07 | Phase 2 draft finished: 24 states, 124 pieces of copy | Plan | Decision 2 opened. Saved in commit `ff4a0d9`. A second agent working blind found gaps, now filled |
 
 ## Open issues
 
