@@ -2,15 +2,15 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 25, 2026, 20:45 CET
+**Last update:** December 25, 2026, 20:50 CET
 
 ## Now
 
 - **Visual direction** is working on the look and on new directions, based on its research into transit apps.
 - **Prototype build** finished part 1: project setup, approved text, trip rules, example data for all 24 states and tests. It waits for decisions 1 and 3 before it builds screens.
-- **States + copy** is drafting text for cases that Prototype build found without approved wording.
-- **Quality check** writes its checklist next. **Handoff + slides** waits for its turn.
-- **Next for the designer:** choose a direction (decision 1) and a look (decision 3), and answer two questions about alerts. See the [project log](../project-log.md).
+- **States + copy** drafted [text for cases without approved wording](../copy-additions.md). It waits for the designer's review.
+- **Quality check** is writing its checklist, without looking at the build. **Handoff + slides** waits for its turn.
+- **Next for the designer:** choose a direction (decision 1) and a look (decision 3), and review the [copy additions](../copy-additions.md), which start with two questions about alerts.
 
 ## Who does what
 
@@ -19,10 +19,10 @@ A linked name opens the agent's written brief. The others were briefed in their 
 | Agent | Phase | Job | Makes | Status | Stops at |
 |---|---|---|---|---|---|
 | Coordinator | All | Briefs the agents, saves every decision point, keeps this page and the project log | `project-log.md`, `agents/` | Working | Every decision |
-| States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Approved. Drafting missing text; last section waits for decision 1 | Decision 2 |
+| States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Approved. Copy additions wait for review; last section waits for decision 1 | Decision 2 |
 | Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, slides | Working | Decisions 1 and 3 |
 | [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | Part 1 done, on `phase-3-build`. Waiting for decisions 1 and 3 | End of part 1, then decision 4 |
-| [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Writes its checklist next | Decision 5 |
+| [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Working on the checklist | Decision 5 |
 | [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, video outline | `handoff/` | Waiting for decision 5 | Decision 6 |
 
 ## Chats

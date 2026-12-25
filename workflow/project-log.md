@@ -82,7 +82,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Direction is not chosen. It holds up the build and the last section of the copy | Visual direction proposes a new set after its research. Then the designer chooses one and gives the reason |
 | An alert may promise an arrival by a later train that only runs if the disrupted line is back | Designer decides. Suggestion: name only journeys that do not depend on it |
 | After a switch, the rider gets no alert when a first journey is found for the new trip | Designer decides. Suggestion: alert, the same as for the first trip |
-| Some alerts and screen reader texts have no approved wording | States + copy drafts them in `copy-additions.md`. Designer reviews |
+| Some alerts and screen reader texts have no approved wording | Drafted in [copy additions](copy-additions.md): 17 new texts. Designer reviews |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | Keep the slides private for now. Credit and link every screen. Designer decides before sharing |
 | The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |
