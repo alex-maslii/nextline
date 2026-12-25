@@ -2,14 +2,15 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 25, 2026, 20:30 CET
+**Last update:** December 25, 2026, 20:45 CET
 
 ## Now
 
 - **Visual direction** is working on the look and on new directions, based on its research into transit apps.
-- **Prototype build** is setting up the project, the trip rules and the tests. No designed screens yet.
-- **Quality check** and **Handoff + slides** are open and waiting for their turn.
-- **Next for the designer:** choose a direction (decision 1) and a look (decision 3). See the [project log](../project-log.md#decision-points).
+- **Prototype build** finished part 1: project setup, approved text, trip rules, example data for all 24 states and tests. It waits for decisions 1 and 3 before it builds screens.
+- **States + copy** is drafting text for cases that Prototype build found without approved wording.
+- **Quality check** writes its checklist next. **Handoff + slides** waits for its turn.
+- **Next for the designer:** choose a direction (decision 1) and a look (decision 3), and answer two questions about alerts. See the [project log](../project-log.md).
 
 ## Who does what
 
@@ -18,10 +19,10 @@ A linked name opens the agent's written brief. The others were briefed in their 
 | Agent | Phase | Job | Makes | Status | Stops at |
 |---|---|---|---|---|---|
 | Coordinator | All | Briefs the agents, saves every decision point, keeps this page and the project log | `project-log.md`, `agents/` | Working | Every decision |
-| States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Approved. Last section waits for decision 1 | Decision 2 |
+| States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Approved. Drafting missing text; last section waits for decision 1 | Decision 2 |
 | Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, slides | Working | Decisions 1 and 3 |
-| [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | Working on part 1 | End of part 1, then decision 4 |
-| [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Waiting. Writes its checklist when Prototype build finishes part 1 | Decision 5 |
+| [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | Part 1 done, on `phase-3-build`. Waiting for decisions 1 and 3 | End of part 1, then decision 4 |
+| [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Writes its checklist next | Decision 5 |
 | [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, video outline | `handoff/` | Waiting for decision 5 | Decision 6 |
 
 ## Chats
@@ -42,8 +43,13 @@ In Orca, open the tab with the agent's name. In a terminal, run `claude --resume
 
 The first two chats belong to an older project folder. Resume them from there. Two more chats in that folder are not project work: a question about using Claude Code (`02a48336-78c8-4af8-b3e0-0ae10fb6e021`) and an empty one (`d7adda59-4af5-4612-bfcf-891dfc24b82e`).
 
-## Give the chats to another person
+## Read the chats, or give them to another person
 
-`python3 workflow/scripts/export_conversations.py` turns every chat in the table into a page that is easy to read: what the designer asked, what the agent answered, and what was decided. It leaves out commands and file contents. It removes the client's name, people's names, quotes from the research and other private details, and marks each place. Running it again writes all pages from scratch, so do not edit them by hand. To hide something, tell the Coordinator.
+The chats are on GitHub as pages that are easy to read: [conversations](https://github.com/alex-maslii/transit-disruption-prototype/tree/conversations). Each page shows what the designer asked, what the agent answered and what was decided. Commands and file contents are left out. The client's name, people's names, quotes from the research and other private details are removed, and each place is marked.
 
-The pages are saved in `workflow/conversations/` on the designer's Mac and are **not on GitHub yet**. The designer reads them first and decides at decision 6 whether to share them. If a chat is left out, the index page must say which one, so nobody takes the rest for the full record.
+- **Updates:** the routine "Sync chats to GitHub" in Orca, under Automations, runs every hour while Orca is open. It needs no agent, so Orca lists a normal run as "skipped". If something goes wrong it pushes nothing and starts an agent that explains the problem.
+- **Hide something:** tell the Coordinator. Do not edit the pages by hand, because the next run writes them again.
+- **Before sharing the repository** (decision 6): the designer reads every page. The Coordinator then replaces the branch with one clean version, because older versions stay visible in its history. If a chat is left out, the index page must say which one, so nobody takes the rest for the full record.
+- **After the project:** turn the routine off.
+
+To update the pages right away, run `python3 workflow/scripts/export_conversations.py --push`.

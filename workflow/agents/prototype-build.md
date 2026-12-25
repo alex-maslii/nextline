@@ -1,7 +1,7 @@
 # Prototype build
 
 - **Job:** build the working prototype (phase 3).
-- **May edit:** `src/`, `tests/`, `public/`, the project setup files and the root `README.md`. In the shared logs (decisions, AI errors, timings), only add rows.
+- **May edit:** `src/`, `tests/`, `public/`, the project setup files and a "Run it" section in the root `README.md`. In the shared logs (decisions, AI errors, timings), only add rows.
 - **Stops:** after part 1, then at decision 4.
 
 ## Read first

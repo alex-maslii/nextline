@@ -3,5 +3,5 @@ dist/
 .DS_Store
 .env*
 .vercel/
-# Chats for another person: the designer reads them before they go to GitHub
+# Exported chats have their own branch: conversations
 workflow/conversations/

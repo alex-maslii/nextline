@@ -23,7 +23,7 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` | Build | Dec 26 | **Open.** New set comes after the transit and business research |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved**, no edits. Section 12 of the copy waits for decision 1 |
 | 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | Moodboard being finished |
-| 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Not started |
+| 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Setup, trip rules and tests done. Screens wait for decisions 1 and 3 |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
 | 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
 
@@ -52,7 +52,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 1. No more than two agents work at once, besides the Coordinator, so the designer can review every result.
 2. Each file has one owner. In the shared logs (decisions, AI errors, timings), agents only add rows.
 3. Commit files by name, never with `git add -A`. The agents share one folder, so it would also pick up someone else's unfinished work.
-4. Only the Coordinator switches branches. Work is now on `phase-3-build`.
+4. Only the Coordinator switches branches. Work is now on `phase-3-build`. After each decision, the Coordinator merges the approved work into `main`.
 5. Airbnb, Uber and Bolt guide color, type, spacing and layout. The components stay Ionic.
 6. Before the Coordinator opens or briefs an agent, it reads the latest messages in every open chat.
 7. Every agent stops at its decision point. The designer decides, then the Coordinator briefs the next agent.
@@ -72,12 +72,18 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 25, 20:21 | Interface copy approved: 124 pieces of text | Designer's review | Decision 2 is closed, except section 12 of the copy |
 | Dec 25, 20:27 | Prototype build, Quality check and Handoff + slides opened. Prototype build starts before the direction is chosen | Designer's request | Setup, trip rules and tests do not depend on the direction or the look. The other two wait |
 | Dec 25, 20:30 | Chats can be exported as readable pages | The designer wants to pass the project to another person | Pages stay on the designer's Mac until decision 6 |
+| Dec 25, 20:35 | Approved work is merged into `main` after every decision. Chats are synced to the branch `conversations` every hour | Designer's request | The front page of the repository shows the current state. Replaces the row above |
+| Dec 25, 20:38 | Prototype build finished part 1: setup, approved text, trip rules and example data for all 24 states | Plan | 181 tests pass. It found cases without approved text and two open questions about alerts, listed below |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
 | Direction is not chosen. It holds up the build and the last section of the copy | Visual direction proposes a new set after its research. Then the designer chooses one and gives the reason |
+| An alert may promise an arrival by a later train that only runs if the disrupted line is back | Designer decides. Suggestion: name only journeys that do not depend on it |
+| After a switch, the rider gets no alert when a first journey is found for the new trip | Designer decides. Suggestion: alert, the same as for the first trip |
+| Some alerts and screen reader texts have no approved wording | States + copy drafts them in `copy-additions.md`. Designer reviews |
+| npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | Keep the slides private for now. Credit and link every screen. Designer decides before sharing |
-| The chats contain confidential input and private details | The export removes them. The designer reads every page before sharing |
+| The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |
 | The full plan is only on the designer's Mac, because it names the client | Agents read it there. The parts everyone needs are in this file |
