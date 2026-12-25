@@ -10,15 +10,10 @@ Read the first two sections only; the rest is for the build. Reply "as recommend
 |---|---|---|---|
 | 1 | May an alert promise an arrival by a later train that runs only if the disrupted line is back? | No. It names the train, but no arrival time | The alert gives that train's arrival time |
 | 2 | The new trip is disrupted too, and there are no journeys. Do we alert the rider when we find one? | Yes | "We're still looking" comes out of that alert, because no news would follow |
-| 3 | Which trips do alerts and the Home banner cover? | Saved trips, and trips planned in the app, that leave today. A trip after midnight counts only from 60 minutes before it leaves | Riders get alerts days ahead, and "This changes today's trip only" is wrong for a trip tomorrow |
+| 3 | Which trips do alerts and the Home banner cover? | Saved trips, and trips planned in the app, that leave before service ends for the night. A search alone does not count. The service hours are a question for engineering | Riders get alerts days ahead, and "This changes today's trip only" is wrong for a trip tomorrow |
 | 4 | Do we alert again when an unknown end time becomes known, or a known one is withdrawn? | Yes to both, unless the rider has switched | Waiting riders miss the news they need most |
 | 5 | When does the badge on the Home tab clear? | When the rider opens Home, because the banner is there | It stays until the rider closes the banner |
-| 6 | Do we say "trains" when the rider's own trip is by bus? | No. The word follows the trip: "See later trains" or "See later buses" | Bus riders read "See later trains" |
-
-**States + copy would answer two of these differently:**
-
-- **3:** Count a trip after midnight as today until service ends for the night. Otherwise late-night riders see it in the app later than everyone else. This needs the service hours from engineering. Also, a search alone should not count as a planned trip.
-- **6:** Say "See later journeys" to everyone. "Journey" is already our word for what we offer, as in "See other journeys", and the app needs no extra data.
+| 6 | Do we say "trains" when the rider's own trip is by bus? | No. "See later journeys" for everyone | Bus riders read "See later trains" |
 
 ## New strings
 
@@ -55,11 +50,11 @@ An unknown end time that becomes known (choice 4) needs no new words: "Blue line
 | Switching back, and no end time was given | No expected end given yet. You can still switch back. | back.early.body.unknown | S17 | 110 |
 | Switching back, and the end time passed without an update | **Blue line** was expected back about **08:30**. Not confirmed yet. You can still switch back. | back.early.body.passed | S17 | 110 |
 | The journey is disrupted while the rider is confirming it | The **08:02** is now disrupted too | confirm.disrupted.title | S15 | 40 |
-| Confirming in the evening, for a trip after midnight (choice 3) | This changes tonight's trip only. We keep your original trip, so you can switch back. | confirm.kept.tonight | S16 | 110 |
+| The trip leaves after midnight (choice 3) | This changes tonight's trip only. We keep your original trip, so you can switch back. | confirm.kept.tonight | S16 | 110 |
 | The disruption has ended, and the rider keeps the new trip | Original trip: **08:05** **Blue line**, no longer affected | trip.original.ended | S20 | 60 |
 | The alert was in the app only, so "Alert sent" would mislead support | In the app since **07:29**. No push sent | trip.log.in-app | S2 S3 S5 | 60 |
-| Too late for the original (choice 6): alert. Replaces the approved text | It's too late for the **08:05**. See later **trains**. | alert.ended-late.body | S21 | 120 |
-| Same: button. Replaces the approved text | See later **trains** | ended.later | S21 | 28 |
+| Too late for the original (choice 6): alert. Replaces the approved text | It's too late for the **08:05**. See later journeys. | alert.ended-late.body | S21 | 120 |
+| Same: button. Replaces the approved text | See later journeys | ended.later | S21 | 28 |
 
 **Screen reader**
 
@@ -110,4 +105,3 @@ An unknown end time that becomes known (choice 4) needs no new words: "Blue line
 | 07:47, 08:28, 3 minutes | Green line journey that arrives earlier | Journey planner |
 | 07:50 | Green line journey that arrives as planned | Journey planner |
 | 08:35 | Later Blue line train | Journey planner |
-| trains | "trains" or "buses", after the rider's own trip | Journey planner |
