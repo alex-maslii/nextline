@@ -21,11 +21,11 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | # | Decision | Tag | Needed before | Suggested date | Status |
 |---|---|---|---|---|---|
 | 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` | Build | Dec 26 | **Open.** New set comes after the transit and business research |
-| 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | States approved, no edits. **Copy still open** |
+| 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved**, no edits. Section 12 of the copy waits for decision 1 |
 | 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | Moodboard being finished |
 | 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Not started |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
-| 6 | Release: publish and submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
+| 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
 
 ### Return to a decision point
 
@@ -45,25 +45,14 @@ claude --resume <chat ID> --fork-session
 
 ## Agents
 
-Approved by the designer on December 25, with one change: update the directions first.
-
-| Agent | Job | Edits | Status | Chat ID |
-|---|---|---|---|---|
-| Coordinator | Tracks the others, sets tags, briefs each agent | This file | Running | `13f7b8e7-9ecc-4247-8b46-6659c142b23f` |
-| States + copy | Phase 2: states, edge cases, wording | `state-matrix.md`, `copy.md`, prompts 03 and 04, check script | Waiting for the copy review and decision 1 | `79dfa1c8-a448-431e-b6b5-95e5e9df2cc5` |
-| Visual direction | The look and UI, then research into transit apps and the business, then new UX directions | Slides, `visual-direction.md`, `directions.md` | Running | `7c406e9a-d213-450e-8f68-9a7dda730fa1` |
-| Builder | Phase 3: working prototype and tests | `src/` | Starts after decisions 1, 2 and 3 | |
-| Auditor | Phase 4: checks the build against the brief and WCAG. A new agent that has not seen the build work | Its report only | Starts after decision 4 | |
-| Notes + slides | Phase 5: engineering notes, slides, video outline | Notes, slides | Starts after decision 5 | |
-
-The phase 1 chat is `c66d0931-435b-4d5a-9fb4-1bd246513568`. Resume it from the old project folder.
+Roles, status and chats are on their own page: [agents](agents/README.md). The designer approved the plan on December 25.
 
 ### Working rules
 
 1. No more than two agents work at once, besides the Coordinator, so the designer can review every result.
 2. Each file has one owner. In the shared logs (decisions, AI errors, timings), agents only add rows.
 3. Commit files by name, never with `git add -A`. The agents share one folder, so it would also pick up someone else's unfinished work.
-4. Only the agent that owns the current phase switches branches.
+4. Only the Coordinator switches branches. Work is now on `phase-3-build`.
 5. Airbnb, Uber and Bolt guide color, type, spacing and layout. The components stay Ionic.
 6. Before the Coordinator opens or briefs an agent, it reads the latest messages in every open chat.
 7. Every agent stops at its decision point. The designer decides, then the Coordinator briefs the next agent.
@@ -80,6 +69,9 @@ The phase 1 chat is `c66d0931-435b-4d5a-9fb4-1bd246513568`. Resume it from the o
 | Dec 25, 20:07 | Phase 2 draft finished: 24 states, 124 pieces of copy | Plan | Decision 2 opened. Saved in commit `ff4a0d9`. A second agent working blind found gaps, now filled |
 | Dec 25, 20:12 | New UX directions will be based on research into transit apps and the business. Airbnb, Uber and Bolt guide the look only | The designer found the first set too vague | Visual direction does the research, then replaces `directions.md`. Decision 1 waits for it |
 | Dec 25, 20:17 | State matrix approved: 24 states and the six starting answers | Designer's review | Scope is set. The copy still needs a review |
+| Dec 25, 20:21 | Interface copy approved: 124 pieces of text | Designer's review | Decision 2 is closed, except section 12 of the copy |
+| Dec 25, 20:27 | Prototype build, Quality check and Handoff + slides opened. Prototype build starts before the direction is chosen | Designer's request | Setup, trip rules and tests do not depend on the direction or the look. The other two wait |
+| Dec 25, 20:30 | Chats can be exported as readable pages | The designer wants to pass the project to another person | Pages stay on the designer's Mac until decision 6 |
 
 ## Open issues
 
@@ -87,4 +79,5 @@ The phase 1 chat is `c66d0931-435b-4d5a-9fb4-1bd246513568`. Resume it from the o
 |---|---|
 | Direction is not chosen. It holds up the build and the last section of the copy | Visual direction proposes a new set after its research. Then the designer chooses one and gives the reason |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | Keep the slides private for now. Credit and link every screen. Designer decides before sharing |
+| The chats contain confidential input and private details | The export removes them. The designer reads every page before sharing |
 | The full plan is only on the designer's Mac, because it names the client | Agents read it there. The parts everyone needs are in this file |

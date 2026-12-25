@@ -16,3 +16,5 @@
 | 12 | 2026-12-25 | Research transit apps and the business before proposing UX directions. Airbnb, Uber and Bolt guide the look and UI only | Designer | UX directions must fit the niche and the business |
 | 13 | 2026-12-25 | Approve the state matrix as drafted: 24 states, build priorities and the six answers under "Decide first" | Designer | Reviewed, no edits |
 | 14 | 2026-12-25 | Approve the interface copy as drafted: 124 strings. Section 12 waits for the direction | Designer | Reviewed, no edits |
+| 15 | 2026-12-25 | Open Prototype build, Quality check and Handoff + slides in terminals. Prototype build starts now with the parts that do not depend on the direction or the look | Designer | Saves time while the research runs. The scope is approved, so little can change |
+| 16 | 2026-12-25 | Track every agent and its role in the repository, and keep the chats so another person can read them after the project | Designer | Anyone who takes over can see what happened and why |
