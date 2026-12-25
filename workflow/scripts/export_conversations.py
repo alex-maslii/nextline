@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Turn the agents' chats into pages that another person can read.
 
-    python3 workflow/scripts/export_conversations.py
+    python3 workflow/scripts/export_conversations.py             write the pages on this Mac
+    python3 workflow/scripts/export_conversations.py --push      also save them on GitHub
+    python3 workflow/scripts/export_conversations.py --routine   the hourly run in Orca
 
 Reads the chat list from workflow/agents/README.md and writes workflow/conversations/ from
 scratch, so changes made there by hand are lost. To hide something, add it to the settings.
+With --push, the pages go to their own branch, "conversations". The branch and files that the
+agents are working on are not touched. If anything looks wrong, nothing is written or pushed.
 Keeps the designer's messages, the agents' answers, the choices made and the messages
 between agents. Leaves out commands and file contents. Removes private details and marks
 each place with [square brackets].
@@ -17,9 +21,12 @@ PRIVATE also gets a copy of the original chats, because Claude Code deletes chat
 """
 
 import json
+import os
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -29,6 +36,7 @@ PAGES = WORKFLOW / "conversations"
 PRIVATE = Path.home() / "orca/projects/transit-disruption-prototype-private"
 CHATS = Path.home() / ".claude/projects"
 QUOTE = 6  # this many words in a row from the source pack count as a quote
+BRANCH = "refs/heads/conversations"
 
 CHAT_ROW = re.compile(r"^\| (.+?) \| `([0-9a-f-]{36})` \| (.+?) \| (.+?) \|$", re.M)
 NOTICE = re.compile(r"\s*You have \d+ orchestration messages?\.")
@@ -177,8 +185,8 @@ def page_text(text, agent_wrote_it):
     return "\n".join(lines)
 
 
-def write_page(path, agent, covers, events, cleaner):
-    """Write one page. Return (removed details, problems)."""
+def build_page(agent, covers, events, cleaner):
+    """Return (page, removed details, private details that are still there)."""
     removed, day = Counter(), None
     lines = [f"# {agent}", "", f"{covers}.", "",
              "Times are local to the designer (CET). Commands and file contents are left out. "
@@ -189,50 +197,80 @@ def write_page(path, agent, covers, events, cleaner):
             lines += [f"## {time:%B} {time.day}, {time.year}", ""]
         lines += [f"### {time:%H:%M} {speaker}", "", page_text(text, speaker == agent), ""]
     page = cleaner.clean("\n".join(lines), removed)
-    problems = cleaner.leftovers(page)
-    if not problems:
-        path.write_text(page, encoding="utf-8")
-    return removed, problems
+    return page, removed, cleaner.leftovers(page)
 
 
-def main():
+def back_up(source, target):
+    """Copy a file unless the copy is already up to date."""
+    if not Path(target).exists() or Path(target).stat().st_mtime < Path(source).stat().st_mtime:
+        shutil.copy2(source, target)
+
+
+def git(*command, check=True, **variables):
+    result = subprocess.run(["git", *command], cwd=WORKFLOW, capture_output=True, text=True,
+                            env={**os.environ, "GIT_TERMINAL_PROMPT": "0", **variables})
+    if check and result.returncode:
+        sys.exit(f"PROBLEM  git {command[0]} failed: {result.stderr.strip()}")
+    return result
+
+
+def push_pages():
+    """Save the pages as a new commit on their own branch, if they changed."""
+    remote = git("ls-remote", "origin", BRANCH, check=False)
+    if remote.returncode:
+        if "Could not resolve host" in remote.stderr:
+            print("OFFLINE  nothing pushed, the next run tries again")
+            return
+        sys.exit(f"PROBLEM  GitHub did not answer: {remote.stderr.strip()}")
+    parent = remote.stdout.split()[0] if remote.stdout else None
+    if parent:
+        git("fetch", "-q", "origin", parent)
+    git_folder = git("rev-parse", "--absolute-git-dir").stdout.strip()
+    with tempfile.TemporaryDirectory() as folder:
+        own_index = {"GIT_DIR": git_folder, "GIT_WORK_TREE": str(PAGES), "GIT_INDEX_FILE": f"{folder}/index"}
+        git("add", "--", "*.md", **own_index)
+        tree = git("write-tree", **own_index).stdout.strip()
+    if parent and git("rev-parse", f"{parent}^{{tree}}").stdout.strip() == tree:
+        print("SAME     GitHub already has these pages")
+        return
+    message = "Sync conversations\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+    commit = git("commit-tree", tree, *(["-p", parent] if parent else []), "-m", message).stdout.strip()
+    git("push", "-q", "origin", f"{commit}:{BRANCH}")
+    print(f"PUSHED   {commit[:7]} to the branch conversations")
+
+
+def export(push):
     settings_file = PRIVATE / "settings.json"
     if not settings_file.exists():
         sys.exit(f"Missing {settings_file}. It says what to remove, so nothing was exported.")
     cleaner = Cleaner(json.loads(settings_file.read_text(encoding="utf-8")))
     agents_page = (WORKFLOW / "agents/README.md").read_text(encoding="utf-8")
-    PAGES.mkdir(exist_ok=True)
-    for old_page in PAGES.glob("*.md"):
-        old_page.unlink()
     originals = PRIVATE / "original-chats"
     originals.mkdir(exist_ok=True)
 
-    index, removed_total, answers, failed, folders = [], Counter(), 0, False, set()
+    pages, index, problems, removed_total, answers, folders = {}, [], [], Counter(), 0, set()
     for number, (agent, chat_id, started_by, covers) in enumerate(CHAT_ROW.findall(agents_page), 1):
         found = list(CHATS.glob(f"*/{chat_id}.jsonl"))
         source = found[0] if found else originals / f"{chat_id}.jsonl"
         if not source.exists():
-            print(f"MISSING  {agent}: no chat file for {chat_id}")
-            failed = True
+            problems.append(f"{agent}: no chat file for {chat_id}")
             continue
         if found:
             folders.add(source.parent)
-            shutil.copy2(source, originals)
+            back_up(source, originals / source.name)
             if source.with_suffix("").is_dir():
-                shutil.copytree(source.with_suffix(""), originals / chat_id, dirs_exist_ok=True)
+                shutil.copytree(source.with_suffix(""), originals / chat_id, copy_function=back_up, dirs_exist_ok=True)
         events = read_chat(source, agent, started_by)
         if not events:
-            print(f"PROBLEM  {agent}: the chat is empty or its format has changed")
-            failed = True
+            problems.append(f"{agent}: the chat is empty or its format has changed")
             continue
         name = f"{number:02}-{re.sub(r'[^a-z]+', '-', agent.lower()).strip('-')}.md"
-        removed, problems = write_page(PAGES / name, agent, covers, events, cleaner)
+        pages[name], removed, leftovers = build_page(agent, covers, events, cleaner)
         removed_total += removed
         speakers = Counter(speaker for _, speaker, _ in events)
         answers += speakers[agent]
-        if problems:
-            print(f"PROBLEM  {agent}: still contains {problems}, page not written")
-            failed = True
+        if leftovers:
+            problems.append(f"{agent}: the page still contains {', '.join(leftovers)}")
             continue
         print(f"OK       {agent}: {speakers['Designer']} from the designer, {speakers[agent]} answers, "
               f"{sum(removed.values())} private details removed")
@@ -240,14 +278,16 @@ def main():
         index.append(f"| [{agent}]({name}) | {covers} | {started_by} | {period} | {speakers['Designer']} | {speakers[agent]} |")
 
     if not answers:
-        print("PROBLEM  no answers found in any chat, so the chat format may have changed")
-        failed = True
-    for path in sorted(file for folder in folders for file in folder.glob("*.jsonl")):
-        if path.stem not in agents_page:
-            print(f"NOT LISTED in agents/README.md: {path.stem}")
+        problems.append("No answers found in any chat, so the chat format may have changed")
+    if problems:
+        sys.exit("\n".join(["PROBLEM, nothing was written or pushed:", *problems]))
 
+    unlisted = sorted(file.stem for folder in folders for file in folder.glob("*.jsonl") if file.stem not in agents_page)
+    if unlisted:
+        print(f"NOT LISTED in agents/README.md: {', '.join(unlisted)}")
     details = ", ".join(f"{shown} {count}" for shown, count in removed_total.most_common() if count and shown != "~")
-    (PAGES / "README.md").write_text("\n".join([
+    repository = git("remote", "get-url", "origin").stdout.strip().removesuffix(".git")
+    pages["README.md"] = "\n".join([
         "# Conversations", "",
         "The designer's chats with the AI agents, in the order they started. "
         "Each page shows what the designer asked, what the agent answered and what was decided.", "",
@@ -255,10 +295,34 @@ def main():
         "|---|---|---|---|---|---|", *index, "",
         "**Left out:** commands, file contents, and the work of helper agents. The designer keeps the original chats.", "",
         f"**Replaced with a mark in square brackets:** {details or 'nothing'}.", "",
-        "Chats not listed here are named in [agents](../agents/README.md#chats).", "",
-    ]), encoding="utf-8")
-    sys.exit(1 if failed else 0)
+        *([f"**Not included yet:** {len(unlisted)} newer chats.", ""] if unlisted else []),
+        f"Who the agents are, and which chats are left out on purpose: [agents]({repository}/blob/main/workflow/agents/README.md#chats).", "",
+    ])
+    PAGES.mkdir(exist_ok=True)
+    for old_page in PAGES.glob("*.md"):
+        if old_page.name not in pages:
+            old_page.unlink()
+    for name, page in pages.items():
+        (PAGES / name).write_text(page, encoding="utf-8")
+    if push:
+        push_pages()
+
+
+def routine():
+    """Push the pages. Exit with 0 only for a new problem: Orca then starts an agent to report it."""
+    problem = ""
+    try:
+        export(push=True)
+    except (SystemExit, Exception) as error:
+        problem = f"{type(error).__name__}: {error}"
+        print(problem)
+    last_problem = PRIVATE / "last-problem.txt"
+    known = last_problem.read_text(encoding="utf-8") if last_problem.exists() else ""
+    last_problem.write_text(problem, encoding="utf-8")
+    sys.exit(0 if problem and problem != known else 1)
 
 
 if __name__ == "__main__":
-    main()
+    if "--routine" in sys.argv[1:]:
+        routine()
+    export(push="--push" in sys.argv[1:])
