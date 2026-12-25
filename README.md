@@ -14,3 +14,16 @@ An app feature that tells riders when their own trip is disrupted and helps them
 | [State matrix](workflow/state-matrix.md) and [interface copy](workflow/copy.md) | Approved scope and wording |
 
 `main` holds approved work. Work in progress is on `phase-3-build`.
+
+## Run it
+
+Needs Node 24.15 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm test` runs all tests. `npm run build` checks the types and builds to `dist/`.
+
+The app shows four empty tabs for now. The wording is in `src/copy.ts`, the rules are in `src/state/trip.ts`, and the example data for all 24 states is in `src/data/scenarios.ts`. All stations, times and names are invented.
