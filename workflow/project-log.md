@@ -20,7 +20,7 @@ Each tag saves the options as they were **before** the choice. The choice and it
 
 | # | Decision | Tag | Needed before | Suggested date | Status |
 |---|---|---|---|---|---|
-| 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` | Build | Dec 26 | **Open.** New set of three is ready. A is recommended |
+| 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set) | Build | Dec 26 | **Open.** New set of three is ready. A is recommended |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved**, no edits. Section 12 of the copy waits for decision 1 |
 | 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | **Open.** One look is proposed |
 | 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Setup, trip rules and tests done. Screens wait for decisions 1 and 3 |
@@ -41,7 +41,7 @@ git worktree add -b retry-directions ../retry-directions directions
 claude --resume <chat ID> --fork-session
 ```
 
-**Slides.** They are not in git. At decision point 3, name the version in Google Slides: File > Version history > Name current version.
+**Slides.** They are not in git. In the deck "UI and UX directions", open File > Version history. The options are saved there as "Before decisions 1 and 3".
 
 ## Agents
 
@@ -76,6 +76,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 25, 20:38 | Prototype build finished part 1: setup, approved text, trip rules and example data for all 24 states | Plan | 181 tests pass. It found cases without approved text and two open questions about alerts, listed below |
 | Dec 25, 20:50 | Quality check finished its checklist before any screen exists: 171 checks | Plan | 43 checks wait for a decision. It also found four rules without an answer |
 | Dec 25, 20:57 | New directions and a proposal for the look are ready: A. You choose, B. We suggest, C. Wait or go | Research into transit apps, rider studies and the business | Decisions 1 and 3 are open. The Coordinator checked the survey counts, the quoted report pages and the contrast values |
+| Dec 25, 22:18 | Saved the new directions and the look with 18 pictures. Removed the three first sketches | Designer's yes | The directions page shows every screen without the slides. The first sketches stay under the tag `directions` |
 
 ## Open issues
 

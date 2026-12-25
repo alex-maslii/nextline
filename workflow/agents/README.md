@@ -2,11 +2,11 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 25, 2026, 21:00 CET
+**Last update:** December 25, 2026, 22:20 CET
 
 ## Now
 
-- **Visual direction** finished its research, a proposal for the look and a new set of directions. It is making small corrections and saving its screens in the repository.
+- **Visual direction** finished its research, a proposal for the [look](../visual-direction.md) and three new [directions](../directions.md) with pictures.
 - **Prototype build** finished part 1: project setup, approved text, trip rules, example data for all 24 states and tests. It waits for decisions 1 and 3 before it builds screens.
 - **States + copy** drafted [text for cases without approved wording](../copy-additions.md) and for points that Quality check found. The designer reviews it now.
 - **Quality check** finished its [checklist](../quality-checklist.md): 171 checks, written without looking at the build. **Handoff + slides** waits for its turn.
@@ -20,7 +20,7 @@ A linked name opens the agent's written brief. The others were briefed in their 
 |---|---|---|---|---|---|
 | Coordinator | All | Briefs the agents, saves every decision point, keeps this page and the project log | `project-log.md`, `agents/` | Working | Every decision |
 | States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Approved. Copy additions wait for review; last section waits for decision 1 | Decision 2 |
-| Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/`, slides | Proposals ready. Making small corrections | Decisions 1 and 3 |
+| Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/`, slides | Done. Waiting for decisions 1 and 3 | Decisions 1 and 3 |
 | [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | Part 1 done, on `phase-3-build`. Waiting for decisions 1 and 3 | End of part 1, then decision 4 |
 | [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Checklist done. Waiting for decision 4 | Decision 5 |
 | [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, video outline | `handoff/` | Waiting for decision 5 | Decision 6 |
