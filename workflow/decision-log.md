@@ -1,0 +1,13 @@
+# Decision log
+
+| # | Date | Decision | Decided by | Reason |
+|---|---|---|---|---|
+| 1 | 2026-12-25 | Add a "Step-free only" toggle | Designer, on AI proposal | R2 and R040 need step-free options, not only a status label |
+| 2 | 2026-12-25 | Reserve one slot for a later departure; sort all by arrival | Designer, on AI proposal | R6 and R030 prefer their own line; commuters lean to another line |
+| 3 | 2026-12-25 | Push within 60 minutes of departure; repeat for changes of 5+ minutes | Designer, on AI proposal | Design assumption; engineering to check |
+| 4 | 2026-12-25 | Neutral public name, transit-disruption-prototype | Designer | Client confidentiality |
+| 5 | 2026-12-25 | Add Mobbin board and Google Slides output | Designer | Show the reasoning, not only the result |
+| 6 | open | Direction A, B or C, with the reason | Designer | Options saved under the tag `directions`. Choice and reason still to come |
+| 7 | 2026-12-25 | Process the confidential files only where this is allowed | Designer | Permission confirmed |
+| 8 | 2026-12-25 | Keep all work on GitHub, including `workflow/` | Designer | Replaces the plan to keep `workflow/` off GitHub. Private repository on the personal account. Raw inputs and quotes stay out |
+| 9 | 2026-12-25 | Tag the end of phase 1 as `directions` | Designer | Shows the three options as they were before the choice |
