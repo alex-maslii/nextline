@@ -20,9 +20,9 @@ Each tag saves the options as they were **before** the choice. The choice and it
 
 | # | Decision | Tag | Needed before | Suggested date | Status |
 |---|---|---|---|---|---|
-| 1 | Direction: A you choose, B we suggest or C wait or go. See [directions](directions.md) | `directions` (first set), `directions-2` | Look, build | Dec 26 | **Open.** Second set being drawn |
+| 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` | Build | Dec 26 | **Open.** New set comes after the transit and business research |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Open.** Draft saved |
-| 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | References being collected |
+| 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | Moodboard being finished |
 | 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Not started |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
 | 6 | Release: publish and submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
@@ -51,8 +51,7 @@ Approved by the designer on December 25, with one change: update the directions 
 |---|---|---|---|---|
 | Coordinator | Tracks the others, sets tags, briefs each agent | This file | Running | `13f7b8e7-9ecc-4247-8b46-6659c142b23f` |
 | States + copy | Phase 2: states, edge cases, wording | `state-matrix.md`, `copy.md`, prompts 03 and 04, check script | Waiting for decisions 1 and 2 | `79dfa1c8-a448-431e-b6b5-95e5e9df2cc5` |
-| Directions | Draws the second set of directions as clickable flows | `sketches/directions-2` files | Running | |
-| Visual direction | Reference board and a look for the app | Slides, then `visual-direction.md` | Running | `7c406e9a-d213-450e-8f68-9a7dda730fa1` |
+| Visual direction | The look and UI, then research into transit apps and the business, then new UX directions | Slides, `visual-direction.md`, `directions.md` | Running | `7c406e9a-d213-450e-8f68-9a7dda730fa1` |
 | Builder | Phase 3: working prototype and tests | `src/` | Starts after decisions 1, 2 and 3 | |
 | Auditor | Phase 4: checks the build against the brief and WCAG. A new agent that has not seen the build work | Its report only | Starts after decision 4 | |
 | Notes + slides | Phase 5: engineering notes, slides, video outline | Notes, slides | Starts after decision 5 | |
@@ -66,7 +65,8 @@ The phase 1 chat is `c66d0931-435b-4d5a-9fb4-1bd246513568`. Resume it from the o
 3. Commit files by name, never with `git add -A`. The agents share one folder, so it would also pick up someone else's unfinished work.
 4. Only the agent that owns the current phase switches branches.
 5. Airbnb, Uber and Bolt guide color, type, spacing and layout. The components stay Ionic.
-6. Every agent stops at its decision point. The designer decides, then the Coordinator briefs the next agent.
+6. Before the Coordinator opens or briefs an agent, it reads the latest messages in every open chat.
+7. Every agent stops at its decision point. The designer decides, then the Coordinator briefs the next agent.
 
 ## Core changes
 
@@ -78,12 +78,12 @@ The phase 1 chat is `c66d0931-435b-4d5a-9fb4-1bd246513568`. Resume it from the o
 | Dec 25, 20:00 | Draft wording says "disrupted", not "cancelled" | The disruption record cannot tell us a train is cancelled | The sketches under `directions` still say "cancelled". Confirm at decision 2 |
 | Dec 25, 20:03 | Coordinator added, agents renamed, this log started | Designer's request | One place to see status and return to a decision |
 | Dec 25, 20:07 | Phase 2 draft finished: 24 states, 124 pieces of copy | Plan | Decision 2 opened. Saved in commit `ff4a0d9`. A second agent working blind found gaps, now filled |
-| Dec 25, 20:10 | Directions redefined by who decides: A you choose, B we suggest, C wait or go | The designer found the first set too vague | The timeline is dropped. Each direction now shows every step, not one screen |
+| Dec 25, 20:12 | New UX directions will be based on research into transit apps and the business. Airbnb, Uber and Bolt guide the look only | The designer found the first set too vague | Visual direction does the research, then replaces `directions.md`. Decision 1 waits for it |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
-| Direction is not chosen. It holds up the build and the last section of the copy | Designer tries the second set, chooses A, B or C and gives the reason |
+| Direction is not chosen. It holds up the build and the last section of the copy | Visual direction proposes a new set after its research. Then the designer chooses one and gives the reason |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | Keep the slides private for now. Credit and link every screen. Designer decides before sharing |
 | The full plan is only on the designer's Mac, because it names the client | Agents read it there. The parts everyone needs are in this file |
