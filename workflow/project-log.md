@@ -20,9 +20,9 @@ Each tag saves the options as they were **before** the choice. The choice and it
 
 | # | Decision | Tag | Needed before | Suggested date | Status |
 |---|---|---|---|---|---|
-| 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` | Build | Dec 26 | **Open.** New set comes after the transit and business research |
+| 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` | Build | Dec 26 | **Open.** New set of three is ready. A is recommended |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved**, no edits. Section 12 of the copy waits for decision 1 |
-| 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | Moodboard being finished |
+| 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | **Open.** One look is proposed |
 | 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Setup, trip rules and tests done. Screens wait for decisions 1 and 3 |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
 | 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
@@ -75,14 +75,15 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 25, 20:35 | Approved work is merged into `main` after every decision. Chats are synced to the branch `conversations` every hour | Designer's request | The front page of the repository shows the current state. Replaces the row above |
 | Dec 25, 20:38 | Prototype build finished part 1: setup, approved text, trip rules and example data for all 24 states | Plan | 181 tests pass. It found cases without approved text and two open questions about alerts, listed below |
 | Dec 25, 20:50 | Quality check finished its checklist before any screen exists: 171 checks | Plan | 43 checks wait for a decision. It also found four rules without an answer |
+| Dec 25, 20:57 | New directions and a proposal for the look are ready: A. You choose, B. We suggest, C. Wait or go | Research into transit apps, rider studies and the business | Decisions 1 and 3 are open. The Coordinator checked the survey counts, the quoted report pages and the contrast values |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
-| Direction is not chosen. It holds up the build and the last section of the copy | Visual direction proposes a new set after its research. Then the designer chooses one and gives the reason |
+| Direction and look are not chosen. They hold up the screens and the last section of the copy | Designer chooses and gives the reason |
 | Prototype build and Quality check found six rules without an answer, and texts without approved wording | All are in [copy additions](copy-additions.md) with a suggestion. Designer reviews |
-| If a direction puts one suggested journey first, it can break the approved order, earliest arrival first | Check when the new directions arrive |
+| Direction B puts one suggested journey first and skips the check before switching. The approved states use that check, and the approved order is earliest arrival first | Only if B is chosen: States + copy changes the matrix first |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | Keep the slides private for now. Credit and link every screen. Designer decides before sharing |
 | The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |
