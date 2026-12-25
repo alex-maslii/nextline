@@ -1,6 +1,6 @@
 # Interface copy
 
-**Draft for the designer's edits.** Change the Copy column directly. Sections 1, 7 and 9 set the tone, so start there.
+**Approved by the designer on December 25, 2026.** Section 12 changes when the direction is chosen. Record any later change in the [decision log](decision-log.md), edit the Copy column, then rerun `scripts/check_states_copy.py`.
 
 - **Bold** marks parts that come from data. Keep them bold; the example values are fictional and listed at the end.
 - Max is in characters. It is our own working limit, not a platform rule.
