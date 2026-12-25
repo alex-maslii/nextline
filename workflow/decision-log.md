@@ -11,3 +11,5 @@
 | 7 | 2026-12-25 | Process the confidential files only where this is allowed | Designer | Permission confirmed |
 | 8 | 2026-12-25 | Keep all work on GitHub, including `workflow/` | Designer | Replaces the plan to keep `workflow/` off GitHub. Private repository on the personal account. Raw inputs and quotes stay out |
 | 9 | 2026-12-25 | Tag the end of phase 1 as `directions` | Designer | Shows the three options as they were before the choice |
+| 10 | 2026-12-25 | Update the directions before choosing one | Designer | The first set was too vague and unclear to choose from |
+| 11 | 2026-12-25 | New agents may be opened. The Coordinator briefs them and keeps the project log | Designer | Clear roles, and a way back to each decision |
