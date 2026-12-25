@@ -1,0 +1,188 @@
+/**
+ * Every approved interface string, under its key from `workflow/copy.md`.
+ * `**{name}**` marks a value that comes from data and is shown in bold.
+ * Section 12 is missing on purpose: it waits for the chosen direction.
+ * `tests/copy.test.ts` fails if this file and `copy.md` differ.
+ */
+export const copy = {
+  // 1. Alerts
+  'alert.new.title': 'Your **{departs}** to **{destination}** is disrupted',
+  'alert.new.body':
+    'You can still arrive by **{arrives}**, **{difference}** later. **{line}** expected back about **{end}**. Reason: **{reason}**.',
+  'alert.none.body':
+    "No other journeys yet. We're still looking. **{line}** expected back about **{end}**. Reason: **{reason}**.",
+  'alert.found.title': 'We found a journey to **{destination}**',
+  'alert.found.body':
+    '**{journey}** at **{departs}**, arrives **{arrives}**. Your **{ticket}** is not valid on it.',
+  'alert.end-moved.title': '**{line}** now expected back about **{end}**',
+  'alert.end-moved.body': 'We told you **{previousEnd}** before. See other ways to **{destination}**.',
+  'alert.again.title': 'Your new trip is disrupted too',
+  'alert.again.body':
+    'See other ways to **{destination}**. **{line}** is affected. Reason: **{reason}**.',
+  'alert.ended.title': 'The **{line}** disruption has ended',
+  'alert.ended.body': 'Your **{departs}** to **{destination}** is no longer affected.',
+  'alert.ended-switched.body':
+    'Keep your new trip, or switch back to the **{departs}**. Nothing changes unless you choose.',
+  'alert.ended-late.body': "It's too late for the **{departs}**. See later trains.",
+  'alert.ended-late.switched':
+    "It's too late for the **{departs}**. Your new trip stays as it is.",
+
+  // 2. Home
+  'home.action': 'See other journeys',
+  'home.action.details': 'See details',
+  'home.trip.disrupted': 'Disrupted',
+  'home.trip.switched': 'Switched from the **{departs}**',
+  'home.trip.alerts-off': 'Disruption alerts are off',
+  'home.trip.alerts-off.action': 'Change alerts',
+  'home.unchecked': 'We could not check for disruptions. Last checked **{checked}**',
+
+  // 3. Disruption screen
+  'screen.title': 'Your **{departs}** trip is disrupted',
+  'screen.end': '**{line}** expected back about **{end}**',
+  'screen.end.moved': '**{line}** now expected back about **{end}**, not **{previousEnd}**',
+  'screen.end.unknown': 'No expected end given yet',
+  'screen.end.passed': '**{line}** was expected back about **{end}**. Not confirmed yet',
+  'screen.reason': 'Reason: **{reason}**',
+  'screen.source': 'Issued **{issued}** by **{issuer}**. Updated **{updated}**',
+  'screen.loading': 'Looking for other journeys',
+
+  // 4. Each journey
+  'journey.later': '**{difference}** later',
+  'journey.same': 'Same arrival time',
+  'journey.earlier': '**{difference}** earlier',
+  'journey.changes': '**{journey}** via **{via}**, **{changes}**',
+  'journey.direct': '**{journey}**, direct',
+  'journey.depends': 'Runs only if the **{line}** is back',
+  'journey.ticket.valid': 'Your **{ticket}** is valid',
+  'journey.ticket.not-valid': 'Your **{ticket}** is not valid',
+  'journey.ticket.unknown': 'We could not check your **{ticket}**',
+  'journey.access.step-free': 'Step-free',
+  'journey.access.bus': 'Step-free, low-floor bus',
+  'journey.access.stairs': 'Stairs at **{stop}**',
+  'journey.access.unknown': 'Step-free access not confirmed',
+  'journey.late': 'Too late to catch',
+  'journey.disrupted': 'Now disrupted too',
+  'journey.source': 'Times from the journey planner, checked **{checked}**',
+
+  // 5. Step-free filter
+  'filter.label': 'Step-free only',
+  'filter.help': 'Hides journeys with stairs, and any we cannot confirm',
+  'filter.hidden.one': '**{count}** journey hidden',
+  'filter.hidden.many': '**{count}** journeys hidden',
+  'filter.none': 'No step-free journeys right now',
+  'filter.show-all': 'Show all journeys',
+
+  // 6. No journeys, offline and errors
+  'none.title': 'No other journeys to **{destination}** yet',
+  'none.checked': 'Last checked **{checked}**',
+  'wait.push': "We'll alert you when we find one.",
+  'wait.no-push': 'This screen updates when we find one.',
+  'none.check': 'Check again',
+  'none.plan': 'Plan a different trip',
+  'offline.title': "You're offline",
+  'offline.body': "This is what we knew at **{checked}**. You can switch when you're back online.",
+  'error.title': 'We could not load other journeys',
+  'error.body': 'There may be some we cannot show right now.',
+  'error.action': 'Try again',
+
+  // 7. Confirming a switch
+  'confirm.title': 'Switch to the **{departs}** **{journey}**?',
+  'confirm.original': 'Original: **{departs}** **{journey}**, arrives **{arrives}**',
+  'confirm.new': 'New: **{departs}** **{journey}**, arrives **{arrives}**',
+  'confirm.from': 'Leaves from **{from}**',
+  'confirm.kept':
+    "This changes today's trip only. We keep your original trip, so you can switch back.",
+  'confirm.action': 'Switch trip',
+  'confirm.dismiss': 'Go back',
+  'confirm.ticket.title': 'Your **{ticket}** is not valid on this journey',
+  'confirm.ticket.body': "You'll need a different ticket to travel.",
+  'confirm.ticket.action': 'Switch anyway',
+  'confirm.ticket.unknown':
+    'We could not check your **{ticket}** for this journey. Check it before you travel.',
+  'confirm.late.title': "It's too late for the **{departs}**",
+  'confirm.late.action': 'See other journeys',
+  'confirm.failed.title': 'We could not switch your trip',
+  'confirm.failed.body': 'Nothing has changed.',
+
+  // 8. After switching
+  'trip.switched': "You've switched. You now arrive at **{arrives}**.",
+  'trip.original': 'Original trip: **{departs}** **{journey}**, disrupted',
+  'trip.switch-back': 'Switch back',
+  'trip.ticket': 'Your **{ticket}** is not valid on this trip',
+  'trip.ticket.action': 'Open Tickets',
+  'trip.log.sent': 'Alert sent **{sent}**',
+  'trip.log.off': 'No alert sent. Disruption alerts are off',
+
+  // 9. Switching back, and when the disruption ends
+  'back.title': 'Switch back to the **{departs}**?',
+  'back.body': 'Planned arrival **{arrives}**.',
+  'back.early.title': 'The **{departs}** is still disrupted',
+  'back.early.body':
+    '**{line}** expected back about **{end}**. You can still switch back.',
+  'back.early.action': 'Switch back anyway',
+  'back.keep': 'Keep my new trip',
+  'ended.title': 'The disruption has ended',
+  'ended.body': 'Your **{departs}** trip is no longer affected.',
+  'ended.choose': 'Keep your new trip, or switch back to the **{departs}**.',
+  'ended.late': "It's too late for the **{departs}**.",
+  'ended.late.switched': 'Your new trip stays as it is.',
+  'ended.source': 'Confirmed **{confirmed}** by **{issuer}**',
+  'ended.done': 'Back to my trip',
+  'ended.later': 'See later trains',
+
+  // 10. Alert settings
+  'settings.title': 'Disruption alerts',
+  'settings.help': 'Only about trips you saved or planned',
+  'settings.push': 'Push',
+  'settings.push.help': 'On your lock screen and in the app',
+  'settings.in-app': 'In-app only',
+  'settings.in-app.help': 'You see alerts when you open the app',
+  'settings.off': 'Off',
+  'settings.off.help': 'No alerts. Disrupted trips are still marked',
+  'settings.offers': 'Offers and news',
+  'settings.offers.help': 'Separate from disruption alerts',
+  'settings.blocked.title': 'Push is blocked on this phone',
+  'settings.blocked.body':
+    "Until you allow it in your phone's settings, alerts show only in the app.",
+  'settings.blocked.action': 'Open phone settings',
+
+  // 11. Screen reader text
+  'sr.journey':
+    'Leaves **{departs}**, arrives **{arrives}**, **{difference}** later than planned. **{journey}** via **{via}**, **{changes}**. Your **{ticket}** is valid. Stairs at **{stop}**.',
+  'sr.badge': 'Home, **{count}** new alert',
+  'sr.filter': '**{shown}** journeys shown, **{hidden}** hidden',
+  'sr.updated': 'Journeys updated',
+  'sr.switched': 'Trip switched. Leaves **{departs}**, arrives **{arrives}**',
+} as const;
+
+export type CopyKey = keyof typeof copy;
+
+type Names<Text extends string> = Text extends `${string}{${infer Name}}${infer Rest}`
+  ? Name | Names<Rest>
+  : never;
+
+/** The values a string needs. A missing or misspelled value is a type error. */
+export type CopyValues<K extends CopyKey> = Record<Names<(typeof copy)[K]>, string>;
+
+export type CopyPart = { text: string; value: boolean };
+
+/** A string with its values filled in. The parts that came from data are marked. */
+export type Phrase = { key: CopyKey; parts: CopyPart[] };
+
+type Arguments<K extends CopyKey> = [Names<(typeof copy)[K]>] extends [never]
+  ? []
+  : [values: CopyValues<K>];
+
+export function say<K extends CopyKey>(key: K, ...[values]: Arguments<K>): Phrase {
+  const filled = (values ?? {}) as Record<string, string>;
+  const parts = copy[key]
+    .split(/\*\*\{([\w]+)\}\*\*/)
+    // Splitting on a group puts the value names at the odd positions.
+    .map((text, i) => (i % 2 ? { text: filled[text] ?? '', value: true } : { text, value: false }))
+    .filter((part) => part.text !== '');
+  return { key, parts };
+}
+
+export function plain(phrase: Phrase): string {
+  return phrase.parts.map((part) => part.text).join('');
+}
