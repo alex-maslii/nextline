@@ -37,7 +37,8 @@ So the directions differ in what the rider decides first: which journey to take 
 - **Supported by:** the split between waiting and moving on. Great Western Railway now lists the full range of options and adds a recommendation ([page 25][tf25]). [Google Maps](https://mobbin.com/screens/9163ca46-ad72-42f2-8756-7143c036cea1) shows the same facts for every journey.
 - **For the business:** one screen shows riders what they can do next. It works in every approved state, also with one journey or none.
 - **Main risk:** riders have the most to read in a hurry: three rows with time, line, ticket and step-free status.
-- **Extra work:** none. The states and the alert are approved, and its two texts in section 12 of the [copy](copy.md) are drafted.
+- **Our survey, for:** no first choice has a majority, and 10 of 18 daily commuters did not rate trust in our suggestions 4 or 5. **Against:** 26 of 42 did not know what to do, and three rows still leave the choice to them.
+- **Extra work:** none of its own. The states and the alert are approved, and its two texts in section 12 of the [copy](copy.md) are drafted.
 
 ## B. We suggest
 
@@ -54,6 +55,7 @@ So the directions differ in what the rider decides first: which journey to take 
 "Other options" opens the other journeys. Choosing one of them uses the sheet from A.
 
 - **Supported by:** UK commuters know other ways but still want to be told what to do ([page 7][dft7]). 26 of our 42 riders did not know what to do when they were told. [Citymapper](https://mobbin.com/screens/fe8164b0-c35f-4ef6-9cd7-c7675303b682) puts one journey first, with the reason.
+- **Our survey, for:** 27 of 41 trust the app to suggest a journey, and 23 of 41 disagree that they would rather work it out themselves. Occasional riders trust it most, 8 of 10. **Against:** trust is lowest among those who ride most: 4 of 13 with 10 or more trips a week.
 - **For the business:** it is the shortest path. Riders may never open the other journeys, so we would have to count switches too.
 - **Main risk:** a poor suggestion costs trust, and only 8 of our 18 daily commuters trust the app's suggestions. With "Step-free only" on, we would suggest the 08:35 Blue line train. The bus arrives 9 minutes earlier, but the pass does not cover it.
 - **Extra work, the rule:** the [approved rule for the alert time](state-matrix.md) is a start. It does not say what to suggest when the pass covers no journey, when it could not be checked, or when it covers only a train that depends on the disrupted line. The alert and the step-free reason need new text.
@@ -73,6 +75,7 @@ So the directions differ in what the rider decides first: which journey to take 
 4. **If the rider waits.** No sheet. Home says "You're waiting for the Blue line" and shows the 08:35 train, the expected end and when we last checked. "Go another way" stays one tap away.
 
 - **Supported by:** the 41% who would wait for updates, although that does not always mean waiting for their line. A UK passenger watchdog asks operators to say clearly when riders should wait ([page 9][tf9]). A later departure was the most common first choice of our riders, but only by two answers.
+- **Our survey, for:** R030 wants a later train on the same line, and R014 mostly needs the expected end. **Against:** 28 of 42 want something other than a later departure first.
 - **For the business:** riders who wait get a status to follow. In our research, riders want the expected end and a way back to their line.
 - **Main risk:** it needs an expected end, which can move or be missing. The alert also gives an arrival time that depends on the disrupted line. Choice 1 in [copy additions](copy-additions.md) recommends against that.
 - **Extra work:** a "waiting" state and screen that are not in the approved matrix, and about eight new texts. Section 12 of the copy still describes the first C, which compared journeys on a time line.
@@ -93,6 +96,8 @@ So the directions differ in what the rider decides first: which journey to take 
 A hides nothing. In our example, its first row is the journey that B suggests and its last row is the wait that C offers. It also needs no new states.
 
 If a test shows that riders get stuck on three rows, we can make the first row larger. That is B, built from the same parts.
+
+**The survey was checked again on December 26, and A stays our recommendation.** The strongest point for B is that most riders want help, and A gives it too: its first row is the earliest arrival. The strongest point against B is that daily commuters trust suggestions least, and they ride most. The check found five small gaps. They are the same in A, B and C, so they do not affect this choice: see choices 7 to 11 in [copy additions](copy-additions.md).
 
 Our survey is small and riders chose to take part, so its counts show a tendency, not proof. No direction has been tested with riders yet.
 

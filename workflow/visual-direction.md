@@ -1,6 +1,6 @@
 # Visual direction
 
-**Proposal for decision 3, December 25, 2026. Not approved yet.** White pages, plain rows and one near-black button, after Airbnb, Uber and Bolt. Pictures: [our screens](sketches/) and slides 3 to 13 of [UI and UX directions](https://docs.google.com/presentation/d/1s0smKHjSBFRaWuE7dPLrSaORhmGjLzIM6I9w1tg_wAI/edit) (private).
+**Proposal for decision 3, December 25, 2026, updated December 26 after the survey check. Not approved yet.** White pages, plain rows and one near-black button, after Airbnb, Uber and Bolt. Pictures: [our screens](sketches/) and slides 3 to 13 of [UI and UX directions](https://docs.google.com/presentation/d/1s0smKHjSBFRaWuE7dPLrSaORhmGjLzIM6I9w1tg_wAI/edit) (private).
 
 ## Open decisions
 
@@ -25,14 +25,14 @@
 
 - iOS system font. Sizes in rem, so text grows with the phone setting.
 - **28 bold:** page title, main time. **20 bold:** headings, times in rows. **16 semibold:** buttons, minutes later.
-- **16:** main text. **14:** ticket, step-free, source. **13 bold:** line badge. **12:** alert badge. **10:** tabs.
+- **16:** main text, ticket status. **14:** step-free, source. **13 bold:** line badge. **12:** alert badge. **10:** tabs.
 - Margin 16. Main button 56 high, second 50, small 44. Rows 48 or more. Corners 12, line badge 6.
 
 ## Rules
 
 1. Color marks lines and problems, nothing else. At most one near-black button on each screen or sheet.
 2. Journeys are rows with thin lines between them. Cards are for the rider's own trip and B's suggestion.
-3. Bold times on the left, bold minutes later on the right. Line, ticket and step-free status below.
+3. Bold times on the left, bold minutes later on the right. Line, ticket and step-free status below. The ticket comes first and is larger, because 33 of 42 riders rated it important. The pictures still show it at 14.
 4. A journey that cannot be chosen is not dimmed. Words say why.
 5. Text starts at the left edge, also in sheets. No drawings and no offers on disruption screens.
 6. Icons are Ionicons: outline, filled for the open tab, always with text beside them.
