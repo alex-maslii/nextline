@@ -23,7 +23,7 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set), `directions-3` (new set after the survey check) | Build | Dec 26 | **Chosen: A, You choose** |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved.** Extended on Dec 26 after the survey check and with the seven open choices |
 | 3 | Look: color, type, spacing, layout | `look-options`, `basic-ui` (main flow before the final look) | Audit | Dec 26 | **Chosen:** the designer's own look, dark blue and yellow (decision 28). It replaces the basic UI |
-| 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | The main flow works, with the basic UI. The other states follow |
+| 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | All 24 states work in the basic UI (`119466f`). The review comes when the final look is in |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
 | 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
 
@@ -84,7 +84,8 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 26, 13:19 | Direction A chosen, the seven open choices answered, and the screens started with a basic UI from the designer | Designer's decision | States + copy moves the new texts into the approved copy. Prototype build makes the flow and all states now and gets the final look later. The options before the choice are saved as `directions-3` |
 | Dec 26, 13:31 | The prototype covers iPhone and Android, iPhone first | Designer's decision. The plan had only iPhone, with a note about Android | Android is a new step after the iPhone version and its final look. It gets its own brief and its own checks |
 | Dec 26, 13:39 | The main flow works in the browser, from the alert to the new trip and back | Prototype build finished step 2 | The designer can try it. 254 unit tests and 5 browser tests pass on a fresh copy of commit `cd5b273` |
-| Dec 26, 13:42 | The designer delivered the final look: a palette, badges, and pictures of "Compare" and "Check" | Designer's decision | Prototype build finishes the states and hands its files over. Visual direction puts the look into the app. Then Prototype build checks all states again. Quality check waits, because the look changes several checks |
+| Dec 26, 13:42 | The designer delivered the final look: a palette, badges, and pictures of "Compare" and "Check" | Designer's decision | Visual direction builds the look in its own copy and sends one patch. Prototype build reviews it, applies it and checks all states again. Quality check waits, because the look changes several checks |
+| Dec 26, 13:44 | All 24 states work in the basic UI | Prototype build finished part 2 | 254 unit tests and 147 browser tests pass on a fresh copy of `119466f`. Every state passes the automated accessibility check at 390 px, at 320 px, and at 320 px with 200% text. Not checked: Safari, a real phone, a screen reader |
 
 ## Open issues
 
@@ -93,6 +94,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | The picture of the final look leaves out four facts that riders asked for: who issued the disruption and when, the source of the times, the words "Step-free only", and that the bus is low-floor | They stay in the app until the designer decides |
 | Android is a new step without a place in the plan | Suggested: after decision 4 and the final look, on Dec 28, and before the audit, so the audit covers both phones |
 | The log has no reason of the designer's own for direction A and for the final look | One sentence each from the designer, for the decision log and the engineering notes |
+| Nothing has been checked in Safari, on a real phone or with a screen reader yet | Designer and Quality check, after decision 4 |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | This matters for the final slides. Credit and link every screen. Designer decides before sharing |
 | The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |
