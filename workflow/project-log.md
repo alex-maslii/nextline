@@ -84,13 +84,13 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 26, 13:19 | Direction A chosen, the seven open choices answered, and the screens started with a basic UI from the designer | Designer's decision | States + copy moves the new texts into the approved copy. Prototype build makes the flow and all states now and gets the final look later. The options before the choice are saved as `directions-3` |
 | Dec 26, 13:31 | The prototype covers iPhone and Android, iPhone first | Designer's decision. The plan had only iPhone, with a note about Android | Android is a new step after the iPhone version and its final look. It gets its own brief and its own checks |
 | Dec 26, 13:39 | The main flow works in the browser, from the alert to the new trip and back | Prototype build finished step 2 | The designer can try it. 254 unit tests and 5 browser tests pass on a fresh copy of commit `cd5b273` |
-| Dec 26, 13:42 | The designer delivered the final look: a palette, badges, and pictures of "Compare" and "Check" | Designer's decision | Visual direction turns it into values and icons. Prototype build puts it into the app after the states. Quality check waits, because the look changes several checks |
+| Dec 26, 13:42 | The designer delivered the final look: a palette, badges, and pictures of "Compare" and "Check" | Designer's decision | Prototype build finishes the states and hands its files over. Visual direction puts the look into the app. Then Prototype build checks all states again. Quality check waits, because the look changes several checks |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
-| The picture of the final look uses shorter words than the approved copy, and leaves out who issued the disruption, where the times come from, and the words "Step-free only" | The designer decides which words count. Until then, the approved copy stays |
+| The picture of the final look leaves out four facts that riders asked for: who issued the disruption and when, the source of the times, the words "Step-free only", and that the bus is low-floor | They stay in the app until the designer decides |
 | Android is a new step without a place in the plan | Suggested: after decision 4 and the final look, on Dec 28, and before the audit, so the audit covers both phones |
 | The log has no reason of the designer's own for direction A and for the final look | One sentence each from the designer, for the decision log and the engineering notes |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
