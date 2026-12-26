@@ -11,7 +11,7 @@ How to turn the three [directions](../directions.md) into visual concepts, so th
 
 ## Steps
 
-| Step | In Figma Make | Prompt | Attach from [sketches](../sketches/) |
+| Step | In Figma Make | Prompt | Attach from [attach](attach/) |
 |---|---|---|---|
 | 1 | Create a Make file, "A. You choose". Open the Files tab, then the folder `guidelines`, and upload [Guidelines.md](Guidelines.md). It replaces the empty one | None | |
 | 2 | Choose the model Claude Opus. Figma recommends it for exact work | [1](prompts.md#1-direction-a-main-screens) | `a2-compare.png`, `a3-check.png` |
@@ -40,8 +40,7 @@ The concepts show our recommendations, so you can judge them on a screen:
 
 | On the screen | Open question |
 |---|---|
-| Issuer line in the notice on Home, "Plan a different trip" below the journeys, "Alert sent" before a switch | Choices 8, 9 and 11 in [copy additions](../copy-additions.md) |
-| Ticket status larger than step-free status, near-black button, plain ticket status | Decision 3, [visual direction](../visual-direction.md) |
+| Near-black button, plain ticket status | Decision 3, [visual direction](../visual-direction.md) |
 | B: a suggestion without a check step | B needs a rule for the suggestion, see [directions](../directions.md) |
-| C: "Arrive by 09:01 if you wait" | This time depends on the Blue line. Choice 1 in the copy additions recommends against it |
+| C: "Arrive by 09:01 if you wait" | This time depends on the Blue line. Choice 1 in the [copy additions](../copy-additions.md) recommends against it |
 | C: the waiting screen and its texts | New state and new texts, not in the approved matrix |

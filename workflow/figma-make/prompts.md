@@ -1,6 +1,6 @@
 # Prompts for Figma Make
 
-Start with the [steps](README.md). Copy one block at a time. The pictures to attach are in [sketches](../sketches/).
+Start with the [steps](README.md). Copy one block at a time. The pictures to attach are in [attach](attach/).
 
 ## 1. Direction A, main screens
 
@@ -15,7 +15,7 @@ CONTEXT
 - For: riders who travel with a pass, often to work. They have about a minute to decide.
 - The idea of A: we show up to three equal journeys, and the rider compares them. No journey is marked as best.
 - The concept has to answer: can a rider in a hurry compare three journeys at a glance?
-- The attached pictures are our own screens: a2-compare.png is phone 2, a3-check.png is phone 3. Follow their order and layout closely. They show a shorter phone and a smaller ticket status than we want. Where a picture and the text differ, the text wins.
+- The attached pictures are our own screens: a2-compare.png is phone 2, a3-check.png is phone 3. Build them 1:1, with the same order, sizes and spacing. If a picture and the text differ, the text wins.
 
 ELEMENTS
 Board title: "A. You choose"
@@ -27,8 +27,8 @@ Phone "2. Compare", from top to bottom:
 3. Step-free switch, off, with the label "Step-free only"
 4. Heading "Other ways to Castle Quay", and small grey text "Earliest arrival first. You planned to arrive at 08:31."
 5. Journeys 1, 2 and 3 as journey rows, in this order
-6. Second button "Plan a different trip"
-7. Small grey text "Times from the journey planner, checked 07:31"
+6. Small grey text "Times from the journey planner, checked 07:31"
+7. Second button "Plan a different trip"
 8. Tab bar with Home selected
 
 Phone "3. Check": phone 2, dimmed, with a sheet. The sheet from top to bottom:
@@ -59,7 +59,7 @@ Fill the three empty phones on the board: "1. Alert", "Or: Home" and "4. New tri
 
 CONTEXT
 - "Or: Home" is for a rider who opens the app without tapping the alert.
-- home.png is "Or: Home" and switched.png is "4. New trip". Follow their order and layout closely. They show a shorter phone. home.png does not have two lines yet: the issuer line in the notice, and "Alert sent 07:29". Add them.
+- home.png is "Or: Home" and switched.png is "4. New trip". Build them 1:1, with the same order, sizes and spacing.
 
 ELEMENTS
 Phone "1. Alert", a lock screen:
@@ -138,7 +138,7 @@ Turn this board into a second direction, called "B. We suggest". Change only wha
 CONTEXT
 - The idea of B: we put one journey first and say why. The rider accepts it, or opens the others.
 - The concept has to answer: does one clear answer feel helpful, and is it clear why we suggest it?
-- b2-suggestion.png is the phone "2. Accept" and b3-step-free.png is the phone "With step-free only on". Follow their order and layout closely. They show a shorter phone and a smaller ticket status than we want. Where a picture and the text differ, the text wins.
+- b2-suggestion.png is the phone "2. Accept" and b3-step-free.png is the phone "With step-free only on". Build them 1:1, with the same order, sizes and spacing. If a picture and the text differ, the text wins.
 
 ELEMENTS
 Board title: "B. We suggest"
@@ -149,7 +149,7 @@ Labels from left to right: "Try it", "1. Alert", "Or: Home", "2. Accept", "3. Ne
   1. Heading "Suggested for you", and small grey text "Earliest arrival that your pass covers"
   2. Card with journey 1: times (28 bold) and minutes later on one line, badge and line, "Leaves from Alder Street", ticket status and step-free status, then "This changes today's trip only. We keep your original trip, so you can switch back." (14), then the main button "Switch to this journey"
   3. One row below the card: "Other options" on the left, "2" and a chevron on the right
-  4. Second button "Plan a different trip", then small grey text "Times from the journey planner, checked 07:31"
+  4. Small grey text "Times from the journey planner, checked 07:31", then second button "Plan a different trip"
 - "3. Check" is removed, because B has no check step.
 - "4. New trip" becomes "3. New trip". Its content stays.
 - New phone "With step-free only on": the same as "2. Accept", with these changes:
@@ -179,7 +179,7 @@ Turn this board into a third direction, called "C. Wait or go". Change only what
 CONTEXT
 - The idea of C: we ask one question first. Does the rider want to wait for the line, or go another way?
 - The concept has to answer: does this question make the decision easier, and does a rider who waits feel looked after?
-- c2-wait-or-go.png is the phone "2. Decide" and c3-waiting.png is the phone "4. If the rider waits". Follow their order and layout closely. They show a shorter phone and a smaller ticket status than we want. Where a picture and the text differ, the text wins.
+- c2-wait-or-go.png is the phone "2. Decide" and c3-waiting.png is the phone "4. If the rider waits". Build them 1:1, with the same order, sizes and spacing. If a picture and the text differ, the text wins.
 
 ELEMENTS
 Board title: "C. Wait or go"
@@ -190,7 +190,7 @@ Labels from left to right: "Try it", "1. Alert", "Or: Home", "2. Decide", "3. If
   1. Heading "Wait, or go another way?", and small grey text "You planned to arrive at 08:31."
   2. Card "Wait for the Blue line" (16 semibold) with journey 3 as a journey row
   3. Card "Go another way" (16 semibold) with journeys 1 and 2 as journey rows
-  4. Second button "Plan a different trip", then small grey text "Times from the journey planner, checked 07:31"
+  4. Small grey text "Times from the journey planner, checked 07:31", then second button "Plan a different trip"
 - "3. Check" becomes "3. If the rider goes": the same sheet, over the new screen "2. Decide", dimmed.
 - "4. New trip" becomes "New trip". Its content stays.
 - New phone "4. If the rider waits", from top to bottom:
@@ -200,7 +200,7 @@ Labels from left to right: "Try it", "1. Alert", "Or: Home", "2. Decide", "3. If
      - "08:35 – 09:01" (28 bold), badge B and "Later Blue line train, direct", ticket status and step-free status of journey 3
      - Inner block without a label: "Blue line expected back about 08:30" (16), small grey text "Checked 07:31. We'll alert you if this time moves."
      - Second button "Go another way", then centered small grey text "Other journeys leave at 08:02 and 08:10"
-  3. Below the card, small grey text "Original trip: 08:05 Blue line, disrupted"
+  3. Below the card, small grey text "Original trip: 08:05 Blue line, disrupted", then "Alert sent 07:29" on its own line
   4. Tab bar with Home selected
 
 BEHAVIOR of the "Try it" phone
