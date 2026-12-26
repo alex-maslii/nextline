@@ -2,7 +2,7 @@
 
 - **Job:** build the working prototype (phase 3).
 - **May edit:** `src/`, `tests/`, `public/`, the project setup files and a "Run it" section in the root `README.md`. In the shared logs (decisions, AI errors, timings), only add rows.
-- **Stops:** after part 1, then at decision 4.
+- **Stops:** at decision 4. Part 1 is done.
 
 ## Read first
 
@@ -30,9 +30,63 @@ If two sources disagree, the newest entry in the decision log wins. If it does n
 
 Then report to the Coordinator and wait.
 
-## Part 2: screens, after decisions 1 and 3
+## Part 2: screens
 
-The Coordinator sends the chosen direction and look. This part covers the screens, a panel outside the phone frame that opens any state, tests of the main flow, and automated accessibility checks. The Coordinator adds the details here first.
+**Goal:** the designer can use the whole flow in a browser, from the alert to the new trip and back. The UI is basic on purpose. The designer picks the final look later, from three concepts. So get the flow, the states and the accessibility right, do not polish the look, and make it easy to replace.
+
+### Sources
+
+- **Flow:** direction A in [directions](../directions.md). **What each state shows:** [state matrix](../state-matrix.md). **Words:** [copy](../copy.md).
+- **Layout:** the designer's basic UI below, for "Compare" and "Check". Give the other screens the same parts and spacing. Their content and order are in [our sketches](../sketches/).
+- **Colors, type sizes and accessibility rules:** [visual direction](../visual-direction.md). The near-black button and the plain check mark are approved. The colors in the picture are almost the same as ours, so use ours. They passed the contrast check.
+
+<img src="../sketches/basic-ui.png" width="480" alt="The designer's basic UI. Left: the disruption screen with three journeys. Right: the check sheet over it">
+
+Where the picture differs from our sketches, the picture wins:
+
+1. The list heading is 24 bold, and the times in a row are 22 bold.
+2. There is a thin line above the first journey. All lines stop at the margins.
+3. Ticket status is semibold, with a check mark or a cross. Step-free status is grey and stands in a second column, so both columns line up in all rows.
+4. Each row is about 126 px high, with the chevron next to the line name.
+5. "Plan a different trip" comes first. The source of the times is centered below it.
+6. Main and second button are both 50 px high. The sheet has corners of about 20.
+
+One thing to improve: the text in the notice is only about 5 px from its edge. Give it 12.
+
+### Keep the look easy to replace
+
+1. Every color, size, space, corner and shadow is a value in one theme file. No screen contains a raw color or size.
+2. Parts such as the notice, journey row, ticket status, trip card and sheet live in one folder. They get data and report what the rider does. They contain no rules.
+3. Screens only put parts in order and connect them to `trip.ts`.
+4. Tests find things by role, name and text, not by class or position. A new look must not break them.
+
+### Order
+
+Commit after each step that passes its checks.
+
+1. **Words.** States + copy has moved the approved additions into `copy.md`. Update `src/copy.ts` and the trip rules first, including the seven new answers under "Decide first".
+2. **Main flow.** Lock screen with the alert, Home, disruption screen, check sheet, ticket sheet, new trip, switch back. Also the step-free switch, and "Plan a different trip", which opens the Plan tab with the start and destination filled in. **Report after this step, so the designer can try it. Then go on without waiting.**
+3. **All 24 states**, P0 first. A panel outside the phone frame opens any of them, and each one has its own address, such as `?state=S8`. On a real phone, the app fills the screen and the panel sits behind a small button.
+4. **Alert settings** under Account. Plan and Tickets only need a simple page that fits the flow.
+
+### Found by others, so you do not have to
+
+- **Tab bar:** Ionic gives it a fixed height. At 200% text, the badge covers the label or is cut. Set the height in rem.
+- **Focus line:** an outline on `ion-item` or `ion-tab-button` is hidden behind the inner part. Put it on `::part(native)`. On the dark lock screen the line is white, because near-black has a contrast of only 2.45:1 there.
+- **Sheets:** a sheet that is as high as its content does not scroll at 200% text on a small phone. Limit its height and let the page inside it scroll.
+- **Step-free switch:** an iOS switch is 51 × 31, which is below 44 × 44. Make the whole row the switch.
+- **Two columns:** ticket and step-free status have to wrap when the text is large or the screen is narrow.
+- **Badge and line name:** center them on each other. In our first sketch, the badge sat 2 px too high.
+
+### Checks
+
+- The main flow in a real browser, by touch size and by keyboard only. Use the Chrome that is on this Mac.
+- An automated accessibility check on all 24 states, also at 320 px width and at 200% text.
+- Status changes are announced without moving the focus. Reduced motion is respected.
+- Nothing on the screen that is not in `copy.md` or in the example data. The lock screen and the panel are not part of the app.
+- Do not open `quality-checklist.md`. Quality check tests your work with it, and that only helps if you did not build towards it.
+
+**Stop at decision 4.** Report what works, what does not, what you did not check, and how to open the prototype on this Mac.
 
 ## Rules
 
