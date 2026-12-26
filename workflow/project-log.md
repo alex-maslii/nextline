@@ -22,7 +22,7 @@ Each tag saves the options as they were **before** the choice. The choice and it
 |---|---|---|---|---|---|
 | 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set), `directions-3` (new set after the survey check) | Build | Dec 26 | **Chosen: A, You choose** |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved.** Extended on Dec 26 after the survey check and with the seven open choices |
-| 3 | Look: color, type, spacing, layout | `look-options` | Audit | Dec 27 | **Partly.** Near-black button and plain check mark are approved. The build starts with the designer's [basic UI](sketches/basic-ui.png). The final look waits for three visual concepts of A |
+| 3 | Look: color, type, spacing, layout | `look-options`, `basic-ui` (main flow before the final look) | Audit | Dec 26 | **Chosen:** the designer's own look, dark blue and yellow (decision 28). It replaces the basic UI |
 | 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | The main flow works, with the basic UI. The other states follow |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
 | 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
@@ -51,7 +51,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 2. Each file has one owner. In the shared logs (decisions, AI errors, timings), agents only add rows.
 3. Commit files by name, never with `git add -A`. The agents share one folder, so it would also pick up someone else's unfinished work.
 4. Only the Coordinator switches branches. Work is now on `phase-3-build`. After each decision or finished part, the Coordinator merges it into `main`. Open proposals come along and say that they are not approved.
-5. Airbnb, Uber and Bolt guide color, type, spacing and layout. The components stay Ionic.
+5. The designer's look (decision 28) guides color, type, spacing and layout. The components stay Ionic.
 6. Before the Coordinator opens or briefs an agent, it reads the latest messages in every open chat.
 7. Every agent stops at its decision point. The designer decides, then the Coordinator briefs the next agent.
 
@@ -84,14 +84,15 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 26, 13:19 | Direction A chosen, the seven open choices answered, and the screens started with a basic UI from the designer | Designer's decision | States + copy moves the new texts into the approved copy. Prototype build makes the flow and all states now and gets the final look later. The options before the choice are saved as `directions-3` |
 | Dec 26, 13:31 | The prototype covers iPhone and Android, iPhone first | Designer's decision. The plan had only iPhone, with a note about Android | Android is a new step after the iPhone version and its final look. It gets its own brief and its own checks |
 | Dec 26, 13:39 | The main flow works in the browser, from the alert to the new trip and back | Prototype build finished step 2 | The designer can try it. 254 unit tests and 5 browser tests pass on a fresh copy of commit `cd5b273` |
+| Dec 26, 13:42 | The designer delivered the final look: a palette, badges, and pictures of "Compare" and "Check" | Designer's decision | Visual direction turns it into values and icons. Prototype build puts it into the app after the states. Quality check waits, because the look changes several checks |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
-| The final look is not chosen. It does not hold up the flow and the states | Visual direction writes a prompt for three concepts of A. The designer picks one, then Prototype build replaces the basic UI |
+| The picture of the final look uses shorter words than the approved copy, and leaves out who issued the disruption, where the times come from, and the words "Step-free only" | The designer decides which words count. Until then, the approved copy stays |
 | Android is a new step without a place in the plan | Suggested: after decision 4 and the final look, on Dec 28, and before the audit, so the audit covers both phones |
-| The log has no reason of the designer's own for direction A | One sentence from the designer, for the decision log and the engineering notes |
+| The log has no reason of the designer's own for direction A and for the final look | One sentence each from the designer, for the decision log and the engineering notes |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | This matters for the final slides. Credit and link every screen. Designer decides before sharing |
 | The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |
