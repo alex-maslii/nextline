@@ -23,7 +23,7 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set), `directions-3` (new set after the survey check) | Build | Dec 26 | **Chosen: A, You choose** |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved.** Extended on Dec 26 after the survey check and with the seven open choices |
 | 3 | Look: color, type, spacing, layout | `look-options` | Audit | Dec 27 | **Partly.** Near-black button and plain check mark are approved. The build starts with the designer's [basic UI](sketches/basic-ui.png). The final look waits for three visual concepts of A |
-| 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Setup, trip rules and tests done. Screens started with the basic UI |
+| 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | The main flow works, with the basic UI. The other states follow |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
 | 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
 
@@ -83,6 +83,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 26, 13:10 | Figma Make files and the deck "UI and UX directions" deleted. Two flaws in our pictures fixed | Designer's request | The deck's sources are saved as text in [references](references.md). Line badges now sit in the middle of their line, so all three journeys fit on a short screen. "Other options" in B has a chevron that points down |
 | Dec 26, 13:19 | Direction A chosen, the seven open choices answered, and the screens started with a basic UI from the designer | Designer's decision | States + copy moves the new texts into the approved copy. Prototype build makes the flow and all states now and gets the final look later. The options before the choice are saved as `directions-3` |
 | Dec 26, 13:31 | The prototype covers iPhone and Android, iPhone first | Designer's decision. The plan had only iPhone, with a note about Android | Android is a new step after the iPhone version and its final look. It gets its own brief and its own checks |
+| Dec 26, 13:39 | The main flow works in the browser, from the alert to the new trip and back | Prototype build finished step 2 | The designer can try it. 254 unit tests and 5 browser tests pass on a fresh copy of commit `cd5b273` |
 
 ## Open issues
 

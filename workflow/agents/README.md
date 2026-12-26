@@ -2,17 +2,17 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 26, 2026, 13:33 CET
+**Last update:** December 26, 2026, 13:39 CET
 
 ## Now
 
 - **User research** checked the rider survey again. Of [19 rider needs](../research-summary.md), 16 are covered, 3 left out on purpose and none missing. The Coordinator checked the result and put its five fixes into the approved states and copy, the trip rules, the tests and the pictures.
 - **The designer chose direction A** and answered the seven open choices. Near-black buttons and a plain check mark are approved. The final look comes later.
 - **States + copy** moved the new texts and the seven answers into the approved [copy](../copy.md) and [state matrix](../state-matrix.md). 161 texts in total, all approved.
-- **Prototype build** makes the screens of [direction A](../directions.md) with the designer's [basic UI](../sketches/basic-ui.png). First the main flow, then all 24 states. Android follows when the iPhone version is finished.
-- **Visual direction** prepares a prompt for three visual concepts of A. The designer picks one, and it replaces the basic UI.
-- **Quality check** finished its [checklist](../quality-checklist.md): 175 checks, written without looking at the build. It updates them for direction A as soon as one of the two agents above is done. **Handoff + slides** waits for its turn.
-- **Next for the designer:** try the main flow as soon as it works, and choose one of the three visual concepts (decision 3).
+- **Prototype build** makes the screens of [direction A](../directions.md) with the designer's [basic UI](../sketches/basic-ui.png). The main flow works, from the alert to the new trip and back. Now it checks and finishes all 24 states. Android follows when the iPhone version is finished.
+- **Visual direction** wrote a prompt for three visual concepts of A. The designer runs it in ChatGPT and picks one concept, which replaces the basic UI.
+- **Quality check** finished its [checklist](../quality-checklist.md): 175 checks, written without looking at the build. It updates them for direction A now. **Handoff + slides** waits for its turn.
+- **Next for the designer:** try the main flow (`npm run dev` in the project folder), and choose one of the three visual concepts (decision 3).
 
 ## Who does what
 
@@ -22,10 +22,10 @@ A linked name opens the agent's written brief. The others were briefed in their 
 |---|---|---|---|---|---|
 | Coordinator | All | Briefs the agents, saves every decision point, keeps this page and the project log | `project-log.md`, `agents/` | Working | Every decision |
 | States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Done | Decision 2 |
-| Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/` | Working: prompt for three visual concepts | Decision 3 |
+| Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/` | Prompt for three visual concepts done. Waiting for the designer's choice | Decision 3 |
 | [User research](user-research.md) | 2 | Checks the rider survey again and makes sure the product covers what riders need | `research-summary.md`. Updated `directions.md`, `visual-direction.md` and the draft texts | Done | Before decisions 1 and 3 |
-| [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | Part 1 done. Working on the screens | Decision 4 |
-| [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Checklist done. Waiting for decision 4 | Decision 5 |
+| [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | Main flow done. Working on the states | Decision 4 |
+| [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Updating the checklist for direction A. The checks start after decision 4 | Decision 5 |
 | [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, video outline | `handoff/` | Waiting for decision 5 | Decision 6 |
 
 ## Chats
