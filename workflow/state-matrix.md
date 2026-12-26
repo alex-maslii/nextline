@@ -2,22 +2,30 @@
 
 **Approved by the designer on December 25, 2026.** Record any later scope change in the [decision log](decision-log.md), then edit the Build column: `P0`, `P1`, `Notes` or `Cut`. The words for each state are in [copy.md](copy.md).
 
-**Changed on December 26** after the [second look at the rider survey](research-summary.md), at the designer's request: U2 and U10, and the states S1, S2, S3, S5, S6, S8, S12 and S18. There are still 24 states. See decision 21.
-
-The direction is still open. Only section 12 of the copy depends on it.
+**Changed on December 26, at the designer's request.** There are still 24 states.
+- After the [second look at the rider survey](research-summary.md) (decision 21): U2 and U10, and the states S1, S2, S3, S5, S6, S8, S12 and S18.
+- With direction A, "You choose" (decision 23), and the answers to seven open questions (decision 24): answers 4, 5 and 7 to 13, the states S1, S2, S3, S9, S16, S18, S20 and S21, and engineering questions 5 and 10.
+- S4 now also links to the other journeys, because without a banner the rider had no way to them. The designer has not reviewed this yet.
 
 ## Decide first
 
-The designer accepted these answers with the matrix.
+The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26.
 
 | # | Question | Answer | Why |
 |---|---|---|---|
 | 1 | Do we call the trip "cancelled"? | No, "disrupted" | The brief's disruption record has no field for cancelled or late. The phase 1 sketches said "cancelled" |
 | 2 | When do we say a disruption has ended? | Only when an update confirms it | The record has an estimated end only. The time passing proves nothing |
 | 3 | When do we offer a later train on the disrupted line? | Only when there is an expected end, with a note that it depends on it | The train cannot run if the line is not back |
-| 4 | Which arrival time goes in the alert? | The earliest journey that the rider's ticket covers and that fits their step-free choice. If none, no time | A time the rider cannot use is a false promise |
-| 5 | When do we alert again? | First journey found after none; expected end moves by 5 minutes or more; new trip disrupted; disruption ended. After a switch, only the last two | The plan left out the first case. After a switch, the expected end no longer changes the rider's trip |
+| 4 | Which arrival time goes in the alert? | The earliest journey that the rider's ticket covers, that fits their step-free choice and that does not depend on the disrupted line. If none, no time | A time the rider cannot use is a false promise |
+| 5 | When do we alert again? | First journey found after none; expected end moves by 5 minutes or more, becomes known or is withdrawn; new trip disrupted; disruption ended. After a switch, only the last two, and the first journey found if the new trip is disrupted too | The plan left out the first case. After a switch, the expected end no longer changes the rider's trip |
 | 6 | When can the rider switch back? | Any time. If the original trip is still disrupted, we say so first | The brief keeps the original trip without setting a condition |
+| 7 | May an alert promise an arrival by a later train that runs only if the disrupted line is back? | No. It names the train, but no arrival time | The train may not run |
+| 8 | The new trip is disrupted too, and there are no journeys. Do we alert the rider when we find one? | Yes | The alert says "We're still looking", so the rider expects news |
+| 9 | Which trips do alerts and the Home banner cover? | Saved trips, and trips planned in the app, that leave before service ends for the night. A search alone does not count | A trip after midnight belongs to the evening before. Nobody gets alerts days ahead |
+| 10 | Do we alert again when an unknown end time becomes known, or a known one is withdrawn? | Yes to both, unless the rider has switched | It is the news that waiting riders need most |
+| 11 | When does the badge on the Home tab clear? | When the rider opens Home | The banner is there |
+| 12 | Do we say "trains" when the rider's own trip is by bus? | No. Everyone sees "See later journeys" | It fits trains and buses, and the app needs no extra data |
+| 13 | May an alert on a locked phone say that there are no step-free journeys? | No. It says that no journeys fit the rider's settings. The disruption screen says "step-free" | People nearby could read that the rider needs step-free access |
 
 ## Requirements
 
@@ -49,16 +57,16 @@ The designer accepted these answers with the matrix.
 | ID | State | Starts when | Rider sees and can do | Serves | Build |
 |---|---|---|---|---|---|
 | | **Finding out** | | | | |
-| S1 | Trip disrupted, leaves within 60 minutes | A record matches the line, stops and time of a saved or planned trip | Push and Home banner: reason, expected end, new arrival time. The banner also says who issued the alert and when. Opens the disruption screen: the same facts, up to three journeys, the source of their times, and a way to plan a different trip. A rider who does nothing keeps the trip, still marked as disrupted. Below it, Home shows when the alert was sent | B1 B2 U1 U4 U5 U6 U8 U9 U10 | P0 |
-| S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, Home says that no push was sent | B1 U4 U8 U9 | P0 |
-| S3 | Alerts set to in-app only | Rider's setting | Home banner and a badge on the Home tab. No push, and Home says so below the trip | B8 U9 | P0 |
-| S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted" and links to the alert setting | B8 U3 | P0 |
+| S1 | Trip disrupted, leaves within 60 minutes | A record matches the line, stops and time of a saved or planned trip (answer 9) | Push and Home banner: reason, expected end, new arrival time. The banner also says who issued the alert and when. Opens the disruption screen: the same facts, up to three equal journeys to compare, the source of their times, and a way to plan a different trip. A rider who does nothing keeps the trip, still marked as disrupted. Below it, Home shows when the alert was sent | B1 B2 U1 U4 U5 U6 U8 U9 U10 | P0 |
+| S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead, but before service ends for the night | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, Home says that no push was sent | B1 U4 U8 U9 | P0 |
+| S3 | Alerts set to in-app only | Rider's setting | Home banner, and a badge on the Home tab until the rider opens Home. No push, and Home says so below the trip | B8 U9 | P0 |
+| S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted", and links to the other journeys and to the alert setting | B8 U3 | P0 |
 | S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work, and Home says that no push was sent. The setting explains why and opens the phone's settings | B8 U9 | P0 |
 | | **Choosing** | | | | |
 | S6 | No journeys yet | Journey planner finds none | Says so, with the last check time and the expected end. Check again, or plan a different trip | B4 U6 U10 | P0 |
 | S7 | First journey found after none | Journey planner finds one | New alert, then the normal list | B1 B4 | P0 |
 | S8 | Expected end moves by 5 minutes or more | Record is updated | New time beside the earlier one. New alert if the rider has not switched. Later trains that no longer fit are removed | B1 U6 | P0 |
-| S9 | No expected end, or it passes without an update | Field is empty or makes no sense, or the time passes | Says the end is not known or not confirmed. Never says "ended" | B5 U6 | P1 |
+| S9 | No expected end, or it passes without an update | Field is empty or makes no sense, or the time passes | Says the end is not known or not confirmed. Never says "ended". New alert when a known end is withdrawn, or when an end is given for the first time, if the rider has not switched | B1 B5 U6 | P1 |
 | S10 | Ticket not valid on a journey | Ticketing answers "not valid" | Status on the journey and a warning before switching. The rider may still switch | B2 B9 | P0 |
 | S11 | Ticket could not be checked | Ticketing does not answer | Says so. Never shown as valid | B9 | P1 |
 | S12 | "Step-free only" is on | Rider turns it on, here or in the alert settings; the choice is remembered | Looks for up to three journeys confirmed as step-free, not only among those already shown. Says how many are hidden. If it was on before the disruption, the first alert follows it too | U2 | P0 |
@@ -66,13 +74,13 @@ The designer accepted these answers with the matrix.
 | S14 | Step-free access not known | No access data for a stop or vehicle | Says it is not confirmed. Hidden when the filter is on | U2 | P1 |
 | S15 | A journey drops out while the rider is deciding | Its departure time passes, or it is disrupted too | It stays in place, marked with the reason, and cannot be chosen | B2 | P0 |
 | | **After switching** | | | | |
-| S16 | Switched | Rider confirms | Today's trip shows the new journey and where it leaves from, with the original below it and "Switch back". Shows when the alert was sent | B3 U7 U9 | P0 |
+| S16 | Switched | Rider confirms | Today's trip shows the new journey and where it leaves from, with the original below it and "Switch back". Shows when the alert was sent. If the journey runs only when the disrupted line is back, the confirmation and the trip say so | B3 U7 U9 | P0 |
 | S17 | Switching back while the original is still disrupted | Rider taps "Switch back" early | Says it is still disrupted and when the line is expected back. The rider decides | B3 | P0 |
-| S18 | The new trip is disrupted too | A record, or a new expected end, affects the chosen journey | New alert and a new list. The first trip stays the original | B1 B2 B3 | P0 |
+| S18 | The new trip is disrupted too | A record, or a new expected end, affects the chosen journey | New alert and a new list. The first trip stays the original. If there are no journeys, a new alert follows when we find one | B1 B2 B3 | P0 |
 | | **Disruption ends** | | | | |
 | S19 | Ended, rider did not switch | An update confirms the end | Says it has ended and the trip is no longer affected | B5 | P0 |
-| S20 | Ended, rider switched, original can still be caught | Same, before its departure time | Keep the new trip or switch back. Nothing changes by itself | B3 B5 U7 | P0 |
-| S21 | Ended, but too late for the original | Same, after its departure time | Says it is too late for the original. A new trip stays as it is; later trains are offered | B3 B5 U7 | P0 |
+| S20 | Ended, rider switched, original can still be caught | Same, before its departure time | Keep the new trip or switch back. Nothing changes by itself. The original no longer says "disrupted" | B3 B5 U7 | P0 |
+| S21 | Ended, but too late for the original | Same, after its departure time | Says it is too late for the original. A new trip stays as it is; later journeys are offered | B3 B5 U7 | P0 |
 | | **Connection** | | | | |
 | S22 | Offline, or disruptions cannot be checked | No connection, or the disruption service does not answer | Last known information with its time. Never "no disruptions". Switching waits until the phone is back online | B2 U1 | P1 |
 | S23 | Journeys could not load | Journey planner fails or times out | Says we could not load them, not that there are none. Try again | B2 B4 | P1 |
@@ -113,11 +121,12 @@ The designer accepted these answers with the matrix.
 | 2 | Is there an update that confirms the end, or withdraws an alert sent by mistake? | We never say "ended" from the clock |
 | 3 | Are issue time, issuer, update time and a disruption ID available? | We know only when the app received the record. Without an ID, an update looks like a new disruption |
 | 4 | Do saved trips store a departure time and days? | We assume they do. If not, riders must set them |
-| 5 | When does a planned trip stop being "recent"? | We assume when it arrives |
+| 5 | When does service end each night? Does the planner know which trips after midnight belong to the evening before? | We assume 03:00. It is a placeholder, not a fact |
 | 6 | Can the journey planner avoid disrupted lines and include replacement buses? Are its times live? | We assume it can. We show the source and the time we checked |
 | 7 | Is there step-free data for stops and vehicles? | Unknown is shown as not confirmed |
 | 8 | Does ticketing answer for a whole journey, can the answer change when the disruption ends, and what does it return with no ticket? | "Could not check" |
 | 9 | Can we log: alert sent, journeys opened, switched, switched back? | Success cannot be measured without it |
+| 10 | Can ticketing give the extra cost when the pass is not valid for a journey? | We say that a different ticket is needed, without a price |
 
 ## Two-run comparison
 

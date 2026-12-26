@@ -6,6 +6,7 @@ Exits with 1 if there is any problem. Rerun after every edit.
 import re
 import sys
 from collections import Counter
+from itertools import product
 from pathlib import Path
 
 ACTIVE = {'P0', 'P1'}
@@ -15,6 +16,32 @@ MAX_WORDS = 15
 BANNED = re.compile(r"\b(cancel\w*|delayed|on time|guarantee\w*|sorry|oops|please|simply|just|click)\b|!", re.I)
 NEGATIVE_CONTRACTION = re.compile(r"n['\u2019]t\b", re.I)
 BOLD = re.compile(r"\*\*(.+?)\*\*")
+# People nearby can read an alert on a locked phone.
+PRIVATE = re.compile(r"step-free|stairs|low.floor", re.I)
+
+# Texts that copy.md gives in full and also as sentences. Both have to say the same.
+FULL = {
+    'alert.new.body': 'alert.can.later screen.end screen.reason',
+    'alert.none.body': 'alert.can.none screen.end screen.reason',
+    'alert.end-moved.body': 'alert.told alert.can.see',
+    'alert.again.body': 'alert.can.see line.affected screen.reason',
+    'sr.journey': 'sr.journey.later journey.changes journey.ticket.valid journey.access.stairs',
+}
+# Texts that the app puts together: the limit, then the sentences that can stand in each place.
+WAYS = 'alert.can.see alert.can.none alert.can.none.step-free error.title'
+BUILT = [
+    (120, ['alert.can.later alert.can.same alert.can.earlier alert.can.ticket.not-valid '
+           'alert.can.ticket.unknown alert.can.none alert.can.none.step-free error.title',
+           'screen.end alert.end.unknown alert.end.passed', 'screen.reason']),
+    (120, ['alert.told alert.end-withdrawn.body', WAYS]),
+    (120, [WAYS, 'line.affected', 'screen.reason']),
+    (200, ['sr.journey.later sr.journey.same sr.journey.earlier',
+           'journey.changes journey.direct journey.direct.later',
+           'journey.ticket.valid journey.ticket.not-valid journey.ticket.unknown',
+           'journey.access.step-free journey.access.bus journey.access.stairs '
+           'journey.access.bus-steps journey.access.unknown',
+           'journey.depends journey.late journey.disrupted']),
+]
 
 
 def tables(path):
@@ -89,6 +116,25 @@ def main(matrix, copy):
                      for part in re.split(r'[.?]\s', plain) if len(part.split()) > MAX_WORDS]
         if 'alert you' in plain and not key.endswith('.push'):
             problems.append(f'{key}: promises an alert, but is shown without push too')
+        if key.startswith('alert.') and PRIVATE.search(plain):
+            problems.append(f'{key}: mentions step-free access on a locked phone')
+
+    words = {s['Key']: s['Copy'] for s in strings}
+    needed = {k for parts in FULL.values() for k in parts.split()} | set(FULL)
+    needed |= {k for _, places in BUILT for place in places for k in place.split()}
+    missing = sorted(needed - set(words))
+    problems += [f'{k}: missing, but other texts are built from it' for k in missing]
+    if not missing:
+        for key, parts in FULL.items():
+            built = '. '.join(words[k] for k in parts.split()) + '.'
+            if BOLD.sub('**', built) != BOLD.sub('**', words[key]):
+                problems.append(f'{key}: differs from its sentences: {built}')
+        for limit, places in BUILT:
+            texts = ('. '.join(words[k] for k in keys).replace('**', '') + '.'
+                     for keys in product(*(place.split() for place in places)))
+            longest = max(texts, key=len)
+            if len(longest) > limit:
+                problems.append(f'{len(longest)} characters when put together, max {limit}: {longest}')
     problems += [f'{i}: in scope but has no copy' for i in sorted(active - worded)]
     problems += [f'value listed but never used: {v}' for v in sorted(facts - used)]
 
