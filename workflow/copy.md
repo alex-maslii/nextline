@@ -6,8 +6,7 @@
 - After the second look at the rider survey (decision 21): two new texts, `journey.access.bus-steps` and `trip.log.in-app`. Five approved texts show in more places: `screen.source`, `none.plan`, `trip.log.sent`, `filter.label` and `filter.help`.
 - With the answers to seven open questions (decision 24): text for every case that had none, and "See later journeys" instead of "See later trains".
 - For direction A (decision 23): the texts of B and C are gone. "New", "Original" and "Original trip" are now labels on their own line, without a colon, as in the pictures of A.
-
-**Added for the build, not reviewed by the designer yet:** `home.today`, `home.trip.line`, `journey.direct.later`, `journey.badge.bus`, `plan.from`, `plan.to`, `settings.page`, `sr.trip`, the four `tab` names, `home.action` on the trip card in S4, and the rule for `home.trip.switched` in section 8.
+- For the build: twelve short texts that the screens needed (`home.today`, `home.trip.line`, `journey.direct.later`, `journey.badge.bus`, `plan.from`, `plan.to`, `settings.page`, `sr.trip` and the four `tab` names), `home.action` on the trip card in S4, and the rule for `home.trip.switched` in section 8. `home.trip.alerts-off` is gone, because `trip.log.off` says the same.
 
 **How to read it**
 - **Bold** marks parts that come from data. Keep them bold; the example values are fictional and listed at the end.
@@ -102,7 +101,6 @@ After a withdrawal, the next time we get counts as given for the first time. The
 | home.trip.line | S1 S4 | **Blue line** to **Castle Quay** | 40 |
 | home.trip.disrupted | S1 S4 | Disrupted | 28 |
 | home.trip.switched | S16 S18 S20 S21 | Switched from the **08:05** | 28 |
-| home.trip.alerts-off | S4 | Disruption alerts are off | 60 |
 | home.trip.alerts-off.action | S4 | Change alerts | 28 |
 | home.unchecked | S22 | We could not check for disruptions. Last checked **07:31** | 60 |
 | tab.home | S1 | Home | 28 |
@@ -112,7 +110,7 @@ After a withdrawal, the next time we get counts as given for the first time. The
 
 The Home banner also shows `screen.source`, below the reason. Push does not: it has no room, and the phone already shows when it arrived. `trip.log.sent` or `trip.log.in-app` is below the trip.
 
-With alerts off (S4) there is no banner, so `home.action` is on the trip card.
+With alerts off (S4) there is no banner, so `home.action` is on the trip card. Below the card is `trip.log.off`, with `home.trip.alerts-off.action` beside it.
 
 The tabs already exist in the app. Page titles and back links use the same words.
 

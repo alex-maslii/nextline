@@ -5,7 +5,7 @@
 **Changed on December 26, at the designer's request.** There are still 24 states.
 - After the [second look at the rider survey](research-summary.md) (decision 21): U2 and U10, and the states S1, S2, S3, S5, S6, S8, S12 and S18.
 - With direction A, "You choose" (decision 23), and the answers to seven open questions (decision 24): answers 4, 5 and 7 to 13, the states S1, S2, S3, S9, S16, S18, S20 and S21, and engineering questions 5 and 10.
-- S4 now also links to the other journeys, because without a banner the rider had no way to them. The designer has not reviewed this yet.
+- S4 now also links to the other journeys, because without a banner the rider had no way to them.
 
 ## Decide first
 
@@ -60,7 +60,7 @@ The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26
 | S1 | Trip disrupted, leaves within 60 minutes | A record matches the line, stops and time of a saved or planned trip (answer 9) | Push and Home banner: reason, expected end, new arrival time. The banner also says who issued the alert and when. Opens the disruption screen: the same facts, up to three equal journeys to compare, the source of their times, and a way to plan a different trip. A rider who does nothing keeps the trip, still marked as disrupted. Below it, Home shows when the alert was sent | B1 B2 U1 U4 U5 U6 U8 U9 U10 | P0 |
 | S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead, but before service ends for the night | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, Home says that no push was sent | B1 U4 U8 U9 | P0 |
 | S3 | Alerts set to in-app only | Rider's setting | Home banner, and a badge on the Home tab until the rider opens Home. No push, and Home says so below the trip | B8 U9 | P0 |
-| S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted", and links to the other journeys and to the alert setting | B8 U3 | P0 |
+| S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted" and links to the other journeys. Below it, Home says that no alert was sent, because alerts are off, and links to the alert setting | B8 U3 U9 | P0 |
 | S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work, and Home says that no push was sent. The setting explains why and opens the phone's settings | B8 U9 | P0 |
 | | **Choosing** | | | | |
 | S6 | No journeys yet | Journey planner finds none | Says so, with the last check time and the expected end. Check again, or plan a different trip | B4 U6 U10 | P0 |
