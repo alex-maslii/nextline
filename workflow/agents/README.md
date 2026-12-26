@@ -2,16 +2,16 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 26, 2026, 13:31 CET
+**Last update:** December 26, 2026, 13:33 CET
 
 ## Now
 
 - **User research** checked the rider survey again. Of [19 rider needs](../research-summary.md), 16 are covered, 3 left out on purpose and none missing. The Coordinator checked the result and put its five fixes into the approved states and copy, the trip rules, the tests and the pictures.
 - **The designer chose direction A** and answered the seven open choices. Near-black buttons and a plain check mark are approved. The final look comes later.
 - **States + copy** moved the new texts and the seven answers into the approved [copy](../copy.md) and [state matrix](../state-matrix.md). 161 texts in total, all approved.
-- **Prototype build** makes the screens of [direction A](../directions.md) with the designer's [basic UI](../sketches/basic-ui.png). First the main flow on iPhone, then the same on Android, then all 24 states on both.
+- **Prototype build** makes the screens of [direction A](../directions.md) with the designer's [basic UI](../sketches/basic-ui.png). First the main flow, then all 24 states. Android follows when the iPhone version is finished.
 - **Visual direction** prepares a prompt for three visual concepts of A. The designer picks one, and it replaces the basic UI.
-- **Quality check** finished its [checklist](../quality-checklist.md): 175 checks, written without looking at the build. It updates them for direction A and Android as soon as one of the two agents above is done. **Handoff + slides** waits for its turn.
+- **Quality check** finished its [checklist](../quality-checklist.md): 175 checks, written without looking at the build. It updates them for direction A as soon as one of the two agents above is done. **Handoff + slides** waits for its turn.
 - **Next for the designer:** try the main flow as soon as it works, and choose one of the three visual concepts (decision 3).
 
 ## Who does what

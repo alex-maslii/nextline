@@ -10,7 +10,7 @@ Already settled:
 
 - The app never switches a trip by itself, and always keeps the original trip.
 - Ticket and step-free status come from other systems. The app never guesses them.
-- The design system is Ionic, used on every screen, on iPhone and on Android.
+- The design system is Ionic, used on every screen. The iPhone version is finished first. Android follows as the same app, with Google's interface guidelines.
 - Every screen meets WCAG 2.2 AA.
 - Raw research, quotes and the client's name stay out of this repository, the slides and the public site.
 
@@ -82,13 +82,14 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 26, 12:58 | `main` updated with all work from `phase-3-build` | Designer's request | It now has the app setup, the survey results and the new directions. Before, it still showed the first set of directions, which the designer had replaced |
 | Dec 26, 13:10 | Figma Make files and the deck "UI and UX directions" deleted. Two flaws in our pictures fixed | Designer's request | The deck's sources are saved as text in [references](references.md). Line badges now sit in the middle of their line, so all three journeys fit on a short screen. "Other options" in B has a chevron that points down |
 | Dec 26, 13:19 | Direction A chosen, the seven open choices answered, and the screens started with a basic UI from the designer | Designer's decision | States + copy moves the new texts into the approved copy. Prototype build makes the flow and all states now and gets the final look later. The options before the choice are saved as `directions-3` |
-| Dec 26, 13:31 | The prototype covers iPhone and Android | Designer's decision. The plan had only iPhone, with a note about Android | Main flow on iPhone first, then the same on Android, then all states on both. The checks run on both, too |
+| Dec 26, 13:31 | The prototype covers iPhone and Android, iPhone first | Designer's decision. The plan had only iPhone, with a note about Android | Android is a new step after the iPhone version and its final look. It gets its own brief and its own checks |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
 | The final look is not chosen. It does not hold up the flow and the states | Visual direction writes a prompt for three concepts of A. The designer picks one, then Prototype build replaces the basic UI |
+| Android is a new step without a place in the plan | Suggested: after decision 4 and the final look, on Dec 28, and before the audit, so the audit covers both phones |
 | The log has no reason of the designer's own for direction A | One sentence from the designer, for the decision log and the engineering notes |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | This matters for the final slides. Credit and link every screen. Designer decides before sharing |
