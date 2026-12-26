@@ -23,7 +23,7 @@ import {
   journeyView,
   problemText,
   sourceText,
-  spokenOffer,
+  spokenTimes,
 } from '../state/words';
 
 const HERE = '/home/disruption';
@@ -173,12 +173,14 @@ function Choices({ s, focus }: { s: TripState; focus?: boolean }) {
   return (
     <>
       {(status === 'journeys' || stepFreeOnly) && (
-        <SwitchRow
-          label={plain(say('filter.label'))}
-          help={stepFreeOnly ? hiddenText(hiddenByFilter(s)) : undefined}
-          on={stepFreeOnly}
-          onChange={(value) => act({ type: 'set-step-free', value })}
-        />
+        <div className="filter">
+          <SwitchRow
+            label={plain(say('filter.label'))}
+            help={stepFreeOnly ? hiddenText(hiddenByFilter(s)) : undefined}
+            on={stepFreeOnly}
+            onChange={(value) => act({ type: 'set-step-free', value })}
+          />
+        </div>
       )}
       {rows.length > 0 && (
         <section>
@@ -196,7 +198,7 @@ function Choices({ s, focus }: { s: TripState; focus?: boolean }) {
                 key={offer.journey.id}
                 journey={journeyView(s, offer.journey, offer.dependsOn)}
                 difference={differenceText(offer)}
-                spoken={spokenOffer(s, offer)}
+                spoken={spokenTimes(offer)}
                 problem={problemText(offer)}
                 onChoose={() => openSheet({ kind: 'switch', id: offer.journey.id })}
               />
@@ -204,8 +206,12 @@ function Choices({ s, focus }: { s: TripState; focus?: boolean }) {
           </ul>
         </section>
       )}
-      {status === 'journeys' && planOther}
-      {rows.length > 0 && source}
+      {rows.length > 0 && (
+        <Actions>
+          {status === 'journeys' && planOther}
+          {source}
+        </Actions>
+      )}
       {status === 'loading' && <Waiting>{plain(say('screen.loading'))}</Waiting>}
       {status === 'none' &&
         none(

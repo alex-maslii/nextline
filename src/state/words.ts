@@ -60,20 +60,12 @@ export function problemText({ problem }: Offer): string | undefined {
   return plain(say(problem === 'too-late' ? 'journey.late' : 'journey.disrupted'));
 }
 
-/** Everything on a row, as sentences. */
-export function spokenOffer(s: TripState, offer: Offer): string {
-  const { journey: j, difference: n, dependsOn } = offer;
+/** The times and the difference, as a sentence for screen readers. */
+export function spokenTimes({ journey: j, difference: n }: Offer): string {
+  if (n === 0) return sentences([say('sr.journey.same', span(j))]);
   const difference = minutes(Math.abs(n), 'minutes');
-  const first =
-    n === 0
-      ? say('sr.journey.same', span(j))
-      : say(n > 0 ? 'sr.journey.later' : 'sr.journey.earlier', { ...span(j), difference });
-  const parts = [first, lineText(s, j)];
-  if (offer.problem === 'too-late') parts.push(say('journey.late'));
-  else if (offer.problem) parts.push(say('journey.disrupted'));
-  parts.push(ticketText(s, j), accessText(j));
-  if (dependsOn) parts.push(say('journey.depends', { line: dependsOn }));
-  return sentences(parts);
+  const key = n > 0 ? 'sr.journey.later' : 'sr.journey.earlier';
+  return sentences([say(key, { ...span(j), difference })]);
 }
 
 /** What the disruption screen says about the end. */

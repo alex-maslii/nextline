@@ -1,3 +1,4 @@
+import { useIonRouter } from '@ionic/react';
 import { plain, say } from '../copy';
 import { Block, LinkRow, Page, TextField, TicketStatus } from '../parts';
 import { useRider } from '../state/rider';
@@ -31,9 +32,15 @@ export function TicketsPage() {
 }
 
 export function AccountPage() {
+  const router = useIonRouter();
   return (
     <Page title={plain(say('tab.account'))}>
-      <LinkRow href="/account/alerts">{plain(say('settings.page'))}</LinkRow>
+      <LinkRow
+        href="/account/alerts"
+        onOpen={() => router.push('/account/alerts', 'forward', 'push')}
+      >
+        {plain(say('settings.page'))}
+      </LinkRow>
     </Page>
   );
 }

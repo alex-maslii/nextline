@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { scenarios } from '../data/scenarios';
+import { hasNews } from './views';
 
 /** For reviewers. It is outside the phone and not part of the app. */
 export function Panel({ current, hasPush }: { current: string; hasPush: boolean }) {
@@ -52,6 +53,11 @@ export function Panel({ current, hasPush }: { current: string; hasPush: boolean 
             <a href={`/?state=${current}&lock`}>Show the alert of {current} on the lock screen</a>
           </p>
         )}
+        {hasNews(current) && (
+          <p>
+            <a href={`/?state=${current}&live`}>Watch {current} happen, from just before</a>
+          </p>
+        )}
         <h3>Open a state</h3>
         <ul>
           {scenarios.map((s) => (
@@ -61,7 +67,7 @@ export function Panel({ current, hasPush }: { current: string; hasPush: boolean 
                 ref={s.id === current ? now : undefined}
                 aria-current={s.id === current ? 'true' : undefined}
               >
-                <b>{s.id}</b> {s.name}
+                <b>{s.id}</b> <span>{s.name}</span>
               </a>
             </li>
           ))}

@@ -51,6 +51,8 @@
   --button-small-height: 44px;
   --touch: 48px;
   --row-height: 126px;
+  --row-gap: 6px;
+  --notice-gap: 2px;
   --icon: 1.25rem;
   --icon-large: 1.5rem;
   --badge-width: 2.125rem;

@@ -87,11 +87,18 @@ function Tabs() {
             className="tab"
             tab={id}
             href={`/${id}`}
-            aria-label={id === 'home' ? spoken : undefined}
           >
             <IonIcon icon={pathname.startsWith(`/${id}`) ? open : icon} aria-hidden="true" />
-            <IonLabel>{plain(say(`tab.${id}`))}</IonLabel>
-            {id === 'home' && alerts > 0 && <IonBadge>{alerts}</IonBadge>}
+            {id === 'home' && spoken ? (
+              <>
+                {/* As text, because Ionic reads a label on a tab only once. */}
+                <span className="spoken">{spoken}</span>
+                <IonLabel aria-hidden="true">{plain(say('tab.home'))}</IonLabel>
+                <IonBadge aria-hidden="true">{alerts}</IonBadge>
+              </>
+            ) : (
+              <IonLabel>{plain(say(`tab.${id}`))}</IonLabel>
+            )}
           </IonTabButton>
         ))}
       </IonTabBar>

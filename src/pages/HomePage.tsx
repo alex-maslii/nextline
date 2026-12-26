@@ -21,6 +21,16 @@ import {
 import type { TripState } from '../state/types';
 import { journeyView, sourceText } from '../state/words';
 
+/** A journey we found is neither a problem nor something the rider has done. */
+const BANNER_ICON = {
+  new: 'problem',
+  again: 'problem',
+  'end-moved': 'problem',
+  'end-withdrawn': 'problem',
+  found: undefined,
+  ended: 'done',
+} as const;
+
 export function HomePage() {
   const { s, act, openSheet } = useRider();
   const router = useIonRouter();
@@ -46,7 +56,7 @@ export function HomePage() {
         </Block>
       )}
       {banner && (
-        <Notice icon={banner.kind === 'ended' ? 'done' : 'problem'} title={alertText(banner).title}>
+        <Notice icon={BANNER_ICON[banner.kind]} title={alertText(banner).title}>
           <p className="text">{alertText(banner).body}</p>
           {/* Not for a journey we found: its times come from the journey planner. */}
           {disruption && banner.kind !== 'found' && (

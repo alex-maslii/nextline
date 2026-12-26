@@ -9,7 +9,6 @@ import {
   IonPage,
   IonRadio,
   IonRadioGroup,
-  IonRouterLink,
   IonSpinner,
   IonToggle,
   IonToolbar,
@@ -68,7 +67,7 @@ export function Button({ look, onPress, children }: {
 }) {
   return (
     <IonButton
-      className={`button ${look}`}
+      className={`action ${look}`}
       expand={look === 'outline' ? undefined : 'block'}
       fill={look === 'outline' ? 'outline' : 'solid'}
       onClick={onPress}
@@ -122,6 +121,9 @@ export function LineName({ badge, children, more }: {
   );
 }
 
+/** A pause between the parts of a row when it is read aloud. */
+const Pause = () => <span className="spoken">. </span>;
+
 const TICKET_ICON = { valid: checkmark, 'not-valid': close, unknown: helpOutline };
 
 export function TicketStatus({ status, text }: JourneyView['ticket']) {
@@ -141,8 +143,14 @@ export function Facts({ journey, ticketAbove }: {
   return (
     <>
       <span className="facts">
-        {!ticketAbove && <TicketStatus {...journey.ticket} />}
+        {!ticketAbove && (
+          <>
+            <TicketStatus {...journey.ticket} />
+            <Pause />
+          </>
+        )}
         <span className="access small quiet">{journey.access}</span>
+        <Pause />
       </span>
       {journey.depends && <span className="small quiet strong">{journey.depends}</span>}
     </>
@@ -152,7 +160,7 @@ export function Facts({ journey, ticketAbove }: {
 export function JourneyRow({ journey, difference, spoken, problem, onChoose }: {
   journey: JourneyView;
   difference: string;
-  /** Everything on the row, as sentences. */
+  /** The times and the difference as a sentence. The rest is read as it is shown. */
   spoken: string;
   /** Why it cannot be chosen. The row stays in place and is not dimmed. */
   problem?: string;
@@ -163,21 +171,23 @@ export function JourneyRow({ journey, difference, spoken, problem, onChoose }: {
       <button
         type="button"
         className="journey"
-        aria-label={spoken}
         aria-disabled={problem ? true : undefined}
         onClick={problem ? undefined : onChoose}
       >
-        <span className="journey-top">
+        <span className="spoken">{spoken}</span>
+        <span className="journey-top" aria-hidden="true">
           <span className="times">{journey.times}</span>
           <span className="text strong">{difference}</span>
         </span>
         <LineName badge={journey.badge} more={!problem}>
           {journey.line}
         </LineName>
+        <Pause />
         {problem && (
           <span className="mark text problem">
             <IonIcon icon={alertCircle} aria-hidden="true" />
-            {problem}
+            <span>{problem}</span>
+            <Pause />
           </span>
         )}
         <Facts journey={journey} />
@@ -291,12 +301,23 @@ export function TextField({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function LinkRow({ href, children }: { href: string; children: string }) {
+export function LinkRow({ href, onOpen, children }: {
+  href: string;
+  onOpen: () => void;
+  children: string;
+}) {
   return (
-    <IonRouterLink className="link-row" routerLink={href} routerDirection="forward">
+    <a
+      className="link-row"
+      href={href}
+      onClick={(e) => {
+        e.preventDefault();
+        onOpen();
+      }}
+    >
       <span className="text">{children}</span>
       <IonIcon className="journey-more" icon={chevronForward} aria-hidden="true" />
-    </IonRouterLink>
+    </a>
   );
 }
 

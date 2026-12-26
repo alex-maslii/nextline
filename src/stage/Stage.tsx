@@ -5,12 +5,18 @@ import { RiderProvider, useRider } from '../state/rider';
 import { clock } from '../state/time';
 import { LockScreen } from './LockScreen';
 import { Panel } from './Panel';
-import { pushed, viewOf } from './views';
+import { beforeNews, hasNews, pushed, viewOf } from './views';
 import './stage.css';
 
-type Opening = { id: string; query: string; locked: boolean };
+type Opening = { id: string; query: string; locked: boolean; live: boolean };
 
-/** `/` starts the main flow on the lock screen. `/?state=S8` opens a state. */
+/** Long enough to look at the screen before it changes. */
+const NEWS_AFTER = 2500;
+
+/**
+ * `/` starts the main flow on the lock screen. `/?state=S8` opens a state.
+ * `&lock` shows its alert on the lock screen. `&live` starts just before it.
+ */
 export function readAddress({ pathname, search }: { pathname: string; search: string }): Opening {
   const params = new URLSearchParams(search);
   const asked = params.get('state');
@@ -20,24 +26,27 @@ export function readAddress({ pathname, search }: { pathname: string; search: st
     id,
     query: known ? `?state=${id}` : '',
     locked: pathname === '/' && (!known || params.has('lock')),
+    live: known && params.has('live') && hasNews(id),
   };
 }
 
 /** Once, before the app starts. It changes the address, so it cannot run while rendering. */
 export function openAddress() {
   const opening = readAddress(window.location);
-  const view = viewOf(opening.id);
+  const { start, view, later } = opening.live
+    ? beforeNews(opening.id)
+    : { start: openScenario(opening.id), view: viewOf(opening.id), later: undefined };
   if (window.location.pathname === '/') {
     window.history.replaceState(null, '', view.path + opening.query);
   }
-  return { ...opening, start: openScenario(opening.id), view };
+  return { ...opening, start, view, later: later && { after: NEWS_AFTER, events: later } };
 }
 
-export function Stage({ id, query, locked, start, view }: ReturnType<typeof openAddress>) {
+export function Stage({ id, query, locked, start, view, later }: ReturnType<typeof openAddress>) {
   return (
     <div className="stage">
       <Panel current={id} hasPush={pushed(start) !== undefined} />
-      <RiderProvider start={start} sheet={locked ? undefined : view.sheet}>
+      <RiderProvider start={start} sheet={locked ? undefined : view.sheet} later={later}>
         <Phone locked={locked} query={query} />
       </RiderProvider>
     </div>

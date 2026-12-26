@@ -15,7 +15,7 @@
 .panel-open {
   position: absolute;
   z-index: 10;
-  top: calc(env(safe-area-inset-top, 0px) + 6px);
+  top: calc(env(safe-area-inset-top, 0px));
   right: 8px;
   min-width: 44px;
   min-height: 44px;
@@ -44,10 +44,10 @@
 .panel p { margin: 0 0 12px; }
 .panel ul { list-style: none; margin: 0 0 24px; padding: 0; }
 .panel a { color: inherit; }
-.panel li a { display: block; padding: 8px; border-radius: 8px; text-decoration: none; }
+.panel li a { display: grid; grid-template-columns: 7.5rem 1fr; gap: 8px; padding: 8px; border-radius: 8px; text-decoration: none; }
 .panel li a:hover { background: var(--color-soft); }
 .panel li a[aria-current] { background: var(--color-text); color: #fff; }
-.panel li b { display: inline-block; min-width: 2.5rem; }
+.panel li b { overflow-wrap: anywhere; }
 .panel-close { min-height: 44px; margin-bottom: 12px; font: inherit; }
 .panel :focus-visible,
 .panel-open:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
@@ -66,8 +66,7 @@
     margin: auto;
     border-radius: 44px;
     box-shadow: 0 0 0 1px #c3c8d1, 0 16px 48px rgba(22, 24, 29, 0.18);
-    --ion-safe-area-top: 44px;
-    --ion-safe-area-bottom: 8px;
+    --ion-safe-area-top: 36px;
   }
   .status-bar {
     position: absolute;
@@ -76,8 +75,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 44px;
-    padding: 0 28px;
+    height: 36px;
+    padding: 8px 28px 0;
     font-size: 15px;
     font-weight: 600;
     pointer-events: none;
