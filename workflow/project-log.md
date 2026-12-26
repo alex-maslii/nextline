@@ -20,9 +20,9 @@ Each tag saves the options as they were **before** the choice. The choice and it
 
 | # | Decision | Tag | Needed before | Suggested date | Status |
 |---|---|---|---|---|---|
-| 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set) | Build | Dec 26 | **Open.** Visual concepts of all three in Figma Make come first |
+| 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set) | Build | Dec 26 | **Open.** The designer compares the pictures in [directions](directions.md) |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved.** Changed on Dec 26 after the survey check. Section 12 of the copy waits for decision 1 |
-| 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | **Open.** One look is proposed. It is used in the Figma Make concepts |
+| 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | **Open.** One look is [proposed](visual-direction.md) |
 | 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Setup, trip rules and tests done. Screens wait for decisions 1 and 3 |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
 | 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
@@ -40,8 +40,6 @@ git worktree add -b retry-directions ../retry-directions directions
 ```bash
 claude --resume <chat ID> --fork-session
 ```
-
-**Slides.** They are not in git. In the deck "UI and UX directions", open File > Version history. The options are saved there as "Before decisions 1 and 3".
 
 ## Agents
 
@@ -79,19 +77,19 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 25, 22:18 | Saved the new directions and the look with 18 pictures. Removed the three first sketches | Designer's yes | The directions page shows every screen without the slides. The first sketches stay under the tag `directions` |
 | Dec 26, 12:35 | User research opened. It checks the rider survey again before the direction and the look are chosen | Designer's request | Decisions 1 and 3 wait for its report. The approved states and copy change only if the designer agrees |
 | Dec 26, 12:37 | Survey check finished: 19 rider needs, none missing, 5 only partly covered | Designer's request | Five small fixes are choices 7 to 11 in the copy additions. A stays the recommendation. The Coordinator recounted every new number |
-| Dec 26, 12:44 | Guidelines and prompts for visual concepts in [Figma Make](figma-make/README.md) | Designer's request | Decisions 1 and 3 wait for the concepts. The plan had left Figma out |
+| Dec 26, 12:44 | Guidelines and prompts for visual concepts in Figma Make. Deleted later that day | Designer's request | Decisions 1 and 3 wait for the concepts. The plan had left Figma out |
 | Dec 26, 12:58 | Survey results applied: two new texts, five approved texts in more places, trip rules, nine more tests, four more checks and new pictures | Designer's request | Every need is now covered or left out on purpose. 190 tests pass. Choices 1 to 6 in the copy additions still wait |
 | Dec 26, 12:58 | `main` updated with all work from `phase-3-build` | Designer's request | It now has the app setup, the survey results and the new directions. Before, it still showed the first set of directions, which the designer had replaced |
+| Dec 26, 13:10 | Figma Make files and the deck "UI and UX directions" deleted. Two flaws in our pictures fixed | Designer's request | The deck's sources are saved as text in [references](references.md). Line badges now sit in the middle of their line, so all three journeys fit on a short screen. "Other options" in B has a chevron that points down |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
-| Direction and look are not chosen. They hold up the screens and the last section of the copy | Designer compares the Figma Make concepts, chooses and gives the reason. The first build was planned for Dec 27 |
+| Direction and look are not chosen. They hold up the screens and the last section of the copy | Designer compares the pictures, chooses and gives the reason. The first build was planned for Dec 27 |
 | Six rules without an answer, found by Prototype build and Quality check, and texts without approved wording | All are in [copy additions](copy-additions.md) with a suggestion. Designer reviews |
-| Slides 20 to 24 of the deck still show the pictures from before the survey changes | Visual direction replaces them after decisions 1 and 3 |
 | Direction B puts one suggested journey first and skips the check before switching. The approved states use that check, and the approved order is earliest arrival first | Only if B is chosen: States + copy changes the matrix first |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
-| Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | Keep the slides private for now. Credit and link every screen. Designer decides before sharing |
+| Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | This matters for the final slides. Credit and link every screen. Designer decides before sharing |
 | The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |
 | The full plan is only on the designer's Mac, because it names the client | Agents read it there. The parts everyone needs are in this file |

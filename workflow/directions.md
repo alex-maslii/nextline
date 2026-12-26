@@ -2,7 +2,7 @@
 
 Three ways from an alert to a new trip, for decision 1. **Proposal, December 25, 2026. We recommend A.**
 
-This set comes from research into transit apps, rider studies and the business. It replaces the first sketches, which are saved under the tag `directions`. All pictures come from [screens.html](sketches/screens.html). Download it to see every screen in a browser. The research is on slides 14 to 19 of [UI and UX directions](https://docs.google.com/presentation/d/1s0smKHjSBFRaWuE7dPLrSaORhmGjLzIM6I9w1tg_wAI/edit), private for now.
+This set comes from research into transit apps, rider studies and the business. It replaces the first sketches, which are saved under the tag `directions`. All pictures come from [screens.html](sketches/screens.html). Download it to see every screen in a browser. The sources are linked below and in [references](references.md).
 
 ## Why these three
 

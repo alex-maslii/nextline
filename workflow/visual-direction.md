@@ -1,6 +1,6 @@
 # Visual direction
 
-**Proposal for decision 3, December 25, 2026, updated December 26 after the survey check. Not approved yet.** White pages, plain rows and one near-black button, after Airbnb, Uber and Bolt. Pictures: [our screens](sketches/) and slides 3 to 13 of [UI and UX directions](https://docs.google.com/presentation/d/1s0smKHjSBFRaWuE7dPLrSaORhmGjLzIM6I9w1tg_wAI/edit) (private).
+**Proposal for decision 3, December 25, 2026, updated December 26 after the survey check. Not approved yet.** White pages, plain rows and one near-black button, after Airbnb, Uber and Bolt. Pictures: [our screens](sketches/).
 
 ## Open decisions
 
@@ -32,7 +32,7 @@
 
 1. Color marks lines and problems, nothing else. At most one near-black button on each screen or sheet.
 2. Journeys are rows with thin lines between them. Cards are for the rider's own trip and B's suggestion. Every list ends with the source of its times, then "Plan a different trip" as a second button.
-3. Bold times on the left, bold minutes later on the right. Line, ticket and step-free status below. The ticket comes first and is larger, because 33 of 42 riders rated it important. The cost: on a short screen (664 px high), the last lines of the third journey need a scroll.
+3. Bold times on the left, bold minutes later on the right. Line, ticket and step-free status below. The ticket comes first and is larger, because 33 of 42 riders rated it important. On a short screen (664 px high), all three journeys still fit above the tab bar.
 4. A journey that cannot be chosen is not dimmed. Words say why.
 5. Text starts at the left edge, also in sheets. No drawings and no offers on disruption screens.
 6. Icons are Ionicons: outline, filled for the open tab, always with text beside them.

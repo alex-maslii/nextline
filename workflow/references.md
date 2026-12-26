@@ -22,3 +22,24 @@ Collected 25 December 2026, iOS only. Notes describe what is visible in each scr
 | Settings | [Wonder](https://mobbin.com/screens/f72feffc-dbd7-490b-86bd-39d2e10a8838) | Separate groups, but service updates cannot be turned off | Contrast: the brief requires an Off choice |
 
 **Gap found:** none of the transit or train result lists reviewed shows whether a ticket the rider already holds is valid. Small sample; do not claim that no app does this.
+
+## Transit apps and rider studies
+
+Read on December 25, 2026, from store pages, operator websites and press. We did not test these apps during a real disruption. The table was in the deck "UI and UX directions", which is deleted.
+
+| App | What it does | What we take |
+|---|---|---|
+| [GO Transit](https://www.gotransit.com/en/onthegoalerts), Toronto region | Email and text alerts for chosen routes and times, with the [effect at the rider's station and new times](https://www.metrolinx.com/en/discover/go-transit-trip-info---improved-customer-alerts-now-available) | Closest match: rail and bus |
+| [SBB Mobile](https://apps.apple.com/ch/app/sbb-mobile/id294855237?l=en), Switzerland | [Push for a delay, change or cancellation](https://www.iamexpat.ch/lifestyle/lifestyle-news/sbb-overhauls-its-mobile-app-major-redesign-and-new-features) on the rider's own route | Alert by trip, not by network |
+| [DB Navigator](https://apps.apple.com/us/app/db-navigator/id343555245), Germany | Updates for saved trips. [Shows when a ticket is no longer tied to one train](https://www.travelbook.de/reisen/zugreisen/zugbindung-aufgehoben-ihre-moeglichkeiten) | Ticket status can change |
+| [TfL Go](https://apps.apple.com/gb/app/tfl-go-live-tube-bus-rail/id1419541638), London | Plans with the current step-free status of stations. [Alerts by line and day](https://www.ianvisits.co.uk/articles/tfl-go-adds-real-time-line-alerts-and-improved-train-info-in-latest-update-85851/) | Step-free status is live |
+| [Opal Travel](https://transportnsw.info/covidsafe-travel-notifications), Australia | Alerts for regular trips, including lifts and escalators | A broken lift is a disruption too |
+| [HSL](https://apps.apple.com/fi/app/hsl/id1340229182) and [Västtrafik](https://www.vasttrafik.se/en/about-vasttrafik/blog/beginnersguide-in-public-transport/), Finland and Sweden | Say which ticket a journey needs | Ticket status on every journey |
+| [Citymapper](https://ridewithvia.com/resources/how-citymapper-handles-unplanned-disruptions), many cities | Plans around a disruption, compares arrival and cost | Minutes later on every journey |
+
+**Mobbin screens of transit apps:** Transit ([alert hours](https://mobbin.com/screens/4fea5020-d442-4d4a-aac8-d71b0cca9d1a), [step-free switches](https://mobbin.com/screens/4d1f7a91-d902-4f9a-9de5-1b79a4181105)), Apple Maps ([delays in words](https://mobbin.com/screens/25c43d7c-5508-41b9-9757-083ad450e40f), [new departure time](https://mobbin.com/screens/0bb47a43-43fc-409a-9565-919d7cc96db0)), Citymapper ([problem on its row](https://mobbin.com/screens/e33ba603-350f-4914-a4c0-ad4f0ccdabd2)), Trainline ([time to change trains](https://mobbin.com/screens/3f461882-3465-4e26-ac90-6b9283d06671), [train you cannot buy](https://mobbin.com/screens/b0f61f0f-0d45-41cf-90d2-7da95dbe148b)).
+
+**Studies**, besides the two UK reports in [directions](directions.md):
+
+- [Golshani and others, 2019](https://arxiv.org/pdf/2001.01718), Chicago, 628 riders. Waiting for the shuttle was the most common choice.
+- [Jevinger and others, 2023](https://scitepress.org/publishedPapers/2023/117610/pdf/index.html), Sweden, six staff interviews. Riders can take a forecast as a promise, so our end times say "about".

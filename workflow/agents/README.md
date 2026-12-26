@@ -2,7 +2,7 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 26, 2026, 12:58 CET
+**Last update:** December 26, 2026, 13:10 CET
 
 ## Now
 
@@ -11,7 +11,7 @@ Who does what, and what is happening now. The Coordinator updates this page at e
 - **Prototype build** finished part 1: project setup, approved text, trip rules, example data for all 24 states and 190 tests. It waits for decisions 1 and 3 before it builds screens.
 - **States + copy** drafted [text for cases without approved wording](../copy-additions.md) and for points that Quality check found. The designer reviews it now.
 - **Quality check** finished its [checklist](../quality-checklist.md): 175 checks, written without looking at the build. **Handoff + slides** waits for its turn.
-- **Next for the designer:** try the three directions as [visual concepts in Figma Make](../figma-make/README.md). Then choose a direction (decision 1), confirm the look (decision 3), and answer the six choices in the [copy additions](../copy-additions.md). Prototype build then starts on the screens.
+- **Next for the designer:** compare the [three directions](../directions.md) and choose one (decision 1), confirm the [look](../visual-direction.md) (decision 3), and answer the choices in the [copy additions](../copy-additions.md). Prototype build then starts on the screens.
 
 ## Who does what
 
@@ -21,7 +21,7 @@ A linked name opens the agent's written brief. The others were briefed in their 
 |---|---|---|---|---|---|
 | Coordinator | All | Briefs the agents, saves every decision point, keeps this page and the project log | `project-log.md`, `agents/` | Working | Every decision |
 | States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Approved. Copy additions wait for review; last section waits for decision 1 | Decision 2 |
-| Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/`, slides | Done. Waiting for decisions 1 and 3 | Decisions 1 and 3 |
+| Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/` | Done. Waiting for decisions 1 and 3 | Decisions 1 and 3 |
 | [User research](user-research.md) | 2 | Checks the rider survey again and makes sure the product covers what riders need | `research-summary.md`. Updates `directions.md`, `visual-direction.md`, `copy-additions.md` | Done | Before decisions 1 and 3 |
 | [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | Part 1 done, on `phase-3-build`. Waiting for decisions 1 and 3 | End of part 1, then decision 4 |
 | [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Checklist done. Waiting for decision 4 | Decision 5 |
