@@ -10,10 +10,9 @@ const cells = (line: string) =>
     .split('|')
     .map((c) => c.trim());
 
-/** Approved strings by key, without section 12, which waits for the direction. */
+/** Approved strings by key. */
 export function approvedCopy(): Map<string, string> {
-  const [before] = read('copy.md').split(/^## 12\./m);
-  const rows = before!
+  const rows = read('copy.md')
     .split('\n')
     .filter((line) => /^\| [a-z][\w.-]+ \| S\d/.test(line))
     .map(cells);

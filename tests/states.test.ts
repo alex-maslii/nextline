@@ -32,13 +32,15 @@ import {
   expectedEnd,
   hiddenByFilter,
   homeBadge,
+  leavesAfterMidnight,
+  newArrivalHolds,
+  pushWorks,
   homeBanner,
   listStatus,
   nextState,
   offers,
   originalDisruption,
   promisedArrival,
-  promisesAlert,
   pushBlocked,
 } from '../src/state/trip';
 import type { Start, TripEvent, TripState } from '../src/state/types';
@@ -93,7 +95,7 @@ describe('finding out', () => {
     expect(sent(s)).toEqual(['new push']);
     expect(lastAlert(s)).toEqual({ title: words('alert.new.title'), body: words('alert.new.body') });
     expect(homeBanner(s)).toBe(s.log[0]);
-    expect(homeBadge(s)).toBe(false);
+    expect(homeBadge(s)).toBe(0);
   });
 
   test('S1 lists up to three journeys by arrival, with their facts', () => {
@@ -179,7 +181,7 @@ describe('finding out', () => {
   test('S2 shows the alert in the app, then pushes at 60 minutes', () => {
     const s = openScenario('S2');
     expect(sent(s)).toEqual(['new in-app']);
-    expect(homeBadge(s)).toBe(false);
+    expect(homeBadge(s)).toBe(0);
     expect(sent(then(s, tick('07:04')))).toEqual(['new in-app']);
     const pushed = then(s, tick('07:05'));
     expect(sent(pushed)).toEqual(['new in-app', 'new push']);
@@ -195,14 +197,19 @@ describe('finding out', () => {
     const s = openScenario('S3');
     expect(sent(s)).toEqual(['new in-app']);
     expect(homeBanner(s)).toBeDefined();
-    expect(homeBadge(s)).toBe(true);
+    expect(homeBadge(s)).toBe(1);
+    // Answer 11: opening Home clears the badge. The banner stays, and the next alert counts again.
+    const opened = then(s, { at: at('07:32'), type: 'open-home' });
+    expect(homeBadge(opened)).toBe(0);
+    expect(homeBanner(opened)).toBeDefined();
+    expect(homeBadge(then(opened, record('07:40', { expectedEnd: at('09:15') })))).toBe(1);
   });
 
   test('S4 sends nothing, but the trip is still disrupted', () => {
     const s = then(openScenario('S4'), record('07:40', { expectedEnd: at('09:15') }));
     expect(s.log).toEqual([]);
     expect(homeBanner(s)).toBeUndefined();
-    expect(homeBadge(s)).toBe(false);
+    expect(homeBadge(s)).toBe(0);
     expect(currentDisruption(s)).toBeDefined();
     expect(then(s, confirmedEnd('07:50')).log).toEqual([]);
   });
@@ -211,8 +218,8 @@ describe('finding out', () => {
     const s = openScenario('S5');
     expect(pushBlocked(s)).toBe(true);
     expect(sent(s)).toEqual(['new in-app']);
-    expect(homeBadge(s)).toBe(true);
-    expect(promisesAlert(s)).toBe(false);
+    expect(homeBadge(s)).toBe(1);
+    expect(pushWorks(s)).toBe(false);
   });
 
   test('S5 does not repeat old news when push is allowed again', () => {
@@ -229,7 +236,7 @@ describe('choosing', () => {
     expect(lastAlert(s).body).toBe(words('alert.none.body'));
     expect(s.planner.checked).toBe(at('07:31'));
     expect(end(s)).toMatchObject({ kind: 'known', end: at('08:30') });
-    expect(promisesAlert(s)).toBe(true);
+    expect(pushWorks(s)).toBe(true);
     expect(listStatus(then(s, { at: at('07:33'), type: 'search' }))).toBe('loading');
   });
 
@@ -293,7 +300,8 @@ describe('choosing', () => {
   test('S11 is never treated as valid', () => {
     const s = openScenario('S11');
     expect(offers(s)[0]!.journey.ticket).toBe('unknown');
-    expect(promisedArrival(s)).toBe(blue0835.arrives);
+    expect(promisedArrival(s)).toBeUndefined();
+    expect(lastAlert(s).body).toBe(words('alert.new.body.later-train'));
   });
 
   test('S12 looks beyond the journeys already shown, and counts the hidden ones', () => {
@@ -304,10 +312,10 @@ describe('choosing', () => {
     expect(hiddenByFilter(s)).toBe(1);
   });
 
-  test('S12 set before the disruption: the first alert names only a step-free arrival', () => {
+  test('S12 set before the disruption: the first alert follows it too', () => {
     const s = openScenario('S12-before');
     expect(sent(s)).toEqual(['new push']);
-    expect(lastAlert(s).body).toContain('arrive by 09:01, 30 min later');
+    expect(lastAlert(s).body).toBe(words('alert.new.body.later-train'));
     expect(listed(s)).toEqual([blue0835.id]);
     expect(hiddenByFilter(s)).toBe(2);
   });
@@ -401,7 +409,7 @@ describe('after switching', () => {
     expect(currentDisruption(chosen)).toBeUndefined();
     const fits = then(chosen, record('07:40', { expectedEnd: at('08:35') }));
     expect(currentDisruption(fits)).toBeUndefined();
-    const s = then(fits, record('07:41', { expectedEnd: at('09:15') }));
+    const s = then(fits, record('07:41', { expectedEnd: at('09:15') }), found('07:41', usual));
     expect(currentDisruption(s)?.line).toBe('Blue line');
     expect(sent(s)).toEqual(['new push', 'again push']);
   });
@@ -507,7 +515,9 @@ describe('connection', () => {
     const s = openScenario('S23');
     expect(listStatus(s)).toBe('failed');
     expect(s.waiting).toBe(false);
-    expect(lastAlert(s).body).toBeUndefined();
+    expect(lastAlert(s).body).toBe(
+      'We could not load other journeys. Blue line expected back about 08:30. Reason: Signal failure.',
+    );
     const retried = then(s, { at: at('07:32'), type: 'search' }, found('07:32', usual));
     expect(listStatus(retried)).toBe('journeys');
   });
@@ -522,7 +532,7 @@ describe('connection', () => {
   });
 });
 
-describe('the six "Decide first" answers', () => {
+describe('the "Decide first" answers', () => {
   test('S1 answer 1: we say "disrupted", never "cancelled" or "delayed"', () => {
     expect(copy['alert.new.title']).toContain('disrupted');
     expect(Object.values(copy).join('\n')).not.toMatch(/cancel|delay/i);
@@ -549,27 +559,31 @@ describe('the six "Decide first" answers', () => {
   test('S12 answer 4: the alert names the earliest arrival the rider can use, or none', () => {
     const alert = (from: Start, journeys = usual) => lastAlert(play(from, disrupted(journeys)));
     expect(alert(start).body).toContain('arrive by 08:43, 12 min later');
-    expect(alert(withSettings({ stepFreeOnly: true })).body).toContain('arrive by 09:01, 30 min later');
-    expect(alert(start, [bus0810])).toEqual({ title: words('alert.new.title'), body: undefined });
+    const direct = { ...bus0810, ticket: 'valid' as const };
+    expect(alert(withSettings({ stepFreeOnly: true }), [green0802, direct]).body).toContain(
+      'arrive by 08:52, 21 min later',
+    );
+    expect(alert(start, [bus0810]).body).toMatch(/^Other journeys need a different ticket\. Blue/);
   });
 
   test('S16 answer 5: after a switch, only a disrupted new trip and the end send an alert', () => {
     const moved = then(openScenario('S16'), record('07:40', { expectedEnd: at('09:15') }));
     const none = then(moved, found('07:41', []), found('07:42', [bus0810]));
     expect(none.log).toHaveLength(1);
-    expect(sent(then(none, greenDisrupted('07:45')))).toEqual(['new push', 'again push']);
+    expect(sent(then(none, greenDisrupted('07:45'), found('07:45', usual)))).toEqual([
+      'new push',
+      'again push',
+    ]);
     expect(sent(then(none, confirmedEnd('07:50')))).toEqual(['new push', 'ended push']);
 
-    // The same holds while the new trip is disrupted, so we do not promise an alert there.
+    // The same holds for the end time while the new trip is disrupted.
     const green = (time: string, expected: string): TripEvent => ({
       at: at(time),
       type: 'record',
       record: { ...staffShortage, expectedEnd: at(expected) },
     });
-    const again = then(none, green('07:45', '08:20'), found('07:45', []));
-    expect(promisesAlert(again)).toBe(false);
-    const later = then(again, green('07:46', '08:50'), found('07:47', [bus0810]));
-    expect(sent(later)).toEqual(['new push', 'again push']);
+    const again = then(none, green('07:45', '08:20'), found('07:45', usual));
+    expect(sent(then(again, green('07:46', '08:50')))).toEqual(['new push', 'again push']);
   });
 
   test('S17 answer 6: the rider can switch back at any time while it is disrupted', () => {
@@ -578,6 +592,132 @@ describe('the six "Decide first" answers', () => {
     expect(originalDisruption(s)).toBeDefined();
     expect(currentTrip(then(s, switchBack('08:21')))).toBe(start.trip);
   });
+
+  test('S9 answer 7: a train that depends on the line gets no arrival time in an alert', () => {
+    const only = play(start, disrupted([blue0835]));
+    expect(lastAlert(only).body).toBe(words('alert.new.body.later-train'));
+    const later = play(start, [...disrupted([]), found('07:36', [blue0835])]);
+    expect(lastAlert(later)).toEqual({
+      title: words('alert.found.title'),
+      body: words('alert.new.body.later-train'),
+    });
+  });
+
+  test('S18 answer 8: the new trip is disrupted, there are no journeys, and then we find one', () => {
+    const none = openScenario('S18-none');
+    expect(lastAlert(none).body).toBe(
+      "No other journeys yet. We're still looking. Green line is affected. Reason: Staff shortage.",
+    );
+    const s = then(none, found('07:48', [bus0810]));
+    expect(sent(s)).toEqual(['new push', 'again push', 'found push']);
+    expect(then(s, found('07:49', usual)).log).toHaveLength(3);
+  });
+
+  test('S18 waits for the journey planner, so that the alert is true', () => {
+    const waiting = then(openScenario('S16'), greenDisrupted('07:45'));
+    expect(sent(waiting)).toEqual(['new push']);
+    const failed = play(start, [
+      ...disrupted([green0802]),
+      switchTo('07:32', green0802.id),
+      greenDisrupted('07:45'),
+      { at: at('07:46'), type: 'planner', result: 'failed' },
+    ]);
+    expect(lastAlert(failed).body).toMatch(/^We could not load other journeys\. Green line/);
+  });
+
+  test('S1 answer 9: a trip after midnight counts, a trip after the last service does not', () => {
+    const late = (time: number): Start => ({
+      ...start,
+      trip: { ...start.trip, departs: time, arrives: time + 26 },
+    });
+    const events = [record('23:50', { expectedEnd: undefined }), found('23:50', [])];
+    const tonight = play(late(at('00:20') + 1440), events);
+    expect(currentDisruption(tonight)).toBeDefined();
+    expect(lastAlert(tonight).title).toBe('Your 00:20 to Castle Quay is disrupted');
+    expect(leavesAfterMidnight(tonight)).toBe(true);
+    expect(currentDisruption(play(late(at('03:00') + 1440), events))).toBeUndefined();
+  });
+
+  test('S9 answer 10: alerts when an unknown end becomes known', () => {
+    const s = openScenario('S9-given');
+    expect(sent(s)).toEqual(['new push', 'end-moved push']);
+    expect(lastAlert(s)).toEqual({
+      title: words('alert.end-moved.title'),
+      body: 'See other ways to Castle Quay.',
+    });
+    expect(end(s)).toEqual({ kind: 'known', end: at('09:15'), movedFrom: undefined });
+  });
+
+  test('S9 answer 10: alerts when a known end is withdrawn, and the next one counts as new', () => {
+    const s = openScenario('S9-withdrawn');
+    expect(sent(s)).toEqual(['new push', 'end-withdrawn push']);
+    expect(lastAlert(s)).toEqual({
+      title: words('alert.end-withdrawn.title'),
+      body: 'No new end time yet. See other ways to Castle Quay.',
+    });
+    expect(end(s)).toEqual({ kind: 'unknown' });
+    const given = then(s, record('07:45', { expectedEnd: at('08:32') }));
+    expect(lastAlert(given).body).toBe('See other ways to Castle Quay.');
+    expect(end(given)).toEqual({ kind: 'known', end: at('08:32'), movedFrom: undefined });
+    // Nothing of this after a switch.
+    const after = then(openScenario('S16'), record('07:40', { expectedEnd: undefined }));
+    expect(after.log).toHaveLength(1);
+  });
+});
+
+describe('sentences of a new alert', () => {
+  const body = (journeys: typeof usual, change = {}, from = start) =>
+    lastAlert(play(from, disrupted(journeys, change))).body;
+  const rest = 'Blue line expected back about 08:30. Reason: Signal failure.';
+  const green = (departs: string, arrives: string) => ({
+    ...green0802,
+    departs: at(departs),
+    arrives: at(arrives),
+  });
+
+  test.each([
+    ['S1', 'as planned', [green('07:50', '08:31')], 'You can still arrive by 08:31, as planned.'],
+    ['S1', 'earlier', [green('07:47', '08:28')], 'You can still arrive by 08:28, 3 min earlier.'],
+    ['S10', 'not covered', [bus0810], 'Other journeys need a different ticket.'],
+    [
+      'S11',
+      'not checked',
+      [{ ...bus0810, ticket: 'unknown' as const }],
+      'There are other journeys. We could not check your pass.',
+    ],
+  ])('%s %s', (_, __, journeys, first) => {
+    expect(body(journeys)).toBe(`${first} ${rest}`);
+  });
+
+  test('S13 does not say "step-free" on a locked phone', () => {
+    expect(body([green0802], {}, withSettings({ stepFreeOnly: true }))).toBe(
+      `No journeys fit your settings yet. We're still looking. ${rest}`,
+    );
+  });
+
+  test('S9 without an end, or with one that has passed', () => {
+    expect(body(usual, { expectedEnd: undefined })).toContain(
+      'later. Blue line is affected. No end time yet. Reason',
+    );
+    expect(body(usual, { expectedEnd: at('07:29'), issued: at('07:26') })).toContain('about 07:29.');
+  });
+});
+
+test('S1 a journey that arrives before the disruption starts does not depend on it', () => {
+  const early = { ...blue0820, departs: at('07:35'), arrives: at('08:01') };
+  const s = play(start, [
+    record('07:29', { starts: at('08:03'), expectedEnd: undefined }),
+    found('07:29', [early]),
+  ]);
+  expect(offers(s)[0]).toMatchObject({ journey: { id: early.id }, dependsOn: undefined });
+  expect(lastAlert(s).body).toContain('arrive by 08:01, 30 min earlier');
+});
+
+test('S16 the trip card promises an arrival only while it holds', () => {
+  expect(newArrivalHolds(openScenario('S16'))).toBe(true);
+  expect(newArrivalHolds(then(openScenario('S1'), switchTo('07:32', blue0835.id)))).toBe(false);
+  expect(newArrivalHolds(openScenario('S18'))).toBe(false);
+  expect(newArrivalHolds(openScenario('S20'))).toBe(false);
 });
 
 test('S9 a trip that leaves after an unconfirmed end is affected too', () => {

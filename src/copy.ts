@@ -1,7 +1,6 @@
 /**
  * Every approved interface string, under its key from `workflow/copy.md`.
  * `**{name}**` marks a value that comes from data and is shown in bold.
- * Section 12 is missing on purpose: it waits for the chosen direction.
  * `tests/copy.test.ts` fails if this file and `copy.md` differ.
  */
 export const copy = {
@@ -9,13 +8,20 @@ export const copy = {
   'alert.new.title': 'Your **{departs}** to **{destination}** is disrupted',
   'alert.new.body':
     'You can still arrive by **{arrives}**, **{difference}** later. **{line}** expected back about **{end}**. Reason: **{reason}**.',
+  'alert.new.body.later-train':
+    'You can wait for the **{departs}**. It runs only if the **{line}** is back, expected about **{end}**. Reason: **{reason}**.',
   'alert.none.body':
     "No other journeys yet. We're still looking. **{line}** expected back about **{end}**. Reason: **{reason}**.",
   'alert.found.title': 'We found a journey to **{destination}**',
   'alert.found.body':
     '**{journey}** at **{departs}**, arrives **{arrives}**. Your **{ticket}** is not valid on it.',
+  'alert.found.body.valid':
+    '**{journey}** at **{departs}**, arrives **{arrives}**. Your **{ticket}** is valid on it.',
+  'alert.found.body.unknown':
+    '**{journey}** at **{departs}**, arrives **{arrives}**. We could not check your **{ticket}**.',
   'alert.end-moved.title': '**{line}** now expected back about **{end}**',
   'alert.end-moved.body': 'We told you **{previousEnd}** before. See other ways to **{destination}**.',
+  'alert.end-withdrawn.title': '**{line}** may not be back by **{previousEnd}**',
   'alert.again.title': 'Your new trip is disrupted too',
   'alert.again.body':
     'See other ways to **{destination}**. **{line}** is affected. Reason: **{reason}**.',
@@ -23,18 +29,39 @@ export const copy = {
   'alert.ended.body': 'Your **{departs}** to **{destination}** is no longer affected.',
   'alert.ended-switched.body':
     'Keep your new trip, or switch back to the **{departs}**. Nothing changes unless you choose.',
-  'alert.ended-late.body': "It's too late for the **{departs}**. See later trains.",
+  'alert.ended-late.body': "It's too late for the **{departs}**. See later journeys.",
   'alert.ended-late.switched':
     "It's too late for the **{departs}**. Your new trip stays as it is.",
+
+  // Sentences that make up an alert. Each one ends with a period when they are put together.
+  'alert.can.later': 'You can still arrive by **{arrives}**, **{difference}** later',
+  'alert.can.same': 'You can still arrive by **{arrives}**, as planned',
+  'alert.can.earlier': 'You can still arrive by **{arrives}**, **{difference}** earlier',
+  'alert.can.ticket.not-valid': 'Other journeys need a different ticket',
+  'alert.can.ticket.unknown': 'There are other journeys. We could not check your **{ticket}**',
+  'alert.can.none': "No other journeys yet. We're still looking",
+  'alert.can.none.step-free': "No journeys fit your settings yet. We're still looking",
+  'alert.can.see': 'See other ways to **{destination}**',
+  'alert.told': 'We told you **{previousEnd}** before',
+  'alert.end-withdrawn.body': 'No new end time yet',
+  'alert.end.unknown': '**{line}** is affected. No end time yet',
+  'alert.end.passed': '**{line}** was expected back about **{end}**',
+  'line.affected': '**{line}** is affected',
 
   // 2. Home
   'home.action': 'See other journeys',
   'home.action.details': 'See details',
+  'home.today': 'Today',
+  'home.trip.line': '**{line}** to **{destination}**',
   'home.trip.disrupted': 'Disrupted',
   'home.trip.switched': 'Switched from the **{departs}**',
   'home.trip.alerts-off': 'Disruption alerts are off',
   'home.trip.alerts-off.action': 'Change alerts',
   'home.unchecked': 'We could not check for disruptions. Last checked **{checked}**',
+  'tab.home': 'Home',
+  'tab.plan': 'Plan',
+  'tab.tickets': 'Tickets',
+  'tab.account': 'Account',
 
   // 3. Disruption screen
   'screen.title': 'Your **{departs}** trip is disrupted',
@@ -46,12 +73,16 @@ export const copy = {
   'screen.source': 'Issued **{issued}** by **{issuer}**. Updated **{updated}**',
   'screen.loading': 'Looking for other journeys',
 
-  // 4. Each journey
+  // 4. Journeys
+  'list.title': 'Other ways to **{destination}**',
+  'list.order': 'Earliest arrival first. You planned to arrive at **{arrives}**.',
   'journey.later': '**{difference}** later',
   'journey.same': 'Same arrival time',
   'journey.earlier': '**{difference}** earlier',
   'journey.changes': '**{journey}** via **{via}**, **{changes}**',
   'journey.direct': '**{journey}**, direct',
+  'journey.direct.later': 'Later **{journey}**, direct',
+  'journey.badge.bus': 'Bus',
   'journey.depends': 'Runs only if the **{line}** is back',
   'journey.ticket.valid': 'Your **{ticket}** is valid',
   'journey.ticket.not-valid': 'Your **{ticket}** is not valid',
@@ -85,14 +116,20 @@ export const copy = {
   'error.title': 'We could not load other journeys',
   'error.body': 'There may be some we cannot show right now.',
   'error.action': 'Try again',
+  'plan.from': 'From',
+  'plan.to': 'To',
 
   // 7. Confirming a switch
   'confirm.title': 'Switch to the **{departs}** **{journey}**?',
-  'confirm.original': 'Original: **{departs}** **{journey}**, arrives **{arrives}**',
-  'confirm.new': 'New: **{departs}** **{journey}**, arrives **{arrives}**',
+  'confirm.original.label': 'Original',
+  'confirm.original': '**{departs}** **{journey}**, arrives **{arrives}**',
+  'confirm.new.label': 'New',
+  'confirm.new': '**{departs}** **{journey}**, arrives **{arrives}**',
   'confirm.from': 'Leaves from **{from}**',
   'confirm.kept':
     "This changes today's trip only. We keep your original trip, so you can switch back.",
+  'confirm.kept.tonight':
+    "This changes tonight's trip only. We keep your original trip, so you can switch back.",
   'confirm.action': 'Switch trip',
   'confirm.dismiss': 'Go back',
   'confirm.ticket.title': 'Your **{ticket}** is not valid on this journey',
@@ -101,13 +138,16 @@ export const copy = {
   'confirm.ticket.unknown':
     'We could not check your **{ticket}** for this journey. Check it before you travel.',
   'confirm.late.title': "It's too late for the **{departs}**",
+  'confirm.disrupted.title': 'The **{departs}** is now disrupted too',
   'confirm.late.action': 'See other journeys',
   'confirm.failed.title': 'We could not switch your trip',
   'confirm.failed.body': 'Nothing has changed.',
 
   // 8. After switching
   'trip.switched': "You've switched. You now arrive at **{arrives}**.",
-  'trip.original': 'Original trip: **{departs}** **{journey}**, disrupted',
+  'trip.original.label': 'Original trip',
+  'trip.original': '**{departs}** **{journey}**, disrupted',
+  'trip.original.ended': '**{departs}** **{journey}**, no longer affected',
   'trip.switch-back': 'Switch back',
   'trip.ticket': 'Your **{ticket}** is not valid on this trip',
   'trip.ticket.action': 'Open Tickets',
@@ -121,6 +161,9 @@ export const copy = {
   'back.early.title': 'The **{departs}** is still disrupted',
   'back.early.body':
     '**{line}** expected back about **{end}**. You can still switch back.',
+  'back.early.body.unknown': 'No expected end given yet. You can still switch back.',
+  'back.early.body.passed':
+    '**{line}** was expected back about **{end}**. Not confirmed yet. You can still switch back.',
   'back.early.action': 'Switch back anyway',
   'back.keep': 'Keep my new trip',
   'ended.title': 'The disruption has ended',
@@ -130,9 +173,10 @@ export const copy = {
   'ended.late.switched': 'Your new trip stays as it is.',
   'ended.source': 'Confirmed **{confirmed}** by **{issuer}**',
   'ended.done': 'Back to my trip',
-  'ended.later': 'See later trains',
+  'ended.later': 'See later journeys',
 
   // 10. Alert settings
+  'settings.page': 'Notifications',
   'settings.title': 'Disruption alerts',
   'settings.help': 'Only about trips you saved or planned',
   'settings.push': 'Push',
@@ -151,8 +195,16 @@ export const copy = {
   // 11. Screen reader text
   'sr.journey':
     'Leaves **{departs}**, arrives **{arrives}**, **{difference}** later than planned. **{journey}** via **{via}**, **{changes}**. Your **{ticket}** is valid. Stairs at **{stop}**.',
+  'sr.journey.later':
+    'Leaves **{departs}**, arrives **{arrives}**, **{difference}** later than planned',
+  'sr.journey.same': 'Leaves **{departs}**, arrives **{arrives}** as planned',
+  'sr.journey.earlier':
+    'Leaves **{departs}**, arrives **{arrives}**, **{difference}** earlier than planned',
+  'sr.trip': 'Leaves **{departs}**, arrives **{arrives}**',
   'sr.badge': 'Home, **{count}** new alert',
+  'sr.badge.many': 'Home, **{count}** new alerts',
   'sr.filter': '**{shown}** journeys shown, **{hidden}** hidden',
+  'sr.filter.one': '**{shown}** journey shown, **{hidden}** hidden',
   'sr.updated': 'Journeys updated',
   'sr.switched': 'Trip switched. Leaves **{departs}**, arrives **{arrives}**',
 } as const;

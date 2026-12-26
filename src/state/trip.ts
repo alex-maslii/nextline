@@ -1,5 +1,5 @@
 import { plain, say, type Phrase } from '../copy';
-import { clock, type Time } from './time';
+import { clock, MIDNIGHT, type Time } from './time';
 import type {
   Alert,
   AlertKind,
@@ -15,6 +15,8 @@ import type {
 export const PUSH_WITHIN = 60;
 export const END_MOVED_BY = 5;
 export const MAX_JOURNEYS = 3;
+/** 03:00. A placeholder, not a fact. Engineering question 5. */
+export const SERVICE_ENDS = MIDNIGHT + 3 * 60;
 
 // ---------------------------------------------------------------- Reading the state
 
@@ -80,6 +82,18 @@ function problem(s: TripState, j: Journey): Problem | undefined {
   return s.now >= j.departs ? 'too-late' : undefined;
 }
 
+/** The disruption that has to end before this journey can run. */
+function dependsOn(s: TripState, j: Journey): DisruptionRecord | undefined {
+  return s.records.find((r) => active(r) && usesLine(j, r) && j.arrives > r.starts);
+}
+
+/** A later departure on the line of the original trip. */
+export function isLaterOnLine(s: TripState, j: Journey): boolean {
+  return (
+    j.lines.every((line) => s.original.lines.includes(line)) && j.departs > s.original.departs
+  );
+}
+
 export type Offer = {
   journey: Journey;
   /** Minutes compared with the original trip. Negative is earlier. */
@@ -98,7 +112,7 @@ export function offers(s: TripState): Offer[] {
     return {
       journey,
       difference: journey.arrives - s.original.arrives,
-      dependsOn: why ? undefined : s.records.find((r) => active(r) && usesLine(journey, r))?.line,
+      dependsOn: why ? undefined : dependsOn(s, journey)?.line,
       problem: why,
     };
   });
@@ -146,9 +160,12 @@ export function listStatus(s: TripState): ListStatus {
   return hiddenByFilter(s) > 0 ? 'none-step-free' : 'none';
 }
 
-/** The earliest arrival we may promise: covered by the ticket, and it fits the filter. */
+/**
+ * The earliest arrival we may promise: covered by the ticket, it fits the filter,
+ * and it does not depend on the disrupted line.
+ */
 export function promisedArrival(s: TripState): Time | undefined {
-  return choosable(s).find((o) => o.journey.ticket === 'valid')?.journey.arrives;
+  return choosable(s).find((o) => o.journey.ticket === 'valid' && !o.dependsOn)?.journey.arrives;
 }
 
 export type SwitchCheck = 'ok' | 'offline' | 'not-offered' | Problem;
@@ -167,6 +184,21 @@ export function checkSwitch(s: TripState, id: string): SwitchCheck {
 export function canSwitchBack(s: TripState): boolean {
   if (!s.switchedTo) return false;
   return originalDisruption(s) !== undefined || s.now < s.original.departs;
+}
+
+/** The line that has to be back before the new trip can run. */
+export function newTripDependsOn(s: TripState): string | undefined {
+  return s.switchedTo ? dependsOn(s, s.switchedTo)?.line : undefined;
+}
+
+/** Whether the trip card may still say when the rider now arrives. */
+export function newArrivalHolds(s: TripState): boolean {
+  return originalDisruption(s) !== undefined && !currentDisruption(s) && !newTripDependsOn(s);
+}
+
+/** A trip after midnight belongs to the evening before. */
+export function leavesAfterMidnight(s: TripState): boolean {
+  return s.original.departs >= MIDNIGHT;
 }
 
 export type Ended = {
@@ -209,18 +241,16 @@ export function pushBlocked(s: TripState): boolean {
   return s.settings.alerts === 'push' && !s.settings.pushAllowed;
 }
 
-/** We promise an alert only if one will really come. After a switch, a found journey sends none. */
-export function promisesAlert(s: TripState): boolean {
-  return pushWorks(s) && !s.switchedTo;
-}
-
 export function homeBanner(s: TripState): Alert | undefined {
   return s.bannerOpen && s.settings.alerts !== 'off' ? s.log.at(-1) : undefined;
 }
 
-/** The badge stands in for push, so it shows only when push cannot arrive. */
-export function homeBadge(s: TripState): boolean {
-  return homeBanner(s) !== undefined && !pushWorks(s);
+/**
+ * How many banners wait on Home. The badge stands in for push, so it counts only when push
+ * cannot arrive, and it clears when the rider opens Home. With one trip, it is never above 1.
+ */
+export function homeBadge(s: TripState): number {
+  return homeBanner(s) && !s.bannerSeen && !pushWorks(s) ? 1 : 0;
 }
 
 /** What Home says below the trip about its alerts, so that support can ask the rider. */
@@ -240,60 +270,102 @@ function channel(s: TripState): Alert['channel'] | undefined {
   return pushWorks(s) && near ? 'push' : 'in-app';
 }
 
+/** What the rider can do, in one sentence. `copy.md`, section 1. */
+function canDo(s: TripState, ask: 'arrival' | 'see'): Phrase {
+  const status = listStatus(s);
+  if (status === 'failed') return say('error.title');
+  if (status === 'none') return say('alert.can.none');
+  if (status === 'none-step-free') return say('alert.can.none.step-free');
+  if (ask === 'see') return say('alert.can.see', { destination: s.original.stops.at(-1)! });
+
+  const promised = promisedArrival(s);
+  if (promised !== undefined) {
+    const arrives = clock(promised);
+    const minutes = promised - s.original.arrives;
+    if (minutes === 0) return say('alert.can.same', { arrives });
+    const difference = `${Math.abs(minutes)} min`;
+    return say(minutes > 0 ? 'alert.can.later' : 'alert.can.earlier', { arrives, difference });
+  }
+  if (choosable(s).some((o) => o.journey.ticket === 'unknown')) {
+    return say('alert.can.ticket.unknown', { ticket: s.ticketName });
+  }
+  return say('alert.can.ticket.not-valid');
+}
+
+/** The rider can only wait: this train runs if the line is back. It gets no arrival time. */
+function waitFor({ departs }: Journey, r: DisruptionRecord): Phrase {
+  return say('alert.new.body.later-train', {
+    departs: clock(departs),
+    line: r.line,
+    end: clock(statedEnd(r)!),
+    reason: r.reason,
+  });
+}
+
+function endSentence(s: TripState, r: DisruptionRecord): Phrase {
+  const end = expectedEnd(s, r);
+  if (end.kind === 'unknown') return say('alert.end.unknown', { line: r.line });
+  const values = { line: r.line, end: clock(end.end) };
+  return end.kind === 'passed' ? say('alert.end.passed', values) : say('screen.end', values);
+}
+
 function wording(s: TripState, kind: AlertKind, r: DisruptionRecord): Pick<Alert, 'title' | 'body'> {
   const destination = s.original.stops.at(-1)!;
-  const { line, reason } = r;
-  const end = usableEnd(s, r);
+  const { line } = r;
+  const reason = say('screen.reason', { reason: r.reason });
 
   switch (kind) {
     case 'new': {
       const title = say('alert.new.title', { departs: clock(s.original.departs), destination });
-      if (end === undefined) return { title };
-      const about = { line, end: clock(end), reason };
-      const status = listStatus(s);
-      if (status === 'none' || status === 'none-step-free') {
-        return { title, body: say('alert.none.body', about) };
-      }
-      const arrives = promisedArrival(s);
-      if (arrives === undefined || arrives <= s.original.arrives) return { title };
-      const difference = `${arrives - s.original.arrives} min`;
-      return { title, body: say('alert.new.body', { ...about, arrives: clock(arrives), difference }) };
+      const later = choosable(s).find((o) => o.journey.ticket === 'valid')?.journey;
+      const waits = later && promisedArrival(s) === undefined && dependsOn(s, later);
+      if (waits) return { title, body: [waitFor(later, waits)] };
+      return { title, body: [canDo(s, 'arrival'), endSentence(s, r), reason] };
     }
     case 'found': {
       const title = say('alert.found.title', { destination });
-      const journey = choosable(s)[0]?.journey;
-      if (journey?.ticket !== 'not-valid') return { title };
+      const { journey } = choosable(s)[0]!;
+      const waits = dependsOn(s, journey);
+      if (waits) return { title, body: [waitFor(journey, waits)] };
+      const key = {
+        valid: 'alert.found.body.valid',
+        'not-valid': 'alert.found.body',
+        unknown: 'alert.found.body.unknown',
+      } as const;
+      const values = {
+        journey: journey.name,
+        departs: clock(journey.departs),
+        arrives: clock(journey.arrives),
+        ticket: s.ticketName,
+      };
+      return { title, body: [say(key[journey.ticket], values)] };
+    }
+    case 'end-moved': {
+      const told = s.ends[r.id]!.told!;
+      const before = told === null ? [] : [say('alert.told', { previousEnd: clock(told) })];
       return {
-        title,
-        body: say('alert.found.body', {
-          journey: journey.name,
-          departs: clock(journey.departs),
-          arrives: clock(journey.arrives),
-          ticket: s.ticketName,
-        }),
+        title: say('alert.end-moved.title', { line, end: clock(statedEnd(r)!) }),
+        body: [...before, canDo(s, 'see')],
       };
     }
-    case 'end-moved':
+    case 'end-withdrawn':
       return {
-        title: say('alert.end-moved.title', { line, end: clock(end!) }),
-        body: say('alert.end-moved.body', {
-          previousEnd: clock(s.ends[r.id]!.told!),
-          destination,
-        }),
+        title: say('alert.end-withdrawn.title', { line, previousEnd: clock(s.ends[r.id]!.told!) }),
+        body: [say('alert.end-withdrawn.body'), canDo(s, 'see')],
       };
     case 'again':
       return {
         title: say('alert.again.title'),
-        body: say('alert.again.body', { destination, line, reason }),
+        body: [canDo(s, 'see'), say('line.affected', { line }), reason],
       };
     case 'ended': {
       const { kind: outcome, trip } = endedFor(s, r);
       const departs = clock(trip.departs);
       const title = say('alert.ended.title', { line });
-      if (outcome === 'clear') return { title, body: say('alert.ended.body', { departs, destination }) };
-      if (outcome === 'choose') return { title, body: say('alert.ended-switched.body', { departs }) };
-      if (outcome === 'late') return { title, body: say('alert.ended-late.body', { departs }) };
-      return { title, body: say('alert.ended-late.switched', { departs }) };
+      if (outcome === 'clear') return { title, body: [say('alert.ended.body', { departs, destination })] };
+      if (outcome === 'choose') return { title, body: [say('alert.ended-switched.body', { departs })] };
+      if (outcome === 'late') return { title, body: [say('alert.ended-late.body', { departs })] };
+      return { title, body: [say('alert.ended-late.switched', { departs })] };
     }
   }
 }
@@ -312,9 +384,9 @@ function alertDue(s: TripState, found: boolean): Due | undefined {
   if (record) {
     const enough = hits.some((r) => told[r.id] === 'done' || (told[r.id] === 'early' && via === 'in-app'));
     if (!enough) {
-      if (s.switchedTo) return { kind: 'again', record };
       // Wait for the planner, so that the alert can say whether there is another way.
-      return s.planner.status === 'loading' ? undefined : { kind: 'new', record };
+      if (s.planner.status === 'loading') return undefined;
+      return { kind: s.switchedTo ? 'again' : 'new', record };
     }
   }
 
@@ -326,30 +398,38 @@ function alertDue(s: TripState, found: boolean): Due | undefined {
   // Once the rider has arrived on the new trip, the news is no use to them.
   if (over && !(s.switchedTo && s.now >= s.switchedTo.arrives)) return { kind: 'ended', record: over };
 
-  // After a switch, neither a moved end nor a found journey changes the rider's trip.
-  if (!record || s.switchedTo) return undefined;
-  const end = usableEnd(s, record);
-  const before = s.ends[record.id]?.told;
-  if (end !== undefined && before !== undefined && Math.abs(end - before) >= END_MOVED_BY) {
-    return { kind: 'end-moved', record };
+  if (!record) return undefined;
+  // After a switch, a new end time does not change the rider's trip.
+  const lastEnd = s.switchedTo ? undefined : s.ends[record.id]?.told;
+  if (lastEnd !== undefined) {
+    const end = usableEnd(s, record);
+    if (end !== undefined && (lastEnd === null || Math.abs(end - lastEnd) >= END_MOVED_BY)) {
+      return { kind: 'end-moved', record };
+    }
+    // Once the time we gave has passed, saying that it may not hold is no news.
+    if (lastEnd !== null && statedEnd(record) === undefined && s.now <= lastEnd) {
+      return { kind: 'end-withdrawn', record };
+    }
   }
   return found ? { kind: 'found', record } : undefined;
+}
+
+/** Remember what we said about the end. The next alert about it says "we told you". */
+function tellEnd(s: TripState, r: DisruptionRecord): TripState['ends'] {
+  return { ...s.ends, [r.id]: { ...s.ends[r.id], told: usableEnd(s, r) ?? null } };
 }
 
 function send(s: TripState, { kind, record }: Due): TripState {
   const via = channel(s)!;
   const alert: Alert = { kind, recordId: record.id, sent: s.now, channel: via, ...wording(s, kind, record) };
-  const next = { ...s, log: [...s.log, alert], bannerOpen: true };
+  const next = { ...s, log: [...s.log, alert], bannerOpen: true, bannerSeen: false };
 
   if (kind === 'new' || kind === 'again') {
     const trip = kind === 'new' ? 'original' : 'switched';
     const how = via === 'in-app' && pushWorks(s) ? 'early' : 'done';
     next.told = { ...s.told, [trip]: { ...s.told[trip], [record.id]: how } };
   }
-  // Remember the end only if the alert named it: a later one says "we told you".
-  if ((kind === 'new' && alert.body) || kind === 'end-moved') {
-    next.ends = { ...s.ends, [record.id]: { ...s.ends[record.id], told: usableEnd(s, record) } };
-  }
+  if (kind === 'new' || kind === 'end-moved' || kind === 'end-withdrawn') next.ends = tellEnd(s, record);
   return next;
 }
 
@@ -374,6 +454,7 @@ export function startTrip({ now, trip, ticketName, settings }: Start): TripState
     disruptionsChecked: now,
     log: [],
     bannerOpen: false,
+    bannerSeen: false,
     switchFailed: false,
     endedClosed: false,
   };
@@ -382,7 +463,8 @@ export function startTrip({ now, trip, ticketName, settings }: Start): TripState
 function noteEnd(s: TripState, r: DisruptionRecord): TripState['ends'] {
   const end = statedEnd(r);
   const before = s.ends[r.id] ?? {};
-  if (end === undefined) return s.ends;
+  // Withdrawn. The next time we get counts as given for the first time.
+  if (end === undefined) return { ...s.ends, [r.id]: { told: before.told } };
   if (before.shown === undefined) return { ...s.ends, [r.id]: { ...before, shown: end } };
   if (Math.abs(end - before.shown) < END_MOVED_BY) return s.ends;
   return { ...s.ends, [r.id]: { ...before, shown: end, movedFrom: before.shown } };
@@ -457,10 +539,14 @@ function apply(s: TripState, event: TripEvent): TripState {
       const record = originalDisruption(s);
       if (record) {
         next.told.original = { ...s.told.original, [record.id]: 'done' };
-        next.ends = { ...s.ends, [record.id]: { ...s.ends[record.id], told: usableEnd(s, record) } };
+        next.ends = tellEnd(s, record);
       }
       return next;
     }
+    case 'open-home':
+      return { ...s, bannerSeen: true };
+    case 'dismiss-failed':
+      return { ...s, switchFailed: false };
     case 'close':
       return { ...s, bannerOpen: false, switchFailed: false, endedClosed: true };
   }
@@ -469,7 +555,7 @@ function apply(s: TripState, event: TripEvent): TripState {
 function findHits(s: TripState, event: TripEvent): TripState['hits'] {
   const isNew = (ids: string[], r: DisruptionRecord) => !ids.includes(r.id);
   const original =
-    s.now < s.original.arrives
+    s.now < s.original.arrives && s.original.departs < SERVICE_ENDS
       ? s.records.filter((r) => isNew(s.hits.original, r) && affects(r, s.original, usableEnd(s, r)))
       : [];
   // The rider chose this journey knowing about the disruption. Only an update can change that.
@@ -527,6 +613,11 @@ export function nextState(before: TripState, event: TripEvent): TripState {
   return due ? send(s, due) : s;
 }
 
-export function alertText(alert: Alert): { title: string; body?: string } {
-  return { title: plain(alert.title), body: alert.body && plain(alert.body) };
+/** Every sentence ends with one period, also when the operator's reason already has one. */
+export function sentences(phrases: Phrase[]): string {
+  return phrases.map((p) => plain(p).replace(/\.?$/, '.')).join(' ');
+}
+
+export function alertText(alert: Alert): { title: string; body: string } {
+  return { title: plain(alert.title), body: sentences(alert.body) };
 }

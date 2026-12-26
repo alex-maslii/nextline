@@ -16,6 +16,8 @@ export type Journey = {
   id: string;
   /** Shown to the rider, such as "Green line" or "Replacement bus". */
   name: string;
+  /** What runs on the line. Only named for a later one on the rider's own line. */
+  vehicle: 'train' | 'bus';
   /** Every line it uses. Matched against disruption records. */
   lines: string[];
   /** Every stop it serves, in order, including the first and the last. */
@@ -50,7 +52,7 @@ export type DisruptionRecord = {
 
 export type AlertSetting = 'push' | 'in-app' | 'off';
 
-export type AlertKind = 'new' | 'found' | 'end-moved' | 'again' | 'ended';
+export type AlertKind = 'new' | 'found' | 'end-moved' | 'end-withdrawn' | 'again' | 'ended';
 
 export type Alert = {
   kind: AlertKind;
@@ -58,8 +60,8 @@ export type Alert = {
   sent: Time;
   channel: 'push' | 'in-app';
   title: Phrase;
-  /** Missing when `copy.md` has no approved wording for the case. */
-  body?: Phrase;
+  /** Sentences, in the order they are read. */
+  body: Phrase[];
 };
 
 /**
@@ -80,8 +82,11 @@ export type TripState = {
   /** IDs of records that have affected each trip. They stay until the end is confirmed. */
   hits: { original: string[]; switched: string[] };
   told: { original: Told; switched: Told };
-  /** Per record: last end shown, the one it replaced, and the last one named in an alert. */
-  ends: Record<string, { shown?: Time; movedFrom?: Time; told?: Time }>;
+  /**
+   * Per record: last end shown, the one it replaced, and the last one named in an alert.
+   * `told` is null when an alert said that there is no end time, or that it had passed.
+   */
+  ends: Record<string, { shown?: Time; movedFrom?: Time; told?: Time | null }>;
 
   planner: {
     status: 'idle' | 'loading' | 'ready' | 'failed';
@@ -102,6 +107,8 @@ export type TripState = {
   /** Every alert sent for this trip, oldest first. */
   log: Alert[];
   bannerOpen: boolean;
+  /** The rider has opened Home since the banner came. */
+  bannerSeen: boolean;
   switchFailed: boolean;
   /** The rider has answered the message that the disruption ended. */
   endedClosed: boolean;
@@ -120,6 +127,8 @@ export type TripEvent = { at: Time } & (
   | { type: 'set-step-free'; value: boolean }
   | { type: 'switch'; id: string; result: 'done' | 'failed' }
   | { type: 'switch-back'; result: 'done' | 'failed' }
+  | { type: 'open-home' }
+  | { type: 'dismiss-failed' }
   | { type: 'close' }
 );
 

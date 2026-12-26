@@ -11,14 +11,15 @@ import type { DisruptionRecord, Journey, Start, Trip, TripEvent, TripState } fro
 const FROM = 'Alder Street';
 const TO = 'Castle Quay';
 
-const blueLine = { name: 'Blue line', lines: ['Blue line'], stops: [FROM, 'Mill Lane', TO] };
+const blueLine = { name: 'Blue line', vehicle: 'train' as const, lines: ['Blue line'], stops: [FROM, 'Mill Lane', TO] };
 const greenLine = {
   name: 'Green line',
+  vehicle: 'train' as const,
   lines: ['Green line'],
   stops: [FROM, 'Northgate', TO],
   via: 'Northgate',
 };
-const bus = { name: 'Replacement bus', lines: ['Replacement bus'], stops: [FROM, TO] };
+const bus = { name: 'Replacement bus', vehicle: 'bus' as const, lines: ['Replacement bus'], stops: [FROM, TO] };
 
 export const savedTrip: Trip = {
   ...blueLine,
@@ -234,6 +235,14 @@ export const scenarios: Scenario[] = [
     found('08:28', [green0840, bus0845, blue0835]),
     tick('08:32'),
   ]),
+  define('S9-given', 'An end time is given for the first time', [
+    ...disrupted(usual, { expectedEnd: undefined }),
+    record('07:40', { expectedEnd: at('09:15') }),
+  ]),
+  define('S9-withdrawn', 'The end time is withdrawn', [
+    ...disrupted(usual),
+    record('07:40', { expectedEnd: undefined }),
+  ]),
   define('S10', 'Ticket not valid on a journey', disrupted([bus0810, blue0835])),
   define(
     'S11',
@@ -278,6 +287,11 @@ export const scenarios: Scenario[] = [
     ...switched,
     greenDisrupted('07:45'),
     found('07:45', usual),
+  ]),
+  define('S18-none', 'Same, with no journeys', [
+    ...switched,
+    greenDisrupted('07:45'),
+    found('07:45', []),
   ]),
 
   // Disruption ends
