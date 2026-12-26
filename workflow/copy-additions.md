@@ -1,8 +1,8 @@
 # Copy additions
 
-**Not approved yet.** Draft for the designer's review, December 25, 2026. [copy.md](copy.md) does not change until then.
+**Not approved yet.** Draft for the designer's review, December 26, 2026. [copy.md](copy.md) does not change until then.
 
-Choices 7 to 11 came from the [survey check](research-summary.md). They are no longer here: since December 26 they are in `copy.md` and the [state matrix](state-matrix.md) (decision 21).
+Five topics from the [survey check](research-summary.md) are no longer here: buses without a low floor, the issuer in the Home banner, planning a different trip, "Step-free only" in the alert settings, and the record of the alert. Since December 26 they are in `copy.md` and the [state matrix](state-matrix.md) (decision 21).
 
 Read the first two sections only; the rest is for the build. Reply "as recommended", or give the numbers you would change.
 
@@ -16,6 +16,7 @@ Read the first two sections only; the rest is for the build. Reply "as recommend
 | 4 | Do we alert again when an unknown end time becomes known, or a known one is withdrawn? | Yes to both, unless the rider has switched | Waiting riders miss the news they need most |
 | 5 | When does the badge on the Home tab clear? | When the rider opens Home, because the banner is there | It stays until the rider closes the banner |
 | 6 | Do we say "trains" when the rider's own trip is by bus? | No. "See later journeys" for everyone | Bus riders read "See later trains" |
+| 7 | May an alert on a locked phone say "No step-free journeys yet"? | No. It says "No journeys fit your settings yet. We're still looking". The disruption screen still says "No step-free journeys right now" | People nearby can read that the rider needs step-free access |
 
 ## New strings
 
@@ -29,7 +30,7 @@ As in `copy.md`, **bold** marks data and Max is in characters.
 | The best journey arrives earlier | You can still arrive by **08:28**, **3 min** earlier | alert.can.earlier | S1 S2 S3 | 54 |
 | The ticket covers no journey | Other journeys need a different ticket | alert.can.ticket.not-valid | S1 S2 S3 S10 | 54 |
 | No journey is known to be covered, and at least one could not be checked | There are other journeys. We could not check your **pass** | alert.can.ticket.unknown | S1 S2 S3 S11 | 54 |
-| No journey fits the step-free choice | No step-free journeys yet. We're still looking | alert.can.none.step-free | S1 S2 S3 S8 S13 S18 | 54 |
+| No journey fits the step-free choice (choice 7) | No journeys fit your settings yet. We're still looking | alert.can.none.step-free | S1 S2 S3 S8 S13 S18 | 54 |
 | No end time was given | **Blue line** is affected. No end time yet | alert.end.unknown | S1 S2 S3 S9 | 39 |
 | The end time passed without an update | **Blue line** was expected back about **07:30** | alert.end.passed | S1 S2 S3 S9 | 39 |
 
