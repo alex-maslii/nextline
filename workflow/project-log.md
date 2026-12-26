@@ -87,7 +87,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Issue | Next step |
 |---|---|
 | Direction and look are not chosen. They hold up the screens and the last section of the copy | Designer compares the pictures, chooses and gives the reason. The first build was planned for Dec 27 |
-| Six rules without an answer, found by Prototype build and Quality check, and texts without approved wording | All are in [copy additions](copy-additions.md) with a suggestion. Designer reviews |
+| Seven rules without an answer, found by Prototype build, Quality check and States + copy, and texts without approved wording | All are in [copy additions](copy-additions.md) with a suggestion. Designer reviews |
 | Direction B puts one suggested journey first and skips the check before switching. The approved states use that check, and the approved order is earliest arrival first | Only if B is chosen: States + copy changes the matrix first |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | This matters for the final slides. Credit and link every screen. Designer decides before sharing |
