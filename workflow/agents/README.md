@@ -2,7 +2,7 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 26, 2026, 13:44 CET
+**Last update:** December 26, 2026, 13:45 CET
 
 ## Now
 
@@ -12,7 +12,7 @@ Who does what, and what is happening now. The Coordinator updates this page at e
 - **Prototype build** makes the screens of [direction A](../directions.md) with the designer's [basic UI](../sketches/basic-ui.png). All 24 states work in it. Next, it reviews and applies the patch with the final look, and checks all states again. Android follows when the iPhone version is finished.
 - **Visual direction** builds the designer's final look in its own copy of the app, with the shorter words of its picture, and sends it to Prototype build as one patch.
 - **Quality check** finished its [checklist](../quality-checklist.md): 185 checks for direction A, written without looking at the build. It waits for the final look and its words. **Handoff + slides** waits for its turn.
-- **Next for the designer:** try the main flow (`npm run dev` in the project folder), and decide on four facts that the final look leaves out. They are in the [project log](../project-log.md#open-issues).
+- **Next for the designer:** try the main flow (`npm run dev` in the project folder), then review the final look in the app (decision 4).
 
 ## Who does what
 

@@ -91,7 +91,6 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 
 | Issue | Next step |
 |---|---|
-| The picture of the final look leaves out four facts that riders asked for: who issued the disruption and when, the source of the times, the words "Step-free only", and that the bus is low-floor | They stay in the app until the designer decides |
 | Android is a new step without a place in the plan | Suggested: after decision 4 and the final look, on Dec 28, and before the audit, so the audit covers both phones |
 | The log has no reason of the designer's own for direction A and for the final look | One sentence each from the designer, for the decision log and the engineering notes |
 | Nothing has been checked in Safari, on a real phone or with a screen reader yet | Designer and Quality check, after decision 4 |
