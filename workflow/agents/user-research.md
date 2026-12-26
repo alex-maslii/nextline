@@ -4,6 +4,7 @@
 - **May edit:** `research-summary.md`, `directions.md`, `visual-direction.md` and `copy-additions.md`, plus the full plan on the designer's Mac. In the shared logs (decisions, AI errors, timings), only add rows.
 - **Does not edit:** `state-matrix.md` and `copy.md`. The designer approved them, so a change to them goes to `copy-additions.md` as a question with a recommendation. If a picture or slide has to change, list it. Visual direction does that.
 - **Stops:** after its report. The designer then makes decisions 1 and 3.
+- **Since then:** `copy-additions.md` is gone. The designer approved its texts and answers on December 26, and they are now in `copy.md` and `state-matrix.md`.
 
 ## Part 1: fresh look
 
