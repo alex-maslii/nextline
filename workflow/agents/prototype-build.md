@@ -53,6 +53,15 @@ Where the picture differs from our sketches, the picture wins:
 
 One thing to improve: the text in the notice is only about 5 px from its edge. Give it 12.
 
+### iPhone and Android
+
+The designer decided on December 26 that the prototype covers both. This replaces "locked to iOS mode" in part 1.
+
+- **The phone decides:** Ionic's Android mode (`md`) on Android phones, iOS mode on iPhones and computers. The panel has a switch for iPhone and Android, and the address has a value for it, such as `?phone=android`. Changing it may reload the page, but keeps the open state.
+- **Android has its own controls,** as Ionic brings them: back arrow, tab bar, switch, sheet and feedback on touch. Touch size is 48 × 48. The font is Roboto.
+- **The same on both:** flow, words, rules, order on the screen and colors.
+- **In the code:** whatever differs is a value in the theme file. No part or screen has iPhone sizes or `.ios` selectors.
+
 ### Keep the look easy to replace
 
 1. Every color, size, space, corner and shadow is a value in one theme file. No screen contains a raw color or size.
@@ -65,8 +74,8 @@ One thing to improve: the text in the notice is only about 5 px from its edge. G
 Commit after each step that passes its checks.
 
 1. **Words.** States + copy has moved the approved additions into `copy.md`. Update `src/copy.ts` and the trip rules first, including the seven new answers under "Decide first".
-2. **Main flow.** Lock screen with the alert, Home, disruption screen, check sheet, ticket sheet, new trip, switch back. Also the step-free switch, and "Plan a different trip", which opens the Plan tab with the start and destination filled in. **Report after this step, so the designer can try it. Then go on without waiting.**
-3. **All 24 states**, P0 first. A panel outside the phone frame opens any of them, and each one has its own address, such as `?state=S8`. On a real phone, the app fills the screen and the panel sits behind a small button.
+2. **Main flow.** Lock screen with the alert, Home, disruption screen, check sheet, ticket sheet, new trip, switch back. Also the step-free switch, and "Plan a different trip", which opens the Plan tab with the start and destination filled in. **Report after this step, so the designer can try it. Then go on without waiting.** Start on iPhone, then make the same flow work on Android.
+3. **All 24 states** on both phones, P0 first. A panel outside the phone frame opens any of them, and each one has its own address, such as `?state=S8`. On a real phone, the app fills the screen and the panel sits behind a small button.
 4. **Alert settings** under Account. Plan and Tickets only need a simple page that fits the flow.
 
 ### Found by others, so you do not have to
@@ -81,7 +90,7 @@ Commit after each step that passes its checks.
 ### Checks
 
 - The main flow in a real browser, by touch size and by keyboard only. Use the Chrome that is on this Mac.
-- An automated accessibility check on all 24 states, also at 320 px width and at 200% text.
+- An automated accessibility check on all 24 states and both phones, also at 320 px width and at 200% text.
 - Status changes are announced without moving the focus. Reduced motion is respected.
 - Nothing on the screen that is not in `copy.md` or in the example data. The lock screen and the panel are not part of the app.
 - Do not open `quality-checklist.md`. Quality check tests your work with it, and that only helps if you did not build towards it.

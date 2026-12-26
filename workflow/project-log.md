@@ -10,7 +10,7 @@ Already settled:
 
 - The app never switches a trip by itself, and always keeps the original trip.
 - Ticket and step-free status come from other systems. The app never guesses them.
-- The design system is Ionic in iOS mode, used on every screen.
+- The design system is Ionic, used on every screen, on iPhone and on Android.
 - Every screen meets WCAG 2.2 AA.
 - Raw research, quotes and the client's name stay out of this repository, the slides and the public site.
 
@@ -82,6 +82,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 26, 12:58 | `main` updated with all work from `phase-3-build` | Designer's request | It now has the app setup, the survey results and the new directions. Before, it still showed the first set of directions, which the designer had replaced |
 | Dec 26, 13:10 | Figma Make files and the deck "UI and UX directions" deleted. Two flaws in our pictures fixed | Designer's request | The deck's sources are saved as text in [references](references.md). Line badges now sit in the middle of their line, so all three journeys fit on a short screen. "Other options" in B has a chevron that points down |
 | Dec 26, 13:19 | Direction A chosen, the seven open choices answered, and the screens started with a basic UI from the designer | Designer's decision | States + copy moves the new texts into the approved copy. Prototype build makes the flow and all states now and gets the final look later. The options before the choice are saved as `directions-3` |
+| Dec 26, 13:31 | The prototype covers iPhone and Android | Designer's decision. The plan had only iPhone, with a note about Android | Main flow on iPhone first, then the same on Android, then all states on both. The checks run on both, too |
 
 ## Open issues
 
