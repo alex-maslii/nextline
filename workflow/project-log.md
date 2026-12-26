@@ -20,9 +20,9 @@ Each tag saves the options as they were **before** the choice. The choice and it
 
 | # | Decision | Tag | Needed before | Suggested date | Status |
 |---|---|---|---|---|---|
-| 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set) | Build | Dec 26 | **Open.** New set of three is ready. A is recommended |
+| 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set) | Build | Dec 26 | **Open.** New set of three is ready. The survey review comes first |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved**, no edits. Section 12 of the copy waits for decision 1 |
-| 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | **Open.** One look is proposed |
+| 3 | Look: color, type, spacing, layout | `look-options` | Build | Dec 26 | **Open.** One look is proposed. The survey review comes first |
 | 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | Setup, trip rules and tests done. Screens wait for decisions 1 and 3 |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
 | 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
@@ -77,6 +77,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 25, 20:50 | Quality check finished its checklist before any screen exists: 171 checks | Plan | 43 checks wait for a decision. It also found four rules without an answer |
 | Dec 25, 20:57 | New directions and a proposal for the look are ready: A. You choose, B. We suggest, C. Wait or go | Research into transit apps, rider studies and the business | Decisions 1 and 3 are open. The Coordinator checked the survey counts, the quoted report pages and the contrast values |
 | Dec 25, 22:18 | Saved the new directions and the look with 18 pictures. Removed the three first sketches | Designer's yes | The directions page shows every screen without the slides. The first sketches stay under the tag `directions` |
+| Dec 26, 12:35 | User research opened. It checks the rider survey again before the direction and the look are chosen | Designer's request | Decisions 1 and 3 wait for its report. The approved states and copy change only if the designer agrees |
 
 ## Open issues
 

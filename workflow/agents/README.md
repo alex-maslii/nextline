@@ -2,15 +2,16 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 25, 2026, 22:20 CET
+**Last update:** December 26, 2026, 12:35 CET
 
 ## Now
 
+- **User research** is checking the rider survey again, without looking at the first analysis. Then it updates the documents so that they cover what riders need and said.
 - **Visual direction** finished its research, a proposal for the [look](../visual-direction.md) and three new [directions](../directions.md) with pictures.
 - **Prototype build** finished part 1: project setup, approved text, trip rules, example data for all 24 states and tests. It waits for decisions 1 and 3 before it builds screens.
 - **States + copy** drafted [text for cases without approved wording](../copy-additions.md) and for points that Quality check found. The designer reviews it now.
 - **Quality check** finished its [checklist](../quality-checklist.md): 171 checks, written without looking at the build. **Handoff + slides** waits for its turn.
-- **Next for the designer:** choose a direction (decision 1), confirm the look (decision 3), and review the [copy additions](../copy-additions.md), which start with six questions. Prototype build then starts on the screens.
+- **Next for the designer:** read the result of the survey review. Then choose a direction (decision 1), confirm the look (decision 3), and review the [copy additions](../copy-additions.md). Prototype build then starts on the screens.
 
 ## Who does what
 
@@ -21,6 +22,7 @@ A linked name opens the agent's written brief. The others were briefed in their 
 | Coordinator | All | Briefs the agents, saves every decision point, keeps this page and the project log | `project-log.md`, `agents/` | Working | Every decision |
 | States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Approved. Copy additions wait for review; last section waits for decision 1 | Decision 2 |
 | Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/`, slides | Done. Waiting for decisions 1 and 3 | Decisions 1 and 3 |
+| [User research](user-research.md) | 2 | Checks the rider survey again and makes sure the product covers what riders need | `research-summary.md`. Updates `directions.md`, `visual-direction.md`, `copy-additions.md` | Working | Before decisions 1 and 3 |
 | [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | Part 1 done, on `phase-3-build`. Waiting for decisions 1 and 3 | End of part 1, then decision 4 |
 | [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Checklist done. Waiting for decision 4 | Decision 5 |
 | [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, video outline | `handoff/` | Waiting for decision 5 | Decision 6 |
@@ -39,6 +41,7 @@ In Orca, open the tab with the agent's name. In a terminal, run `claude --resume
 | Directions, stopped | `66225763-85fd-49bb-96e9-273f46015341` | Coordinator | Duplicate of Visual direction's task. Stopped before it wrote a file |
 | Prototype build | `c25b7a63-a079-4c4c-bf8c-5ac88c044f49` | Coordinator | Phase 3: setup, trip rules, tests, screens |
 | Quality check | `7d66fea4-955e-48db-937b-0753821ff1e7` | Coordinator | Phase 4: checklist and report |
+| User research | `4b3fbca4-686a-4a32-bd3e-fd3c2f9a9034` | Coordinator | Phase 2: second look at the rider survey, updates to the documents |
 | Handoff + slides | `34907dd1-5d83-4326-890a-5f7356cc8d4d` | Coordinator | Phase 5: notes, slides, video outline |
 
 The first two chats belong to an older project folder. Resume them from there. Two more chats in that folder are not project work: a question about using Claude Code (`02a48336-78c8-4af8-b3e0-0ae10fb6e021`) and an empty one (`d7adda59-4af5-4612-bfcf-891dfc24b82e`).

@@ -20,3 +20,4 @@
 | 16 | 2026-12-25 | Track every agent and its role in the repository, and keep the chats so another person can read them after the project | Designer | Anyone who takes over can see what happened and why |
 | 17 | 2026-12-25 | Merge approved work into `main` now and after every decision | Designer | The front page of the repository shows the current state |
 | 18 | 2026-12-25 | Keep the chats on GitHub and sync them with a routine | Designer | Another person can follow the project later |
+| 19 | 2026-12-26 | Check the rider survey again with a new agent before choosing the direction and the look. The agent updates the plan and the documents | Designer | The product must cover what riders need and said before the screens are built |
