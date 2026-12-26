@@ -59,6 +59,7 @@ export const copy = {
   'journey.access.step-free': 'Step-free',
   'journey.access.bus': 'Step-free, low-floor bus',
   'journey.access.stairs': 'Stairs at **{stop}**',
+  'journey.access.bus-steps': 'Bus without a low floor',
   'journey.access.unknown': 'Step-free access not confirmed',
   'journey.late': 'Too late to catch',
   'journey.disrupted': 'Now disrupted too',
@@ -111,6 +112,7 @@ export const copy = {
   'trip.ticket': 'Your **{ticket}** is not valid on this trip',
   'trip.ticket.action': 'Open Tickets',
   'trip.log.sent': 'Alert sent **{sent}**',
+  'trip.log.in-app': 'In the app since **{sent}**. No push sent',
   'trip.log.off': 'No alert sent. Disruption alerts are off',
 
   // 9. Switching back, and when the disruption ends

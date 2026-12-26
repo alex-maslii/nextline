@@ -14,7 +14,9 @@
 
 ## Every need, and where the product covers it
 
-Checked again on December 26 from the raw survey, before reading this page. The reviewer had already seen the AI error log, which mentions R022, so the check was not fully blind. 19 needs: 11 covered, 5 partly covered, 3 left out on purpose, none missing. S numbers are in the [state matrix](state-matrix.md). Choices are in [copy additions](copy-additions.md) and wait for the designer. R1 to R6 are interviews, R001 to R044 are survey answers.
+Checked again on December 26 from the raw survey, before reading this page. The reviewer had already seen the AI error log, which mentions R022, so the check was not fully blind. 19 needs: 16 covered, 3 left out on purpose, none missing. Five of the 16 were only partly covered until December 26. Their fixes are now in the approved documents (decision 21).
+
+"Covered" means that the approved documents describe it. No screen is built yet, and no rider has tested one. S numbers are in the [state matrix](state-matrix.md). R1 to R6 are interviews, R001 to R044 are survey answers.
 
 | # | Riders need to | Evidence | Where | Status |
 |---|---|---|---|---|
@@ -23,20 +25,22 @@ Checked again on December 26 from the raw survey, before reading this page. The 
 | 3 | Hear only about their own trip | R003, R5 | S1, alert settings | Covered |
 | 4 | Know if their ticket is valid | 33 of 42 rated it 4 or 5; R008, R4 | S10, S11 | Covered. The look makes it larger |
 | 5 | Know the expected end time | R014, R6 | S1, S8, S9 | Covered |
-| 6 | See who issued the alert, and when | R027, R1 | S1, on the disruption screen | **Partly.** Not in the alert itself: choice 8 |
-| 7 | Know if a bus is low-floor | R005, R2 | S12, S14 | **Partly.** We can say "low-floor" or "not confirmed", but not that a bus has no low floor: choice 7 |
-| 8 | Get step-free journeys only | R040, R2 | S12, S13 | **Partly.** The switch is only on the disruption screen, so the first alert can promise a journey with stairs: choice 10 |
+| 6 | See who issued the alert, and when | R027, R1 | S1, rule 9 | Covered since December 26. The Home banner says it too. Push has no room for it |
+| 7 | Know if a bus is low-floor | R005, R2 | S1, S12, S14 | Covered since December 26. New text: "Bus without a low floor" |
+| 8 | Get step-free journeys only | R040, R2 | S12, S13, alert settings | Covered since December 26. The switch is also in the alert settings, so the first alert can follow it |
 | 9 | Keep disruption alerts apart from marketing | R011, R3 | Alert settings, S4 | Covered |
 | 10 | Go back to the original trip | R023, support sessions | S16, S17, S19 to S21 | Covered |
 | 11 | Stay on their own line | R030, R6; 14 of 42 want a later departure first | S1, one place kept for a later train | Covered when an end time is known |
 | 12 | Choose between different kinds of journey | Later departure 14, other line 12, bus 10 | S1 | Covered |
-| 13 | Work it out themselves | 6 of 41 prefer it; 14 of 41 did not rate trust 4 or 5 | S6 | **Partly.** "Plan a different trip" shows only when we find nothing: choice 9 |
+| 13 | Work it out themselves | 6 of 41 prefer it, 5 of them daily commuters; 14 of 41 did not rate trust 4 or 5 | S1, S6 | Covered since December 26. "Plan a different trip" is also below the journeys |
 | 14 | Choose push or in-app alerts | Push 25, in-app only 8 | S3 to S5 | Covered |
 | 15 | Know where journey times come from | R1 | S1 | Covered |
-| 16 | Prove whether they were alerted | Support sessions | S4, S16 | **Partly.** A rider with a push who has not switched cannot see it: choice 11 |
+| 16 | Prove whether they were alerted | Support sessions | S1 to S5, S16 | Covered since December 26. Home says when the alert was sent, or that no push was sent, also before a switch |
 | 17 | Get alerts by email or SMS | 9 of 42 (email 6, SMS 3) | | Left out |
 | 18 | Get a taxi or rideshare voucher | 6 of 42 want it first | | Left out |
 | 19 | Get refunds in the app | R033; support sessions | | Left out |
+
+**Which of the five fixes matter most.** First the low floor (7) and step-free (8): without them, we can send riders to a journey they cannot board. Then the issuer (6) and the record of the alert (16). Planning their own trip (13) has the least evidence and cost the least to add.
 
 ### Left out on purpose
 
@@ -49,7 +53,7 @@ Checked again on December 26 from the raw survey, before reading this page. The 
 - **Trust falls with use.** 8 of 10 occasional riders, 11 of 13 who travel a few times a week and 8 of 18 daily commuters rated trust 4 or 5. Among riders with 10 or more trips a week, it is 4 of 13.
 - **Most riders still want help.** 23 of 41 disagree that they would rather work it out themselves; 6 agree.
 - **Hearing too late:** 10 of 19 daily commuters and 5 of 10 occasional riders, but only 3 of 13 who travel a few times a week.
-- **Phones:** more iPhone riders trust suggestions (17 of 22, Android 10 of 19), but more of the Android riders commute daily. Among daily commuters, it is 4 of 7 and 4 of 11. These groups are too small to design for.
+- **Phones:** more iPhone riders trust suggestions (17 of 22, Android 10 of 19), but more of the Android riders commute daily. Among daily commuters, it is 4 of 7 and 4 of 11. These groups are too small to design for. Android itself is not small: 19 of 42 use it. The prototype shows iOS only, so the engineering notes say what changes on Android.
 
 **Counts.** All earlier figures were right. This check left R022 out everywhere, because its answers contradict each other. That gives 41 riders instead of 42 and explains every difference: ticket 32 instead of 33, later departure 13 instead of 14, email 5 instead of 6. The tables here keep 42, with 41 for trust and for working it out themselves.
 

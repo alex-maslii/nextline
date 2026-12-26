@@ -31,8 +31,8 @@
 ## Rules
 
 1. Color marks lines and problems, nothing else. At most one near-black button on each screen or sheet.
-2. Journeys are rows with thin lines between them. Cards are for the rider's own trip and B's suggestion.
-3. Bold times on the left, bold minutes later on the right. Line, ticket and step-free status below. The ticket comes first and is larger, because 33 of 42 riders rated it important. The pictures still show it at 14.
+2. Journeys are rows with thin lines between them. Cards are for the rider's own trip and B's suggestion. Every list ends with the source of its times, then "Plan a different trip" as a second button.
+3. Bold times on the left, bold minutes later on the right. Line, ticket and step-free status below. The ticket comes first and is larger, because 33 of 42 riders rated it important. The cost: on a short screen (664 px high), the last lines of the third journey need a scroll.
 4. A journey that cannot be chosen is not dimmed. Words say why.
 5. Text starts at the left edge, also in sheets. No drawings and no offers on disruption screens.
 6. Icons are Ionicons: outline, filled for the open tab, always with text beside them.

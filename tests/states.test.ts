@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { copy } from '../src/copy';
+import { copy, plain } from '../src/copy';
 import {
   blue0820,
   blue0835,
@@ -22,6 +22,7 @@ import {
 } from '../src/data/scenarios';
 import { at } from '../src/state/time';
 import {
+  alertRecord,
   alertText,
   canSwitchBack,
   checkSwitch,
@@ -50,6 +51,10 @@ const listed = (s: TripState) => offers(s).map((o) => o.journey.id);
 const sent = (s: TripState) => s.log.map((a) => `${a.kind} ${a.channel}`);
 const lastAlert = (s: TripState) => alertText(s.log.at(-1)!);
 const end = (s: TripState) => expectedEnd(s, currentDisruption(s)!);
+const recorded = (s: TripState) => {
+  const phrase = alertRecord(s);
+  return phrase && plain(phrase);
+};
 
 const then = (s: TripState, ...events: TripEvent[]) => events.reduce(nextState, s);
 const withSettings = (change: Partial<Start['settings']>): Start => ({
@@ -138,6 +143,37 @@ describe('finding out', () => {
       currentDisruption(play(start, [record(time, late), found(time, usual)]));
     expect(affectedAt('08:30')).toBeDefined();
     expect(affectedAt('08:31')).toBeUndefined();
+  });
+
+  test('S1 says when a bus has no low floor, which is not the same as not knowing', () => {
+    const s = openScenario('S1-bus-steps');
+    expect(offers(s)[1]!.journey.access).toEqual({ kind: 'bus-steps' });
+    const filtered = then(s, stepFree('07:32', true));
+    expect(listed(filtered)).toEqual([blue0835.id]);
+    expect(hiddenByFilter(filtered)).toBe(2);
+  });
+
+  test('S1 records the push before the rider switches, and keeps it afterwards', () => {
+    const s = openScenario('S1');
+    expect(recorded(s)).toBe(words('trip.log.sent'));
+    expect(recorded(then(s, record('07:40', { expectedEnd: at('09:15') })))).toBe('Alert sent 07:29');
+    expect(recorded(openScenario('S16'))).toBe(words('trip.log.sent'));
+    expect(recorded(play(start, []))).toBeUndefined();
+  });
+
+  test.each(['S3', 'S5'])('%s records that the alert was in the app only', (id) => {
+    expect(recorded(openScenario(id))).toBe(words('trip.log.in-app'));
+  });
+
+  test('S2 says that no push was sent, until one is', () => {
+    const s = openScenario('S2');
+    expect(recorded(s)).toBe('In the app since 06:50. No push sent');
+    expect(recorded(then(s, tick('07:05')))).toBe('Alert sent 07:05');
+  });
+
+  test('S4 says that none was sent, and why', () => {
+    expect(recorded(openScenario('S4'))).toBe(words('trip.log.off'));
+    expect(recorded(play(withSettings({ alerts: 'off' }), []))).toBeUndefined();
   });
 
   test('S2 shows the alert in the app, then pushes at 60 minutes', () => {
@@ -266,6 +302,14 @@ describe('choosing', () => {
     const s = openScenario('S12');
     expect(listed(s)).toEqual([bus0810.id, blue0835.id, bus0825.id]);
     expect(hiddenByFilter(s)).toBe(1);
+  });
+
+  test('S12 set before the disruption: the first alert names only a step-free arrival', () => {
+    const s = openScenario('S12-before');
+    expect(sent(s)).toEqual(['new push']);
+    expect(lastAlert(s).body).toContain('arrive by 09:01, 30 min later');
+    expect(listed(s)).toEqual([blue0835.id]);
+    expect(hiddenByFilter(s)).toBe(2);
   });
 
   test('S12 remembers the choice through a switch and a switch back', () => {

@@ -16,9 +16,9 @@ So the directions differ in what the rider decides first: which journey to take 
 
 ## The same in all three
 
-- The alert is a push or the Home banner, with the same words. Its title is "Your 08:05 to Castle Quay is disrupted". Tapping it opens the disruption screen.
+- The alert is a push or the Home banner, with the same words. Its title is "Your 08:05 to Castle Quay is disrupted". The banner adds the issuer and the time. Tapping it opens the disruption screen.
 - That screen starts with what happened, the expected end, the reason and the source. The "Step-free only" switch is below.
-- Every journey shows its times, minutes later, line, ticket status and step-free status.
+- Every journey shows its times, minutes later, line, ticket status and step-free status. "Plan a different trip" is below them.
 - After a switch, Home shows the new trip. The original trip and "Switch back" are below it.
 
 ## A. You choose
@@ -97,7 +97,7 @@ A hides nothing. In our example, its first row is the journey that B suggests an
 
 If a test shows that riders get stuck on three rows, we can make the first row larger. That is B, built from the same parts.
 
-**The survey was checked again on December 26, and A stays our recommendation.** The strongest point for B is that most riders want help, and A gives it too: its first row is the earliest arrival. The strongest point against B is that daily commuters trust suggestions least, and they ride most. The check found five small gaps. They are the same in A, B and C, so they do not affect this choice: see choices 7 to 11 in [copy additions](copy-additions.md).
+**The survey was checked again on December 26, and A stays our recommendation.** The strongest point for B is that most riders want help, and A gives it too: its first row is the earliest arrival. The strongest point against B is that daily commuters trust suggestions least, and they ride most. The check also found five small gaps. They were the same in A, B and C, so they do not affect this choice, and they are now closed: see the [research summary](research-summary.md).
 
 Our survey is small and riders chose to take part, so its counts show a tendency, not proof. No direction has been tested with riders yet.
 

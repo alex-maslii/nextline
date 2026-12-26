@@ -2,6 +2,8 @@
 
 **Approved by the designer on December 25, 2026.** Record any later scope change in the [decision log](decision-log.md), then edit the Build column: `P0`, `P1`, `Notes` or `Cut`. The words for each state are in [copy.md](copy.md).
 
+**Changed on December 26** after the [second look at the rider survey](research-summary.md), at the designer's request: U2 and U10, and the states S1, S2, S3, S5, S6, S8, S12 and S18. There are still 24 states. See decision 21.
+
 The direction is still open. Only section 12 of the copy depends on it.
 
 ## Decide first
@@ -32,7 +34,7 @@ The designer accepted these answers with the matrix.
 | B9 | Ticketing says if a ticket is valid. The app only repeats the answer | Brief, constraints |
 | B10 | State only what the disruption record or another system supplies (every state) | Brief, constraints |
 | U1 | Issue time and source of the alert, and a source for journey times | R1, R027 |
-| U2 | Step-free status and a filter for it | R2, R005, R040 |
+| U2 | Step-free status, also when a bus has no low floor, and a filter that riders can set before a disruption | R2, R005, R040 |
 | U3 | Disruption alerts separate from marketing | R3, R011 |
 | U4 | Only the rider's own trips | R5, R003 |
 | U5 | Stay on their line and leave later | R6, R030 |
@@ -40,25 +42,26 @@ The designer accepted these answers with the matrix.
 | U7 | Know when service is back, and return to the original trip | R023, support sessions |
 | U8 | Alert early enough to change plans | R1, R019 |
 | U9 | A record of what the rider was told | Support sessions |
+| U10 | A way to plan their own journey, also when we offer some | 6 of 41 riders prefer it |
 
 ## States to build
 
 | ID | State | Starts when | Rider sees and can do | Serves | Build |
 |---|---|---|---|---|---|
 | | **Finding out** | | | | |
-| S1 | Trip disrupted, leaves within 60 minutes | A record matches the line, stops and time of a saved or planned trip | Push and Home banner: reason, expected end, new arrival time. Opens the disruption screen: the issuer and the time, up to three journeys and the source of their times. A rider who does nothing keeps the trip, still marked as disrupted | B1 B2 U1 U4 U5 U6 U8 | P0 |
-| S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead | Home banner only. Push follows at 60 minutes if the trip is still disrupted | B1 U4 U8 | P0 |
-| S3 | Alerts set to in-app only | Rider's setting | Home banner and a badge on the Home tab. No push | B8 | P0 |
+| S1 | Trip disrupted, leaves within 60 minutes | A record matches the line, stops and time of a saved or planned trip | Push and Home banner: reason, expected end, new arrival time. The banner also says who issued the alert and when. Opens the disruption screen: the same facts, up to three journeys, the source of their times, and a way to plan a different trip. A rider who does nothing keeps the trip, still marked as disrupted. Below it, Home shows when the alert was sent | B1 B2 U1 U4 U5 U6 U8 U9 U10 | P0 |
+| S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, Home says that no push was sent | B1 U4 U8 U9 | P0 |
+| S3 | Alerts set to in-app only | Rider's setting | Home banner and a badge on the Home tab. No push, and Home says so below the trip | B8 U9 | P0 |
 | S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted" and links to the alert setting | B8 U3 | P0 |
-| S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work. The setting explains why and opens the phone's settings | B8 | P0 |
+| S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work, and Home says that no push was sent. The setting explains why and opens the phone's settings | B8 U9 | P0 |
 | | **Choosing** | | | | |
-| S6 | No journeys yet | Journey planner finds none | Says so, with the last check time and the expected end. Check again, or plan a different trip | B4 U6 | P0 |
+| S6 | No journeys yet | Journey planner finds none | Says so, with the last check time and the expected end. Check again, or plan a different trip | B4 U6 U10 | P0 |
 | S7 | First journey found after none | Journey planner finds one | New alert, then the normal list | B1 B4 | P0 |
 | S8 | Expected end moves by 5 minutes or more | Record is updated | New time beside the earlier one. New alert if the rider has not switched. Later trains that no longer fit are removed | B1 U6 | P0 |
 | S9 | No expected end, or it passes without an update | Field is empty or makes no sense, or the time passes | Says the end is not known or not confirmed. Never says "ended" | B5 U6 | P1 |
 | S10 | Ticket not valid on a journey | Ticketing answers "not valid" | Status on the journey and a warning before switching. The rider may still switch | B2 B9 | P0 |
 | S11 | Ticket could not be checked | Ticketing does not answer | Says so. Never shown as valid | B9 | P1 |
-| S12 | "Step-free only" is on | Rider turns it on; the choice is remembered | Looks for up to three journeys confirmed as step-free, not only among those already shown. Says how many are hidden | U2 | P0 |
+| S12 | "Step-free only" is on | Rider turns it on, here or in the alert settings; the choice is remembered | Looks for up to three journeys confirmed as step-free, not only among those already shown. Says how many are hidden. If it was on before the disruption, the first alert follows it too | U2 | P0 |
 | S13 | No step-free journey | The filter leaves none | Says so. Show all journeys, or wait for an update | B4 U2 | P0 |
 | S14 | Step-free access not known | No access data for a stop or vehicle | Says it is not confirmed. Hidden when the filter is on | U2 | P1 |
 | S15 | A journey drops out while the rider is deciding | Its departure time passes, or it is disrupted too | It stays in place, marked with the reason, and cannot be chosen | B2 | P0 |
@@ -100,6 +103,7 @@ The designer accepted these answers with the matrix.
 6. Status is always in words, never color alone (WCAG 1.4.1).
 7. Changes are announced to screen readers without moving focus (WCAG 4.1.3).
 8. Opening an old alert shows the situation now, not when it was sent.
+9. A Home banner says who issued the disruption and when, if its facts come from the disruption record (S1, S2, S3, S5, S6, S8, S18). A banner about a journey we found does not: those times come from the journey planner.
 
 ## Questions for engineering
 

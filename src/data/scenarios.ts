@@ -199,6 +199,11 @@ export const scenarios: Scenario[] = [
     trip: plannedTrip,
   }),
   define(
+    'S1-bus-steps',
+    'Same, with a bus that has no low floor',
+    disrupted([green0802, { ...bus0810, access: { kind: 'bus-steps' } }, blue0835]),
+  ),
+  define(
     'S2',
     'Trip disrupted, leaves later than that',
     [
@@ -239,6 +244,12 @@ export const scenarios: Scenario[] = [
     ...disrupted([...usual, bus0825]),
     { at: at('07:32'), type: 'set-step-free', value: true },
   ]),
+  define(
+    'S12-before',
+    '"Step-free only" was on before the disruption',
+    disrupted([green0802, { ...bus0810, access: { kind: 'bus-steps' } }, blue0835]),
+    withSettings({ stepFreeOnly: true }),
+  ),
   define('S13', 'No step-free journey', [
     ...disrupted([green0802]),
     { at: at('07:32'), type: 'set-step-free', value: true },

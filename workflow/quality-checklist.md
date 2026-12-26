@@ -1,21 +1,21 @@
 # Quality checklist
 
-Part 1 of the [Quality check](agents/quality-check.md) work, written on December 25, 2026, before any screen existed. Nothing here has been run. Results go in `quality-report.md` after decision 4.
+Part 1 of the [Quality check](agents/quality-check.md) work, written on December 25, 2026, before any screen existed. The Coordinator updated it on December 26 for the changes after the survey check (decision 21). Nothing here has been run. Results go in `quality-report.md` after decision 4.
 
 **Sources:** the approved [state matrix](state-matrix.md), [interface copy](copy.md) and [decision log](decision-log.md), and [WCAG 2.2](https://www.w3.org/TR/WCAG22/), W3C Recommendation of December 12, 2024. The drafts in [copy additions](copy-additions.md) are used only in the checks marked "Words".
 
 | Type | Checks |
 |---|---|
-| Requirements | 19 |
-| States S1 to S24 | 71 |
-| Answers and rules for every state | 14 |
+| Requirements | 20 |
+| States S1 to S24 | 73 |
+| Answers and rules for every state | 15 |
 | Text | 13 |
 | WCAG 2.2 A and AA | 44 |
 | Whole run | 5 |
 | For a person | 5 |
-| **Total** | **171** |
+| **Total** | **175** |
 
-43 checks wait for a decision: 12 for the direction, 11 for the look and 20 for the words. Of the 55 criteria at levels A and AA, 44 apply and 11 do not.
+42 checks wait for a decision: 12 for the direction, 11 for the look and 19 for the words. Of the 55 criteria at levels A and AA, 44 apply and 11 do not.
 
 ## How to read it
 
@@ -57,15 +57,16 @@ These follow a requirement across states. The states themselves are in section 2
 | REQ-B8 | Trigger the same disruption with the setting on push, in-app only and off. Repeat with an update (S8) and an end (S19) | Push: push and in-app. In-app only: no push. Off: no push, banner or badge. The same holds for every later alert | B8 | |
 | REQ-B9 | Open journeys with each of the three ticket answers: S1, S10, S11 | The app repeats the answer it received. No answer is never shown as valid. The app gives no reason or rule of its own | B9 | |
 | REQ-B10 | In every state, trace each fact on the screen to the table "Where each value comes from" in `copy.md` | Every fact has a source. Nothing says "cancelled" or "late" about the rider's train, and nothing says "ended" without a confirming update | B10 | |
-| REQ-U1 | S1: find who issued the alert, when, and where the journey times come from | `screen.source` and `journey.source` are visible without extra taps on the disruption screen | U1 | |
-| REQ-U2 | S1: read the step-free status of each journey, then find the filter | Every journey has a step-free status in words, and "Step-free only" is on the same screen | U2 | |
+| REQ-U1 | S1: find who issued the alert, when, and where the journey times come from | `screen.source` and `journey.source` are visible without extra taps on the disruption screen. `screen.source` is also in the Home banner | U1 | |
+| REQ-U2 | S1: read the step-free status of each journey, then find the filter | Every journey has a step-free status in words. "Step-free only" is on the same screen, and in the alert settings with `filter.help` | U2 | |
 | REQ-U3 | Account: turn "Offers and news" off, then on. Change the disruption setting | Neither setting changes the other. No offers appear in disruption alerts | U3 | |
 | REQ-U4 | Use a disruption that touches none of the rider's trips | No push, banner, badge or "Disrupted" mark | U4 | |
 | REQ-U5 | S1 with an expected end | One of the places goes to a later train on the same line, with `journey.depends` | U5 | |
 | REQ-U6 | S1: read the alert and the disruption screen | The expected end is in both, and is called expected, not certain | U6 | |
 | REQ-U7 | S16, then S20 | The rider learns that service is back and can return to the original trip from there | U7 | |
 | REQ-U8 | Set the departure to 61, 60 and 59 minutes ahead. Then let the time run from 61 to 60 | 61: Home banner only. 60 and 59: push and banner. The push goes out when 60 is reached, once | U8 | |
-| REQ-U9 | S16 and S4: look for the record of the alert | S16 shows when it was sent. S4 says that none was sent, and why | U9 | |
+| REQ-U9 | S1, S3, S4 and S16: look for the record of the alert on Home | S1 and S16 show when it was sent. S3 says that no push was sent. S4 says that no alert was sent, and why | U9 | |
+| REQ-U10 | S1 and S6: use "Plan a different trip" | In S1 it is below the journeys, in S6 below the message. It opens the Plan tab with the start and destination filled in | U10 | |
 
 ## 2. States
 
@@ -73,7 +74,7 @@ These follow a requirement across states. The states themselves are in section 2
 
 | ID | Steps | Expected result | Source | Waits for |
 |---|---|---|---|---|
-| S1-1 | Trip leaves within 60 minutes. Trigger the disruption | Push and Home banner with the same words: `alert.new.title` and `alert.new.body`. The banner has "See other journeys". The trip is marked "Disrupted" | S1 | |
+| S1-1 | Trip leaves within 60 minutes. Trigger the disruption | Push and Home banner with the same words: `alert.new.title` and `alert.new.body`. The banner adds `screen.source` and has "See other journeys". The trip is marked "Disrupted", with `trip.log.sent` below it | S1 | |
 | S1-2 | Open the alert | The disruption screen shows the title, expected end, reason, issuer and times, and up to three journeys | S1 | Direction |
 | S1-3 | Close the disruption screen without choosing | The trip has not changed and is still marked "Disrupted" | S1 | |
 | S1-4 | Slow down the journey search, then open the screen | `screen.loading` shows until the journeys arrive. The facts about the disruption are already there | S1 | |
@@ -82,10 +83,11 @@ These follow a requirement across states. The states themselves are in section 2
 | S1-7 | Journeys could not load when the alert is sent | Alert starts with `error.title` and gives no arrival time | S1, S23 | Words |
 | S1-8 | The ticket covers only a later train that depends on the disrupted line | Follows choice 1 in the additions. As recommended: `alert.new.body.later-train`, no promised arrival | S1 | Words |
 | S1-9 | Read the screen reader name of a journey that arrives as planned, and of one that arrives earlier | They start with `sr.journey.same` and `sr.journey.earlier`, then repeat the visible facts | S1 | Words |
+| S1-10 | One journey uses a bus without a low floor. Filter off, then on | Off: `journey.access.bus-steps`, not "not confirmed". On: the journey is hidden and counted as hidden | S1, S12 | |
 | S2-1 | Trip leaves in more than 60 minutes | Home banner, no push | S2 | |
 | S2-2 | S2: switch trips, then let the time reach 60 minutes before the original departure | No push about the original trip | S2, answer 5 | |
 | S2-3 | S2: the disruption ends before 60 minutes | No push about the new disruption follows | S2 | |
-| S2-4 | S2, S3 and S5: find the record of the alert | `trip.log.in-app`, not "Alert sent" | S2, S3, S5 | Words |
+| S2-4 | S2, S3 and S5: find the record of the alert | `trip.log.in-app`, not "Alert sent". In S2, `trip.log.sent` replaces it when the push goes out | S2, S3, S5 | |
 | S3-1 | Setting on in-app only. Trigger the disruption | Home banner and a badge on the Home tab. No push. The badge has a text name, `sr.badge` | S3 | |
 | S4-1 | Setting on off. Trigger the disruption | No push, banner or badge. The trip says "Disrupted" and `home.trip.alerts-off`, and "Change alerts" opens the setting | S4 | |
 | S4-2 | S4: open the trip | The disruption and other journeys can still be reached. `trip.log.off` shows | S4 | |
@@ -120,6 +122,7 @@ These follow a requirement across states. The states themselves are in section 2
 | S12-2 | Close and reopen the app | The filter is still on. New alerts use it: the arrival time comes from a step-free journey | S12, answer 4 | |
 | S12-3 | One journey hidden, then two | `filter.hidden.one`, then `filter.hidden.many` | S12 | |
 | S12-4 | Exactly one journey shown. Read the status message | `sr.filter.one` | S12 | Words |
+| S12-5 | Turn on "Step-free only" in the alert settings. Then trigger S1 with stairs on the earliest journey | The first alert names the arrival of a step-free journey. The switch on the disruption screen is on. Changing it in one place changes both | S12 | |
 | S13-1 | The filter leaves none | `filter.none`, last check, what happens next, "Check again" and "Show all journeys" | S13 | |
 | S13-2 | S13: "Show all journeys" | The full list returns and the filter control shows that it is off | S13 | |
 | S13-3 | S13 when a new alert is sent | `alert.can.none.step-free`, no arrival time | S13, answer 4 | Words |
@@ -183,6 +186,7 @@ These follow a requirement across states. The states themselves are in section 2
 | RULE-6 | View every state in grayscale | Every status can still be told apart by its words | Rule 6 | |
 | RULE-7 | Keep focus on a control while S7, S8 and S15 happen | Focus does not move or disappear. A status message is present in the accessibility tree | Rule 7 | |
 | RULE-8 | Let the situation change after an alert, then open the old alert | The current situation, not the one from the alert | Rule 8 | |
+| RULE-9 | Read the Home banner in every state that has one | `screen.source` in S1, S2, S3, S5, S6, S8 and S18, with the issuer and times of that disruption. Not in S7, and not after the end | Rule 9 | |
 
 ### Text
 
@@ -193,9 +197,9 @@ These follow a requirement across states. The states themselves are in section 2
 | COPY-3 | Same for the disruption screen, section 3 | Same | S1, S8, S9 | |
 | COPY-4 | Same for each journey, section 4 | Same | S1, S10 to S12, S14, S15 | |
 | COPY-5 | Same for the filter, section 5 | Same | S12, S13 | |
-| COPY-6 | Same for no journeys, offline and errors, section 6 | Same | S6, S13, S22 to S24 | |
+| COPY-6 | Same for no journeys, offline and errors, section 6 | Same | S1, S6, S13, S22 to S24 | |
 | COPY-7 | Same for confirming a switch, section 7 | Same | S10, S11, S15, S16, S24 | |
-| COPY-8 | Same for after switching, section 8 | Same | S4, S10, S16, S20 | |
+| COPY-8 | Same for after switching, section 8 | Same | S1 to S5, S10, S16, S20 | |
 | COPY-9 | Same for switching back and the end, section 9 | Same | S17, S19 to S21 | |
 | COPY-10 | Same for the alert settings, section 10 | Same | S3 to S5 | |
 | COPY-11 | Same for screen reader text, section 11 | Same | S1, S3, S7, S8, S12, S15, S16 | |

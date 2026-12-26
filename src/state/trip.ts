@@ -1,4 +1,4 @@
-import { plain, say } from '../copy';
+import { plain, say, type Phrase } from '../copy';
 import { clock, type Time } from './time';
 import type {
   Alert,
@@ -221,6 +221,15 @@ export function homeBanner(s: TripState): Alert | undefined {
 /** The badge stands in for push, so it shows only when push cannot arrive. */
 export function homeBadge(s: TripState): boolean {
   return homeBanner(s) !== undefined && !pushWorks(s);
+}
+
+/** What Home says below the trip about its alerts, so that support can ask the rider. */
+export function alertRecord(s: TripState): Phrase | undefined {
+  const pushed = s.log.find((a) => a.channel === 'push');
+  if (pushed) return say('trip.log.sent', { sent: clock(pushed.sent) });
+  const first = s.log[0];
+  if (first) return say('trip.log.in-app', { sent: clock(first.sent) });
+  return currentDisruption(s) && s.settings.alerts === 'off' ? say('trip.log.off') : undefined;
 }
 
 // ---------------------------------------------------------------- Alerts

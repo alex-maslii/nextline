@@ -2,16 +2,16 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 26, 2026, 12:44 CET
+**Last update:** December 26, 2026, 12:58 CET
 
 ## Now
 
-- **User research** checked the rider survey again. Of [19 rider needs](../research-summary.md), 11 are covered, 5 partly covered, 3 left out on purpose and none missing. Five small fixes wait for the designer.
+- **User research** checked the rider survey again. Of [19 rider needs](../research-summary.md), 16 are covered, 3 left out on purpose and none missing. The Coordinator checked the result and put its five fixes into the approved states and copy, the trip rules, the tests and the pictures.
 - **Visual direction** finished its research, a proposal for the [look](../visual-direction.md) and three new [directions](../directions.md) with pictures.
-- **Prototype build** finished part 1: project setup, approved text, trip rules, example data for all 24 states and tests. It waits for decisions 1 and 3 before it builds screens.
+- **Prototype build** finished part 1: project setup, approved text, trip rules, example data for all 24 states and 190 tests. It waits for decisions 1 and 3 before it builds screens.
 - **States + copy** drafted [text for cases without approved wording](../copy-additions.md) and for points that Quality check found. The designer reviews it now.
-- **Quality check** finished its [checklist](../quality-checklist.md): 171 checks, written without looking at the build. **Handoff + slides** waits for its turn.
-- **Next for the designer:** try the three directions as [visual concepts in Figma Make](../figma-make/README.md). Then choose a direction (decision 1), confirm the look (decision 3), and review the [copy additions](../copy-additions.md). Prototype build then starts on the screens.
+- **Quality check** finished its [checklist](../quality-checklist.md): 175 checks, written without looking at the build. **Handoff + slides** waits for its turn.
+- **Next for the designer:** try the three directions as [visual concepts in Figma Make](../figma-make/README.md). Then choose a direction (decision 1), confirm the look (decision 3), and answer the six choices in the [copy additions](../copy-additions.md). Prototype build then starts on the screens.
 
 ## Who does what
 

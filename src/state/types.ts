@@ -7,6 +7,8 @@ export type Access =
   | { kind: 'step-free' }
   | { kind: 'bus' }
   | { kind: 'stairs'; stop: string }
+  /** We know that this bus has no low floor. That is not the same as `unknown`. */
+  | { kind: 'bus-steps' }
   | { kind: 'unknown' };
 
 /** What the journey planner offers, with the answer from ticketing. */

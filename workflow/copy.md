@@ -2,6 +2,8 @@
 
 **Approved by the designer on December 25, 2026.** Section 12 changes when the direction is chosen. Record any later change in the [decision log](decision-log.md), edit the Copy column, then rerun `scripts/check_states_copy.py`.
 
+**Changed on December 26** after the second look at the rider survey, at the designer's request (decision 21). Two new texts: `journey.access.bus-steps` and `trip.log.in-app`. Five approved texts now show in more places: `screen.source`, `none.plan`, `trip.log.sent`, `filter.label` and `filter.help`.
+
 - **Bold** marks parts that come from data. Keep them bold; the example values are fictional and listed at the end.
 - Max is in characters. It is our own working limit, not a platform rule.
 - State IDs refer to the [state matrix](state-matrix.md).
@@ -46,6 +48,8 @@ Push and the Home banner use the same words.
 | home.trip.alerts-off.action | S4 | Change alerts | 28 |
 | home.unchecked | S22 | We could not check for disruptions. Last checked **07:31** | 60 |
 
+The Home banner also shows `screen.source`, below the reason. Push does not: it has no room, and the phone already shows when it arrived. `trip.log.sent` or `trip.log.in-app` is below the trip.
+
 ## 3. Disruption screen
 
 | Key | State | Copy | Max |
@@ -56,7 +60,7 @@ Push and the Home banner use the same words.
 | screen.end.unknown | S9 | No expected end given yet | 60 |
 | screen.end.passed | S9 | **Blue line** was expected back about **08:30**. Not confirmed yet | 60 |
 | screen.reason | S1 | Reason: **Signal failure** | 60 |
-| screen.source | S1 | Issued **07:28** by **Network Control**. Updated **07:31** | 60 |
+| screen.source | S1 S2 S3 S5 S6 S8 S18 | Issued **07:28** by **Network Control**. Updated **07:31** | 60 |
 | screen.loading | S1 | Looking for other journeys | 40 |
 
 ## 4. Each journey
@@ -75,6 +79,7 @@ Push and the Home banner use the same words.
 | journey.access.step-free | S1 S12 | Step-free | 32 |
 | journey.access.bus | S1 S12 | Step-free, low-floor bus | 32 |
 | journey.access.stairs | S1 | Stairs at **Northgate** | 32 |
+| journey.access.bus-steps | S1 S12 | Bus without a low floor | 32 |
 | journey.access.unknown | S14 | Step-free access not confirmed | 32 |
 | journey.late | S15 | Too late to catch | 32 |
 | journey.disrupted | S15 | Now disrupted too | 32 |
@@ -100,12 +105,14 @@ Push and the Home banner use the same words.
 | wait.push | S6 S13 | We'll alert you when we find one. | 60 |
 | wait.no-push | S6 S13 | This screen updates when we find one. | 60 |
 | none.check | S6 S13 | Check again | 28 |
-| none.plan | S6 | Plan a different trip | 28 |
+| none.plan | S1 S6 | Plan a different trip | 28 |
 | offline.title | S22 | You're offline | 40 |
 | offline.body | S22 | This is what we knew at **07:31**. You can switch when you're back online. | 110 |
 | error.title | S23 | We could not load other journeys | 40 |
 | error.body | S23 | There may be some we cannot show right now. | 110 |
 | error.action | S22 S23 S24 | Try again | 28 |
+
+`none.plan` is also at the end of the list of journeys. It opens the Plan tab with the start and destination filled in.
 
 ## 7. Confirming a switch
 
@@ -136,7 +143,8 @@ Push and the Home banner use the same words.
 | trip.switch-back | S16 S20 | Switch back | 28 |
 | trip.ticket | S10 | Your **pass** is not valid on this trip | 60 |
 | trip.ticket.action | S10 | Open Tickets | 28 |
-| trip.log.sent | S16 | Alert sent **07:29** | 60 |
+| trip.log.sent | S1 S16 | Alert sent **07:29** | 60 |
+| trip.log.in-app | S2 S3 S5 | In the app since **07:29**. No push sent | 60 |
 | trip.log.off | S4 | No alert sent. Disruption alerts are off | 60 |
 
 ## 9. Switching back, and when the disruption ends
@@ -160,7 +168,7 @@ Push and the Home banner use the same words.
 
 ## 10. Alert settings
 
-In Account, under Notifications.
+In Account, under Notifications. `filter.label` and `filter.help` are below the three alert choices. It is the same setting as the switch on the disruption screen.
 
 | Key | State | Copy | Max |
 |---|---|---|---|

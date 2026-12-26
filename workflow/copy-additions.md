@@ -1,6 +1,8 @@
 # Copy additions
 
-**Not approved yet.** Draft for the designer's review, December 25, 2026. Choices 7 to 11 were added on December 26, after the [survey check](research-summary.md). [copy.md](copy.md) does not change until then.
+**Not approved yet.** Draft for the designer's review, December 25, 2026. [copy.md](copy.md) does not change until then.
+
+Choices 7 to 11 came from the [survey check](research-summary.md). They are no longer here: since December 26 they are in `copy.md` and the [state matrix](state-matrix.md) (decision 21).
 
 Read the first two sections only; the rest is for the build. Reply "as recommended", or give the numbers you would change.
 
@@ -14,11 +16,6 @@ Read the first two sections only; the rest is for the build. Reply "as recommend
 | 4 | Do we alert again when an unknown end time becomes known, or a known one is withdrawn? | Yes to both, unless the rider has switched | Waiting riders miss the news they need most |
 | 5 | When does the badge on the Home tab clear? | When the rider opens Home, because the banner is there | It stays until the rider closes the banner |
 | 6 | Do we say "trains" when the rider's own trip is by bus? | No. "See later journeys" for everyone | Bus riders read "See later trains" |
-| 7 | Do we say when we know that a bus has no low floor? | Yes, with one new text. R005 and R2 need exactly this | It can only say "not confirmed", although we know |
-| 8 | Does the Home banner say who issued the alert, and when? | Yes, with the approved line from the disruption screen. Push stays as it is, because it has no room | R027 and R1 have to open the disruption screen to find it |
-| 9 | Can riders always plan their own way, not only when we find nothing? | Yes. "Plan a different trip" also goes below the list of journeys | 6 of 41 riders prefer to work it out themselves, and have to find the Plan tab |
-| 10 | Can riders turn on "Step-free only" before a disruption? | Yes. The same switch is also in the alert settings | The first alert can promise an arrival by a journey with stairs |
-| 11 | Does the trip show "Alert sent" before the rider switches? | Yes, below the trip on Home | Support cannot check it for riders who have not switched |
 
 ## New strings
 
@@ -52,13 +49,11 @@ An unknown end time that becomes known (choice 4) needs no new words: "Blue line
 
 | Used when | Copy | Key | State | Max |
 |---|---|---|---|---|
-| We know that the bus has no low floor (choice 7). The step-free filter hides it | Bus without a low floor | journey.access.bus-steps | S1 S12 | 32 |
 | Switching back, and no end time was given | No expected end given yet. You can still switch back. | back.early.body.unknown | S17 | 110 |
 | Switching back, and the end time passed without an update | **Blue line** was expected back about **08:30**. Not confirmed yet. You can still switch back. | back.early.body.passed | S17 | 110 |
 | The journey is disrupted while the rider is confirming it | The **08:02** is now disrupted too | confirm.disrupted.title | S15 | 40 |
 | The trip leaves after midnight (choice 3) | This changes tonight's trip only. We keep your original trip, so you can switch back. | confirm.kept.tonight | S16 | 110 |
 | The disruption has ended, and the rider keeps the new trip | Original trip: **08:05** **Blue line**, no longer affected | trip.original.ended | S20 | 60 |
-| The alert was in the app only, so "Alert sent" would mislead support | In the app since **07:29**. No push sent | trip.log.in-app | S2 S3 S5 | 60 |
 | Too late for the original (choice 6): alert. Replaces the approved text | It's too late for the **08:05**. See later journeys. | alert.ended-late.body | S21 | 120 |
 | Same: button. Replaces the approved text | See later journeys | ended.later | S21 | 28 |
 
@@ -85,16 +80,6 @@ An unknown end time that becomes known (choice 4) needs no new words: "Blue line
 **New trip disrupted too (S18).** It has the same gap when there are no journeys, none is step-free, or they could not load: "See other ways to Castle Quay" is then wrong. The first sentences above fix it. The other gaps do not apply, because this alert gives no arrival, ticket or expected end. It has to wait for the journey planner, as the new alert does.
 
 **Expected end moved, became known or was withdrawn (S8, S9).** Same gap, same fix. After a withdrawal, the next time counts as "becomes known", so the alert does not repeat the old one.
-
-**Choices 7 to 11.** None needs a new state.
-
-| Choice | Work | What changes |
-|---|---|---|
-| 7 | Text, and one more value in the example data | A fifth step-free answer next to step-free, low-floor bus, stairs and not confirmed. It does not count as step-free |
-| 8 | Change to S1, S2, S3 and S5 | `screen.source` in the Home banner, below the reason |
-| 9 | Change to S1 | `none.plan` below the list. It opens the Plan tab and is not the near-black button |
-| 10 | Change to the alert settings | `filter.label` and `filter.help` below the three alert choices. One saved setting, shown in two places |
-| 11 | Change to S1 | `trip.log.sent` below the trip on Home, as in S16 |
 
 **Badge.** Count the banners waiting on Home, not every alert sent, so the number matches what the rider finds there. With one trip, it is always 1.
 

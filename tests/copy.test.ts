@@ -13,8 +13,8 @@ function withExamples(key: string, text: string): string {
 }
 
 test('copy.md was read in full', () => {
-  // 124 approved strings, minus the 8 in section 12.
-  expect(approved.size).toBe(116);
+  // 126 approved strings, minus the 8 in section 12.
+  expect(approved.size).toBe(118);
 });
 
 test('copy.ts has exactly the approved keys', () => {

@@ -11,9 +11,11 @@ An app feature that tells riders when their own trip is disrupted and helps them
 | [Conversations](https://github.com/alex-maslii/transit-disruption-prototype/tree/conversations) | The designer's chats with the agents, without private details. Updated every hour |
 | [Decision log](workflow/decision-log.md) | Every decision, who made it and why |
 | [AI error log](workflow/ai-error-log.md) | Real AI mistakes, how they were found and fixed |
+| [Research summary](workflow/research-summary.md) | What riders need, and where the product covers it |
 | [State matrix](workflow/state-matrix.md) and [interface copy](workflow/copy.md) | Approved scope and wording |
+| [Directions](workflow/directions.md) and [look](workflow/visual-direction.md) | Proposals. The designer has not chosen yet |
 
-`main` holds approved work. Work in progress is on `phase-3-build`.
+`main` holds finished and checked work. Proposals that wait for the designer say so at the top. Work in progress is on `phase-3-build`.
 
 ## Run it
 
