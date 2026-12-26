@@ -1,0 +1,275 @@
+/* Layout of the parts. Every value comes from `theme.css`. */
+
+/* Text */
+.page-title,
+.list-title,
+.title,
+.text,
+.small {
+  margin: 0;
+  text-wrap: pretty;
+}
+.page-title { font-size: var(--text-page); line-height: var(--leading-title); font-weight: var(--weight-bold); hyphens: auto; }
+.list-title { font-size: var(--text-list); line-height: var(--leading-title); font-weight: var(--weight-bold); }
+.title { font-size: var(--text-title); line-height: var(--leading-title); font-weight: var(--weight-bold); }
+.text { font-size: var(--text-main); line-height: var(--leading); }
+.small { font-size: var(--text-small); line-height: var(--leading); }
+.quiet { color: var(--color-quiet); }
+.strong { font-weight: var(--weight-semibold); }
+.problem { color: var(--color-problem); font-weight: var(--weight-semibold); }
+
+/* Read aloud, but not shown */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Page */
+.page-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 0 var(--margin) var(--space-6);
+}
+.page-body h1:focus,
+.page-body h2:focus { outline: none; }
+.top-bar { --min-height: var(--header-height); }
+.top-bar.with-back { --min-height: var(--button-small-height); }
+.back { --color: var(--color-text); --min-height: var(--button-small-height); font-size: var(--text-main); }
+.group { display: flex; flex-direction: column; gap: var(--space-1); }
+.actions { display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* Buttons */
+.button {
+  margin: 0;
+  min-height: var(--button-height);
+  font-size: var(--text-main);
+  font-weight: var(--weight-semibold);
+  white-space: normal;
+  letter-spacing: normal;
+  --border-radius: var(--corner);
+  --box-shadow: none;
+  --padding-top: var(--space-2);
+  --padding-bottom: var(--space-2);
+  --background-focused-opacity: 0;
+}
+.button.main {
+  --background: var(--color-main);
+  --background-activated: var(--color-main-pressed);
+  --background-activated-opacity: 1;
+  --color: var(--color-on-main);
+}
+.button.second {
+  --background: var(--color-soft);
+  --background-activated: var(--color-soft-pressed);
+  --background-activated-opacity: 1;
+  --color: var(--color-text);
+}
+.button.outline {
+  align-self: flex-start;
+  min-height: var(--button-small-height);
+  --background: transparent;
+  --background-activated: var(--color-soft-pressed);
+  --background-activated-opacity: 1;
+  --border-width: var(--line);
+  --border-style: solid;
+  --border-color: var(--color-text);
+  --color: var(--color-text);
+}
+
+/* Keyboard focus. On parts that touch their neighbors, the line is inside the edge. */
+.button.ion-focused::part(native),
+.back.ion-focused::part(native) {
+  outline: var(--focus) solid var(--color-text);
+  outline-offset: var(--focus);
+}
+.button { overflow: visible; }
+.journey:focus-visible,
+.link-row:focus-visible,
+.field input:focus-visible,
+.switch:focus-visible,
+.choice:focus-visible,
+.choice.ion-focused {
+  outline: var(--focus) solid var(--color-text);
+  outline-offset: calc(-1 * var(--focus));
+  border-radius: var(--corner);
+}
+.tab.ion-focused::part(native) {
+  outline: var(--focus) solid var(--color-text);
+  outline-offset: calc(-1 * var(--focus));
+  border-radius: var(--corner);
+}
+
+/* Notice */
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--corner);
+  background: var(--color-soft);
+}
+.notice-top { display: flex; gap: var(--space-2); align-items: flex-start; }
+.notice-icon { flex: none; font-size: var(--icon-large); color: var(--color-text); }
+.notice-icon.bad { color: var(--color-problem); }
+.notice .actions { margin-top: var(--space-2); }
+
+/* Line badge and line name */
+.line-name { display: flex; align-items: center; gap: var(--space-2); }
+.line-name > .text { flex: 1; min-width: 0; }
+.line-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--badge-width);
+  min-height: var(--badge-height);
+  padding: 0 var(--space-1);
+  border-radius: var(--corner-badge);
+  font-size: var(--text-badge);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  color: var(--color-on-line);
+  background: var(--color-line-bus);
+}
+.line-badge.blue { background: var(--color-line-blue); }
+.line-badge.green { background: var(--color-line-green); }
+
+/* Ticket and step-free status. Two columns that line up, or two lines when there is no room. */
+.facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
+.ticket { flex: 0 0 var(--ticket-column); max-width: 100%; display: flex; align-items: baseline; gap: var(--space-1); }
+.ticket ion-icon { flex: none; align-self: flex-start; font-size: var(--icon); }
+.access { flex: 1 1 var(--access-column); }
+
+/* Journeys */
+.list-head { padding-bottom: var(--space-3); }
+.list-title:focus { outline: none; }
+.journeys { list-style: none; margin: 0; padding: 0; border-top: var(--line) solid var(--color-line); }
+.journeys > li + li { border-top: var(--line) solid var(--color-line); }
+.journey {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--row-height);
+  padding: var(--space-3) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.journey[aria-disabled='true'] { cursor: default; }
+.journey-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding-inline-end: var(--space-6);
+}
+.times { font-size: var(--text-times); line-height: var(--leading-title); font-weight: var(--weight-bold); }
+.journey-more { flex: none; font-size: var(--icon); color: var(--color-quiet); }
+
+/* Switch and link rows: the whole row is the control. */
+.switch {
+  display: block;
+  width: 100%;
+  min-height: var(--touch);
+  font-size: var(--text-main);
+  --track-background: var(--color-switch-off);
+  --track-background-checked: var(--color-main);
+}
+.switch::part(label),
+.choice::part(label) { white-space: normal; margin-block: var(--space-2); }
+.link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  color: inherit;
+  text-decoration: none;
+}
+.choice {
+  display: block;
+  width: 100%;
+  min-height: var(--touch);
+  font-size: var(--text-main);
+  border-top: var(--line) solid var(--color-line);
+  --color-checked: var(--color-main);
+}
+
+/* Trip card */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--corner);
+  background: var(--color-page);
+  box-shadow: var(--shadow-card);
+}
+.card-times { font-size: var(--text-page); line-height: var(--leading-title); font-weight: var(--weight-bold); }
+.mark { display: flex; align-items: flex-start; gap: var(--space-1); }
+.mark ion-icon { flex: none; font-size: var(--icon); }
+.card .notice { margin-top: var(--space-1); }
+
+/* Sheet: as high as its content, then the content scrolls. */
+.sheet {
+  align-items: flex-end;
+  --width: 100%;
+  --height: auto;
+  --max-height: calc(100% - var(--sheet-gap));
+  --border-radius: var(--corner-sheet) var(--corner-sheet) 0 0;
+  --backdrop-opacity: var(--shade);
+  --box-shadow: none;
+}
+.sheet > .ion-page { position: relative; display: block; contain: content; overflow-y: auto; }
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--margin) calc(var(--space-4) + var(--ion-safe-area-bottom, 0px));
+}
+.sheet-body .title:focus { outline: none; }
+
+/* Form field */
+.field { display: flex; flex-direction: column; gap: var(--space-1); }
+.field input {
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: var(--line) solid var(--color-switch-off);
+  border-radius: var(--corner);
+  background: var(--color-page);
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-main);
+}
+
+/* Tab bar: the height grows with the text, so that nothing is cut. */
+.tabs { height: var(--tab-bar-height); }
+.tab { font-size: var(--text-tab); min-height: var(--tab-bar-height); --background-focused-opacity: 0; }
+.tab ion-badge {
+  --background: var(--color-problem);
+  --color: var(--color-on-line);
+  --padding-start: var(--space-1);
+  --padding-end: var(--space-1);
+  border-radius: var(--corner-count);
+  height: auto;
+  font-size: var(--text-count);
+  line-height: var(--leading);
+}
+
+.waiting { display: flex; align-items: center; gap: var(--space-2); }
+.waiting ion-spinner { --color: var(--color-quiet); }
+.centered { text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .switch, .button { --transition: none; --handle-transition: none; }
+}

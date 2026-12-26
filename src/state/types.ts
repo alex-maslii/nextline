@@ -16,6 +16,8 @@ export type Journey = {
   id: string;
   /** Shown to the rider, such as "Green line" or "Replacement bus". */
   name: string;
+  /** Letter and color of the line, set by the operator. A bus has none. */
+  badge?: { text: string; color: 'blue' | 'green' };
   /** What runs on the line. Only named for a later one on the rider's own line. */
   vehicle: 'train' | 'bus';
   /** Every line it uses. Matched against disruption records. */

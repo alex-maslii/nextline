@@ -5,3 +5,5 @@ dist/
 .vercel/
 # Exported chats have their own branch: conversations
 workflow/conversations/
+test-results/
+playwright-report/

@@ -11,15 +11,27 @@ import type { DisruptionRecord, Journey, Start, Trip, TripEvent, TripState } fro
 const FROM = 'Alder Street';
 const TO = 'Castle Quay';
 
-const blueLine = { name: 'Blue line', vehicle: 'train' as const, lines: ['Blue line'], stops: [FROM, 'Mill Lane', TO] };
+const blueLine = {
+  name: 'Blue line',
+  badge: { text: 'B', color: 'blue' as const },
+  vehicle: 'train' as const,
+  lines: ['Blue line'],
+  stops: [FROM, 'Mill Lane', TO],
+};
 const greenLine = {
   name: 'Green line',
+  badge: { text: 'G', color: 'green' as const },
   vehicle: 'train' as const,
   lines: ['Green line'],
   stops: [FROM, 'Northgate', TO],
   via: 'Northgate',
 };
-const bus = { name: 'Replacement bus', vehicle: 'bus' as const, lines: ['Replacement bus'], stops: [FROM, TO] };
+const bus = {
+  name: 'Replacement bus',
+  vehicle: 'bus' as const,
+  lines: ['Replacement bus'],
+  stops: [FROM, TO],
+};
 
 export const savedTrip: Trip = {
   ...blueLine,
@@ -221,6 +233,12 @@ export const scenarios: Scenario[] = [
     disrupted(usual),
     withSettings({ pushAllowed: false }),
   ),
+  define(
+    'S5-settings',
+    'Same, in the alert settings',
+    disrupted(usual),
+    withSettings({ pushAllowed: false }),
+  ),
 
   // Choosing
   define('S6', 'No journeys yet', disrupted([])),
@@ -244,9 +262,15 @@ export const scenarios: Scenario[] = [
     record('07:40', { expectedEnd: undefined }),
   ]),
   define('S10', 'Ticket not valid on a journey', disrupted([bus0810, blue0835])),
+  define('S10-sheet', 'Same, before switching', disrupted(usual)),
   define(
     'S11',
     'Ticket could not be checked',
+    disrupted([{ ...green0802, ticket: 'unknown' }, bus0810, blue0835]),
+  ),
+  define(
+    'S11-sheet',
+    'Same, before switching',
     disrupted([{ ...green0802, ticket: 'unknown' }, bus0810, blue0835]),
   ),
   define('S12', '"Step-free only" is on', [
@@ -277,8 +301,21 @@ export const scenarios: Scenario[] = [
     greenDisrupted('07:45'),
   ]),
 
+  define('S15-sheet', 'The journey leaves while the rider confirms it', [
+    ...disrupted(usual),
+    tick('08:03'),
+  ]),
+  define('S15-disrupted-sheet', 'It is disrupted while the rider confirms it', [
+    ...disrupted(usual),
+    greenDisrupted('07:45'),
+  ]),
+
   // After switching
   define('S16', 'Switched', switched),
+  define('S16-later', 'Switched to a train that needs the line back', [
+    ...disrupted(usual),
+    switchTo('07:32', blue0835.id),
+  ]),
   define('S17', 'Switching back while the original is still disrupted', [
     ...switched,
     tick('07:35'),

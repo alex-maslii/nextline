@@ -1,5 +1,6 @@
 import {
   IonApp,
+  IonBadge,
   IonIcon,
   IonLabel,
   IonRouterOutlet,
@@ -9,50 +10,102 @@ import {
   setupIonicReact,
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { homeOutline, mapOutline, personOutline, ticketOutline } from 'ionicons/icons';
-import { Navigate, Route } from 'react-router-dom';
-import { TabPage } from './pages/TabPage';
+import {
+  home,
+  homeOutline,
+  map,
+  mapOutline,
+  person,
+  personOutline,
+  ticket,
+  ticketOutline,
+} from 'ionicons/icons';
+import { useEffect } from 'react';
+import { Navigate, Route, useLocation } from 'react-router-dom';
+import { plain, say } from './copy';
+import { AlertsPage } from './pages/AlertsPage';
+import { DisruptionPage } from './pages/DisruptionPage';
+import { HomePage } from './pages/HomePage';
+import { AccountPage, PlanPage, TicketsPage } from './pages/OtherPages';
+import { Sheets } from './pages/Sheets';
+import { useRider } from './state/rider';
+import { homeBadge } from './state/trip';
 
 import '@ionic/react/css/core.css';
 import '@ionic/react/css/normalize.css';
 import '@ionic/react/css/structure.css';
 import '@ionic/react/css/typography.css';
-import '@ionic/react/css/padding.css';
+import './theme.css';
 
-setupIonicReact({ mode: 'ios' });
+setupIonicReact({
+  mode: 'ios',
+  animated: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  // After a change of page, screen readers start at its heading.
+  focusManagerPriority: ['heading', 'content'],
+});
 
-export function App() {
+const tabs = [
+  { id: 'home', icon: homeOutline, open: home },
+  { id: 'plan', icon: mapOutline, open: map },
+  { id: 'tickets', icon: ticketOutline, open: ticket },
+  { id: 'account', icon: personOutline, open: person },
+] as const;
+
+export function App({ query = '' }: { query?: string }) {
   return (
     <IonApp>
       <IonReactRouter>
-        <IonTabs>
-          <IonRouterOutlet>
-            <Route path="/home" element={<TabPage title="Home" />} />
-            <Route path="/plan" element={<TabPage title="Plan" />} />
-            <Route path="/tickets" element={<TabPage title="Tickets" />} />
-            <Route path="/account" element={<TabPage title="Account" />} />
-            <Route path="*" element={<Navigate to="/home" replace />} />
-          </IonRouterOutlet>
-          <IonTabBar slot="bottom">
-            <IonTabButton tab="home" href="/home">
-              <IonIcon icon={homeOutline} aria-hidden="true" />
-              <IonLabel>Home</IonLabel>
-            </IonTabButton>
-            <IonTabButton tab="plan" href="/plan">
-              <IonIcon icon={mapOutline} aria-hidden="true" />
-              <IonLabel>Plan</IonLabel>
-            </IonTabButton>
-            <IonTabButton tab="tickets" href="/tickets">
-              <IonIcon icon={ticketOutline} aria-hidden="true" />
-              <IonLabel>Tickets</IonLabel>
-            </IonTabButton>
-            <IonTabButton tab="account" href="/account">
-              <IonIcon icon={personOutline} aria-hidden="true" />
-              <IonLabel>Account</IonLabel>
-            </IonTabButton>
-          </IonTabBar>
-        </IonTabs>
+        <KeepQuery query={query} />
+        <Tabs />
+        <Sheets />
       </IonReactRouter>
     </IonApp>
   );
+}
+
+function Tabs() {
+  const { pathname } = useLocation();
+  const alerts = homeBadge(useRider().s);
+  const count = { count: String(alerts) };
+  const spoken = alerts > 0 ? plain(say(alerts === 1 ? 'sr.badge' : 'sr.badge.many', count)) : undefined;
+
+  return (
+    <IonTabs>
+      <IonRouterOutlet>
+        <Route path="/home" element={<HomePage />} />
+        <Route path="/home/disruption" element={<DisruptionPage />} />
+        <Route path="/plan" element={<PlanPage />} />
+        <Route path="/tickets" element={<TicketsPage />} />
+        <Route path="/account" element={<AccountPage />} />
+        <Route path="/account/alerts" element={<AlertsPage />} />
+        <Route path="*" element={<Navigate to="/home" replace />} />
+      </IonRouterOutlet>
+      <IonTabBar slot="bottom" className="tabs">
+        {tabs.map(({ id, icon, open }) => (
+          <IonTabButton
+            key={id}
+            className="tab"
+            tab={id}
+            href={`/${id}`}
+            aria-label={id === 'home' ? spoken : undefined}
+          >
+            <IonIcon icon={pathname.startsWith(`/${id}`) ? open : icon} aria-hidden="true" />
+            <IonLabel>{plain(say(`tab.${id}`))}</IonLabel>
+            {id === 'home' && alerts > 0 && <IonBadge>{alerts}</IonBadge>}
+          </IonTabButton>
+        ))}
+      </IonTabBar>
+    </IonTabs>
+  );
+}
+
+/** The address keeps the chosen state, so that a reload opens the same one. */
+function KeepQuery({ query }: { query: string }) {
+  const location = useLocation();
+  useEffect(() => {
+    if (query && window.location.search !== query) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + query);
+    }
+  }, [location, query]);
+  return null;
 }

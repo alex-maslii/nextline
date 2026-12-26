@@ -1,0 +1,131 @@
+/* The desk around the phone, the phone itself and the lock screen. None of it is part of the app. */
+.stage {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font);
+}
+.phone {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-page);
+}
+.status-bar { display: none; }
+
+.panel-open {
+  position: absolute;
+  z-index: 10;
+  top: calc(env(safe-area-inset-top, 0px) + 6px);
+  right: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-switch-off);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--color-text);
+  font: 600 0.8125rem var(--font);
+}
+.panel {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: none;
+  overflow-y: auto;
+  padding: 24px;
+  background: #fff;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.panel.open { display: block; }
+.panel h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.panel h3 { margin: 24px 0 8px; font-size: 1rem; }
+.panel p { margin: 0 0 12px; }
+.panel ul { list-style: none; margin: 0 0 24px; padding: 0; }
+.panel a { color: inherit; }
+.panel li a { display: block; padding: 8px; border-radius: 8px; text-decoration: none; }
+.panel li a:hover { background: var(--color-soft); }
+.panel li a[aria-current] { background: var(--color-text); color: #fff; }
+.panel li b { display: inline-block; min-width: 2.5rem; }
+.panel-close { min-height: 44px; margin-bottom: 12px; font: inherit; }
+.panel :focus-visible,
+.panel-open:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+
+/* A computer: the phone in the middle, the panel beside it. */
+@media (min-width: 800px) {
+  .stage { display: flex; gap: 48px; background: #e6e9ee; }
+  .panel { position: static; display: block; flex: 0 0 340px; box-sizing: border-box; }
+  .panel-open, .panel-close { display: none; }
+  .phone {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: 390px;
+    height: min(844px, calc(100% - 48px));
+    margin: auto;
+    border-radius: 44px;
+    box-shadow: 0 0 0 1px #c3c8d1, 0 16px 48px rgba(22, 24, 29, 0.18);
+    --ion-safe-area-top: 44px;
+    --ion-safe-area-bottom: 8px;
+  }
+  .status-bar {
+    position: absolute;
+    z-index: 30000;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 44px;
+    padding: 0 28px;
+    font-size: 15px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .status-bar.on-dark { color: #fff; }
+  .battery { width: 22px; height: 11px; border: 1.5px solid currentColor; border-radius: 3px; }
+}
+
+.lock {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px 12px 48px;
+  background: #505766;
+  color: #fff;
+}
+.lock-day { margin: 0; font-size: 1.125rem; font-weight: 500; }
+.lock-clock { margin: 4px 0 24px; font-size: min(5rem, 24vw); line-height: 1; font-weight: 600; }
+.push {
+  display: flex;
+  gap: 11px;
+  width: 100%;
+  margin-top: auto;
+  padding: 14px;
+  border: 0;
+  border-radius: 20px;
+  background: #f7f8fa;
+  color: #16181d;
+  font: 1rem/1.3 var(--font);
+  text-align: start;
+  cursor: pointer;
+}
+/* White: near-black has too little contrast on this background. */
+.push:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.push-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #16181d;
+  color: #fff;
+  font-size: 24px;
+}
+.push-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.push-top { display: flex; justify-content: space-between; gap: 8px; }
+.push-now { color: #565b66; font-size: 0.8125rem; }

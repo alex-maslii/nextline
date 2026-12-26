@@ -28,4 +28,8 @@ npm run dev
 
 `npm test` runs all tests. `npm run build` checks the types and builds to `dist/`.
 
-The app shows four empty tabs for now. The wording is in `src/copy.ts`, the rules are in `src/state/trip.ts`, and the example data for all 24 states is in `src/data/scenarios.ts`. All stations, times and names are invented.
+Open the address that `npm run dev` prints. It starts with the alert on the lock screen. The panel beside the phone opens every state, and each one has its own address, such as `/?state=S8`. On a phone, the panel is behind the "States" button.
+
+`npm run test:browser` builds the app and tests the main flow in the Chrome on your computer.
+
+The wording is in `src/copy.ts`, the rules are in `src/state/trip.ts`, the look is in `src/theme.css`, and the example data is in `src/data/scenarios.ts`. All stations, times and names are invented.

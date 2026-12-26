@@ -1,0 +1,90 @@
+/*
+ * The whole look in one place. To change the look, change the values here.
+ * No screen and no part contains a raw color or size: `tests/theme.test.ts` checks it.
+ * Text sizes are in rem, so they grow with the text size of the phone.
+ */
+:root {
+  /* Color */
+  --color-text: #16181d;
+  --color-quiet: #565b66;
+  --color-problem: #a8200d;
+  --color-page: #ffffff;
+  --color-soft: #f0f1f4;
+  --color-soft-pressed: #e3e5ea;
+  --color-line: #d9dce3;
+  --color-main: #16181d;
+  --color-main-pressed: #2d2f34;
+  --color-on-main: #ffffff;
+  --color-switch-off: #868b96;
+  --color-line-blue: #0a55c4;
+  --color-line-green: #11652b;
+  --color-line-bus: #565b66;
+  --color-on-line: #ffffff;
+
+  /* Type */
+  --font: -apple-system, system-ui, 'Helvetica Neue', sans-serif;
+  --text-page: 1.75rem;
+  --text-list: 1.5rem;
+  --text-times: 1.375rem;
+  --text-title: 1.25rem;
+  --text-main: 1rem;
+  --text-small: 0.875rem;
+  --text-badge: 0.8125rem;
+  --text-count: 0.75rem;
+  --text-tab: 0.625rem;
+  --weight-bold: 700;
+  --weight-semibold: 600;
+  --leading: 1.3;
+  --leading-title: 1.2;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --margin: 16px;
+
+  /* Size */
+  --button-height: 50px;
+  --button-small-height: 44px;
+  --touch: 48px;
+  --row-height: 126px;
+  --icon: 1.25rem;
+  --icon-large: 1.5rem;
+  --badge-width: 2.125rem;
+  --badge-height: 1.3125rem;
+  --ticket-column: 11.75rem;
+  --access-column: 8rem;
+  --line: 1px;
+  --focus: 2px;
+  --tab-bar-height: calc(26px + 1.5rem);
+  --header-height: 8px;
+  --sheet-gap: 36px;
+
+  /* Corner and shadow */
+  --corner: 12px;
+  --corner-badge: 6px;
+  --corner-sheet: 20px;
+  --corner-count: 1rem;
+  --shadow-card: 0 0 0 1px #d9dce3, 0 4px 14px rgba(22, 24, 29, 0.1);
+  --shade: 0.45;
+}
+
+/* The same values under Ionic's own names. */
+:root {
+  --ion-font-family: var(--font);
+  --ion-text-color: var(--color-text);
+  --ion-background-color: var(--color-page);
+  --ion-border-color: var(--color-line);
+  --ion-item-border-color: var(--color-line);
+  --ion-toolbar-background: var(--color-page);
+  --ion-toolbar-border-color: transparent;
+  --ion-tab-bar-background: var(--color-page);
+  --ion-tab-bar-border-color: var(--color-line);
+  --ion-tab-bar-color: var(--color-quiet);
+  --ion-tab-bar-color-selected: var(--color-text);
+  --ion-color-primary: var(--color-main);
+  --ion-color-primary-contrast: var(--color-on-main);
+}

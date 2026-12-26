@@ -55,7 +55,6 @@ export const copy = {
   'home.trip.line': '**{line}** to **{destination}**',
   'home.trip.disrupted': 'Disrupted',
   'home.trip.switched': 'Switched from the **{departs}**',
-  'home.trip.alerts-off': 'Disruption alerts are off',
   'home.trip.alerts-off.action': 'Change alerts',
   'home.unchecked': 'We could not check for disruptions. Last checked **{checked}**',
   'tab.home': 'Home',

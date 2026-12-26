@@ -4,6 +4,9 @@ import { afterEach } from 'vitest';
 
 afterEach(cleanup);
 
+// jsdom does not scroll.
+Element.prototype.scrollIntoView ??= () => undefined;
+
 // jsdom has no matchMedia. Ionic uses it for platform checks.
 window.matchMedia ??= (query: string): MediaQueryList => ({
   matches: false,

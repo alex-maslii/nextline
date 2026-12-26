@@ -13,7 +13,7 @@ function withExamples(key: string, text: string): string {
 }
 
 test('copy.md was read in full', () => {
-  expect(approved.size).toBe(162);
+  expect(approved.size).toBe(161);
 });
 
 test('copy.ts has exactly the approved keys', () => {
