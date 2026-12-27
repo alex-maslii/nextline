@@ -25,14 +25,14 @@ The Coordinator repeated the bugs with a script and looked at the other points o
 
 ## Proposals
 
-They change approved words or the layout, so the designer decides. Quality check found B and the second half of C as well.
+They change approved words or the layout, so the designer decided about them, after trying a preview. A to D are in [decision 38](decision-log.md), E is in decision 37. Quality check had found B and the second half of C as well.
 
 | | Proposal | Now | Decision |
 |---|---|---|---|
-| A | The alert says what to do: "Take the 08:02 L4 to arrive by 08:43, 12 min later." | "You can still arrive by 08:43, 12 min later." | Open |
-| B | The page at the end shows both trips with their times, each with its own button. No second question | Two buttons without times, then a sheet that asks again | Open |
-| C | "Other ways to" stands above "Castle Quay". The new trip says "From Alder Street to Castle Quay" | "Castle Quay" alone. "Leaves from Alder Street" | Open |
-| D | Two lines of small print below the journeys | Three lines | Open |
-| E | "Step-free only" in small type below the switch | Two icons without words (decision 30) | Open |
+| A | The alert says what to do: "Take the 08:02 L4 to arrive by 08:43, 12 min later." | "You can still arrive by 08:43, 12 min later." | Yes |
+| B | The page at the end shows both trips with their times, each with its own button. No second question | Two buttons without times, then a sheet that asks again | Yes |
+| C | "Other ways to" stands above "Castle Quay". The new trip says "From Alder Street to Castle Quay" | "Castle Quay" alone. "Leaves from Alder Street" | Yes |
+| D | Two lines of small print below the journeys | Three lines | Yes |
+| E | "Step-free only" in small type below the switch | Two icons without words (decision 30) | No |
 
 ![The four screens now and with the proposals](quality/proposals.png)

@@ -10,9 +10,9 @@ The IDs B1 to B10 are the brief's requirements in the [state matrix](state-matri
 
 | # | Flow | Steps | Ends | Covers |
 |---|---|---|---|---|
-| 1 | **Switch to another journey** | 1. Alert on the lock screen for a saved trip: the reason, the expected end and the new arrival time<br>2. Disruption screen with three journeys: another line, a replacement bus and a later train. Each one shows how much later it arrives and if the pass is valid<br>3. Check sheet<br>4. Home shows the new trip, with the original trip below it | On Home, with the new trip. From there, the rider can switch back | B1 B2 B3 B9 |
+| 1 | **Switch to another journey** | 1. Alert on the lock screen for a saved trip: which train to take instead, the new arrival time, the expected end and the reason<br>2. Disruption screen with three journeys: another line, a replacement bus and a later train. Each one shows how much later it arrives and if the pass is valid<br>3. Check sheet<br>4. Home shows the new trip, with the original trip below it | On Home, with the new trip. From there, the rider can switch back | B1 B2 B3 B9 |
 | 2 | **No other journeys yet** | 1. Alert that says so<br>2. Disruption screen without journeys: when we last checked, "Check again" and "Plan a different trip"<br>3. "Check again" finds journeys | In the list from flow 1 | B4 |
-| 3 | **The disruption ends** | Two starts: the rider has switched, or has kept the original trip.<br>1. Alert that the disruption has ended<br>2. After a switch: keep the new trip, or switch back. Without a switch: the trip is no longer affected | On Home, with the trip the rider has now | B3 B5 |
+| 3 | **The disruption ends** | Two starts: the rider has switched, or has kept the original trip.<br>1. Alert that the disruption has ended<br>2. After a switch: both trips with their times. Keep the new one, or switch back. Without a switch: the trip is no longer affected | On Home, with the trip the rider has now | B3 B5 |
 | 4 | **Choose your alerts** | 1. Account, then Notifications<br>2. Choose push, only in the app, or no alerts | With the choice selected. It counts when flow 1, 2 or 3 starts again | B8 |
 
 WCAG 2.2 AA (B6), the four tabs (B7) and "only state what another system tells us" (B10) apply to every screen. A trip that the rider planned but did not save works in the same way. Android gets the same four flows (decision 27).
@@ -21,8 +21,8 @@ WCAG 2.2 AA (B6), the four tabs (B7) and "only state what another system tells u
 
 - **Pass not valid:** the pass does not cover the bus in flow 1. The check sheet warns, and the rider can still switch. The new trip then links to the pass under Tickets.
 - **Later train:** it runs only if the disrupted line is back. The journey, the check sheet and the new trip say so.
-- **Step-free switch:** it hides the journey with stairs and says how many are hidden.
-- **Switching back:** a sheet asks first. In flow 1 it also says that the original trip is still disrupted.
+- **Step-free switch:** it hides the journey with stairs. Screen readers also hear how many journeys are hidden.
+- **Switching back from Home:** a sheet asks first. In flow 1 it also says that the original trip is still disrupted.
 - **"Plan a different trip"** opens the Plan tab with start and destination filled in. The planner itself belongs to the existing app and is not part of the prototype.
 - **Alerts in the app only:** a flow starts on Home, with the message there and nothing on the lock screen.
 - **Alerts off:** a flow starts on Home without a message. In flows 1 and 2, the trip is marked as disrupted. In flow 3 it is not marked any more.
