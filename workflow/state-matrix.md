@@ -7,6 +7,8 @@
 - With direction A, "You choose" (decision 23), and the answers to seven open questions (decision 24): answers 4, 5 and 7 to 13, the states S1, S2, S3, S9, S16, S18, S20 and S21, and engineering questions 5 and 10.
 - S4 now also links to the other journeys, because without a banner the rider had no way to them.
 
+**Changed on December 27, at the designer's request** (decision 34). The prototype shows only the [main flows](flows.md): S1, S3, S4, S6, S10, S12, S16, S17, S19 and S20. All other states have "Notes" in the Build column: they are instructions for engineers, without a screen in the prototype.
+
 ## Decide first
 
 The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26.
@@ -58,33 +60,33 @@ The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26
 |---|---|---|---|---|---|
 | | **Finding out** | | | | |
 | S1 | Trip disrupted, leaves within 60 minutes | A record matches the line, stops and time of a saved or planned trip (answer 9) | Push and Home banner: reason, expected end, new arrival time. The banner also says who issued the alert and when. Opens the disruption screen: the same facts, up to three equal journeys to compare, the source of their times, and a way to plan a different trip. A rider who does nothing keeps the trip, still marked as disrupted. Below it, Home shows when the alert was sent | B1 B2 U1 U4 U5 U6 U8 U9 U10 | P0 |
-| S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead, but before service ends for the night | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, Home says that no push was sent | B1 U4 U8 U9 | P0 |
+| S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead, but before service ends for the night | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, Home says that no push was sent | B1 U4 U8 U9 | Notes |
 | S3 | Alerts set to in-app only | Rider's setting | Home banner, and a badge on the Home tab until the rider opens Home. No push, and Home says so below the trip | B8 U9 | P0 |
 | S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted" and links to the other journeys. Below it, Home says that no alert was sent, because alerts are off, and links to the alert setting | B8 U3 U9 | P0 |
-| S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work, and Home says that no push was sent. The setting explains why and opens the phone's settings | B8 U9 | P0 |
+| S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work, and Home says that no push was sent. The setting explains why and opens the phone's settings | B8 U9 | Notes |
 | | **Choosing** | | | | |
 | S6 | No journeys yet | Journey planner finds none | Says so, with the last check time and the expected end. Check again, or plan a different trip | B4 U6 U10 | P0 |
-| S7 | First journey found after none | Journey planner finds one | New alert, then the normal list | B1 B4 | P0 |
-| S8 | Expected end moves by 5 minutes or more | Record is updated | New time beside the earlier one. New alert if the rider has not switched. Later trains that no longer fit are removed | B1 U6 | P0 |
-| S9 | No expected end, or it passes without an update | Field is empty or makes no sense, or the time passes | Says the end is not known or not confirmed. Never says "ended". New alert when a known end is withdrawn, or when an end is given for the first time, if the rider has not switched | B1 B5 U6 | P1 |
+| S7 | First journey found after none | Journey planner finds one | New alert, then the normal list | B1 B4 | Notes |
+| S8 | Expected end moves by 5 minutes or more | Record is updated | New time beside the earlier one. New alert if the rider has not switched. Later trains that no longer fit are removed | B1 U6 | Notes |
+| S9 | No expected end, or it passes without an update | Field is empty or makes no sense, or the time passes | Says the end is not known or not confirmed. Never says "ended". New alert when a known end is withdrawn, or when an end is given for the first time, if the rider has not switched | B1 B5 U6 | Notes |
 | S10 | Ticket not valid on a journey | Ticketing answers "not valid" | Status on the journey and a warning before switching. The rider may still switch | B2 B9 | P0 |
-| S11 | Ticket could not be checked | Ticketing does not answer | Says so. Never shown as valid | B9 | P1 |
+| S11 | Ticket could not be checked | Ticketing does not answer | Says so. Never shown as valid | B9 | Notes |
 | S12 | "Step-free only" is on | Rider turns it on, here or in the alert settings; the choice is remembered | Looks for up to three journeys confirmed as step-free, not only among those already shown. Says how many are hidden. If it was on before the disruption, the first alert follows it too | U2 | P0 |
-| S13 | No step-free journey | The filter leaves none | Says so. Show all journeys, or wait for an update | B4 U2 | P0 |
-| S14 | Step-free access not known | No access data for a stop or vehicle | Says it is not confirmed. Hidden when the filter is on | U2 | P1 |
-| S15 | A journey drops out while the rider is deciding | Its departure time passes, or it is disrupted too | It stays in place, marked with the reason, and cannot be chosen | B2 | P0 |
+| S13 | No step-free journey | The filter leaves none | Says so. Show all journeys, or wait for an update | B4 U2 | Notes |
+| S14 | Step-free access not known | No access data for a stop or vehicle | Says it is not confirmed. Hidden when the filter is on | U2 | Notes |
+| S15 | A journey drops out while the rider is deciding | Its departure time passes, or it is disrupted too | It stays in place, marked with the reason, and cannot be chosen | B2 | Notes |
 | | **After switching** | | | | |
 | S16 | Switched | Rider confirms | Today's trip shows the new journey and where it leaves from, with the original below it and "Switch back". Shows when the alert was sent. If the journey runs only when the disrupted line is back, the confirmation and the trip say so | B3 U7 U9 | P0 |
 | S17 | Switching back while the original is still disrupted | Rider taps "Switch back" early | Says it is still disrupted and when the line is expected back. The rider decides | B3 | P0 |
-| S18 | The new trip is disrupted too | A record, or a new expected end, affects the chosen journey | New alert and a new list. The first trip stays the original. If there are no journeys, a new alert follows when we find one | B1 B2 B3 | P0 |
+| S18 | The new trip is disrupted too | A record, or a new expected end, affects the chosen journey | New alert and a new list. The first trip stays the original. If there are no journeys, a new alert follows when we find one | B1 B2 B3 | Notes |
 | | **Disruption ends** | | | | |
 | S19 | Ended, rider did not switch | An update confirms the end | Says it has ended and the trip is no longer affected | B5 | P0 |
 | S20 | Ended, rider switched, original can still be caught | Same, before its departure time | Keep the new trip or switch back. Nothing changes by itself. The original no longer says "disrupted" | B3 B5 U7 | P0 |
-| S21 | Ended, but too late for the original | Same, after its departure time | Says it is too late for the original. A new trip stays as it is; later journeys are offered | B3 B5 U7 | P0 |
+| S21 | Ended, but too late for the original | Same, after its departure time | Says it is too late for the original. A new trip stays as it is; later journeys are offered | B3 B5 U7 | Notes |
 | | **Connection** | | | | |
-| S22 | Offline, or disruptions cannot be checked | No connection, or the disruption service does not answer | Last known information with its time. Never "no disruptions". Switching waits until the phone is back online | B2 U1 | P1 |
-| S23 | Journeys could not load | Journey planner fails or times out | Says we could not load them, not that there are none. Try again | B2 B4 | P1 |
-| S24 | The switch does not go through | Connection drops, or the request fails | Says that nothing has changed. Try again, or go back | B3 | P1 |
+| S22 | Offline, or disruptions cannot be checked | No connection, or the disruption service does not answer | Last known information with its time. Never "no disruptions". Switching waits until the phone is back online | B2 U1 | Notes |
+| S23 | Journeys could not load | Journey planner fails or times out | Says we could not load them, not that there are none. Try again | B2 B4 | Notes |
+| S24 | The switch does not go through | Connection drops, or the request fails | Says that nothing has changed. Try again, or go back | B3 | Notes |
 
 ## Notes only
 
