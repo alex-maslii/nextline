@@ -99,7 +99,23 @@ h2:focus,
   font-size: var(--text-action);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking);
+  --border-radius: var(--corner-round);
+  /* Room for the ground beside the words, which stay where they are. */
+  --padding-start: var(--space-2);
+  --padding-end: var(--space-3);
+  --margin-start: calc(-1 * var(--space-2));
 }
+/* The ground is less high than the touch area, if the text leaves room for that. */
+/* Ionic's width does not count the margin, and would make the arrow smaller. */
+.back::part(native) { width: auto; border-block: clamp(0px, (var(--top-bar) - var(--icon-back)) / 2, var(--space-1)) solid transparent; background-clip: padding-box; }
+@media (any-hover: hover) {
+  .back:hover { --background: var(--hover-header); }
+}
+.back.ion-activated { --background: var(--pressed-header); }
+/* Ionic makes some buttons pale under the mouse and while pressed. Here only the ground changes. */
+.back,
+.back::part(native),
+.action { opacity: 1; }
 .page-head {
   position: relative;
   padding: var(--head-top) var(--head-side) calc(var(--head-bottom) + var(--corner-page));
@@ -179,12 +195,17 @@ h2:focus,
   --border-width: var(--line);
   --border-color: var(--transit-action-secondary-border);
   --color: var(--transit-action-secondary-text);
+  --color-activated: var(--color);
+  --color-hover: var(--color);
+  --background-hover: var(--hover-light);
+  --background-hover-opacity: 1;
 }
 .action.main {
   min-height: var(--main-height);
   font-size: var(--text-main-action);
   --background: var(--transit-action-primary);
   --background-activated: var(--pressed-main);
+  --background-hover: var(--pressed-main);
   --border-width: 0;
   --color: var(--transit-action-primary-text);
 }
