@@ -79,7 +79,7 @@ export function Stage(first: Opening) {
 }
 
 function Phone({ query, alert, onOpen }: { query: string; alert: Opening['alert']; onOpen: () => void }) {
-  const { s } = useRider();
+  const { s, sheet } = useRider();
   useEffect(() => sessionStorage.setItem(CHOICE, s.alerts), [s.alerts]);
   // The pages of the app set the title and the focus themselves.
   const locked = alert !== undefined;
@@ -88,6 +88,12 @@ function Phone({ query, alert, onOpen }: { query: string; alert: Opening['alert'
     document.title = PROJECT;
     keepFocus();
   }, [locked]);
+
+  // Ionic hides only the page behind a sheet. A screen reader must not get to the rest either.
+  const covered = sheet !== undefined;
+  useEffect(() => {
+    for (const el of document.querySelectorAll('.tabs, .panel-open')) el.toggleAttribute('inert', covered);
+  }, [covered]);
 
   return (
     <div className="phone">

@@ -577,6 +577,45 @@ test('a focus line shows after a key, but not after a click', async ({ page }) =
   expect(await line()).toBe('solid');
 });
 
+// ---------------------------------------------------------------- iPhone
+
+test('1rem is 16px on an iPhone, and grows with the text size of the phone', async ({ page }) => {
+  // Chrome has no Apple sizes, so the test says what the phone would.
+  await page.addInitScript(() => (CSS.supports = () => true));
+  const phoneSays = (size: number) => page.addStyleTag({ content: `.text-size { font-size: ${size}px !important; }` });
+  const root = () => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  await page.goto('/?flow=switch');
+  await phoneSays(17);
+  await expect.poll(root).toBeCloseTo(16);
+  await phoneSays(34);
+  await expect.poll(root).toBeCloseTo(32);
+});
+
+test('in Safari on an iPhone 17, all journeys and "Plan a different trip" are in sight', async ({ page }) => {
+  await page.setViewportSize({ width: 402, height: 714 });
+  await open(page, 'switch');
+  const plan = (await button(page, 'Plan a different trip').boundingBox())!;
+  const bar = (await page.locator('ion-tab-bar').boundingBox())!;
+  expect(plan.y + plan.height).toBeLessThanOrEqual(bar.y);
+});
+
+test('with a sheet open, only the sheet can be reached', async ({ page }) => {
+  await open(page, 'switch');
+  await row(page, '08:02').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  // Playwright still finds what is inert. Browsers and screen readers do not.
+  const others = page.locator('ion-tab-bar[inert], .panel-open[inert]');
+  await expect(others).toHaveCount(2);
+  await button(page, 'Go back').click();
+  await expect(others).toHaveCount(0);
+  // Beside the phone, the list of flows stays usable.
+  await page.setViewportSize(wide);
+  await row(page, '08:02').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await link(page, 'Start again').click();
+  await expect(push(page)).toBeVisible();
+});
+
 // ---------------------------------------------------------------- The panel
 
 test('on a phone, back closes the list of flows, and the page behind stays', async ({ page }) => {

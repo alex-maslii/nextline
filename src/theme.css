@@ -114,13 +114,16 @@
   --facts-gap: 2px;
 }
 
+/* It measures the text size of the phone. See `textSize.ts`. */
+.text-size { position: absolute; visibility: hidden; font: -apple-system-body; width: 1em; height: 1em; }
+
 /* Narrower than the phone in the picture. */
 @media (max-width: 400px) {
   :root { --card-side: 16px; }
 }
 
 /* A short screen, such as a phone browser with its bars: three journeys still fit. */
-@media (max-height: 700px) {
+@media (max-height: 760px) {
   :root {
     --head-top: 0px;
     --head-bottom: 14px;
