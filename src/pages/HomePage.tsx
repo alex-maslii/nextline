@@ -1,7 +1,6 @@
 import { useIonRouter } from '@ionic/react';
 import { plain, say } from '../copy';
 import { Actions, Button, JourneyCard, Notice, Page, Pair, SectionHead } from '../parts';
-import { focusNextPage } from '../parts/focus';
 import { useRider } from '../state/rider';
 import { clock } from '../state/time';
 import {
@@ -76,7 +75,6 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
   const trip = currentTrip(s);
   const view = tripView(s);
   const openTickets = () => {
-    focusNextPage();
     router.push('/tickets', 'none', 'push');
   };
 

@@ -17,8 +17,7 @@ import { HomePage } from './pages/HomePage';
 import { AccountPage, PlanPage, TicketsPage } from './pages/OtherPages';
 import { Sheets } from './pages/Sheets';
 import { AccountIcon, HomeIcon, PlanIcon, TicketsIcon } from './parts/icons';
-
-import { pauseClicks } from './parts/pause';
+import { newContent } from './parts/pause';
 
 import '@ionic/react/css/core.css';
 import '@ionic/react/css/normalize.css';
@@ -79,7 +78,7 @@ function Tabs() {
 /** The address keeps the chosen flow, so that a reload starts it again. */
 function KeepQuery({ query }: { query: string }) {
   const location = useLocation();
-  useEffect(pauseClicks, [location.pathname]);
+  useEffect(newContent, [location.pathname]);
   useEffect(() => {
     if (window.location.search !== query) {
       window.history.replaceState(window.history.state, '', window.location.pathname + query);

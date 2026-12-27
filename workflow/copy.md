@@ -2,6 +2,8 @@
 
 **Approved by the designer on December 25, 2026.** Record any later change in the [decision log](decision-log.md), edit the Copy column, then rerun `scripts/check_states_copy.py`.
 
+The note on Plan and Tickets, the list of flows and the lines around clickable places belong to the presentation around the app. Their words are not in this file.
+
 **Changed on December 26, at the designer's request**
 - After the second look at the rider survey (decision 21): two new texts, `journey.access.bus-steps` and `trip.log.in-app`. Five approved texts show in more places: `screen.source`, `none.plan`, `trip.log.sent`, `filter.label` and `filter.help`.
 - With the answers to seven open questions (decision 24): text for every case that had none, and "See later journeys" instead of "See later trains".

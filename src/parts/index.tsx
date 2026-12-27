@@ -16,7 +16,7 @@ import {
   useIonViewWillLeave,
 } from '@ionic/react';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { focusIsLost, focusOn, pageHeading, takeFocus } from './focus';
+import { keepFocus } from './focus';
 import {
   AlertIcon,
   ArrowIcon,
@@ -79,9 +79,7 @@ export function Page({ title, back, news, children }: {
   useIonViewWillLeave(() => {
     inFront.current = false;
   });
-  useIonViewDidEnter(() => {
-    if (takeFocus()) focusOn(heading());
-  });
+  useIonViewDidEnter(keepFocus);
 
   return (
     <IonPage className="page">
@@ -421,16 +419,9 @@ export function Sheet({ open, title, onClosed, children }: {
     modal.current?.shadowRoot?.querySelector('[role="dialog"]')?.setAttribute('aria-label', title);
   useEffect(nameIt);
 
-  const opener = useRef<Element>(null);
-  useEffect(() => {
-    if (open) opener.current = document.activeElement;
-  }, [open]);
-  // Ionic gives the focus back to the button that opened the sheet. A switch can take that button away.
   const closed = () => {
     onClosed();
-    if (opener.current?.isConnected !== false) return;
-    // Until this event is over, Ionic pulls the focus back into the sheet.
-    setTimeout(() => focusIsLost() && focusOn(pageHeading()));
+    keepFocus();
   };
 
   return (

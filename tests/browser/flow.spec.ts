@@ -1,5 +1,5 @@
 import { NUMBER } from '../../src/data/scenarios';
-import { expect, test, type Page } from './base';
+import { expect, test, type Locator, type Page } from './base';
 
 const row = (page: Page, departs: string) => page.getByRole('button', { name: `Leaves ${departs}` });
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
@@ -361,6 +361,12 @@ test('the minutes stand in line with the times and the chevron, or below the tim
 
 // ---------------------------------------------------------------- Quick clicks
 
+/** Ionic does not close a sheet that is still opening. */
+const tapBeside = async (page: Page) => {
+  await page.waitForTimeout(300);
+  await page.mouse.click(20, 20);
+};
+
 test('a second quick click does nothing', async ({ page }) => {
   await page.goto('/');
   await push(page).dblclick();
@@ -387,6 +393,25 @@ test('quick clicks on "Check again" open no journey', async ({ page }) => {
   }
   await expect(row(page, '08:02')).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('a click somewhere else works at once', async ({ page }) => {
+  // With the mouse itself, because `click` waits near the place of the last click.
+  const at = async (control: Locator) => {
+    const { x, y, width, height } = (await control.boundingBox())!;
+    await page.mouse.click(x + width / 2, y + height / 2);
+  };
+  await open(page, 'none');
+  await page.waitForTimeout(600);
+  await at(button(page, 'Check again'));
+  await row(page, '08:35').waitFor();
+  await at(row(page, '08:35'));
+  await expect(page.getByRole('dialog')).toBeVisible();
+  // Beside the sheet, then on another journey.
+  await tapBeside(page);
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await at(row(page, '08:10'));
+  await expect(sheet(page, 'Your pass is not valid on this journey')).toBeVisible();
 });
 
 test('a keyboard or a screen reader does not have to wait', async ({ page }) => {
@@ -487,7 +512,94 @@ test('the mouse on a tab does not change its color', async ({ page }) => {
   expect(await color()).toBe(before);
 });
 
+test('back at the start, the title and the focus are those of the lock screen', async ({ page }) => {
+  await page.goto('/?flow=switch');
+  await expect(push(page)).not.toBeFocused();
+  await push(page).click();
+  await expect(page).toHaveTitle(/disrupted/);
+  await page.goBack();
+  await expect(page).toHaveTitle('transit-disruption-prototype');
+  await expect(push(page)).toBeFocused();
+});
+
+// ---------------------------------------------------------------- Focus after a tap
+
+/** A click sent by a script does not give the focus to the button, as in Safari. */
+const tapped = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name, exact: true }).dispatchEvent('click');
+
+test('after a sheet has closed, the focus is on what opened it, or on the heading', async ({ page }) => {
+  await open(page, 'switch');
+  for (const close of [() => tapped(page, 'Go back'), () => tapBeside(page), () => page.goBack()]) {
+    await tapped(page, /^Leaves 08:02/);
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await close();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(row(page, '08:02')).toBeFocused();
+  }
+  await tapped(page, /^Leaves 08:02/);
+  await tapped(page, 'Switch trip');
+  await expect(heading(page, 'Home')).toBeFocused();
+  await tapped(page, 'Switch back');
+  await tapped(page, 'Keep my new trip');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(button(page, 'Switch back')).toBeFocused();
+  await tapped(page, 'Switch back');
+  await tapped(page, 'Switch back anyway');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(heading(page, 'Home')).toBeFocused();
+});
+
+test('after going back, the focus is on the control that was used there', async ({ page }) => {
+  await open(page, 'switch');
+  await button(page, 'Plan a different trip').click();
+  await expect(heading(page, 'Plan')).toBeFocused();
+  await page.goBack();
+  await expect(button(page, 'Plan a different trip')).toBeFocused();
+  await row(page, '08:10').click();
+  await button(page, 'Switch anyway').click();
+  await button(page, 'Open Tickets').click();
+  await expect(heading(page, 'Tickets')).toBeFocused();
+  await page.goBack();
+  await expect(button(page, 'Open Tickets')).toBeFocused();
+});
+
+test('a focus line shows after a key, but not after a click', async ({ page }) => {
+  await open(page, 'switch');
+  const line = () => row(page, '08:02').evaluate((el) => getComputedStyle(el).outlineStyle);
+  await row(page, '08:02').click();
+  await button(page, 'Go back').click();
+  await expect(row(page, '08:02')).toBeFocused();
+  expect(await line()).toBe('none');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(row(page, '08:02')).toBeFocused();
+  expect(await line()).toBe('solid');
+});
+
 // ---------------------------------------------------------------- The panel
+
+test('on a phone, back closes the list of flows, and the page behind stays', async ({ page }) => {
+  await open(page, 'switch');
+  const flows = button(page, 'Flows');
+  await flows.click();
+  await expect(button(page, 'Close')).toBeFocused();
+  await page.goBack();
+  await expect(button(page, 'Close')).toBeHidden();
+  await expect(flows).toBeFocused();
+  await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
+  // "Close" leaves no step behind.
+  await flows.click();
+  await button(page, 'Close').click();
+  await expect(button(page, 'Close')).toBeHidden();
+  await page.goBack();
+  await onLockScreen(page, /is disrupted/);
+  // On the lock screen, the flow does not begin anew.
+  await flows.click();
+  await page.goBack();
+  await expect(button(page, 'Close')).toBeHidden();
+  await onLockScreen(page, /is disrupted/);
+});
 
 test('the note about alerts moves no flow in the panel', async ({ page }) => {
   await page.setViewportSize(wide);

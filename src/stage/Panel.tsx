@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FlowId } from '../data/scenarios';
+import { useSteps } from '../state/steps';
 import type { AlertSetting } from '../state/types';
 
 type Flow = { name: string; text: string; starts: { id: FlowId; name: string }[] };
@@ -39,17 +40,29 @@ const NO_PUSH = {
 /** For reviewers. It is outside the phone and not part of the app. */
 export function Panel({ current, alerts }: { current: FlowId; alerts: AlertSetting }) {
   const [open, setOpen] = useState(false);
+  const wasOpen = useRef(false);
   const opener = useRef<HTMLButtonElement>(null);
   const closer = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (open) closer.current?.focus();
+    else if (wasOpen.current) opener.current?.focus();
+    wasOpen.current = open;
   }, [open]);
 
-  const close = () => {
-    setOpen(false);
-    opener.current?.focus();
+  // On a phone, the open list is a step in the history, so the back button closes it.
+  useSteps(
+    useCallback(({ state }) => {
+      const opens = Boolean(state?.panel);
+      setOpen(opens);
+      return opens || wasOpen.current;
+    }, []),
+  );
+  const show = () => {
+    window.history.pushState({ ...window.history.state, panel: true }, '');
+    setOpen(true);
   };
+  const close = () => open && window.history.back();
 
   return (
     <>
@@ -58,7 +71,7 @@ export function Panel({ current, alerts }: { current: FlowId; alerts: AlertSetti
         ref={opener}
         className="panel-open"
         aria-expanded={open}
-        onClick={() => setOpen(true)}
+        onClick={show}
       >
         <span>Flows</span>
       </button>

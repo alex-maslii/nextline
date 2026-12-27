@@ -14,8 +14,8 @@ import {
   Page,
   Waiting,
 } from '../parts';
-import { focusIsLost, focusNextPage, focusOn } from '../parts/focus';
-import { pauseClicks } from '../parts/pause';
+import { focusIsLost, focusOn } from '../parts/focus';
+import { newContent } from '../parts/pause';
 import { useRider } from '../state/rider';
 import { clock } from '../state/time';
 import {
@@ -134,14 +134,13 @@ function Choices({ s, source }: {
   useEffect(() => {
     if (before.current === status) return;
     before.current = status;
-    pauseClicks();
+    newContent();
     if (focusIsLost()) focusOn(sources.current?.parentElement?.querySelector<HTMLElement>('h2, .waiting'));
   }, [status]);
 
   const place = s.original.stops.at(-1)!;
   const checked = s.planner.checked === undefined ? undefined : clock(s.planner.checked);
   const openPlan = () => {
-    focusNextPage();
     router.push('/plan', 'none', 'push');
   };
   const planOther = (

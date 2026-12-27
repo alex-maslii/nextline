@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { App } from '../App';
 import { flowIds, openFlow } from '../data/scenarios';
-import { pauseClicks, usePause } from '../parts/pause';
+import { keepFocus, useFocus } from '../parts/focus';
+import { newContent, useRepeatedClicks } from '../parts/pause';
 import { RiderProvider, useRider } from '../state/rider';
 import { useSteps } from '../state/steps';
 import { clock } from '../state/time';
@@ -13,6 +14,7 @@ import { Panel } from './Panel';
 import './stage.css';
 
 const CHOICE = 'alerts';
+const PROJECT = document.title;
 const choices: AlertSetting[] = ['push', 'in-app', 'off'];
 
 /** The alert that is on the lock screen, if the last one was a push. */
@@ -45,7 +47,8 @@ export function Stage(first: Opening) {
   const [{ run, opening }, setRun] = useState({ run: 0, opening: first });
   const { id, start, query, alert } = opening;
   const [locked, setLocked] = useState(alert !== undefined);
-  usePause();
+  useRepeatedClicks();
+  useFocus();
 
   useSteps(
     useCallback(({ state }) => {
@@ -61,7 +64,7 @@ export function Stage(first: Opening) {
   const openAlert = () => {
     // The alert opens the disruption screen.
     window.history.pushState(null, '', `/home/disruption${query}`);
-    pauseClicks();
+    newContent();
     setLocked(false);
   };
 
@@ -78,6 +81,13 @@ export function Stage(first: Opening) {
 function Phone({ query, alert, onOpen }: { query: string; alert: Opening['alert']; onOpen: () => void }) {
   const { s } = useRider();
   useEffect(() => sessionStorage.setItem(CHOICE, s.alerts), [s.alerts]);
+  // The pages of the app set the title and the focus themselves.
+  const locked = alert !== undefined;
+  useEffect(() => {
+    if (!locked) return;
+    document.title = PROJECT;
+    keepFocus();
+  }, [locked]);
 
   return (
     <div className="phone">

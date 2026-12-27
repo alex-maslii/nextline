@@ -215,6 +215,9 @@ h2:focus,
   border-radius: var(--corner-field);
 }
 
+/* After a tap or a click there is no line, except on a text field. See `focus.ts`. */
+:root[data-touch] :focus-visible:not(input) { outline: none; }
+
 /* Head of the list */
 .list-head {
   display: flex;

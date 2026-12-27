@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { plain } from '../copy';
-import { pauseClicks } from '../parts/pause';
+import { newContent } from '../parts/pause';
 import { usual } from '../data/scenarios';
 import { announcement } from './announce';
 import { useSteps } from './steps';
@@ -61,7 +61,7 @@ function useSheet() {
       const { pathname } = window.location;
       page.current = state?.sheet ? pathname : undefined;
       if (from) {
-        pauseClicks();
+        newContent();
         setSheet(undefined);
         closing.current?.then?.();
         closing.current = undefined;
@@ -77,7 +77,7 @@ function useSheet() {
       page.current = window.location.pathname;
       window.history.pushState({ ...window.history.state, sheet: true }, '');
     }
-    pauseClicks();
+    newContent();
     setSheet(next);
   }, []);
 
