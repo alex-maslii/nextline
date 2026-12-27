@@ -13,6 +13,7 @@ import {
   Page,
   Waiting,
 } from '../parts';
+import { focusIsLost, focusNextPage, focusOn } from '../parts/focus';
 import { useRider } from '../state/rider';
 import { clock } from '../state/time';
 import {
@@ -116,10 +117,23 @@ function Choices({ s, source }: {
   const router = useIonRouter();
 
   const status = listStatus(s);
+  // "Check again" goes away when it is pressed. The focus goes to what takes its place.
+  const sources = useRef<HTMLDivElement>(null);
+  const before = useRef(status);
+  useEffect(() => {
+    if (before.current === status) return;
+    before.current = status;
+    if (focusIsLost()) focusOn(sources.current?.parentElement?.querySelector<HTMLElement>('h2, .waiting'));
+  }, [status]);
+
   const place = s.original.stops.at(-1)!;
   const checked = s.planner.checked === undefined ? undefined : clock(s.planner.checked);
+  const openPlan = () => {
+    focusNextPage();
+    router.push('/plan', 'none', 'push');
+  };
   const planOther = (
-    <Button look="second" onPress={() => router.push('/plan', 'none', 'push')}>
+    <Button look="second" onPress={openPlan}>
       {plain(say('none.plan'))}
     </Button>
   );
@@ -167,7 +181,7 @@ function Choices({ s, source }: {
           </Actions>
         </>
       )}
-      <div>
+      <div ref={sources}>
         {status === 'journeys' && checked && (
           <p className="tiny centered">{plain(say('journey.source', { checked }))}</p>
         )}

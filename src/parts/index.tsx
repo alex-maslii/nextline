@@ -11,8 +11,12 @@ import {
   IonSpinner,
   IonToggle,
   IonToolbar,
+  useIonViewDidEnter,
+  useIonViewWillEnter,
+  useIonViewWillLeave,
 } from '@ionic/react';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { focusIsLost, focusOn, pageHeading, takeFocus } from './focus';
 import {
   AlertIcon,
   ArrowIcon,
@@ -59,6 +63,26 @@ export function Page({ title, back, news, children }: {
   news?: ReactNode;
   children: ReactNode;
 }) {
+  const head = useRef<HTMLDivElement>(null);
+  const inFront = useRef(false);
+  const heading = () => head.current?.querySelector('h1');
+  // The page title has the words of the heading, also when they change while the page is open.
+  const nameIt = () => {
+    const words = heading()?.textContent;
+    if (inFront.current && words) document.title = words;
+  };
+  useEffect(nameIt);
+  useIonViewWillEnter(() => {
+    inFront.current = true;
+    nameIt();
+  });
+  useIonViewWillLeave(() => {
+    inFront.current = false;
+  });
+  useIonViewDidEnter(() => {
+    if (takeFocus()) focusOn(heading());
+  });
+
   return (
     <IonPage className="page">
       <IonHeader className="ion-no-border">
@@ -71,7 +95,7 @@ export function Page({ title, back, news, children }: {
         </IonToolbar>
       </IonHeader>
       <IonContent>
-        <div className="page-head">
+        <div className="page-head" ref={head}>
           {title && <h1 className="place">{title}</h1>}
           {news}
         </div>
@@ -133,7 +157,7 @@ export function SectionHead({ title, text }: { title: string; text?: string }) {
 
 export function Waiting({ children }: { children: string }) {
   return (
-    <p className="with-icon text">
+    <p className="with-icon text waiting">
       <IonSpinner aria-hidden="true" />
       <span>{children}</span>
     </p>
@@ -401,8 +425,20 @@ export function Sheet({ open, title, onClosed, children }: {
     modal.current?.shadowRoot?.querySelector('[role="dialog"]')?.setAttribute('aria-label', title);
   useEffect(nameIt);
 
+  const opener = useRef<Element>(null);
+  useEffect(() => {
+    if (open) opener.current = document.activeElement;
+  }, [open]);
+  // Ionic gives the focus back to the button that opened the sheet. A switch can take that button away.
+  const closed = () => {
+    onClosed();
+    if (opener.current?.isConnected !== false) return;
+    // Until this event is over, Ionic pulls the focus back into the sheet.
+    setTimeout(() => focusIsLost() && focusOn(pageHeading()));
+  };
+
   return (
-    <IonModal ref={modal} className="sheet" isOpen={open} onWillPresent={nameIt} onDidDismiss={onClosed}>
+    <IonModal ref={modal} className="sheet" isOpen={open} onWillPresent={nameIt} onDidDismiss={closed}>
       <div className="sheet-body">
         <h2 className="question">{title}</h2>
         {children}

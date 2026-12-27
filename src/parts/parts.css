@@ -36,7 +36,8 @@
 .strong { font-weight: var(--weight-bold); }
 .centered { text-align: center; }
 h1:focus,
-h2:focus { outline: none; }
+h2:focus,
+.waiting:focus { outline: none; }
 
 /* Read aloud, but not shown */
 .spoken {
@@ -199,7 +200,7 @@ h2:focus { outline: none; }
 .link-row:focus-visible,
 .field input:focus-visible { outline: var(--focus) solid var(--transit-text-heading); outline-offset: var(--focus); }
 .setting:focus-visible,
-.setting.ion-focused,
+.setting.ion-focused { outline: var(--focus) solid var(--transit-text-heading); outline-offset: var(--space-1); border-radius: var(--corner-badge); }
 .tab.ion-focused::part(native) {
   outline: var(--focus) solid var(--transit-text-heading);
   outline-offset: calc(-1 * var(--focus));

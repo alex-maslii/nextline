@@ -1,6 +1,7 @@
 import { useIonRouter } from '@ionic/react';
 import { plain, say } from '../copy';
 import { Actions, Button, JourneyCard, Notice, Page, Pair, SectionHead } from '../parts';
+import { focusNextPage } from '../parts/focus';
 import { useRider } from '../state/rider';
 import { clock } from '../state/time';
 import {
@@ -74,6 +75,10 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
   const router = useIonRouter();
   const trip = currentTrip(s);
   const view = tripView(s);
+  const openTickets = () => {
+    focusNextPage();
+    router.push('/tickets', 'none', 'push');
+  };
 
   if (!s.switchedTo) {
     // Without a banner, the trip itself is the way to the other journeys.
@@ -98,7 +103,7 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
     <JourneyCard journey={view} note={{ text: plain(note), done: holds }}>
       <p className="text">{plain(say('confirm.from', { from: trip.stops[0]! }))}</p>
       {trip.ticket === 'not-valid' && (
-        <Button look="small" onPress={() => router.push('/tickets', 'none', 'push')}>
+        <Button look="small" onPress={openTickets}>
           {plain(say('trip.ticket.action'))}
         </Button>
       )}

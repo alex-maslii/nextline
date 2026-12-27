@@ -244,6 +244,79 @@ test('flow 4 with the keyboard only', async ({ page }) => {
   await expect(page.getByRole('radio', { name: /^In-app only/ })).toBeChecked();
 });
 
+// ---------------------------------------------------------------- Focus and page title
+
+test('the focus follows after "Switch back anyway"', async ({ page }) => {
+  await open(page, 'switch');
+  await row(page, '08:02').click();
+  await button(page, 'Switch trip').click();
+  await expect(heading(page, 'Home')).toBeFocused();
+  await button(page, 'Switch back').click();
+  await button(page, 'Switch back anyway').click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(heading(page, 'Home')).toBeFocused();
+});
+
+test('the focus follows after "Check again"', async ({ page }) => {
+  await open(page, 'none');
+  await button(page, 'Check again').click();
+  await expect(page.locator('.waiting')).toBeFocused();
+  await expect(heading(page, 'Other ways to Castle Quay')).toBeFocused();
+});
+
+test('"Check again" leaves the focus alone if the rider has moved on', async ({ page }) => {
+  await open(page, 'none');
+  await button(page, 'Check again').click();
+  await expect(page.locator('.waiting')).toBeFocused();
+  await page.getByRole('tab', { name: 'Account' }).focus();
+  await expect(row(page, '08:02')).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Account' })).toBeFocused();
+});
+
+test('the focus follows after "Plan a different trip", but not after a tap on a tab', async ({ page }) => {
+  await open(page, 'switch');
+  await button(page, 'Plan a different trip').click();
+  await expect(heading(page, 'Plan')).toBeFocused();
+  // Also the second time, when the page is there already.
+  await page.getByRole('tab', { name: 'Home' }).click();
+  await expect(page.getByRole('tab', { name: 'Home' })).toBeFocused();
+  await expect(button(page, 'Plan a different trip')).toBeVisible();
+  await page.getByRole('tab', { name: 'Plan' }).click();
+  await expect(heading(page, 'Plan')).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Plan' })).toBeFocused();
+  await page.getByRole('tab', { name: 'Home' }).click();
+  await button(page, 'Plan a different trip').click();
+  await expect(heading(page, 'Plan')).toBeFocused();
+});
+
+test('the focus follows after "Open Tickets"', async ({ page }) => {
+  await open(page, 'switch');
+  await row(page, '08:10').click();
+  await button(page, 'Switch anyway').click();
+  await button(page, 'Open Tickets').click();
+  await expect(heading(page, 'Tickets')).toBeFocused();
+});
+
+test('the page title names the screen', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('transit-disruption-prototype');
+  await push(page).click();
+  await expect(page).toHaveTitle(`08:05 ${NUMBER.blue} disrupted`);
+  for (const tab of ['Plan', 'Tickets', 'Account']) {
+    await page.getByRole('tab', { name: tab }).click();
+    await expect(page).toHaveTitle(tab);
+  }
+  await button(page, 'Notifications').or(page.getByRole('link', { name: 'Notifications' })).click();
+  await expect(page).toHaveTitle('Notifications');
+  await page.getByRole('tab', { name: 'Home' }).click();
+  await expect(page).toHaveTitle(`08:05 ${NUMBER.blue} disrupted`);
+  await row(page, '08:02').click();
+  await button(page, 'Switch trip').click();
+  await expect(page).toHaveTitle('Home');
+  await open(page, 'ended');
+  await expect(page).toHaveTitle('The disruption has ended');
+});
+
 test('on a phone, the panel is behind a button', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?flow=none');
