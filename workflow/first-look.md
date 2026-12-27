@@ -13,15 +13,15 @@ The Coordinator repeated the bugs with a script and looked at the other points o
 | 1 | The alert reads like "wait, your train is late". It does not say that the rider has to take another line, three minutes earlier | Proposal A |
 | 2 | When the disruption has ended, the page asks "switch back or keep?" without the times of the two trips | Proposal B |
 | 3 | The heading above the journeys is only "Castle Quay". The new trip on Home has no destination | Proposal C |
-| 4 | A new choice of alerts changes nothing on the phone. Its effect shows in the next flow. There, a note pushes the list of flows down, and the agent clicked the wrong flow | The note moves to the entry "Choose your alerts". The rest stays: a setting counts from the next disruption |
+| 4 | A new choice of alerts changes nothing on the phone. Its effect shows in the next flow. There, a note pushes the list of flows down, and the agent clicked the wrong flow | Fixed: the note is now in the entry "Choose your alerts". The rest stays: a setting counts from the next disruption |
 | 5 | The page at the end and the sheet after it ask the same question | Proposal B |
-| 6 | Too much small print. "Alert sent 07:29" still shows after a second alert | The old line goes. Proposal D for the rest |
+| 6 | Too much small print. "Alert sent 07:29" still shows after a second alert | Fixed: after the end, the old line is gone. Proposal D for the rest |
 | 7 | Nobody can tell what the step-free switch does before pressing it | Proposal E. Quality check had the same doubt |
-| 8 | "Four flows" stands above five links. "Open now" and "Start again" are not needed | The flows get numbers. "Open now" stays, because the grey box alone is too faint. "Start again" stays, because it is easier to find than a second click on the name |
-| 9 | A double click on the alert skips the list of journeys | Being fixed |
-| 10 | "Open Tickets" and "Plan a different trip" lead to nearly empty pages. A replacement bus that does not accept the pass looks like a mistake | Both pages will say that they belong to the existing app. The bus stays: this case is in the research |
-| 11 | The browser's back button leaves the prototype | Being fixed |
-| 12 | On a phone, "Close" is a plain grey box and "Flows" touches the edge. On a computer, two tabs can be blue | Being fixed |
+| 8 | "Four flows" stands above five links. "Open now" and "Start again" are not needed | Fixed: the flows have numbers. "Open now" stays, because the grey box alone is too faint. "Start again" stays, because it is easier to find than a second click on the name |
+| 9 | A double click on the alert skips the list of journeys | Fixed |
+| 10 | "Open Tickets" and "Plan a different trip" lead to nearly empty pages. A replacement bus that does not accept the pass looks like a mistake | Fixed: both pages now say that they belong to the existing app. The bus stays: this case is in the research |
+| 11 | The browser's back button leaves the prototype | Fixed |
+| 12 | On a phone, "Close" is a plain grey box and "Flows" touches the edge. On a computer, two tabs can be blue | Fixed |
 
 ## Proposals
 
@@ -35,4 +35,6 @@ They change approved words or the layout, so the designer decided about them, af
 | D | Two lines of small print below the journeys | Three lines | Yes |
 | E | "Step-free only" in small type below the switch | Two icons without words (decision 30) | No |
 
-![The four screens now and with the proposals](quality/proposals.png)
+A to D are in the prototype since `68474da`. The picture shows the four screens at the time of the first look, and the preview with all five proposals.
+
+![The four screens at the time of the first look, and with all five proposals](quality/proposals.png)
