@@ -589,6 +589,22 @@ test('1rem is 16px on an iPhone, and grows with the text size of the phone', asy
   await expect.poll(root).toBeCloseTo(16);
   await phoneSays(34);
   await expect.poll(root).toBeCloseTo(32);
+  // The largest size of an iPhone. A tenth of the width is the limit, so that nothing is cut.
+  await phoneSays(53);
+  for (const width of [320, 402]) {
+    await page.setViewportSize({ width, height: 714 });
+    await expect.poll(root).toBeCloseTo(width / 10);
+  }
+  await page.setViewportSize({ width: 320, height: 714 });
+  await push(page).click();
+  await expect(heading(page, `08:05 ${NUMBER.blue} disrupted`)).toBeVisible();
+  const cut = await page.locator('ion-tab-button, .page h1').evaluateAll((all) =>
+    all.filter((el) => {
+      const { left, right } = el.getBoundingClientRect();
+      return left < -0.5 || right > innerWidth + 0.5 || el.scrollWidth > el.clientWidth + 1;
+    }).map((el) => el.textContent),
+  );
+  expect(cut).toEqual([]);
 });
 
 test('in Safari on an iPhone 17, all journeys and "Plan a different trip" are in sight', async ({ page }) => {

@@ -1,6 +1,8 @@
 /** Apple's normal size for running text. The design uses 16. */
 const APPLE = 17;
 const DESIGN = 16;
+/** With larger text, the tab bar and long words no longer fit on the screen. */
+const LIMIT = '10vw';
 
 /**
  * On an iPhone, Ionic takes the text size that the rider has set on the phone. That makes 1rem 17px at
@@ -15,7 +17,7 @@ export function followTextSize() {
   document.body.append(probe);
   const follow = () => {
     const set = parseFloat(getComputedStyle(probe).fontSize);
-    document.documentElement.style.fontSize = `${(set * DESIGN) / APPLE}px`;
+    document.documentElement.style.fontSize = `min(${(set * DESIGN) / APPLE}px, ${LIMIT})`;
   };
   follow();
   // The setting can change while the app is open.
