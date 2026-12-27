@@ -114,6 +114,34 @@ Commit after each step that passes its checks.
 
 **Report:** the commit, what you cut, what is left in the code without a use, and what you did not check. Then stop.
 
+## Part 4: Android
+
+**Not started.** It begins when the designer has approved the iPhone version (decision 4). The designer decided on December 26 that the prototype covers both phones (decision 27).
+
+**Goal:** the same four flows on an Android phone. A reviewer changes between iPhone and Android with one small control in the panel, and nothing else gets more complicated.
+
+**Stays the same:** flows, words, rules, order on the screen, colors, and our own parts (journey card, line badge, step-free switch).
+
+**Follows Google's guidelines**
+
+1. **Values:** look up the top bar, navigation bar, bottom sheet, buttons and switches on [m3.material.io](https://m3.material.io/) before you use them. Do not take a number from memory. Note the page and the date for each one.
+2. **Ionic parts** in their Android style (`mode: 'md'`): back button, tab bar, sheet, switches and choices.
+3. **Font:** Roboto, stored in the project. The app loads nothing from other servers.
+4. **Touch size:** at least 48 × 48 ([Android accessibility guide](https://developer.android.com/guide/topics/ui/accessibility/apps)).
+5. **Back:** the back gesture or button of the phone closes an open sheet first. Then it goes back one screen.
+6. **Alert on the lock screen:** app icon, app name, time, title and text, as in the [Android notification guide](https://developer.android.com/design/ui/mobile/guides/home-screen/notifications).
+7. **Frame:** status bar and gesture line of an Android phone.
+
+**How to change the phone:** one control with two choices in the panel, and `&phone=android` in the address. The choice stays while the browser tab is open. On a real Android phone, the app starts in the Android style.
+
+**How to build it:** differences are values in `src/theme.css` and Ionic's mode. There is no second copy of a screen, a text or a rule.
+
+**Checks:** all browser tests run for both phones, also at 320 px and with 200% text. Compare every screen side by side with the iPhone. The iPhone version must not change at all.
+
+**If time gets short:** points 1 to 4 are enough for a first version.
+
+**Stop** after the report. Quality check then checks Android with its own list.
+
 ## Rules
 
 - Use the neutral name `transit-disruption-prototype` everywhere, including the page title and package name.
