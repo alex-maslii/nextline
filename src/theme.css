@@ -76,6 +76,9 @@
   --chevron-height: 0.75rem;
   --badge-height: 1.375rem;
   --badge-side: 8px;
+  --chip-height: 1.5rem;
+  --chip-side: 9px;
+  --chip-above: 6px;
   --ticket-column: 10.25rem;
   --access-column: 7rem;
   --sides-width: 4.5rem;

@@ -19,6 +19,9 @@
   --transit-text-inverse: #FFFFFF;
   --transit-text-delay: #2E2E2E;
 
+  /* delay: ours, between the grey of the page and the grey of the lines */
+  --transit-delay-chip: #EBECF0;
+
   /* notice */
   --transit-notice-icon: #0D49C0;
   --transit-notice-mark: #FFFFFF;

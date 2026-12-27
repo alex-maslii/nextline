@@ -317,6 +317,21 @@ test('the page title names the screen', async ({ page }) => {
   await expect(page).toHaveTitle('The disruption has ended');
 });
 
+test('the minutes stand in line with the times and the chevron, or below the times', async ({ page }) => {
+  await open(page, 'switch');
+  const card = row(page, '08:02');
+  const box = async (name: string) => (await card.locator(name).boundingBox())!;
+  const [chip, times, chevron] = [await box('.difference'), await box('.times'), await box('.journey-line > :last-child')];
+  expect(chip.height).toBeCloseTo(24, 0);
+  expect(chip.x + chip.width).toBeCloseTo(chevron.x + chevron.width, 0);
+  expect(chip.y + chip.height / 2).toBeCloseTo(times.y + times.height / 2, 0);
+
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  const [below, above] = [await box('.difference'), await box('.times')];
+  expect(below.y - above.y - above.height).toBeGreaterThanOrEqual(6);
+});
+
 test('on a phone, the panel is behind a button', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?flow=none');
