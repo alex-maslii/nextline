@@ -1,6 +1,5 @@
 import {
   IonApp,
-  IonBadge,
   IonLabel,
   IonRouterOutlet,
   IonTabBar,
@@ -18,8 +17,6 @@ import { HomePage } from './pages/HomePage';
 import { AccountPage, PlanPage, TicketsPage } from './pages/OtherPages';
 import { Sheets } from './pages/Sheets';
 import { AccountIcon, HomeIcon, PlanIcon, TicketsIcon } from './parts/icons';
-import { useRider } from './state/rider';
-import { homeBadge } from './state/trip';
 
 import '@ionic/react/css/core.css';
 import '@ionic/react/css/normalize.css';
@@ -41,7 +38,7 @@ const tabs = [
   { id: 'account', Icon: AccountIcon },
 ] as const;
 
-export function App({ query = '' }: { query?: string }) {
+export function App({ query }: { query: string }) {
   return (
     <IonApp>
       <IonReactRouter>
@@ -54,10 +51,6 @@ export function App({ query = '' }: { query?: string }) {
 }
 
 function Tabs() {
-  const alerts = homeBadge(useRider().s);
-  const count = { count: String(alerts) };
-  const spoken = alerts > 0 ? plain(say(alerts === 1 ? 'sr.badge' : 'sr.badge.many', count)) : undefined;
-
   return (
     <IonTabs>
       <IonRouterOutlet>
@@ -73,16 +66,7 @@ function Tabs() {
         {tabs.map(({ id, Icon }) => (
           <IonTabButton key={id} className="tab" tab={id} href={`/${id}`}>
             <Icon />
-            {id === 'home' && spoken ? (
-              <>
-                {/* As text, because Ionic reads a label on a tab only once. */}
-                <span className="spoken">{spoken}</span>
-                <IonLabel aria-hidden="true">{plain(say('tab.home'))}</IonLabel>
-                <IonBadge aria-hidden="true">{alerts}</IonBadge>
-              </>
-            ) : (
-              <IonLabel>{plain(say(`tab.${id}`))}</IonLabel>
-            )}
+            <IonLabel>{plain(say(`tab.${id}`))}</IonLabel>
           </IonTabButton>
         ))}
       </IonTabBar>
@@ -90,11 +74,11 @@ function Tabs() {
   );
 }
 
-/** The address keeps the chosen state, so that a reload opens the same one. */
+/** The address keeps the chosen flow, so that a reload starts it again. */
 function KeepQuery({ query }: { query: string }) {
   const location = useLocation();
   useEffect(() => {
-    if (query && window.location.search !== query) {
+    if (window.location.search !== query) {
       window.history.replaceState(window.history.state, '', window.location.pathname + query);
     }
   }, [location, query]);

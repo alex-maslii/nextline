@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 
+/** The disruption screen of flow 1. */
+const openList = async (page: Page) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Your 08:05 to Castle Quay is disrupted' }).click();
+};
 const spots = (page: Page) => page.locator('.hotspot');
 
 /** The names of the controls that a mark lies on, in the order of the page. */
@@ -19,7 +24,7 @@ const marked = (page: Page) =>
 
 test('a click where nothing can be clicked shows what can be, and then clears', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/home/disruption');
+  await openList(page);
   await page.getByRole('heading', { name: 'Other ways to Castle Quay' }).click();
   await expect(spots(page)).toHaveCount(10);
   expect((await marked(page)).sort()).toEqual([
@@ -34,7 +39,7 @@ test('a click where nothing can be clicked shows what can be, and then clears', 
 });
 
 test('a click on a control marks nothing', async ({ page }) => {
-  await page.goto('/home/disruption');
+  await openList(page);
   const filter = page.getByRole('switch', { name: 'Step-free only' });
   await filter.click();
   await expect(filter).toBeChecked();
@@ -42,7 +47,7 @@ test('a click on a control marks nothing', async ({ page }) => {
 });
 
 test('the marks do not take the next click', async ({ page }) => {
-  await page.goto('/home/disruption');
+  await openList(page);
   await page.getByRole('heading', { name: 'Other ways to Castle Quay' }).click();
   await expect(spots(page).first()).toBeVisible();
   await page.getByRole('button', { name: 'Leaves 08:02' }).click();
@@ -51,20 +56,11 @@ test('the marks do not take the next click', async ({ page }) => {
 });
 
 test('with a sheet open, only its controls are marked', async ({ page }) => {
-  await page.goto('/home/disruption');
+  await openList(page);
   await page.getByRole('button', { name: 'Leaves 08:02' }).click();
   await page.locator('ion-modal.show-modal .question').click();
   await expect(spots(page)).toHaveCount(2);
   expect(await marked(page)).toEqual(['ion-button.action', 'ion-button.action']);
-});
-
-test('a journey that cannot be chosen is not marked, and shows the others', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?state=S15');
-  // Not `click()`: that waits for a control to be enabled, and this one never is.
-  await page.getByRole('button', { name: 'Leaves 08:02' }).dispatchEvent('click');
-  await expect(spots(page).first()).toBeVisible();
-  expect((await marked(page)).filter((name) => name === 'button.card')).toHaveLength(2);
 });
 
 test('the alert on the lock screen is marked', async ({ page }) => {

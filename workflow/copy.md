@@ -11,6 +11,9 @@
 - After the designer tried the final look (decision 30): lines and buses have numbers. L1 replaces Blue line, L4 replaces Green line, and 901 is the replacement bus. A number has no "the" of its own, so three texts lost it: `alert.new.body.later-train`, `journey.depends` and `confirm.title`. `journey.badge.bus` is gone, because the badge shows the number. On the disruption screen, `filter.label` is now only read aloud.
 - "Around" replaces "about" for the expected end in every text (decision 33).
 
+**Changed on December 27**
+- The prototype shows only the four [main flows](flows.md) (decision 34). This page keeps the texts for every state, because engineers need them. The prototype also has no "Step-free only" in the alert settings. No text has changed.
+
 **How to read it**
 - **Bold** marks parts that come from data. Keep them bold; the example values are fictional and listed at the end.
 - Max is in characters. It is our own working limit, not a platform rule.
@@ -181,7 +184,7 @@ The tabs already exist in the app. Page titles and back links use the same words
 | filter.none | S13 | No step-free journeys right now | 40 |
 | filter.show-all | S13 | Show all journeys | 28 |
 
-On the disruption screen, the switch shows two icons without words. `filter.label` is its spoken name. In the alert settings the words are visible. The number of hidden journeys stands below `list.order`. `filter.help` is only in the alert settings.
+On the disruption screen, the switch shows two icons without words. `filter.label` is its spoken name. The number of hidden journeys stands below `list.order`. In the alert settings, the words are visible and `filter.help` explains them. The prototype does not show that setting (decision 34).
 
 ## 6. No journeys, offline and errors
 
@@ -272,7 +275,7 @@ The trip card says `trip.switched` as long as the new arrival time holds. `home.
 
 ## 10. Alert settings
 
-In Account, under Notifications. `filter.label` and `filter.help` are below the three alert choices. It is the same setting as the switch on the disruption screen.
+In Account, under Notifications. `filter.label` and `filter.help` are below the three alert choices. It is the same setting as the switch on the disruption screen. The prototype leaves this setting out (decision 34).
 
 | Key | State | Copy | Max |
 |---|---|---|---|

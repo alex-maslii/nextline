@@ -12,7 +12,7 @@ import {
   IonToggle,
   IonToolbar,
 } from '@ionic/react';
-import { useEffect, useRef, type ReactNode, type Ref } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import {
   AlertIcon,
   ArrowIcon,
@@ -23,7 +23,6 @@ import {
   StairsIcon,
   StepFreeIcon,
   TrainIcon,
-  UnknownIcon,
   WalkIcon,
 } from './icons';
 import './parts.css';
@@ -43,8 +42,8 @@ export type JourneyView = {
   /** Beside the badge. */
   line: string;
   problem?: string;
-  ticket?: { status: 'valid' | 'not-valid' | 'unknown'; text: string };
-  access?: { icon: 'step-free' | 'stairs' | 'unknown'; text: string };
+  ticket?: { status: 'valid' | 'not-valid'; text: string };
+  access?: { icon: 'step-free' | 'stairs'; text: string };
   depends?: string;
   /** All of it as sentences, for screen readers. */
   spoken: string;
@@ -103,19 +102,17 @@ export function News({ icon, title, children }: {
 }
 
 /** A message on a card, among other things on the page. */
-export function Notice({ icon, title, level = 2, children }: {
-  icon?: 'problem' | 'done';
+export function Notice({ icon, title, children }: {
+  icon: 'problem' | 'done';
   title: string;
-  level?: 2 | 3;
   children: ReactNode;
 }) {
-  const Heading = `h${level}` as const;
-  const Icon = icon && NEWS_ICON[icon];
+  const Icon = NEWS_ICON[icon];
   return (
     <section className="card" aria-label={title}>
       <div className="with-icon">
-        {Icon && <Icon className={icon} />}
-        <Heading className="title">{title}</Heading>
+        <Icon className={icon} />
+        <h2 className="title">{title}</h2>
       </div>
       {children}
     </section>
@@ -189,8 +186,8 @@ export function LinkRow({ href, onOpen, children }: {
 
 // ---------------------------------------------------------------- Journeys
 
-const TICKET_ICON = { valid: CheckIcon, 'not-valid': CrossIcon, unknown: UnknownIcon };
-const ACCESS_ICON = { 'step-free': StepFreeIcon, stairs: StairsIcon, unknown: UnknownIcon };
+const TICKET_ICON = { valid: CheckIcon, 'not-valid': CrossIcon };
+const ACCESS_ICON = { 'step-free': StepFreeIcon, stairs: StairsIcon };
 
 export function TicketStatus({ status, text }: NonNullable<JourneyView['ticket']>) {
   const Icon = TICKET_ICON[status];
@@ -251,12 +248,10 @@ function Journey({ journey: j, opens }: { journey: JourneyView; opens?: boolean 
 }
 
 export function JourneyRow({ journey, onChoose }: { journey: JourneyView; onChoose: () => void }) {
-  // The row stays in place and is not dimmed. Its text says why it cannot be chosen.
-  const chosen = journey.problem ? undefined : onChoose;
   return (
     <li>
-      <button type="button" className="card row" aria-disabled={!chosen || undefined} onClick={chosen}>
-        <Journey journey={journey} opens={!!chosen} />
+      <button type="button" className="card row" onClick={onChoose}>
+        <Journey journey={journey} opens />
       </button>
     </li>
   );
@@ -295,7 +290,7 @@ export function Pair({ label, value, spoken }: { label: string; value: string; s
 }
 
 /** Where the rider wants to go. The filter stands beside it. */
-export function ListHead({ title, place, text, hidden, heading, children }: {
+export function ListHead({ title, place, text, hidden, children }: {
   /** Read aloud. */
   title: string;
   /** Shown. */
@@ -303,13 +298,12 @@ export function ListHead({ title, place, text, hidden, heading, children }: {
   text: string;
   /** How many journeys the filter hides. */
   hidden?: string;
-  heading?: Ref<HTMLHeadingElement>;
   children: ReactNode;
 }) {
   return (
     <div className="list-head">
       <div>
-        <h2 className="place" ref={heading} tabIndex={-1}>
+        <h2 className="place">
           <span className="spoken">{title}</span>
           <span aria-hidden="true">{place}</span>
         </h2>
@@ -323,7 +317,7 @@ export function ListHead({ title, place, text, hidden, heading, children }: {
 
 // ---------------------------------------------------------------- Settings and forms
 
-/** A switch with two icons. Its words are read aloud, and shown in the alert settings. */
+/** A switch with two icons. Its words are only read aloud. */
 export function AccessSwitch({ label, on, onChange }: {
   label: string;
   on: boolean;

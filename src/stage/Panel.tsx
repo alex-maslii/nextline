@@ -1,17 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
-import { scenarios } from '../data/scenarios';
-import { hasNews } from './views';
+import type { FlowId } from '../data/scenarios';
+import type { AlertSetting } from '../state/types';
+
+type Flow = { name: string; text: string; starts: { id: FlowId; name: string }[] };
+
+/** The names and the order come from `workflow/flows.md`. */
+const flows: Flow[] = [
+  {
+    name: 'Switch to another journey',
+    text: 'Your saved train is disrupted. Open the alert and take another way.',
+    starts: [{ id: 'switch', name: 'Switch to another journey' }],
+  },
+  {
+    name: 'No other journeys yet',
+    text: 'Open the alert, then try "Check again".',
+    starts: [{ id: 'none', name: 'No other journeys yet' }],
+  },
+  {
+    name: 'The disruption ends',
+    text: 'Open the alert to see what happens to your trip. Choose how the flow starts:',
+    starts: [
+      { id: 'ended', name: 'You switched' },
+      { id: 'ended-kept', name: 'You kept your trip' },
+    ],
+  },
+  {
+    name: 'Choose your alerts',
+    text: 'Open Notifications and change the choice. Then start another flow to see the difference.',
+    starts: [{ id: 'alerts', name: 'Choose your alerts' }],
+  },
+];
+
+const NO_PUSH = {
+  'in-app': 'You chose in-app alerts only, so nothing shows on the lock screen.',
+  off: 'You turned alerts off, so this flow starts without one.',
+};
 
 /** For reviewers. It is outside the phone and not part of the app. */
-export function Panel({ current, hasPush }: { current: string; hasPush: boolean }) {
+export function Panel({ current, alerts }: { current: FlowId; alerts: AlertSetting }) {
   const [open, setOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
   const closer = useRef<HTMLButtonElement>(null);
-  const now = useRef<HTMLAnchorElement>(null);
 
-  useEffect(() => {
-    now.current?.scrollIntoView({ block: 'nearest' });
-  }, []);
   useEffect(() => {
     if (open) closer.current?.focus();
   }, [open]);
@@ -30,7 +60,7 @@ export function Panel({ current, hasPush }: { current: string; hasPush: boolean 
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
-        States
+        Flows
       </button>
       <aside
         className={open ? 'panel open' : 'panel'}
@@ -41,40 +71,36 @@ export function Panel({ current, hasPush }: { current: string; hasPush: boolean 
           Close
         </button>
         <h2>Transit disruption prototype</h2>
-        <p>
-          All stations, times and names are invented. The clock stands still, so a state looks the
-          same every time.
-        </p>
-        <p>
-          <a className="panel-main" href="/">Start the main flow</a>
-        </p>
-        {hasPush && (
-          <p>
-            <a href={`/?state=${current}&lock`}>Show the alert of {current} on the lock screen</a>
+        <p>Four flows to try on the phone.</p>
+        {current !== 'alerts' && alerts !== 'push' && (
+          <p className="panel-note">
+            {NO_PUSH[alerts]} <a href={`/?flow=${current}&alerts=push`}>Turn push back on</a>
           </p>
         )}
-        {hasNews(current) && (
-          <p>
-            <a href={`/?state=${current}&live`}>Watch {current} happen, from just before</a>
-          </p>
-        )}
-        <h3>Open a state</h3>
-        <ul>
-          {scenarios.map((s) => (
-            <li key={s.id}>
-              <a
-                href={`/?state=${s.id}`}
-                ref={s.id === current ? now : undefined}
-                aria-current={s.id === current ? 'true' : undefined}
-              >
-                <b>{s.id}</b> <span>{s.name}</span>
-              </a>
+        <ol>
+          {flows.map(({ name, text, starts }) => (
+            <li key={name} className={starts.some(({ id }) => id === current) ? 'flow now' : 'flow'}>
+              {starts.length > 1 && <h3>{name}</h3>}
+              {starts.length > 1 && <p>{text}</p>}
+              {starts.map((start) => (
+                <a
+                  key={start.id}
+                  href={`/?flow=${start.id}`}
+                  aria-current={start.id === current ? 'true' : undefined}
+                >
+                  <span>{start.name}</span>
+                </a>
+              ))}
+              {starts.length === 1 && <p>{text}</p>}
             </li>
           ))}
-        </ul>
+        </ol>
         <p>
-          Plan and Tickets belong to the existing app. Here they show only what this flow needs, so
-          Plan has no search button.
+          <a className="panel-again" href={`/?flow=${current}`}>Start again</a>
+        </p>
+        <p className="panel-small">
+          Plan and Tickets belong to the existing app. Here they show only what these flows need.
+          All stations, times and names are invented.
         </p>
       </aside>
     </>

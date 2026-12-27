@@ -29,8 +29,10 @@ npm run dev
 
 `npm test` runs all tests. `npm run build` checks the types and builds to `dist/`.
 
-Open the address that `npm run dev` prints. It starts with the alert on the lock screen. The panel beside the phone opens every state, and each one has its own address, such as `/?state=S8`. On a phone, the panel is behind the "States" button.
+Open the address that `npm run dev` prints. It starts with the alert on the lock screen. The panel beside the phone starts the four [main flows](workflow/flows.md), and each one has its own address: `/?flow=switch`, `/?flow=none`, `/?flow=ended` (or `/?flow=ended-kept`) and `/?flow=alerts`. On a phone, the panel is behind the "Flows" button.
 
-`npm run test:browser` builds the app and tests it in the Chrome on your computer: the main flow, changes that arrive on their own, and every state at three sizes with an automated accessibility check.
+`npm run test:browser` builds the app and tests it in the Chrome on your computer: the four flows by click and by keyboard, and every screen of them at three sizes with an automated accessibility check.
+
+The version with all 24 states has the tag `all-states`.
 
 The wording is in `src/copy.ts`, the rules are in `src/state/trip.ts`, the look is in `src/theme.css` with its colors in `src/palette.css`, and the example data is in `src/data/scenarios.ts`. All stations, times and names are invented.

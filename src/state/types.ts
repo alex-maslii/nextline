@@ -1,15 +1,9 @@
 import type { Phrase } from '../copy';
 import type { Time } from './time';
 
-export type TicketStatus = 'valid' | 'not-valid' | 'unknown';
+export type TicketStatus = 'valid' | 'not-valid';
 
-export type Access =
-  | { kind: 'step-free' }
-  | { kind: 'bus' }
-  | { kind: 'stairs'; stop: string }
-  /** We know that this bus has no low floor. That is not the same as `unknown`. */
-  | { kind: 'bus-steps' }
-  | { kind: 'unknown' };
+export type Access = { kind: 'step-free' } | { kind: 'bus' } | { kind: 'stairs'; stop: string };
 
 /** What the journey planner offers, with the answer from ticketing. */
 export type Journey = {
@@ -21,7 +15,7 @@ export type Journey = {
   /** Color of the line, set by the operator. A replacement bus has none. */
   color?: 'blue' | 'green';
   vehicle: 'train' | 'bus';
-  /** Every line it uses. Matched against disruption records. */
+  /** Every line it uses. Matched against the disruption record. */
   lines: string[];
   /** Every stop it serves, in order, including the first and the last. */
   stops: string[];
@@ -33,19 +27,13 @@ export type Journey = {
   ticket: TicketStatus;
 };
 
-/** What the rider has. */
-export type Trip = Journey & { source: 'saved' | 'planned' };
-
 export type DisruptionRecord = {
-  /** Not confirmed as available: engineering question 3. */
-  id: string;
   line: string;
   stops: string[];
   reason: string;
   starts: Time;
   /** An estimate. It never proves that the disruption has ended. */
-  expectedEnd?: Time;
-  /** Not in the record yet: engineering questions 2 and 3. */
+  expectedEnd: Time;
   issued: Time;
   issuer: string;
   updated: Time;
@@ -55,11 +43,10 @@ export type DisruptionRecord = {
 
 export type AlertSetting = 'push' | 'in-app' | 'off';
 
-export type AlertKind = 'new' | 'found' | 'end-moved' | 'end-withdrawn' | 'again' | 'ended';
+export type AlertKind = 'new' | 'ended';
 
 export type Alert = {
   kind: AlertKind;
-  recordId: string;
   sent: Time;
   channel: 'push' | 'in-app';
   title: Phrase;
@@ -67,78 +54,46 @@ export type Alert = {
   body: Phrase[];
 };
 
-/**
- * How a disruption was announced for a trip.
- * `early`: in the app only, because the trip was more than 60 minutes away. Push follows.
- */
-export type Told = Record<string, 'early' | 'done'>;
-
 export type TripState = {
   now: Time;
   /** The first trip. It never changes, however often the rider switches. */
-  original: Trip;
+  original: Journey;
   switchedTo: Journey | null;
   /** Type of ticket the rider holds, from ticketing. */
   ticketName: string;
 
-  records: DisruptionRecord[];
-  /** IDs of records that have affected each trip. They stay until the end is confirmed. */
-  hits: { original: string[]; switched: string[] };
-  told: { original: Told; switched: Told };
-  /**
-   * Per record: last end shown, the one it replaced, and the last one named in an alert.
-   * `told` is null when an alert said that there is no end time, or that it had passed.
-   */
-  ends: Record<string, { shown?: Time; movedFrom?: Time; told?: Time | null }>;
+  /** The disruption of the original trip. It stays after the end is confirmed. */
+  disruption?: DisruptionRecord;
+  /** The rider knows about it, from an alert or from switching back. */
+  told: boolean;
 
-  planner: {
-    status: 'idle' | 'loading' | 'ready' | 'failed';
-    journeys: Journey[];
-    checked?: Time;
-  };
-  /** IDs of the journeys on screen. */
-  listed: string[];
-  /** The rider was shown "no journeys yet". */
-  waiting: boolean;
+  planner: { status: 'loading' | 'ready'; journeys: Journey[]; checked?: Time };
 
-  settings: { alerts: AlertSetting; pushAllowed: boolean; stepFreeOnly: boolean };
-  online: boolean;
-  /** False when the disruption service has not answered since the last problem. */
-  disruptionsKnown: boolean;
-  disruptionsChecked: Time;
+  alerts: AlertSetting;
+  stepFreeOnly: boolean;
 
   /** Every alert sent for this trip, oldest first. */
   log: Alert[];
   bannerOpen: boolean;
-  /** The rider has opened Home since the banner came. */
-  bannerSeen: boolean;
-  switchFailed: boolean;
   /** The rider has answered the message that the disruption ended. */
   endedClosed: boolean;
 };
 
 export type TripEvent = { at: Time } & (
-  | { type: 'tick' }
   | { type: 'record'; record: DisruptionRecord }
-  | { type: 'disruptions-checked'; ok: boolean }
   | { type: 'search' }
-  | { type: 'planner'; result: 'ready'; journeys: Journey[] }
-  | { type: 'planner'; result: 'failed' }
-  | { type: 'connection'; online: boolean }
+  | { type: 'planner'; journeys: Journey[] }
   | { type: 'set-alerts'; value: AlertSetting }
-  | { type: 'set-push-allowed'; value: boolean }
   | { type: 'set-step-free'; value: boolean }
-  | { type: 'switch'; id: string; result: 'done' | 'failed' }
-  | { type: 'switch-back'; result: 'done' | 'failed' }
-  | { type: 'open-home' }
-  | { type: 'dismiss-failed' }
+  | { type: 'switch'; id: string }
+  | { type: 'switch-back' }
   | { type: 'close' }
 );
 
 export type Start = {
   now: Time;
-  trip: Trip;
+  trip: Journey;
   ticketName: string;
-  /** The rider's current choices. The app never picks these for them. */
-  settings: TripState['settings'];
+  /** The rider's own choice. The app never makes it for them. */
+  alerts: AlertSetting;
 };

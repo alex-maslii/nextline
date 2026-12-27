@@ -1,63 +1,58 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { App } from '../App';
-import { openScenario, scenarios } from '../data/scenarios';
+import { flowIds, openFlow } from '../data/scenarios';
 import { RiderProvider, useRider } from '../state/rider';
 import { clock } from '../state/time';
+import { alertText } from '../state/trip';
+import type { AlertSetting, TripState } from '../state/types';
 import { Hotspots } from './Hotspots';
 import { LockScreen } from './LockScreen';
 import { Panel } from './Panel';
-import { beforeNews, hasNews, pushed, viewOf } from './views';
 import './stage.css';
 
-type Opening = { id: string; query: string; locked: boolean; live: boolean };
+const CHOICE = 'alerts';
+const choices: AlertSetting[] = ['push', 'in-app', 'off'];
 
-/** Long enough to look at the screen before it changes. */
-const NEWS_AFTER = 2500;
+/** The alert that is on the lock screen, if the last one was a push. */
+function pushed(s: TripState) {
+  const last = s.log.at(-1);
+  return last?.channel === 'push' ? { ...alertText(last), sent: last.sent } : undefined;
+}
 
 /**
- * `/` starts the main flow on the lock screen. `/?state=S8` opens a state.
- * `&lock` shows its alert on the lock screen. `&live` starts just before it.
+ * `/?flow=none` starts a flow, and `/` starts the first one. Loading the page again starts it again.
+ * Only the alert choice carries over. `&alerts=push` sets it.
+ * Called once, before the app starts. It changes the address, so it cannot run while rendering.
  */
-export function readAddress({ pathname, search }: { pathname: string; search: string }): Opening {
-  const params = new URLSearchParams(search);
-  const asked = params.get('state');
-  const known = scenarios.some((s) => s.id === asked);
-  const id = known ? asked! : 'S1';
-  return {
-    id,
-    query: known ? `?state=${id}` : '',
-    locked: pathname === '/' && (!known || params.has('lock')),
-    live: known && params.has('live') && hasNews(id),
-  };
-}
-
-/** Once, before the app starts. It changes the address, so it cannot run while rendering. */
 export function openAddress() {
-  const opening = readAddress(window.location);
-  const { start, view, later } = opening.live
-    ? beforeNews(opening.id)
-    : { start: openScenario(opening.id), view: viewOf(opening.id), later: undefined };
-  if (window.location.pathname === '/') {
-    window.history.replaceState(null, '', view.path + opening.query);
-  }
-  return { ...opening, start, view, later: later && { after: NEWS_AFTER, events: later } };
+  const params = new URLSearchParams(window.location.search);
+  const id = flowIds.find((flow) => flow === params.get('flow')) ?? 'switch';
+  const chosen = params.get('alerts') ?? sessionStorage.getItem(CHOICE);
+  const start = openFlow(id, choices.find((choice) => choice === chosen));
+  const query = `?flow=${id}`;
+  // The disruption screen is what the alert on the lock screen opens.
+  const path = id === 'alerts' ? '/account' : pushed(start) ? '/home/disruption' : '/home';
+  window.history.replaceState(null, '', path + query);
+  return { id, start, query };
 }
 
-export function Stage({ id, query, locked, start, view, later }: ReturnType<typeof openAddress>) {
+export function Stage({ id, start, query }: ReturnType<typeof openAddress>) {
   return (
     <div className="stage">
-      <Panel current={id} hasPush={pushed(start) !== undefined} />
-      <RiderProvider start={start} sheet={locked ? undefined : view.sheet} later={later}>
-        <Phone locked={locked} query={query} />
+      <Panel current={id} alerts={start.alerts} />
+      <RiderProvider start={start}>
+        <Phone query={query} />
       </RiderProvider>
     </div>
   );
 }
 
-function Phone({ locked, query }: { locked: boolean; query: string }) {
+function Phone({ query }: { query: string }) {
   const { s } = useRider();
-  const [lock, setLock] = useState(locked);
-  const alert = lock ? pushed(s) : undefined;
+  // Nothing in the four flows sends a new alert, so the lock screen shows only at the start.
+  const [alert, setAlert] = useState(() => pushed(s));
+  useEffect(() => sessionStorage.setItem(CHOICE, s.alerts), [s.alerts]);
+
   return (
     <div className="phone">
       <div className="status-bar" aria-hidden="true">
@@ -65,7 +60,7 @@ function Phone({ locked, query }: { locked: boolean; query: string }) {
         <span className="battery" />
       </div>
       {alert ? (
-        <LockScreen time={clock(alert.sent)} alert={alert} onOpen={() => setLock(false)} />
+        <LockScreen time={clock(alert.sent)} alert={alert} onOpen={() => setAlert(undefined)} />
       ) : (
         <App query={query} />
       )}

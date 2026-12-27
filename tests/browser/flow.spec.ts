@@ -1,20 +1,36 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test as base, type Page } from '@playwright/test';
 import { NUMBER } from '../../src/data/scenarios';
 
-const alert = (page: Page) => page.getByRole('button', { name: 'Your 08:05 to Castle Quay is disrupted' });
+/** Every test also fails on an error or a warning in the console. */
+const test = base.extend({
+  page: async ({ page }, use) => {
+    const problems: string[] = [];
+    page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(m.text()));
+    page.on('pageerror', (e) => problems.push(e.message));
+    await use(page);
+    expect(problems).toEqual([]);
+  },
+});
+
 const row = (page: Page, departs: string) => page.getByRole('button', { name: `Leaves ${departs}` });
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const sheet = (page: Page, name: string) => page.getByRole('dialog', { name, exact: true });
 const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true });
+const said = (page: Page) => page.getByRole('status');
+const push = (page: Page) => page.getByRole('main', { name: 'Lock screen' }).getByRole('button');
+const link = (page: Page, name: string) =>
+  page.getByRole('complementary', { name: 'Prototype controls' }).getByRole('link', { name, exact: true });
+/** The panel stands beside the phone. */
+const wide = { width: 1280, height: 900 };
+const open = async (page: Page, flow: string) => {
+  await page.goto(`/?flow=${flow}`);
+  await push(page).click();
+};
 
-test('from the alert to the new trip, and back', async ({ page }) => {
-  const problems: string[] = [];
-  page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(m.text()));
-  page.on('pageerror', (e) => problems.push(e.message));
-
+test('flow 1: from the alert to the new trip, and back', async ({ page }) => {
   await page.goto('/');
-  await expect(alert(page)).toContainText('You can still arrive by 08:43, 12 min later.');
-  await alert(page).click();
+  await expect(push(page)).toContainText('You can still arrive by 08:43, 12 min later.');
+  await push(page).click();
 
   await expect(heading(page, `08:05 ${NUMBER.blue} disrupted`)).toBeVisible();
   await expect(page.getByText('Disruption issued 07:28 by Network Control. Updated 07:31')).toBeVisible();
@@ -31,7 +47,7 @@ test('from the alert to the new trip, and back', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(heading(page, 'Home')).toBeVisible();
   await expect(page.getByText("You've switched. You now arrive at 08:43.")).toBeVisible();
-  await expect(page.getByRole('status')).toHaveText('Trip switched. Leaves 08:02, arrives 08:43');
+  await expect(said(page)).toHaveText('Trip switched. Leaves 08:02, arrives 08:43');
 
   await button(page, 'Switch back').click();
   await expect(sheet(page, 'The 08:05 is still disrupted')).toBeVisible();
@@ -41,47 +57,10 @@ test('from the alert to the new trip, and back', async ({ page }) => {
   await expect(page.getByText('Disrupted', { exact: true })).toBeVisible();
   await button(page, 'See other journeys').click();
   await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
-  expect(problems).toEqual([]);
 });
 
-test('the main flow with the keyboard only', async ({ page }) => {
-  await page.goto('/');
-  const tabTo = async (name: RegExp) => {
-    const target = page.getByRole('button', { name });
-    for (let i = 0; i < 60; i++) {
-      await page.keyboard.press('Tab');
-      const there = await target.evaluate((el) => {
-        let active = document.activeElement;
-        while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
-        return active === el || el.contains(active);
-      });
-      if (there) return;
-    }
-    throw new Error(`Tab does not reach ${name}`);
-  };
-  await tabTo(/^Your 08:05 to Castle Quay/);
-  await page.keyboard.press('Enter');
-  await tabTo(/^Leaves 08:02/);
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog')).toBeVisible();
-
-  // Escape closes the sheet, and the focus goes back to the row.
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toBeHidden();
-  await expect(row(page, '08:02')).toBeFocused();
-  await page.keyboard.press('Enter');
-  await tabTo(/^Switch trip$/);
-  await page.keyboard.press('Enter');
-  await expect(page.getByText("You've switched.")).toBeVisible();
-  await tabTo(/^Switch back$/);
-  await page.keyboard.press('Enter');
-  await tabTo(/^Switch back anyway$/);
-  await page.keyboard.press('Enter');
-  await expect(page.getByText('to Castle Quay', { exact: true })).toBeVisible();
-});
-
-test('a journey that the ticket does not cover', async ({ page }) => {
-  await page.goto('/home/disruption');
+test('flow 1: a journey that the ticket does not cover', async ({ page }) => {
+  await open(page, 'switch');
   await row(page, '08:10').click();
   await expect(sheet(page, 'Your pass is not valid on this journey')).toBeVisible();
   await expect(page.getByText("You'll need a different ticket to travel.")).toBeVisible();
@@ -94,24 +73,185 @@ test('a journey that the ticket does not cover', async ({ page }) => {
   await expect(heading(page, 'Tickets')).toBeVisible();
 });
 
-test('"Step-free only" hides journeys, and says how many', async ({ page }) => {
-  await page.goto('/home/disruption');
+test('flow 1: a later train says that it needs the line back', async ({ page }) => {
+  await open(page, 'switch');
+  await row(page, '08:35').click();
+  await expect(sheet(page, `Switch to the 08:35 ${NUMBER.blue}?`)).toBeVisible();
+  await expect(page.getByText(`Runs only if ${NUMBER.blue} is back`, { exact: true })).toBeVisible();
+  await button(page, 'Switch trip').click();
+  await expect(page.getByText('Switched from the 08:05')).toBeVisible();
+  await expect(page.getByText(`Runs only if ${NUMBER.blue} is back`, { exact: true })).toBeVisible();
+});
+
+test('flow 1: "Step-free only" hides a journey, and says so', async ({ page }) => {
+  await page.setViewportSize(wide);
+  await open(page, 'switch');
   const filter = page.getByRole('switch', { name: 'Step-free only' });
   await expect(filter).not.toBeChecked();
   await filter.click();
   await expect(filter).toBeChecked();
   await expect(page.getByText('1 journey hidden')).toBeVisible();
   await expect(row(page, '08:02')).toHaveCount(0);
-  await expect(page.getByRole('status')).toHaveText('2 journeys shown, 1 hidden');
+  await expect(said(page)).toHaveText('2 journeys shown, 1 hidden');
   await filter.press('Space');
   await expect(row(page, '08:02')).toBeVisible();
+  // A new start turns it off.
+  await filter.click();
+  await link(page, 'Start again').click();
+  await push(page).click();
+  await expect(filter).not.toBeChecked();
 });
 
 test('"Plan a different trip" opens Plan with both places filled in', async ({ page }) => {
-  await page.goto('/home/disruption');
+  await open(page, 'switch');
   await button(page, 'Plan a different trip').click();
   await expect(page.getByRole('textbox', { name: 'From' })).toHaveValue('Alder Street');
   await expect(page.getByRole('textbox', { name: 'To' })).toHaveValue('Castle Quay');
   await page.getByRole('tab', { name: 'Home' }).click();
   await expect(heading(page, 'Other ways to Castle Quay').or(heading(page, 'Today'))).toBeVisible();
+});
+
+test('flow 2: "Check again" finds journeys, and the list opens', async ({ page }) => {
+  await page.goto('/?flow=none');
+  await expect(push(page)).toContainText('No other journeys yet.');
+  await push(page).click();
+  await expect(heading(page, 'No other journeys to Castle Quay yet')).toBeVisible();
+  await expect(page.getByText('Last checked 07:31')).toBeVisible();
+  await button(page, 'Check again').click();
+  await expect(said(page)).toHaveText('Looking for other journeys');
+  await expect(said(page)).toHaveText('Journeys updated');
+  await expect(page.getByText('Times from the journey planner, checked 07:32')).toBeVisible();
+  await row(page, '08:02').click();
+  await button(page, 'Switch trip').click();
+  await expect(page.getByText("You've switched. You now arrive at 08:43.")).toBeVisible();
+});
+
+test('flow 3 after a switch: keep the new trip', async ({ page }) => {
+  await open(page, 'ended');
+  await expect(heading(page, 'The disruption has ended')).toBeVisible();
+  await button(page, 'Keep my new trip').click();
+  await expect(page.getByText(`08:05 ${NUMBER.blue}, no longer affected`)).toBeVisible();
+  await expect(heading(page, 'Home')).toBeVisible();
+});
+
+test('flow 3 after a switch: switch back', async ({ page }) => {
+  await open(page, 'ended');
+  await button(page, 'Switch back').click();
+  await expect(sheet(page, 'Switch back to the 08:05?')).toBeVisible();
+  await page.locator('ion-modal').getByRole('button', { name: 'Switch back', exact: true }).click();
+  await expect(page.getByText('to Castle Quay', { exact: true })).toBeVisible();
+  await expect(page.getByText('Disrupted', { exact: true })).toHaveCount(0);
+});
+
+test('flow 3 without a switch: back to the trip', async ({ page }) => {
+  await open(page, 'ended-kept');
+  await expect(page.getByText('Your 08:05 trip is no longer affected.')).toBeVisible();
+  await button(page, 'Back to my trip').click();
+  await expect(heading(page, 'Home')).toBeVisible();
+  await expect(page.getByText('to Castle Quay', { exact: true })).toBeVisible();
+});
+
+test('flow 4: the choice counts when another flow starts', async ({ page }) => {
+  await page.setViewportSize(wide);
+  await page.goto('/?flow=alerts');
+  await page.getByRole('link', { name: 'Notifications' }).or(button(page, 'Notifications')).click();
+  await expect(page.getByRole('radio', { name: /^Push/ })).toBeChecked();
+  await page.getByRole('radio', { name: /^In-app only/ }).click();
+  await expect(page.getByRole('radio', { name: /^In-app only/ })).toBeChecked();
+
+  await link(page, 'Switch to another journey').click();
+  await expect(heading(page, 'Your 08:05 to Castle Quay is disrupted')).toBeVisible();
+  await expect(page.getByText('You chose in-app alerts only')).toBeVisible();
+  await button(page, 'See other journeys').click();
+  await expect(row(page, '08:02')).toBeVisible();
+
+  await link(page, 'Choose your alerts').click();
+  await page.getByRole('link', { name: 'Notifications' }).or(button(page, 'Notifications')).click();
+  await page.getByRole('radio', { name: /^Off/ }).click();
+  await link(page, 'No other journeys yet').click();
+  await expect(page.getByText('You turned alerts off')).toBeVisible();
+  await expect(page.getByText('Disrupted', { exact: true })).toBeVisible();
+  await expect(page.getByText('No alert sent. Disruption alerts are off')).toBeVisible();
+  await button(page, 'See details').click();
+  await expect(heading(page, 'No other journeys to Castle Quay yet')).toBeVisible();
+
+  await link(page, 'Turn push back on').click();
+  await expect(push(page)).toContainText('No other journeys yet.');
+});
+
+// ---------------------------------------------------------------- Keyboard only
+
+const isActive = (el: Element) => {
+  let active = document.activeElement;
+  while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+  return active === el || el.contains(active);
+};
+
+/** Press Tab until the focus is on the control, then press the key. */
+async function press(page: Page, name: RegExp, key = 'Enter', role: 'button' | 'radio' | 'link' = 'button') {
+  const target = page.getByRole(role, { name });
+  await expect(target).toBeVisible();
+  for (let i = 0; i < 60; i++) {
+    await page.keyboard.press('Tab');
+    if (await target.evaluate(isActive)) return page.keyboard.press(key);
+  }
+  throw new Error(`Tab does not reach ${name}`);
+}
+
+test('flow 1 with the keyboard only', async ({ page }) => {
+  await page.goto('/');
+  await press(page, /^Your 08:05 to Castle Quay/);
+  await press(page, /^Leaves 08:02/);
+  await expect(page.getByRole('dialog')).toBeVisible();
+
+  // Escape closes the sheet, and the focus goes back to the row.
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(row(page, '08:02')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await press(page, /^Switch trip$/);
+  await expect(page.getByText("You've switched.")).toBeVisible();
+  await press(page, /^Switch back$/);
+  await press(page, /^Switch back anyway$/);
+  await expect(page.getByText('to Castle Quay', { exact: true })).toBeVisible();
+});
+
+test('flow 2 with the keyboard only', async ({ page }) => {
+  await page.goto('/?flow=none');
+  await press(page, /^Your 08:05 to Castle Quay/);
+  await press(page, /^Check again$/);
+  await press(page, /^Leaves 08:02/);
+  await press(page, /^Switch trip$/);
+  await expect(page.getByText("You've switched.")).toBeVisible();
+});
+
+test('flow 3 with the keyboard only', async ({ page }) => {
+  await page.goto('/?flow=ended');
+  await press(page, new RegExp(`^The ${NUMBER.blue} disruption has ended`));
+  await press(page, /^Keep my new trip$/);
+  await expect(heading(page, 'Home')).toBeVisible();
+  await page.goto('/?flow=ended-kept');
+  await press(page, new RegExp(`^The ${NUMBER.blue} disruption has ended`));
+  await press(page, /^Back to my trip$/);
+  await expect(heading(page, 'Home')).toBeVisible();
+});
+
+test('flow 4 with the keyboard only', async ({ page }) => {
+  await page.goto('/?flow=alerts');
+  const role = (await page.getByRole('link', { name: 'Notifications' }).count()) ? 'link' : 'button';
+  await press(page, /^Notifications$/, 'Enter', role);
+  await press(page, /^Push/, 'ArrowDown', 'radio');
+  await expect(page.getByRole('radio', { name: /^In-app only/ })).toBeChecked();
+});
+
+test('on a phone, the panel is behind a button', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?flow=none');
+  await button(page, 'Flows').click();
+  await expect(button(page, 'Close')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(button(page, 'Flows')).toBeFocused();
+  await button(page, 'Flows').click();
+  await link(page, 'You switched').click();
+  await expect(push(page)).toContainText('disruption has ended');
 });

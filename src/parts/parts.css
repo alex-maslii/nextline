@@ -265,7 +265,6 @@ h2:focus { outline: none; }
 .journeys { display: flex; flex-direction: column; gap: var(--card-gap); margin: 0; padding: 0; list-style: none; }
 .row { cursor: pointer; }
 .row:active { background: var(--pressed-light); }
-.row[aria-disabled] { cursor: default; background: var(--transit-surface-card); }
 .journey { display: flex; flex-direction: column; gap: var(--line-gap); }
 .journey-top {
   display: flex;
@@ -299,7 +298,6 @@ h2:focus { outline: none; }
 .ticket { box-sizing: border-box; min-width: min(100%, var(--ticket-column)); padding-inline-end: var(--space-2); }
 .valid { color: var(--transit-pass-valid); }
 .not-valid { color: var(--transit-pass-invalid); }
-.unknown { color: var(--transit-text-secondary); }
 .access { flex: 1 1 var(--access-column); gap: var(--vehicle-gap); }
 
 .pair {
@@ -377,19 +375,6 @@ h2:focus { outline: none; }
 .tab ion-label { margin: 0; font-size: inherit; font-weight: inherit; line-height: var(--leading); }
 .tab-selected .shape { fill: currentColor; }
 .tab-selected .inside { stroke: var(--transit-surface-tabs); }
-/* On the upper half of the icon. Ionic places it for its own icons only. */
-.tab ion-badge {
-  inset: auto auto calc(var(--text-tab) * var(--leading) + var(--tab-icon) / 2) calc(50% + var(--space-1));
-  --background: var(--transit-pass-invalid);
-  --color: var(--transit-text-inverse);
-  --padding-start: var(--space-1);
-  --padding-end: var(--space-1);
-  border-radius: var(--corner-round);
-  height: auto;
-  font-size: var(--text-tab);
-  line-height: var(--leading);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .switch, .action { --transition: none; --handle-transition: none; }
 }

@@ -64,18 +64,6 @@ export const AlertIcon = icon('disc', '0 0 20 20', (
   </>
 ));
 
-/** Not in the picture. For what we could not check. */
-export const UnknownIcon = icon('disc', '0 0 20 20', (
-  <>
-    {disc}
-    <path
-      className="stroke cut"
-      strokeWidth="2"
-      d="M7.4 7.7a2.6 2.6 0 1 1 3.9 2.3c-.9.5-1.3 1-1.3 1.8M10 14.9v.1"
-    />
-  </>
-));
-
 export const ArrowIcon = icon('arrow', '0 0 35 14', (
   <path className="stroke" strokeWidth="1.8" d="M1 7h33m-6-6 6 6-6 6" />
 ));

@@ -27,8 +27,6 @@ type Rider = {
   act: (event: Now) => void;
   /** Ask the journey planner again. */
   search: () => void;
-  /** Try to get back online. */
-  reconnect: () => void;
   openSheet: (sheet: OpenSheet) => void;
   closeSheet: () => void;
 };
@@ -44,67 +42,27 @@ export function useRider(): Rider {
 /** How long our stand-in for the services takes to answer. */
 const ANSWER_AFTER = 700;
 
-/** Several events can depend on the state in which they happen. */
-type Step = (s: TripState) => TripEvent[];
-
-/** The planner gives the same answer again. After a failure, it finds the usual journeys. */
-const plannerAnswers = (s: TripState, at: number): TripEvent => ({
-  at,
-  type: 'planner',
-  result: 'ready',
-  journeys: s.planner.checked === undefined ? usual : s.planner.journeys,
-});
-
-export function RiderProvider({ start, sheet: firstSheet, later, children }: {
-  start: TripState;
-  sheet?: OpenSheet;
-  /** Events that arrive on their own, a moment after the app opens. */
-  later?: { after: number; events: TripEvent[] };
-  children: ReactNode;
-}) {
-  const [s, run] = useReducer((state: TripState, step: Step) => step(state).reduce(nextState, state), start);
-  const [sheet, setSheet] = useState(firstSheet);
-  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
-
-  const wait = useCallback((step: Step, delay = ANSWER_AFTER) => {
-    const timer = setTimeout(() => {
-      timers.current.delete(timer);
-      run(step);
-    }, delay);
-    timers.current.add(timer);
-  }, []);
-
-  useEffect(() => {
-    const running = timers.current;
-    if (later) wait(() => later.events, later.after);
-    return () => {
-      running.forEach(clearTimeout);
-      running.clear();
-    };
-  }, [later, wait]);
-
-  const act = useCallback((event: Now) => run((now) => [{ ...event, at: now.now } as TripEvent]), []);
+export function RiderProvider({ start, children }: { start: TripState; children: ReactNode }) {
+  // An event without a time happens now.
+  const [s, send] = useReducer(
+    (state: TripState, event: Now & { at?: number }) => nextState(state, { at: state.now, ...event }),
+    start,
+  );
+  const [sheet, setSheet] = useState<OpenSheet>();
+  const answer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(answer.current), []);
 
   const search = useCallback(() => {
-    act({ type: 'search' });
-    wait((now) => [plannerAnswers(now, now.now + 1)]);
-  }, [act, wait]);
+    send({ type: 'search' });
+    clearTimeout(answer.current);
+    // The stand-in for the journey planner finds the usual journeys, one minute later.
+    answer.current = setTimeout(
+      () => send({ type: 'planner', journeys: usual, at: s.now + 1 }),
+      ANSWER_AFTER,
+    );
+  }, [s.now]);
 
-  const reconnect = useCallback(() => {
-    wait((now) => {
-      const at = now.now + 1;
-      return [
-        { at, type: 'connection', online: true },
-        { at, type: 'disruptions-checked', ok: true },
-        plannerAnswers(now, at),
-      ];
-    });
-  }, [wait]);
-
-  const closeSheet = useCallback(() => {
-    setSheet(undefined);
-    act({ type: 'dismiss-failed' });
-  }, [act]);
+  const closeSheet = useCallback(() => setSheet(undefined), []);
 
   // Say what changed, without moving the focus. A new key makes a repeated sentence new again.
   const last = useRef(s);
@@ -116,8 +74,8 @@ export function RiderProvider({ start, sheet: firstSheet, later, children }: {
   }, [s]);
 
   const rider = useMemo(
-    () => ({ s, sheet, act, search, reconnect, openSheet: setSheet, closeSheet }),
-    [s, sheet, act, search, reconnect, closeSheet],
+    () => ({ s, sheet, act: send, search, openSheet: setSheet, closeSheet }),
+    [s, sheet, search, closeSheet],
   );
 
   return (

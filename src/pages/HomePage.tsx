@@ -1,17 +1,13 @@
 import { useIonRouter } from '@ionic/react';
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import { plain, say } from '../copy';
-import { Actions, Button, Card, JourneyCard, Notice, Page, Pair, SectionHead } from '../parts';
+import { Actions, Button, JourneyCard, Notice, Page, Pair, SectionHead } from '../parts';
 import { useRider } from '../state/rider';
 import { clock } from '../state/time';
 import {
   alertRecord,
   alertText,
-  canSwitchBack,
   currentDisruption,
   currentTrip,
-  homeBadge,
   homeBanner,
   listStatus,
   nameOf,
@@ -24,22 +20,12 @@ import { sourceText, tripView } from '../state/words';
 /** A journey we found is neither a problem nor something the rider has done. */
 const BANNER_ICON = {
   new: 'problem',
-  again: 'problem',
-  'end-moved': 'problem',
-  'end-withdrawn': 'problem',
-  found: undefined,
   ended: 'done',
 } as const;
 
 export function HomePage() {
-  const { s, act, openSheet } = useRider();
+  const { s, openSheet } = useRider();
   const router = useIonRouter();
-  const { pathname } = useLocation();
-
-  const unseen = homeBadge(s) > 0;
-  useEffect(() => {
-    if (pathname === '/home' && unseen) act({ type: 'open-home' });
-  }, [pathname, unseen, act]);
 
   const banner = homeBanner(s);
   const disruption = currentDisruption(s);
@@ -48,23 +34,15 @@ export function HomePage() {
 
   return (
     <Page title={plain(say('tab.home'))}>
-      {!s.disruptionsKnown && (
-        <Card>
-          <p className="text">
-            {plain(say('home.unchecked', { checked: clock(s.disruptionsChecked) }))}
-          </p>
-        </Card>
-      )}
       {banner && (
         <Notice icon={BANNER_ICON[banner.kind]} title={alertText(banner).title}>
           <p className="text">{alertText(banner).body}</p>
-          {/* Not for a journey we found: its times come from the journey planner. */}
-          {disruption && banner.kind !== 'found' && (
+          {disruption && (
             <p className="tiny">{sourceText('screen.source', disruption)}</p>
           )}
           <Actions>
             <Button look="main" onPress={openDisruption}>
-              {plain(say(bannerAction(s)))}
+              {plain(say(openAction(s)))}
             </Button>
           </Actions>
         </Notice>
@@ -72,7 +50,7 @@ export function HomePage() {
       {(banner || !s.switchedTo) && <SectionHead title={plain(say('home.today'))} />}
       <Trip s={s} banner={banner !== undefined} onOpen={openDisruption} onSwitchBack={() => openSheet({ kind: 'back' })} />
       {record && <p className="tiny">{plain(record)}</p>}
-      {s.settings.alerts === 'off' && record && (
+      {s.alerts === 'off' && record && (
         <Button look="small" onPress={() => router.push('/account/alerts', 'forward', 'push')}>
           {plain(say('home.trip.alerts-off.action'))}
         </Button>
@@ -81,9 +59,9 @@ export function HomePage() {
   );
 }
 
-function bannerAction(s: TripState) {
-  const status = listStatus(s);
-  const nothing = !currentDisruption(s) || status === 'none' || status === 'none-step-free';
+/** What opens the disruption screen, from the message or from the trip. */
+function openAction(s: TripState) {
+  const nothing = !currentDisruption(s) || listStatus(s) === 'none';
   return nothing ? 'home.action.details' : 'home.action';
 }
 
@@ -96,14 +74,19 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
   const router = useIonRouter();
   const trip = currentTrip(s);
   const view = tripView(s);
-  // Without a banner, the trip itself is the way to the other journeys.
-  const open = currentDisruption(s) && !banner && (
-    <Button look="main" onPress={onOpen}>
-      {plain(say('home.action'))}
-    </Button>
-  );
 
-  if (!s.switchedTo) return <JourneyCard journey={view}>{open}</JourneyCard>;
+  if (!s.switchedTo) {
+    // Without a banner, the trip itself is the way to the other journeys.
+    return (
+      <JourneyCard journey={view}>
+        {currentDisruption(s) && !banner && (
+          <Button look="main" onPress={onOpen}>
+            {plain(say(openAction(s)))}
+          </Button>
+        )}
+      </JourneyCard>
+    );
+  }
 
   const holds = newArrivalHolds(s);
   const note = holds
@@ -119,18 +102,15 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
           {plain(say('trip.ticket.action'))}
         </Button>
       )}
-      {open}
       <Pair
         label={plain(say('trip.original.label'))}
         value={plain(
           originalDisruption(s) ? say('trip.original', original) : say('trip.original.ended', original),
         )}
       />
-      {canSwitchBack(s) && (
-        <Button look="small" onPress={onSwitchBack}>
-          {plain(say('trip.switch-back'))}
-        </Button>
-      )}
+      <Button look="small" onPress={onSwitchBack}>
+        {plain(say('trip.switch-back'))}
+      </Button>
     </JourneyCard>
   );
 }

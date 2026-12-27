@@ -3,22 +3,20 @@ import { plain, say } from '../copy';
 import { Actions, Button, JourneyCard, Pair, Sheet } from '../parts';
 import { useRider, type OpenSheet } from '../state/rider';
 import { clock } from '../state/time';
-import { checkSwitch, isLaterOnLine, nameOf, offers, originalDisruption, type Offer } from '../state/trip';
+import { isLaterOnLine, nameOf, offers, originalDisruption, type Offer } from '../state/trip';
 import type { TripState } from '../state/types';
-import { backWhileDisrupted, keptText, sheetView } from '../state/words';
+import { sheetView } from '../state/words';
 
 type Content = { title: string; body: ReactNode };
 
 /** The sheet that confirms a switch or a switch back. */
 export function Sheets() {
-  const { s, sheet, act, reconnect, closeSheet } = useRider();
+  const { s, sheet, act, closeSheet } = useRider();
 
   const make = (open: OpenSheet): Content => {
     const back = open.kind === 'back';
-    const go = () =>
-      act(back ? { type: 'switch-back', result: 'done' } : { type: 'switch', id: open.id, result: 'done' });
     const goAndClose = () => {
-      go();
+      act(back ? { type: 'switch-back' } : { type: 'switch', id: open.id });
       closeSheet();
     };
     const dismiss = (
@@ -31,45 +29,9 @@ export function Sheets() {
       </Actions>
     );
 
-    if (s.switchFailed) {
-      return {
-        title: plain(say('confirm.failed.title')),
-        body: (
-          <>
-            <p className="text">{plain(say('confirm.failed.body'))}</p>
-            <Actions>
-              <Button look="main" onPress={goAndClose}>{plain(say('error.action'))}</Button>
-              <Button look="link" onPress={closeSheet}>{plain(say('confirm.dismiss'))}</Button>
-            </Actions>
-          </>
-        ),
-      };
-    }
-    const offline = {
-      title: plain(say('offline.title')),
-      body: (
-        <>
-          <p className="text">{plain(say('offline.body', { checked: clock(s.disruptionsChecked) }))}</p>
-          {buttons(plain(say('error.action')), reconnect)}
-        </>
-      ),
-    };
-    if (back) return s.online ? switchBack(s, buttons, goAndClose) : offline;
-
-    const check = checkSwitch(s, open.id);
-    if (check === 'offline') return offline;
+    if (back) return switchBack(s, buttons, goAndClose);
     const offer = offers(s).find((o) => o.journey.id === open.id);
-    if (check !== 'ok' || !offer) {
-      const departs = clock(s.planner.journeys.find((j) => j.id === open.id)?.departs ?? s.now);
-      return {
-        title: plain(say(check === 'too-late' ? 'confirm.late.title' : 'confirm.disrupted.title', { departs })),
-        body: (
-          <Actions>
-            <Button look="main" onPress={closeSheet}>{plain(say('confirm.late.action'))}</Button>
-          </Actions>
-        ),
-      };
-    }
+    if (!offer) throw new Error(`Not on the list: ${open.id}`);
     return confirm(s, offer, buttons, goAndClose);
   };
 
@@ -107,15 +69,12 @@ function confirm(s: TripState, offer: Offer, buttons: Buttons, go: () => void): 
       <>
         {notValid && <p className="text">{plain(say('confirm.ticket.body'))}</p>}
         <JourneyCard journey={sheetView(s, offer)} />
-        {j.ticket === 'unknown' && (
-          <p className="text">{plain(say('confirm.ticket.unknown', { ticket: s.ticketName }))}</p>
-        )}
         <Pair
           label={plain(say('trip.original.label'))}
           value={plain(say('confirm.original', trip))}
           spoken={plain(say('sr.original', trip))}
         />
-        <p className="small quiet centered">{keptText(s)}</p>
+        <p className="small quiet centered">{plain(say('confirm.kept'))}</p>
         {buttons(plain(say(notValid ? 'confirm.ticket.action' : 'confirm.action')), go)}
       </>
     ),
@@ -131,7 +90,11 @@ function switchBack(s: TripState, buttons: Buttons, go: () => void): Content {
     body: (
       <>
         <p className="text">
-          {disruption ? backWhileDisrupted(s, disruption) : plain(say('back.body', { arrives }))}
+          {plain(
+            disruption
+              ? say('back.early.body', { line: disruption.line, end: clock(disruption.expectedEnd) })
+              : say('back.body', { arrives }),
+          )}
         </p>
         {buttons(plain(say(disruption ? 'back.early.action' : 'trip.switch-back')), go)}
       </>

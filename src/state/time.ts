@@ -1,4 +1,4 @@
-/** Minutes after midnight. A trip after the next midnight belongs to the same day, from 1440 on. */
+/** Minutes after midnight. */
 export type Time = number;
 
 export function at(clock: string): Time {
@@ -7,9 +7,7 @@ export function at(clock: string): Time {
   return Number(match[1]) * 60 + Number(match[2]);
 }
 
-export const MIDNIGHT: Time = 24 * 60;
-
 export function clock(time: Time): string {
   const two = (n: number) => String(n).padStart(2, '0');
-  return `${two(Math.floor(time / 60) % 24)}:${two(time % 60)}`;
+  return `${two(Math.floor(time / 60))}:${two(time % 60)}`;
 }
