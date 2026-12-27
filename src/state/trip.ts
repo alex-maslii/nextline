@@ -120,9 +120,13 @@ function wording(s: TripState, kind: AlertKind, r: DisruptionRecord): Pick<Alert
       // Promise an arrival only with a valid ticket, and never for a train that needs the line back.
       const sure = offers(s).find((o) => o.journey.ticket === 'valid' && !o.dependsOn);
       if (sure) {
-        const arrives = clock(sure.journey.arrives);
-        const difference = `${sure.difference} min`;
-        return { title, body: [say('alert.can.later', { arrives, difference }), ...rest] };
+        const take = say('alert.can.later', {
+          departs: clock(sure.journey.departs),
+          journey: nameOf(sure.journey),
+          arrives: clock(sure.journey.arrives),
+          difference: `${sure.difference} min`,
+        });
+        return { title, body: [take, ...rest] };
       }
       return { title, body: offers(s).length > 0 ? rest : [say('alert.can.none'), ...rest] };
     }

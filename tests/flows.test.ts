@@ -82,7 +82,7 @@ test('the alert promises no arrival that the ticket or the line cannot keep', ()
   const fresh: TripState = { ...start, told: false, log: [] };
   const alertFor = (journeys: typeof usual) =>
     lastAlert(nextState(fresh, { at: fresh.now, type: 'planner', journeys })).body;
-  expect(alertFor(usual)).toContain('You can still arrive by 08:43');
+  expect(alertFor(usual)).toContain(`Take the 08:02 ${NUMBER.green} to arrive by 08:43`);
   expect(alertFor([bus0810, blue0835])).toBe(
     `${NUMBER.blue} expected back around 08:30. Reason: Signal failure.`,
   );

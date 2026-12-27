@@ -18,12 +18,12 @@ const open = async (page: Page, flow: string) => {
 
 test('flow 1: from the alert to the new trip, and back', async ({ page }) => {
   await page.goto('/');
-  await expect(push(page)).toContainText('You can still arrive by 08:43, 12 min later.');
+  await expect(push(page)).toContainText(`Take the 08:02 ${NUMBER.green} to arrive by 08:43, 12 min later.`);
   await push(page).click();
 
   await expect(heading(page, `08:05 ${NUMBER.blue} disrupted`)).toBeVisible();
-  await expect(page.getByText('Disruption issued 07:28 by Network Control. Updated 07:31')).toBeVisible();
-  await expect(page.getByText('Times from the journey planner, checked 07:31')).toBeVisible();
+  await expect(page.getByText('Disruption from Network Control, issued 07:28')).toBeVisible();
+  await expect(page.getByText('Times from the journey planner at 07:31')).toBeVisible();
   await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
   await expect(page.getByRole('listitem').filter({ has: page.locator('.times') })).toHaveCount(3);
   await row(page, '08:02').click();
@@ -37,6 +37,7 @@ test('flow 1: from the alert to the new trip, and back', async ({ page }) => {
   await expect(heading(page, 'Home')).toBeVisible();
   await expect(page.getByText("You've switched. You now arrive at 08:43.")).toBeVisible();
   await expect(said(page)).toHaveText('Trip switched. Leaves 08:02, arrives 08:43');
+  await expect(page.getByText('From Alder Street to Castle Quay')).toBeVisible();
 
   await button(page, 'Switch back').click();
   await expect(sheet(page, 'The 08:05 is still disrupted')).toBeVisible();
@@ -73,16 +74,18 @@ test('flow 1: a later train says that it needs the line back', async ({ page }) 
   await expect(page.getByText(`Runs only if ${NUMBER.blue} is back`, { exact: true })).toBeVisible();
 });
 
-test('flow 1: "Step-free only" hides a journey, and says so', async ({ page }) => {
+test('flow 1: "Step-free only" hides a journey, and nothing above the list moves', async ({ page }) => {
   await page.setViewportSize(wide);
   await open(page, 'switch');
   const filter = page.getByRole('switch', { name: 'Step-free only' });
   await expect(filter).not.toBeChecked();
+  const top = async () => (await page.getByRole('list').filter({ has: page.locator('.times') }).boundingBox())!.y;
+  const before = await top();
   await filter.click();
   await expect(filter).toBeChecked();
-  await expect(page.getByText('1 journey hidden')).toBeVisible();
   await expect(row(page, '08:02')).toHaveCount(0);
   await expect(said(page)).toHaveText('2 journeys shown, 1 hidden');
+  expect(await top()).toBe(before);
   await filter.press('Space');
   await expect(row(page, '08:02')).toBeVisible();
   // A new start turns it off.
@@ -110,7 +113,7 @@ test('flow 2: "Check again" finds journeys, and the list opens', async ({ page }
   await button(page, 'Check again').click();
   await expect(said(page)).toHaveText('Looking for other journeys');
   await expect(said(page)).toHaveText('Journeys updated');
-  await expect(page.getByText('Times from the journey planner, checked 07:32')).toBeVisible();
+  await expect(page.getByText('Times from the journey planner at 07:32')).toBeVisible();
   await row(page, '08:02').click();
   await button(page, 'Switch trip').click();
   await expect(page.getByText("You've switched. You now arrive at 08:43.")).toBeVisible();
@@ -127,11 +130,45 @@ test('flow 3 after a switch: keep the new trip', async ({ page }) => {
 test('flow 3 after a switch: switch back', async ({ page }) => {
   await open(page, 'ended');
   await button(page, 'Switch back').click();
-  await expect(sheet(page, 'Switch back to the 08:05?')).toBeVisible();
-  await page.locator('ion-modal').getByRole('button', { name: 'Switch back', exact: true }).click();
-  await expect(page.getByText('to Castle Quay', { exact: true })).toBeVisible();
+  // Both trips are in sight, so no sheet asks again.
+  await expect(heading(page, 'Home')).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('main').getByText('to Castle Quay', { exact: true })).toHaveCount(1);
   await expect(page.getByText('Disrupted', { exact: true })).toHaveCount(0);
 });
+
+test('flow 3 after a switch: on Home, a sheet asks before switching back', async ({ page }) => {
+  await open(page, 'ended');
+  await button(page, 'Keep my new trip').click();
+  await expect(heading(page, 'Home')).toBeVisible();
+  await button(page, 'Switch back').click();
+  await expect(sheet(page, 'Switch back to the 08:05?')).toBeVisible();
+  await page.locator('ion-modal').getByRole('button', { name: 'Switch back', exact: true }).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page.getByRole('main').getByText('to Castle Quay', { exact: true })).toBeVisible();
+});
+
+test('flow 3 after a switch: both trips show their times', async ({ page }) => {
+  await open(page, 'ended');
+  const trips = page.locator('.page:not(.ion-page-hidden) .card').filter({ has: page.locator('.times') });
+  await expect(trips).toHaveCount(2);
+  await expect(trips.first()).toContainText('+12 min');
+  await expect(trips.first()).toContainText('Leaves 08:02, arrives 08:43, 12 minutes later');
+  await expect(trips.first().locator('ion-button')).toHaveText('Keep my new trip');
+  await expect(trips.last()).toContainText('to Castle Quay');
+  await expect(trips.last()).not.toContainText('Disrupted');
+  await expect(trips.last().locator('ion-button')).toHaveText('Switch back');
+});
+
+for (const name of ['Keep my new trip', 'Switch back']) {
+  test(`the focus and the page title follow after "${name}" at the end`, async ({ page }) => {
+    await open(page, 'ended');
+    await button(page, name).focus();
+    await page.keyboard.press('Enter');
+    await expect(heading(page, 'Home')).toBeFocused();
+    await expect(page).toHaveTitle('Home');
+  });
+}
 
 test('flow 3 without a switch: back to the trip', async ({ page }) => {
   await open(page, 'ended-kept');

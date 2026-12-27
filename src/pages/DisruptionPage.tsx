@@ -7,6 +7,7 @@ import {
   Actions,
   Button,
   Card,
+  JourneyCard,
   JourneyRow,
   ListHead,
   News,
@@ -21,13 +22,12 @@ import {
   currentDisruption,
   currentTrip,
   ended,
-  hiddenByFilter,
   listStatus,
   offers,
   type Ended,
 } from '../state/trip';
 import type { DisruptionRecord, TripState } from '../state/types';
-import { hiddenText, nowText, offerView, sourceText } from '../state/words';
+import { bothTrips, nowText, offerView, sourceText } from '../state/words';
 
 const HERE = '/home/disruption';
 
@@ -67,7 +67,7 @@ export function DisruptionPage() {
       }
     >
       {disruption && <Choices s={shown} source={sourceText('screen.issued', disruption)} />}
-      {!disruption && over && <AfterEnd over={over} />}
+      {!disruption && over && <AfterEnd s={shown} over={over} />}
     </Page>
   );
 }
@@ -92,23 +92,30 @@ function EndedNews({ s, over }: { s: TripState; over: Ended }) {
   );
 }
 
-function AfterEnd({ over }: { over: Ended }) {
-  const { act, openSheet } = useRider();
+function AfterEnd({ s, over }: { s: TripState; over: Ended }) {
+  const { act } = useRider();
   const close = () => act({ type: 'close' });
 
-  return (
-    <Actions>
-      {over.switched ? (
-        <>
-          <Button look="second" onPress={() => openSheet({ kind: 'back' })}>
-            {plain(say('trip.switch-back'))}
-          </Button>
-          <Button look="second" onPress={close}>{plain(say('back.keep'))}</Button>
-        </>
-      ) : (
+  if (!over.switched) {
+    return (
+      <Actions>
         <Button look="main" onPress={close}>{plain(say('ended.done'))}</Button>
-      )}
-    </Actions>
+      </Actions>
+    );
+  }
+  // Both trips are in sight with their times, so no sheet asks again.
+  const { now, original } = bothTrips(s);
+  return (
+    <>
+      <JourneyCard journey={now}>
+        <Button look="second" onPress={close}>{plain(say('back.keep'))}</Button>
+      </JourneyCard>
+      <JourneyCard journey={original}>
+        <Button look="second" onPress={() => act({ type: 'switch-back' })}>
+          {plain(say('trip.switch-back'))}
+        </Button>
+      </JourneyCard>
+    </>
   );
 }
 
@@ -148,10 +155,8 @@ function Choices({ s, source }: {
       {status === 'journeys' && (
         <>
           <ListHead
-            title={plain(say('list.title', { destination: place }))}
-            place={place}
+            title={say('list.title', { destination: place }).parts}
             text={plain(say('list.order', { arrives: clock(s.original.arrives) }))}
-            hidden={hiddenText(hiddenByFilter(s))}
           >
             <AccessSwitch
               label={plain(say('filter.label'))}

@@ -13,7 +13,7 @@ function withExamples(key: string, text: string): string {
 }
 
 test('copy.md was read in full', () => {
-  expect(approved.size).toBe(169);
+  expect(approved.size).toBe(168);
 });
 
 // `copy.md` also has the texts of the states that are only in the engineering notes.

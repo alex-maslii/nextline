@@ -97,11 +97,12 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
   const note = holds
     ? say('trip.switched', { arrives: clock(trip.arrives) })
     : say('home.trip.switched', { departs: clock(s.original.departs) });
+  const route = { from: trip.stops[0]!, to: trip.stops.at(-1)! };
   const original = { departs: clock(s.original.departs), journey: nameOf(s.original) };
 
   return (
     <JourneyCard journey={view} note={{ text: plain(note), done: holds }}>
-      <p className="text">{plain(say('confirm.from', { from: trip.stops[0]! }))}</p>
+      <p className="text">{plain(say('trip.route', route))}</p>
       {trip.ticket === 'not-valid' && (
         <Button look="small" onPress={openTickets}>
           {plain(say('trip.ticket.action'))}

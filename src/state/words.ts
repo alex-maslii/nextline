@@ -70,9 +70,12 @@ function view(s: TripState, j: Journey) {
   };
 }
 
-const difference = (o: Offer) => say('journey.later', { difference: `${o.difference} min` });
+/** A journey, and its minutes compared with the original trip. */
+type Compared = Pick<Offer, 'journey' | 'difference'>;
 
-const spokenTimes = ({ journey, difference: n }: Offer) =>
+const difference = (o: Compared) => say('journey.later', { difference: `${o.difference} min` });
+
+const spokenTimes = ({ journey, difference: n }: Compared) =>
   say('sr.journey.later', { ...span(journey), difference: `${n} minutes` });
 
 /** A journey on the list. */
@@ -117,8 +120,8 @@ export function sheetView(s: TripState, offer: Offer): JourneyView {
   };
 }
 
-/** The trip the rider has now, on Home. */
-export function tripView(s: TripState): JourneyView {
+/** The trip the rider has now. A new trip can also say how much later it arrives. */
+export function tripView(s: TripState, withDifference = false): JourneyView {
   const trip = currentTrip(s);
   const times = say('sr.trip', span(trip));
 
@@ -135,6 +138,7 @@ export function tripView(s: TripState): JourneyView {
     };
   }
 
+  const compared = { journey: trip, difference: trip.arrives - s.original.arrives };
   const depends = dependsText(newTripDependsOn(s));
   const ticket =
     trip.ticket === 'not-valid' ? say('trip.ticket', { ticket: s.ticketName }) : ticketText(s, trip);
@@ -142,8 +146,9 @@ export function tripView(s: TripState): JourneyView {
     ...view(s, trip),
     ticket: { status: trip.ticket, text: plain(ticket) },
     line: plain(besideBadge(trip)),
+    difference: withDifference ? plain(difference(compared)) : undefined,
     depends: depends && plain(depends),
-    spoken: read([times, spokenLine(trip), ticket, spokenAccess(trip), depends]),
+    spoken: read([withDifference ? spokenTimes(compared) : times, spokenLine(trip), ticket, spokenAccess(trip), depends]),
   };
 }
 
@@ -160,6 +165,8 @@ export function sourceText(key: 'screen.source' | 'screen.issued', r: Disruption
   return plain(say(key, { issued: clock(r.issued), issuer: r.issuer, updated: clock(r.updated) }));
 }
 
-export function hiddenText(count: number): string | undefined {
-  return count > 0 ? plain(say('filter.hidden.one', { count: String(count) })) : undefined;
-}
+/** Both trips, to choose from after the end of the disruption. */
+export const bothTrips = (s: TripState) => ({
+  now: tripView(s, true),
+  original: tripView({ ...s, switchedTo: null }),
+});

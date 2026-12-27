@@ -314,25 +314,21 @@ export function Pair({ label, value, spoken }: { label: string; value: string; s
 }
 
 /** Where the rider wants to go. The filter stands beside it. */
-export function ListHead({ title, place, text, hidden, children }: {
-  /** Read aloud. */
-  title: string;
-  /** Shown. */
-  place: string;
+export function ListHead({ title, text, children }: {
+  /** Its value is the place. That part is large. */
+  title: { text: string; value: boolean }[];
   text: string;
-  /** How many journeys the filter hides. */
-  hidden?: string;
   children: ReactNode;
 }) {
   return (
     <div className="list-head">
       <div>
         <h2 className="place">
-          <span className="spoken">{title}</span>
-          <span aria-hidden="true">{place}</span>
+          {title.map((part) => (
+            <span key={part.text} className={part.value ? undefined : 'lead'}>{part.text}</span>
+          ))}
         </h2>
         <p className="small quiet">{text}</p>
-        {hidden && <p className="small strong">{hidden}</p>}
       </div>
       {children}
     </div>

@@ -13,7 +13,7 @@ export const copy = {
     'Keep your new trip, or switch back to the **{departs}**. Nothing changes unless you choose.',
 
   // Sentences that make up an alert. Each one ends with a period when they are put together.
-  'alert.can.later': 'You can still arrive by **{arrives}**, **{difference}** later',
+  'alert.can.later': 'Take the **{departs}** **{journey}** to arrive by **{arrives}**, **{difference}** later',
   'alert.can.none': "No other journeys yet. We're still looking",
 
   // 2. Home
@@ -32,7 +32,7 @@ export const copy = {
   // 3. Disruption screen
   'screen.title': '**{departs}** **{line}** disrupted',
   'screen.now': '**{reason}**. Expected back around **{end}**.',
-  'screen.issued': 'Disruption issued **{issued}** by **{issuer}**. Updated **{updated}**',
+  'screen.issued': 'Disruption from **{issuer}**, issued **{issued}**',
   'screen.end': '**{line}** expected back around **{end}**',
   'screen.reason': 'Reason: **{reason}**',
   'screen.source': 'Issued **{issued}** by **{issuer}**. Updated **{updated}**',
@@ -52,11 +52,10 @@ export const copy = {
   'journey.access.step-free': 'Step-free',
   'journey.access.bus': 'Low-floor bus',
   'journey.access.stairs': 'Stairs at **{stop}**',
-  'journey.source': 'Times from the journey planner, checked **{checked}**',
+  'journey.source': 'Times from the journey planner at **{checked}**',
 
   // 5. Step-free filter
   'filter.label': 'Step-free only',
-  'filter.hidden.one': '**{count}** journey hidden',
 
   // 6. No journeys, offline and errors
   'none.title': 'No other journeys to **{destination}** yet',
@@ -84,6 +83,7 @@ export const copy = {
 
   // 8. After switching
   'trip.switched': "You've switched. You now arrive at **{arrives}**.",
+  'trip.route': 'From **{from}** to **{to}**',
   'trip.original.label': 'Original trip',
   'trip.original': '**{departs}** **{journey}**, disrupted',
   'trip.original.ended': '**{departs}** **{journey}**, no longer affected',

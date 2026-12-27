@@ -27,9 +27,9 @@ const data = new RegExp(String.raw`^(?:\d\d:\d\d|${Object.values(NUMBER).join('|
 
 /** Every screen of the four flows: a text that only it shows, and the controls that lead to it. */
 const screens: [name: string, shows: string, address: string, ...clicks: (string | RegExp)[]][] = [
-  ['flow 1, lock screen', 'You can still arrive by 08:43', 'switch'],
+  ['flow 1, lock screen', 'to arrive by 08:43', 'switch'],
   ['flow 1, journeys', 'Planned arrival 08:31', 'switch', /is disrupted/],
-  ['flow 1, step-free only', '1 journey hidden', 'switch', /is disrupted/, 'Step-free only'],
+  ['flow 1, step-free only', 'Planned arrival 08:31', 'switch', /is disrupted/, 'Step-free only'],
   ['flow 1, sheet', 'From Alder Street · 1 change', 'switch', /is disrupted/, /^Leaves 08:02/],
   ['flow 1, sheet for the bus', "You'll need a different ticket", 'switch', /is disrupted/, /^Leaves 08:10/],
   ['flow 1, sheet for the later train', 'Switch to the 08:35', 'switch', /is disrupted/, /^Leaves 08:35/],
@@ -40,7 +40,7 @@ const screens: [name: string, shows: string, address: string, ...clicks: (string
   ['flow 1, sheet to switch back', 'You can still switch back', 'switch', /is disrupted/, /^Leaves 08:02/, 'Switch trip', 'Switch back'],
   ['flow 1, switched back', 'Disrupted', 'switch', /is disrupted/, /^Leaves 08:02/, 'Switch trip', 'Switch back', 'Switch back anyway'],
   ['flow 1, Plan', 'From', 'switch', /is disrupted/, 'Plan a different trip'],
-  ['flow 1, in the app', 'You can still arrive by 08:43', 'switch&alerts=in-app'],
+  ['flow 1, in the app', 'to arrive by 08:43', 'switch&alerts=in-app'],
   ['flow 1, alerts off', 'No alert sent', 'switch&alerts=off'],
   ['flow 2, lock screen', 'No other journeys yet', 'none'],
   ['flow 2, no journeys', "We'll alert you when we find one", 'none', /is disrupted/],
@@ -50,8 +50,9 @@ const screens: [name: string, shows: string, address: string, ...clicks: (string
   ['flow 2, alerts off', 'See details', 'none&alerts=off'],
   ['flow 3, lock screen', 'Nothing changes unless you choose', 'ended'],
   ['flow 3, after a switch', 'Confirmed 07:50', 'ended', /has ended/],
-  ['flow 3, sheet to switch back', 'Planned arrival 08:31.', 'ended', /has ended/, 'Switch back'],
+  ['flow 3, switched back', 'to Castle Quay', 'ended', /has ended/, 'Switch back'],
   ['flow 3, new trip kept', 'Switched from the 08:05', 'ended', /has ended/, 'Keep my new trip'],
+  ['flow 3, sheet to switch back', 'Planned arrival 08:31.', 'ended', /has ended/, 'Keep my new trip', 'Switch back'],
   ['flow 3, in the app', 'Nothing changes unless you choose', 'ended&alerts=in-app'],
   ['flow 3, alerts off', 'no longer affected', 'ended&alerts=off'],
   ['flow 3, lock screen, trip kept', 'is no longer affected', 'ended-kept'],
@@ -104,9 +105,11 @@ for (const [name, shows, address, ...clicks] of screens) {
         const app = document.querySelector('ion-app, .lock')!;
         const all = [...app.querySelectorAll('*')].filter(visible);
         // The note for reviewers on Plan and Tickets is not part of the app.
-        const words = all.filter((el) => !el.matches('.prototype-note')).flatMap((el) =>
+        // The heading of the list has two sizes, but is one text.
+        const heading = all.filter((el) => el.matches('.place')).map((el) => el.textContent!);
+        const words = all.filter((el) => !el.matches('.prototype-note, .place *')).flatMap((el) =>
           [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent!.trim()).map((n) => n.textContent!.trim()),
-        );
+        ).concat(heading);
         const wide = all
           .filter((el) => el.closest('.lock, .page-head, .page-body, .sheet-body') && !el.closest('.spoken'))
           .filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5 || (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0 && !el.matches('ion-icon, input')))

@@ -13,6 +13,7 @@
 
 **Changed on December 27**
 - The prototype shows only the four [main flows](flows.md) (decision 34). This page keeps the texts for every state, because engineers need them. The prototype also has no "Step-free only" in the alert settings. No text has changed.
+- Shorter and clearer after the first look (decisions 37 and 38). An alert now says which train to take: `alert.can.later`, `.same` and `.earlier`. New is `trip.route`, on the new trip. `journey.source` and `screen.issued` are shorter. `filter.hidden.one` and `filter.hidden.many` are gone: only screen readers hear how many journeys are hidden.
 
 **How to read it**
 - **Bold** marks parts that come from data. Keep them bold; the example values are fictional and listed at the end.
@@ -36,7 +37,7 @@ Push and the Home banner use the same words.
 | Key | State | Copy | Max |
 |---|---|---|---|
 | alert.new.title | S1 S2 S3 | Your **08:05** to **Castle Quay** is disrupted | 40 |
-| alert.new.body | S1 S2 S3 | You can still arrive by **08:43**, **12 min** later. **L1** expected back around **08:30**. Reason: **Signal failure**. | 120 |
+| alert.new.body | S1 S2 S3 | Take the **08:02** **L4** to arrive by **08:43**, **12 min** later. **L1** expected back around **08:30**. Reason: **Signal failure**. | 120 |
 | alert.new.body.later-train | S1 S2 S3 S7 | You can wait for the **08:35**. It runs only if **L1** is back, expected around **08:30**. Reason: **Signal failure**. | 120 |
 | alert.none.body | S6 | No other journeys yet. We're still looking. **L1** expected back around **08:30**. Reason: **Signal failure**. | 120 |
 | alert.found.title | S7 | We found a journey to **Castle Quay** | 40 |
@@ -60,9 +61,9 @@ The full texts above are the usual cases. For the others, the app puts these sen
 
 | Key | State | Copy | Max |
 |---|---|---|---|
-| alert.can.later | S1 S2 S3 | You can still arrive by **08:43**, **12 min** later | 54 |
-| alert.can.same | S1 S2 S3 | You can still arrive by **08:31**, as planned | 54 |
-| alert.can.earlier | S1 S2 S3 | You can still arrive by **08:28**, **3 min** earlier | 54 |
+| alert.can.later | S1 S2 S3 | Take the **08:02** **L4** to arrive by **08:43**, **12 min** later | 60 |
+| alert.can.same | S1 S2 S3 | Take the **07:50** **L4** to arrive by **08:31**, as planned | 60 |
+| alert.can.earlier | S1 S2 S3 | Take the **07:47** **L4** to arrive by **08:28**, **3 min** earlier | 60 |
 | alert.can.ticket.not-valid | S1 S2 S3 S10 | Other journeys need a different ticket | 54 |
 | alert.can.ticket.unknown | S1 S2 S3 S11 | There are other journeys. We could not check your **pass** | 54 |
 | alert.can.none | S6 S8 S9 S18 | No other journeys yet. We're still looking | 54 |
@@ -132,7 +133,7 @@ The tabs already exist in the app. Page titles and back links use the same words
 | screen.now.moved | S8 | **Signal failure**. Now expected back around **09:15**, not **08:30**. | 70 |
 | screen.now.unknown | S9 | **Signal failure**. No expected end given yet. | 70 |
 | screen.now.passed | S9 | **Signal failure**. Was expected back around **08:30**. Not confirmed yet. | 80 |
-| screen.issued | S1 S6 S8 S9 S18 | Disruption issued **07:28** by **Network Control**. Updated **07:31** | 60 |
+| screen.issued | S1 S6 S8 S9 S18 | Disruption from **Network Control**, issued **07:28** | 60 |
 | screen.end | S1 | **L1** expected back around **08:30** | 60 |
 | screen.reason | S1 | Reason: **Signal failure** | 60 |
 | screen.source | S1 S2 S3 S5 S6 S8 S18 | Issued **07:28** by **Network Control**. Updated **07:31** | 60 |
@@ -166,9 +167,9 @@ The tabs already exist in the app. Page titles and back links use the same words
 | journey.access.unknown | S14 | Step-free access not confirmed | 32 |
 | journey.late | S15 | Too late to catch | 32 |
 | journey.disrupted | S15 | Now disrupted too | 32 |
-| journey.source | S1 | Times from the journey planner, checked **07:31** | 60 |
+| journey.source | S1 | Times from the journey planner at **07:31** | 60 |
 
-- **Heading:** the screen shows only the place. "Other ways to" is read aloud.
+- **Heading:** "Other ways to" stands small above the place.
 - **Badge:** the number of the line or bus, from the operator. The text after it does not repeat the number.
 - **A train that needs the line back:** `journey.direct.depends` on the list. The check sheet, the ticket sheet and the new trip say `journey.depends`. So does a journey with a change on the list, on a line of its own. A rider who picks that train has to know it.
 - **Icons** stand beside words. Only the step-free switch has icons alone, see section 5. The wheelchair beside "Low-floor bus" means step-free, so the text read aloud says both.
@@ -179,12 +180,10 @@ The tabs already exist in the app. Page titles and back links use the same words
 |---|---|---|---|
 | filter.label | S12 | Step-free only | 28 |
 | filter.help | S12 | Hides journeys with stairs, and any we cannot confirm | 60 |
-| filter.hidden.one | S12 | **1** journey hidden | 32 |
-| filter.hidden.many | S12 | **2** journeys hidden | 32 |
 | filter.none | S13 | No step-free journeys right now | 40 |
 | filter.show-all | S13 | Show all journeys | 28 |
 
-On the disruption screen, the switch shows two icons without words. `filter.label` is its spoken name. The number of hidden journeys stands below `list.order`. In the alert settings, the words are visible and `filter.help` explains them. The prototype does not show that setting (decision 34).
+On the disruption screen, the switch shows two icons without words. `filter.label` is its spoken name. How many journeys it hides is only read aloud, with `sr.filter`. In the alert settings, the words are visible and `filter.help` explains them. The prototype does not show that setting (decision 34).
 
 ## 6. No journeys, offline and errors
 
@@ -213,7 +212,7 @@ On the disruption screen, the switch shows two icons without words. `filter.labe
 | confirm.title | S16 | Switch to **L4**? | 40 |
 | confirm.title.later | S16 S21 | Switch to the **08:35** **L1**? | 40 |
 | confirm.original | S10 S11 S16 | **08:05** – **08:31** · **L1** | 60 |
-| confirm.from | S16 | Leaves from **Alder Street** | 60 |
+| confirm.from | S10 S11 S16 | Leaves from **Alder Street** | 60 |
 | confirm.from.changes | S10 S11 S16 | From **Alder Street** · **1 change** | 60 |
 | confirm.from.direct | S10 S11 S16 | From **Alder Street** · Direct | 60 |
 | confirm.kept | S10 S11 S16 | Today only. You can switch back. | 110 |
@@ -232,7 +231,7 @@ On the disruption screen, the switch shows two icons without words. `filter.labe
 
 - **One layout for all three sheets** (S10, S11, S16): the journey as a card, `trip.original.label` with `confirm.original`, then `confirm.kept`. S10 has its own title, text and button. S11 adds `confirm.ticket.unknown`.
 - `confirm.title.later` is for a later train on the line of the original trip. Without the time, the question would name the disrupted line.
-- `confirm.from` is on the new trip. On the sheets it is only read aloud.
+- `confirm.from` is only read aloud, on the sheets.
 - `confirm.kept.tonight` is for a trip that leaves after midnight. `confirm.late.action` is the button below both S15 titles.
 
 ## 8. After switching
@@ -241,6 +240,7 @@ On the disruption screen, the switch shows two icons without words. `filter.labe
 |---|---|---|---|
 | trip.switched | S16 | You've switched. You now arrive at **08:43**. | 60 |
 | trip.original.label | S10 S11 S16 S20 | Original trip | 28 |
+| trip.route | S16 S18 S20 S21 | From **Alder Street** to **Castle Quay** | 60 |
 | trip.original | S16 | **08:05** **L1**, disrupted | 60 |
 | trip.original.ended | S20 | **08:05** **L1**, no longer affected | 60 |
 | trip.switch-back | S16 S20 | Switch back | 28 |
@@ -272,6 +272,8 @@ The trip card says `trip.switched` as long as the new arrival time holds. `home.
 | ended.source | S19 S20 S21 | Confirmed **07:50** by **Network Control** | 60 |
 | ended.done | S19 | Back to my trip | 28 |
 | ended.later | S21 | See later journeys | 28 |
+
+At the end after a switch (S20), the disruption screen shows both trips: the new one with `journey.later` and `back.keep`, then the original with `home.trip.to` and `trip.switch-back`. Each button acts at once. `back.title` is for "Switch back" on Home. Read aloud, the new trip begins with `sr.journey.later`.
 
 ## 10. Alert settings
 
