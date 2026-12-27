@@ -22,8 +22,8 @@ Each tag saves the options as they were **before** the choice. The choice and it
 |---|---|---|---|---|---|
 | 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set), `directions-3` (new set after the survey check) | Build | Dec 26 | **Chosen: A, You choose** |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved.** Extended on Dec 26 after the survey check and with the seven open choices |
-| 3 | Look: color, type, spacing, layout | `look-options`, `basic-ui` (main flow before the final look) | Audit | Dec 26 | **Chosen:** the designer's own look, dark blue and yellow (decision 28). It replaces the basic UI |
-| 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | **In review.** All 24 states work in the final look (`05ecad2`). The designer asked for three changes (decision 30) |
+| 3 | Look: color, type, spacing, layout | `look-options`, `basic-ui` (main flow before the final look) | Audit | Dec 26 | **Chosen:** the designer's own look (decision 28). It replaces the basic UI. Blue replaced its yellow on Dec 27 (decision 31) |
+| 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | **In review.** All 24 states work in the final look (`05ecad2`). The designer asked for changes to colors, text weight, line numbers and the step-free switch, and for hotspots (decisions 30 to 33) |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
 | 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
 
@@ -96,7 +96,6 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Android is a new step without a place in the plan | Suggested: on Dec 28, right after decision 4. At the same time, Quality check audits the iPhone version. It checks Android when it is ready. If time gets short, Android is the first part to make smaller |
 | The log has no reason of the designer's own for direction A and for the final look | One sentence each from the designer, for the decision log and the engineering notes |
 | Choices made while building that the state matrix does not cover: with alerts in the app only (S3), the state opens on the Plan tab, so that the badge can be seen. When a disruption ends after a switch (S20), "Switch back" and "Keep my new trip" look the same. "Open phone settings" (S5) allows push at once, because the prototype has no phone settings. The warning for a ticket that is not valid (S10) gets the layout of the check sheet, so it also says where the journey leaves from and that only today's trip changes | The designer checks them at decision 4 |
-| The disruption screen says "around 08:30", as in the designer's picture. The alert, the Home banner and one sheet say "about 08:30" | The designer picks one word at decision 4 |
 | Two gaps in the approved pages, found by Quality check: the button text `home.action` does not list S9, and the badge is only described for S3. The app also shows it when push is blocked (S5) | With the designer's agreement at decision 4, States + copy adds both |
 | Nothing has been checked in Safari, on a real phone or with a screen reader yet | Designer and Quality check, after decision 4 |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
