@@ -2,7 +2,7 @@
 
 - **Job:** build the working prototype (phase 3).
 - **May edit:** `src/`, `tests/`, `public/`, the project setup files and a "Run it" section in the root `README.md`. In the shared logs (decisions, AI errors, timings), only add rows.
-- **Stops:** at decision 4. Part 1 is done.
+- **Stops:** at decision 4. Parts 1 to 3 are done. Parts 1 and 2 describe the version with all 24 states, which is saved as `all-states`. **Part 3 is what the prototype shows today.**
 
 ## Read first
 
@@ -97,6 +97,8 @@ Commit after each step that passes its checks.
 **Stop at decision 4.** Report what works, what does not, what you did not check, and how to open the prototype on this Mac.
 
 ## Part 3: main flows only
+
+**Done on December 27** in commit `a5dc667`.
 
 **Goal:** a person who opens the prototype for the first time sees four flows and can follow them without help. The designer cut the scope on December 27 (decision 34). The list is in [main flows](../flows.md).
 

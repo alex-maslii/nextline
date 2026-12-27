@@ -2,16 +2,16 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 27, 2026, 20:20 CET
+**Last update:** December 27, 2026, 20:40 CET
 
 ## Now
 
 - **User research** checked the rider survey again. Of [19 rider needs](../research-summary.md), 16 are covered, 3 left out on purpose and none missing. The Coordinator checked the result and put its five fixes into the approved states and copy, the trip rules, the tests and the pictures.
 - **The designer chose direction A** and answered the seven open choices. The [final look](../visual-direction.md) came from the designer the same day: dark blue header, white cards, line badges and icons. It is now in the app. On December 27, blue replaced its yellow.
 - **States + copy** moved the new texts and the seven answers into the approved [copy](../copy.md) and [state matrix](../state-matrix.md). The shorter words of the final look are in there too: 170 texts in total.
-- **Prototype build** made the screens of [direction A](../directions.md), first with a [basic UI](../sketches/basic-ui.png), now in the final look. All 24 states work. Now it makes the changes from the review ([decisions 30 to 34](../decision-log.md)). The biggest one: the prototype shows only the four [main flows](../flows.md). Android follows after decision 4.
+- **Prototype build** made the screens of [direction A](../directions.md), first with a [basic UI](../sketches/basic-ui.png), now in the final look. The changes from the review are in ([decisions 30 to 35](../decision-log.md)). The biggest one: the prototype shows only the four [main flows](../flows.md) instead of a list of 24 states. Android follows after decision 4.
 - **Visual direction** built the final look from the designer's files, with the shorter words of the picture. Its two pages wait for the designer's approval.
-- **Quality check** finished its [checklist](../quality-checklist.md): 185 checks for direction A, written without looking at the build. Now it compares the four main flows with the brief and shortens the checklist to them. The check itself follows on the new version. **Handoff + slides** waits for its turn.
+- **Quality check** compared the four main flows with the brief, found one gap and shortened its [checklist](../quality-checklist.md) to 126 checks. Now it runs them on the new version. **Handoff + slides** waits for its turn.
 - **Next for the designer:** review the prototype in the final look (decision 4). Run `npm run dev` in the project folder. Open points are in the [project log](../project-log.md#open-issues).
 
 ## Who does what
@@ -24,8 +24,8 @@ A linked name opens the agent's written brief. The others were briefed in their 
 | States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Done | Decision 2 |
 | Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/` | Final look done. Two pages wait for approval | Decision 3 |
 | [User research](user-research.md) | 2 | Checks the rider survey again and makes sure the product covers what riders need | `research-summary.md`. Updated `directions.md`, `visual-direction.md` and the draft texts | Done | Before decisions 1 and 3 |
-| [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | All 24 states done in the final look. Working on changes from the review | Decision 4 |
-| [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Working: main flows against the brief, shorter checklist | Decision 5 |
+| [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | Done: four main flows in the final look | Decision 4 |
+| [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Working: full check of the four flows | Decision 5 |
 | [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, video outline | `handoff/` | Waiting for decision 5 | Decision 6 |
 
 ## Chats

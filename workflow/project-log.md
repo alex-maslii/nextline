@@ -23,7 +23,7 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set), `directions-3` (new set after the survey check) | Build | Dec 26 | **Chosen: A, You choose** |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved.** Extended on Dec 26 after the survey check and with the seven open choices |
 | 3 | Look: color, type, spacing, layout | `look-options`, `basic-ui` (main flow before the final look) | Audit | Dec 26 | **Chosen:** the designer's own look (decision 28). It replaces the basic UI. Blue replaced its yellow on Dec 27 (decision 31) |
-| 4 | First build: what to keep, change or cut | `first-build` | Audit | Dec 27 | **In review.** All 24 states work in the final look (`05ecad2`). The designer asked for changes to colors, text weight, line numbers and the step-free switch, for hotspots, and to show only the main flows (decisions 30 to 34) |
+| 4 | First build: what to keep, change or cut | `first-build`, `all-states` (last version with all 24 states) | Audit | Dec 27 | **In review.** The changes that the designer asked for are in, and the prototype shows only the four [main flows](flows.md) (`a5dc667`, decisions 30 to 35) |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
 | 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
 
@@ -89,6 +89,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 26, 14:16 to Dec 27, 20:10 | Work stopped, because the designer's Mac had no internet connection | Outage | Nothing was lost. The plan is 30 hours shorter |
 | Dec 27, 20:14 | The final look is in the app | Visual direction built it in its own copy. Prototype build reviewed and applied it | 272 unit tests and 148 browser tests pass on a fresh copy of `05ecad2`. "Compare" and "Check" match the designer's picture, with the four facts of decision 29 added. The version before is saved as `basic-ui` |
 | Dec 27, 20:20 | The prototype gets smaller: four main flows instead of a list of 24 states | Designer's decision after trying the prototype | Prototype build commits its open changes, then cuts everything that the four flows do not need. Quality check compares the flows with the brief and shortens its checklist. The state matrix and the copy keep all states for the engineering notes |
+| Dec 27, 20:38 | The smaller prototype is ready. The panel has four flows, and the app has only what they need | Prototype build finished part 3 | 159 unit tests and 126 browser tests pass on a fresh copy of `a5dc667`. In 31 steps through these flows, the words and the spoken text are the same as in `all-states`. `main` has this version. Quality check now runs its 126 checks on it, and a reviewer who has never seen the prototype tries the flows |
 
 ## Open issues
 
