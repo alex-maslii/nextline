@@ -15,13 +15,16 @@ test('from the alert to the new trip, and back', async ({ page }) => {
   await expect(alert(page)).toContainText('You can still arrive by 08:43, 12 min later.');
   await alert(page).click();
 
-  await expect(heading(page, 'Your 08:05 trip is disrupted')).toBeVisible();
+  await expect(heading(page, '08:05 Blue line disrupted')).toBeVisible();
+  await expect(page.getByText('Disruption issued 07:28 by Network Control. Updated 07:31')).toBeVisible();
+  await expect(page.getByText('Times from the journey planner, checked 07:31')).toBeVisible();
   await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
   await expect(page.getByRole('listitem').filter({ has: page.locator('.times') })).toHaveCount(3);
   await row(page, '08:02').click();
 
-  await expect(sheet(page, 'Switch to the 08:02 Green line?')).toBeVisible();
-  await expect(page.getByText('Leaves from Alder Street')).toBeVisible();
+  await expect(sheet(page, 'Switch to the Green line?')).toBeVisible();
+  await expect(page.getByText('From Alder Street · 1 change')).toBeVisible();
+  await expect(page.getByText('08:05 – 08:31 · Blue line')).toBeVisible();
   await button(page, 'Switch trip').click();
 
   await expect(page.getByRole('dialog')).toBeHidden();
@@ -33,7 +36,7 @@ test('from the alert to the new trip, and back', async ({ page }) => {
   await expect(sheet(page, 'The 08:05 is still disrupted')).toBeVisible();
   await button(page, 'Switch back anyway').click();
   await expect(page.getByRole('dialog')).toBeHidden();
-  await expect(page.getByText('Blue line to Castle Quay')).toBeVisible();
+  await expect(page.getByText('to Castle Quay', { exact: true })).toBeVisible();
   await expect(page.getByText('Disrupted', { exact: true })).toBeVisible();
   await button(page, 'See other journeys').click();
   await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
@@ -73,7 +76,7 @@ test('the main flow with the keyboard only', async ({ page }) => {
   await page.keyboard.press('Enter');
   await tabTo(/^Switch back anyway$/);
   await page.keyboard.press('Enter');
-  await expect(page.getByText('Blue line to Castle Quay')).toBeVisible();
+  await expect(page.getByText('to Castle Quay', { exact: true })).toBeVisible();
 });
 
 test('a journey that the ticket does not cover', async ({ page }) => {
@@ -85,7 +88,7 @@ test('a journey that the ticket does not cover', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeHidden();
   await row(page, '08:10').click();
   await button(page, 'Switch anyway').click();
-  await expect(page.getByText('Your pass is not valid on this trip')).toBeVisible();
+  await expect(page.getByText('Your pass is not valid on this trip', { exact: true })).toBeVisible();
   await button(page, 'Open Tickets').click();
   await expect(heading(page, 'Tickets')).toBeVisible();
 });
@@ -94,7 +97,7 @@ test('"Step-free only" hides journeys, and says how many', async ({ page }) => {
   await page.goto('/home/disruption');
   const filter = page.getByRole('switch', { name: 'Step-free only' });
   await expect(filter).not.toBeChecked();
-  // The whole row is the switch, so a tap on the words works too.
+  // The words are part of the switch, so a tap on them works too.
   await page.getByText('Step-free only', { exact: true }).click();
   await expect(filter).toBeChecked();
   await expect(page.getByText('1 journey hidden')).toBeVisible();

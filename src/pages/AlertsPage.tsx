@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { plain, say } from '../copy';
-import { Actions, Button, Choice, Notice, Page, SwitchRow } from '../parts';
+import { Actions, Button, Card, Choice, Notice, Page, SectionHead, SwitchRow } from '../parts';
 import { useRider } from '../state/rider';
 import { pushBlocked } from '../state/trip';
 import type { AlertSetting } from '../state/types';
@@ -15,10 +15,7 @@ export function AlertsPage() {
 
   return (
     <Page title={plain(say('settings.page'))} back={{ text: plain(say('tab.account')), href: '/account' }}>
-      <div className="group">
-        <h2 className="title">{title}</h2>
-        <p className="small quiet">{plain(say('settings.help'))}</p>
-      </div>
+      <SectionHead title={title} text={plain(say('settings.help'))} />
       {pushBlocked(s) && (
         <Notice icon="problem" level={3} title={plain(say('settings.blocked.title'))}>
           <p className="text">{plain(say('settings.blocked.body'))}</p>
@@ -30,28 +27,32 @@ export function AlertsPage() {
           </Actions>
         </Notice>
       )}
-      <Choice
-        label={title}
-        value={s.settings.alerts}
-        options={settings.map((value) => ({
-          value,
-          label: plain(say(`settings.${value}`)),
-          help: plain(say(`settings.${value}.help`)),
-        }))}
-        onChange={(value) => act({ type: 'set-alerts', value })}
-      />
-      <SwitchRow
-        label={plain(say('filter.label'))}
-        help={plain(say('filter.help'))}
-        on={s.settings.stepFreeOnly}
-        onChange={(value) => act({ type: 'set-step-free', value })}
-      />
-      <SwitchRow
-        label={plain(say('settings.offers'))}
-        help={plain(say('settings.offers.help'))}
-        on={offers}
-        onChange={setOffers}
-      />
+      <Card>
+        <Choice
+          label={title}
+          value={s.settings.alerts}
+          options={settings.map((value) => ({
+            value,
+            label: plain(say(`settings.${value}`)),
+            help: plain(say(`settings.${value}.help`)),
+          }))}
+          onChange={(value) => act({ type: 'set-alerts', value })}
+        />
+      </Card>
+      <Card>
+        <SwitchRow
+          label={plain(say('filter.label'))}
+          help={plain(say('filter.help'))}
+          on={s.settings.stepFreeOnly}
+          onChange={(value) => act({ type: 'set-step-free', value })}
+        />
+        <SwitchRow
+          label={plain(say('settings.offers'))}
+          help={plain(say('settings.offers.help'))}
+          on={offers}
+          onChange={setOffers}
+        />
+      </Card>
     </Page>
   );
 }

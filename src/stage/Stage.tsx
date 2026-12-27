@@ -59,7 +59,7 @@ function Phone({ locked, query }: { locked: boolean; query: string }) {
   const alert = lock ? pushed(s) : undefined;
   return (
     <div className="phone">
-      <div className={alert ? 'status-bar on-dark' : 'status-bar'} aria-hidden="true">
+      <div className="status-bar" aria-hidden="true">
         <span>{clock(alert ? alert.sent : s.now)}</span>
         <span className="battery" />
       </div>

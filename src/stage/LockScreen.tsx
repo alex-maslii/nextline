@@ -1,5 +1,4 @@
-import { IonIcon } from '@ionic/react';
-import { train } from 'ionicons/icons';
+import { TrainIcon } from '../parts/icons';
 
 /** Stands for the phone, not for the app. Its own words are not in `copy.md`. */
 export function LockScreen({ time, alert, onOpen }: {
@@ -13,7 +12,7 @@ export function LockScreen({ time, alert, onOpen }: {
       <p className="lock-clock">{time}</p>
       <button type="button" className="push" onClick={onOpen}>
         <span className="push-icon">
-          <IonIcon icon={train} aria-hidden="true" />
+          <TrainIcon />
         </span>
         <span className="push-text">
           <span className="push-top">

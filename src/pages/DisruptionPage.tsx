@@ -1,8 +1,19 @@
 import { useIonRouter } from '@ionic/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { plain, say } from '../copy';
-import { Actions, Button, JourneyRow, Notice, Page, SwitchRow, Waiting } from '../parts';
+import {
+  AccessSwitch,
+  Actions,
+  Button,
+  Card,
+  JourneyRow,
+  ListHead,
+  News,
+  Notice,
+  Page,
+  Waiting,
+} from '../parts';
 import { useRider } from '../state/rider';
 import { clock } from '../state/time';
 import {
@@ -16,15 +27,7 @@ import {
   type Ended,
 } from '../state/trip';
 import type { DisruptionRecord, TripState } from '../state/types';
-import {
-  differenceText,
-  endText,
-  hiddenText,
-  journeyView,
-  problemText,
-  sourceText,
-  spokenTimes,
-} from '../state/words';
+import { hiddenText, nowText, offerView, sourceText } from '../state/words';
 
 const HERE = '/home/disruption';
 
@@ -50,88 +53,99 @@ export function DisruptionPage() {
   const over = ended(shown);
 
   return (
-    <Page back={{ text: plain(say('tab.home')), href: '/home' }}>
+    <Page
+      back={{ text: plain(say('tab.home')), href: '/home' }}
+      news={
+        disruption ? (
+          <DisruptionNews s={shown} disruption={disruption} />
+        ) : (
+          over && <EndedNews over={over} />
+        )
+      }
+    >
       {disruption && <Disrupted s={shown} disruption={disruption} />}
-      {!disruption && over && <Over s={shown} over={over} />}
+      {!disruption && over && <AfterEnd s={shown} over={over} />}
     </Page>
+  );
+}
+
+function DisruptionNews({ s, disruption }: { s: TripState; disruption: DisruptionRecord }) {
+  const departs = clock(currentTrip(s).departs);
+  return (
+    <News icon="problem" title={plain(say('screen.title', { departs, line: disruption.line }))}>
+      <p className="text">{nowText(s, disruption)}</p>
+      {s.online && !s.disruptionsKnown && (
+        <p className="small">
+          {plain(say('home.unchecked', { checked: clock(s.disruptionsChecked) }))}
+        </p>
+      )}
+    </News>
   );
 }
 
 function Disrupted({ s, disruption }: { s: TripState; disruption: DisruptionRecord }) {
   const { reconnect } = useRider();
-  const checked = clock(s.disruptionsChecked);
   return (
     <>
-      <Notice
-        icon="problem"
-        level={1}
-        title={plain(say('screen.title', { departs: clock(currentTrip(s).departs) }))}
-      >
-        {endText(s, disruption).map((text) => (
-          <p className="text" key={text}>{text}</p>
-        ))}
-        <p className="small">{plain(say('screen.reason', { reason: disruption.reason }))}</p>
-        <p className="small quiet">{sourceText(disruption)}</p>
-        {s.online && !s.disruptionsKnown && (
-          <p className="small">{plain(say('home.unchecked', { checked }))}</p>
-        )}
-      </Notice>
       {!s.online && (
         <Notice title={plain(say('offline.title'))}>
-          <p className="text">{plain(say('offline.body', { checked }))}</p>
-          <Actions>
-            <Button look="outline" onPress={reconnect}>{plain(say('error.action'))}</Button>
-          </Actions>
+          <p className="text">
+            {plain(say('offline.body', { checked: clock(s.disruptionsChecked) }))}
+          </p>
+          <Button look="small" onPress={reconnect}>{plain(say('error.action'))}</Button>
         </Notice>
       )}
-      <Choices s={s} />
+      <Choices s={s} source={sourceText('screen.issued', disruption)} />
     </>
   );
 }
 
-function Over({ s, over }: { s: TripState; over: Ended }) {
-  const { act, openSheet } = useRider();
-  const [later, setLater] = useState(false);
+function EndedNews({ over }: { over: Ended }) {
   const departs = clock(over.trip.departs);
   const late = over.kind === 'late' || over.kind === 'late-switched';
   const body = late
     ? [say('ended.late', { departs })]
     : [say(over.kind === 'choose' ? 'ended.choose' : 'ended.body', { departs })];
   if (over.kind === 'late-switched') body.push(say('ended.late.switched'));
-  const close = () => act({ type: 'close' });
-
+  const { ended: confirmed, issuer } = over.record;
   return (
-    <>
-      <Notice icon="done" level={1} title={plain(say('ended.title'))}>
-        {body.map((p) => <p className="text" key={p.key}>{plain(p)}</p>)}
-        <p className="small quiet">
-          {plain(
-            say('ended.source', { confirmed: clock(over.record.ended!), issuer: over.record.issuer }),
-          )}
-        </p>
-      </Notice>
-      {!later && (
-        <Actions>
-          {over.kind === 'clear' && <Button look="main" onPress={close}>{plain(say('ended.done'))}</Button>}
-          {over.kind === 'late' && (
-            <Button look="main" onPress={() => setLater(true)}>{plain(say('ended.later'))}</Button>
-          )}
-          {over.kind === 'choose' && (
-            <Button look="second" onPress={() => openSheet({ kind: 'back' })}>
-              {plain(say('trip.switch-back'))}
-            </Button>
-          )}
-          {s.switchedTo && over.kind !== 'clear' && (
-            <Button look="second" onPress={close}>{plain(say('back.keep'))}</Button>
-          )}
-        </Actions>
-      )}
-      {later && <Choices s={s} focus />}
-    </>
+    <News icon="done" title={plain(say('ended.title'))}>
+      {body.map((p) => <p className="text" key={p.key}>{plain(p)}</p>)}
+      <p className="small">{plain(say('ended.source', { confirmed: clock(confirmed!), issuer }))}</p>
+    </News>
   );
 }
 
-function Choices({ s, focus }: { s: TripState; focus?: boolean }) {
+function AfterEnd({ s, over }: { s: TripState; over: Ended }) {
+  const { act, openSheet } = useRider();
+  const [later, setLater] = useState(false);
+  const close = () => act({ type: 'close' });
+
+  if (later) return <Choices s={s} focus />;
+  return (
+    <Actions>
+      {over.kind === 'clear' && <Button look="main" onPress={close}>{plain(say('ended.done'))}</Button>}
+      {over.kind === 'late' && (
+        <Button look="main" onPress={() => setLater(true)}>{plain(say('ended.later'))}</Button>
+      )}
+      {over.kind === 'choose' && (
+        <Button look="second" onPress={() => openSheet({ kind: 'back' })}>
+          {plain(say('trip.switch-back'))}
+        </Button>
+      )}
+      {s.switchedTo && over.kind !== 'clear' && (
+        <Button look="second" onPress={close}>{plain(say('back.keep'))}</Button>
+      )}
+    </Actions>
+  );
+}
+
+function Choices({ s, source, focus }: {
+  s: TripState;
+  /** Who issued the disruption. The source of the times stands above it. */
+  source?: string;
+  focus?: boolean;
+}) {
   const { act, search, openSheet } = useRider();
   const router = useIonRouter();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -142,80 +156,63 @@ function Choices({ s, focus }: { s: TripState; focus?: boolean }) {
   const status = listStatus(s);
   const rows = offers(s);
   const { stepFreeOnly } = s.settings;
-  const destination = s.original.stops.at(-1)!;
+  const place = s.original.stops.at(-1)!;
+  const checked = s.planner.checked === undefined ? undefined : clock(s.planner.checked);
+  const listed = rows.length > 0 ? checked : undefined;
+  const hidden = stepFreeOnly ? hiddenText(hiddenByFilter(s)) : undefined;
   const planOther = (
     <Button look="second" onPress={() => router.push('/plan', 'none', 'push')}>
       {plain(say('none.plan'))}
     </Button>
   );
-  const source = s.planner.checked !== undefined && (
-    <p className="small quiet centered">
-      {plain(say('journey.source', { checked: clock(s.planner.checked) }))}
-    </p>
-  );
   // We promise an alert only if one will really come.
   const wait = pushWorks(s) && currentDisruption(s) ? 'wait.push' : 'wait.no-push';
-  const none = (title: string, actions: React.ReactNode) => (
+  const none = (title: string, actions: ReactNode) => (
     <>
-      <div className="group">
+      <Card>
         <h2 className="title">{title}</h2>
-        {s.planner.checked !== undefined && (
-          <p className="small quiet">
-            {plain(say('none.checked', { checked: clock(s.planner.checked) }))}
-          </p>
-        )}
-      </div>
-      <p className="text">{plain(say(wait))}</p>
+        <p className="text">{plain(say(wait))}</p>
+        {checked && <p className="small quiet">{plain(say('none.checked', { checked }))}</p>}
+      </Card>
       <Actions>{actions}</Actions>
     </>
   );
 
   return (
     <>
-      {(status === 'journeys' || stepFreeOnly) && (
-        <div className="filter">
-          <SwitchRow
-            label={plain(say('filter.label'))}
-            help={stepFreeOnly ? hiddenText(hiddenByFilter(s)) : undefined}
-            on={stepFreeOnly}
-            onChange={(value) => act({ type: 'set-step-free', value })}
-          />
-        </div>
+      {(rows.length > 0 || stepFreeOnly) && (
+        <ListHead
+          title={plain(say('list.title', { destination: place }))}
+          place={place}
+          text={plain(say('list.order', { arrives: clock(s.original.arrives) }))}
+          hidden={hidden}
+          heading={heading}
+        >
+          {(status === 'journeys' || stepFreeOnly) && (
+            <AccessSwitch
+              label={plain(say('filter.label'))}
+              on={stepFreeOnly}
+              onChange={(value) => act({ type: 'set-step-free', value })}
+            />
+          )}
+        </ListHead>
       )}
       {rows.length > 0 && (
-        <section>
-          <div className="group list-head">
-            <h2 className="list-title" ref={heading} tabIndex={-1}>
-              {plain(say('list.title', { destination }))}
-            </h2>
-            <p className="small quiet">
-              {plain(say('list.order', { arrives: clock(s.original.arrives) }))}
-            </p>
-          </div>
-          <ul className="journeys">
-            {rows.map((offer) => (
-              <JourneyRow
-                key={offer.journey.id}
-                journey={journeyView(s, offer.journey, offer.dependsOn)}
-                difference={differenceText(offer)}
-                spoken={spokenTimes(offer)}
-                problem={problemText(offer)}
-                onChoose={() => openSheet({ kind: 'switch', id: offer.journey.id })}
-              />
-            ))}
-          </ul>
-        </section>
+        <ul className="journeys">
+          {rows.map((offer) => (
+            <JourneyRow
+              key={offer.journey.id}
+              journey={offerView(s, offer)}
+              onChoose={() => openSheet({ kind: 'switch', id: offer.journey.id })}
+            />
+          ))}
+        </ul>
       )}
-      {rows.length > 0 && (
-        <Actions>
-          {status === 'journeys' && planOther}
-          {source}
-        </Actions>
-      )}
+      {status === 'journeys' && planOther}
       {status === 'loading' && <Waiting>{plain(say('screen.loading'))}</Waiting>}
       {status === 'none' &&
         none(
-          plain(say('none.title', { destination })),
+          plain(say('none.title', { destination: place })),
           <>
             <Button look="main" onPress={search}>{plain(say('none.check'))}</Button>
             {planOther}
@@ -233,14 +230,20 @@ function Choices({ s, focus }: { s: TripState; focus?: boolean }) {
         )}
       {status === 'failed' && (
         <>
-          <div className="group">
+          <Card>
             <h2 className="title">{plain(say('error.title'))}</h2>
             <p className="text">{plain(say('error.body'))}</p>
-          </div>
+          </Card>
           <Actions>
             <Button look="main" onPress={search}>{plain(say('error.action'))}</Button>
           </Actions>
         </>
+      )}
+      {(listed || source) && (
+        <div>
+          {listed && <p className="tiny centered">{plain(say('journey.source', { checked: listed }))}</p>}
+          {source && <p className="tiny centered">{source}</p>}
+        </div>
       )}
     </>
   );

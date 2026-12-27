@@ -1,22 +1,42 @@
-/* Layout of the parts. Every value comes from `theme.css`. */
+/* Layout of the parts. The colors come from `palette.css`, the sizes from `theme.css`. */
 
 /* Text */
-.page-title,
-.list-title,
+.page-head,
+.page-body,
+.sheet-body,
+.tabs { letter-spacing: var(--tracking); }
+.place,
+.headline,
+.question,
 .title,
 .text,
-.small {
+.small,
+.tiny {
   margin: 0;
   text-wrap: pretty;
 }
-.page-title { font-size: var(--text-page); line-height: var(--leading-title); font-weight: var(--weight-bold); hyphens: auto; }
-.list-title { font-size: var(--text-list); line-height: var(--leading-title); font-weight: var(--weight-bold); }
-.title { font-size: var(--text-title); line-height: var(--leading-title); font-weight: var(--weight-bold); }
+.place,
+.headline,
+.question,
+.title,
+.times {
+  color: var(--transit-text-heading);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+}
+.place { font-size: var(--text-place); overflow-wrap: anywhere; }
+.headline { font-size: var(--text-headline); }
+.question { font-size: var(--text-question); }
+.title { font-size: var(--text-title); }
 .text { font-size: var(--text-main); line-height: var(--leading); }
 .small { font-size: var(--text-small); line-height: var(--leading); }
-.quiet { color: var(--color-quiet); }
-.strong { font-weight: var(--weight-semibold); }
-.problem { color: var(--color-problem); font-weight: var(--weight-semibold); }
+.tiny { font-size: var(--text-tiny); line-height: var(--leading); color: var(--transit-text-secondary); }
+.quiet { color: var(--transit-text-secondary); }
+.strong { font-weight: var(--weight-bold); }
+.centered { text-align: center; }
+h1:focus,
+h2:focus { outline: none; }
 
 /* Read aloud, but not shown */
 .spoken {
@@ -28,171 +48,139 @@
   white-space: nowrap;
 }
 
-/* Out of the flow, so it must not count as an item with a gap. */
-.journey { position: relative; }
+/* Icons */
+.icon {
+  --size: var(--icon);
+  flex: none;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  fill: currentColor;
+}
+.vehicle, .access-icon { --size: var(--icon-large); }
+.tab-icon { --size: var(--tab-icon); }
+.icon.arrow { width: var(--arrow-width); height: var(--arrow-height); color: var(--transit-route-arrow); }
+.icon.chevron { width: var(--chevron-width); height: var(--chevron-height); color: var(--transit-route-chevron); }
+.icon .stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon .cut { fill: var(--transit-surface-card); }
+.icon .stroke.cut { fill: none; stroke: var(--transit-pass-symbol); }
+.icon.problem { color: var(--transit-notice-icon); }
+.icon.problem .stroke.cut { stroke: var(--transit-notice-mark); }
+.icon.done { color: var(--transit-pass-valid); }
 
-/* Page */
+/* An icon stands on the first line of its text. */
+.with-icon { display: flex; align-items: flex-start; gap: var(--icon-gap); }
+.with-icon > .icon { margin-block: calc((1lh - var(--size)) / 2); }
+
+/* Page: a dark header, and a light sheet on it with the content */
+.page { background: var(--transit-surface-header); }
+/* Dark behind the top edge too, so that no light line shows below the header. */
+.page > ion-content { --background: linear-gradient(var(--transit-surface-header) var(--space-1), var(--transit-surface-page) 0); }
+.top-bar { --min-height: var(--top-bar-empty); --padding-top: 0; --padding-bottom: 0; }
+.top-bar.with-back { --min-height: var(--top-bar); --padding-start: var(--space-4); }
+.back {
+  --color: var(--transit-text-inverse);
+  --icon-font-size: var(--icon-back);
+  min-height: var(--top-bar);
+  font-size: var(--text-action);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking);
+}
+.page-head {
+  position: relative;
+  padding: var(--head-top) var(--head-side) calc(var(--head-bottom) + var(--corner-page));
+  background: var(--transit-surface-header);
+  color: var(--transit-text-inverse);
+}
+/* The same color above it, for when the rider pulls the page down. */
+.page-head::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--pulled-down);
+  background: inherit;
+}
+.page-head .place,
+.page-head .headline { color: inherit; }
 .page-body {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: 0 var(--margin) var(--space-6);
+  gap: var(--section-gap);
+  margin-top: calc(-1 * var(--corner-page));
+  padding: var(--body-top) var(--margin) var(--space-2);
+  border-radius: var(--corner-page) var(--corner-page) 0 0;
+  background: var(--transit-surface-page);
 }
-.page-body h1:focus,
-.page-body h2:focus { outline: none; }
-.top-bar { --min-height: var(--header-height); }
-.top-bar.with-back { --min-height: var(--button-small-height); --padding-top: 0; --padding-bottom: 0; }
-.back { --color: var(--color-text); min-height: var(--button-small-height); --min-height: 0; --padding-top: 0; --padding-bottom: 0; font-size: var(--text-main); }
-.group { display: flex; flex-direction: column; gap: var(--space-1); }
-.actions { display: flex; flex-direction: column; gap: var(--space-2); }
+.section-head,
+.page-body > .tiny { padding-inline: var(--space-1); }
+.section-head .small { margin-top: var(--title-gap); }
 
-/* Buttons */
+.news { display: flex; flex-direction: column; gap: var(--head-gap); }
+.news .with-icon { font-size: var(--text-headline); line-height: var(--leading-title); }
+/* Green is too dark on the header. */
+.news .icon.done { color: var(--transit-text-inverse); }
+.news .icon.done .stroke.cut { stroke: var(--transit-surface-header); }
+
+/* Card */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--line-gap);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--card-top) var(--card-side) var(--card-bottom);
+  border: 0;
+  border-radius: var(--corner-card);
+  background: var(--transit-surface-card);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+}
+.card > .with-icon:has(> .title) { font-size: var(--text-title); line-height: var(--leading-title); }
+.card > .actions,
+.card > .action { margin-top: var(--space-1); }
+
+/* Actions */
+.actions { display: flex; flex-direction: column; gap: var(--space-3); }
 .action {
+  overflow: visible;
+  min-height: var(--second-height);
   margin: 0;
-  min-height: var(--button-height);
-  font-size: var(--text-main);
-  font-weight: var(--weight-semibold);
+  font-size: var(--text-action);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking);
   white-space: normal;
-  letter-spacing: normal;
-  --border-radius: var(--corner);
+  --border-radius: var(--corner-round);
   --box-shadow: none;
   --padding-top: var(--space-2);
   --padding-bottom: var(--space-2);
+  --background: var(--transit-action-secondary);
+  --background-activated: var(--pressed-light);
+  --background-activated-opacity: 1;
+  --background-focused: transparent;
   --background-focused-opacity: 0;
+  --border-width: var(--line);
+  --border-color: var(--transit-action-secondary-border);
+  --color: var(--transit-action-secondary-text);
 }
 .action.main {
-  --background: var(--color-main);
-  --background-activated: var(--color-main-pressed);
-  --background-activated-opacity: 1;
-  --color: var(--color-on-main);
+  min-height: var(--main-height);
+  font-size: var(--text-main-action);
+  --background: var(--transit-action-primary);
+  --background-activated: var(--pressed-main);
+  --border-width: 0;
+  --color: var(--transit-action-primary-text);
 }
-.action.second {
-  --background: var(--color-soft);
-  --background-activated: var(--color-soft-pressed);
-  --background-activated-opacity: 1;
-  --color: var(--color-text);
-}
-.action.outline {
-  align-self: flex-start;
-  min-height: var(--button-small-height);
-  --background: transparent;
-  --background-activated: var(--color-soft-pressed);
-  --background-activated-opacity: 1;
-  --border-width: var(--line);
-  --border-style: solid;
-  --border-color: var(--color-text);
-  --color: var(--color-text);
-}
-
-/* Keyboard focus. On parts that touch their neighbors, the line is inside the edge. */
-.action.ion-focused::part(native),
-.back.ion-focused::part(native) {
-  outline: var(--focus) solid var(--color-text);
-  outline-offset: var(--focus);
-}
-.action { overflow: visible; }
-.journey:focus-visible,
-.link-row:focus-visible,
-.field input:focus-visible,
-.switch:focus-visible,
-.choice:focus-visible,
-.choice.ion-focused {
-  outline: var(--focus) solid var(--color-text);
-  outline-offset: calc(-1 * var(--focus));
-  border-radius: var(--corner);
-}
-.tab.ion-focused::part(native) {
-  outline: var(--focus) solid var(--color-text);
-  outline-offset: calc(-1 * var(--focus));
-  border-radius: var(--corner);
-}
-
-/* Notice */
-.notice {
-  display: flex;
-  flex-direction: column;
-  gap: var(--notice-gap);
-  padding: var(--space-3);
-  border-radius: var(--corner);
-  background: var(--color-soft);
-}
-.notice-top { display: flex; gap: var(--space-2); align-items: flex-start; }
-.notice-icon { flex: none; font-size: var(--icon-large); color: var(--color-text); }
-.notice-icon.bad { color: var(--color-problem); }
-.notice .actions { margin-top: var(--space-2); }
-
-/* Line badge and line name */
-.line-name { display: flex; align-items: center; gap: var(--space-2); }
-.line-name > .text { flex: 1; min-width: 0; }
-.line-badge {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--badge-width);
-  min-height: var(--badge-height);
-  padding: 0 var(--space-1);
-  border-radius: var(--corner-badge);
-  font-size: var(--text-badge);
-  font-weight: var(--weight-bold);
-  line-height: 1;
-  color: var(--color-on-line);
-  background: var(--color-line-bus);
-}
-.line-badge.blue { background: var(--color-line-blue); }
-.line-badge.green { background: var(--color-line-green); }
-
-/* Ticket and step-free status. Two columns that line up, or two lines when there is no room. */
-.facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
-.ticket { flex: 0 0 var(--ticket-column); max-width: 100%; display: flex; align-items: baseline; gap: var(--space-1); }
-.ticket ion-icon { flex: none; align-self: flex-start; font-size: var(--icon); }
-.notice > .ticket { flex: none; }
-.access { flex: 1 1 var(--access-column); }
-
-/* Journeys */
-.list-head { padding-bottom: var(--space-3); }
-.list-title:focus { outline: none; }
-.journeys { list-style: none; margin: 0; padding: 0; border-top: var(--line) solid var(--color-line); }
-.journeys > li + li { border-top: var(--line) solid var(--color-line); }
-.journey {
-  display: flex;
-  flex-direction: column;
-  gap: var(--row-gap);
-  width: 100%;
-  min-height: var(--row-height);
-  padding: var(--space-3) 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-.journey[aria-disabled='true'] { cursor: default; }
-.journey-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-2);
-  padding-inline-end: var(--space-6);
-}
-.times { font-size: var(--text-times); line-height: var(--leading-title); font-weight: var(--weight-bold); }
-.journey-more { flex: none; font-size: var(--icon); color: var(--color-quiet); }
-
-/* Switch and link rows: the whole row is the control. */
-.switch {
-  display: block;
-  width: 100%;
-  min-height: var(--touch);
-  font-size: var(--text-main);
-  --track-background: var(--color-switch-off);
-  --track-background-checked: var(--color-main);
-}
-/* The row is higher than its text for touch, so it needs less space around it. */
-.filter { margin-block: calc(-1 * var(--space-1)) calc(-1 * var(--space-4)); }
-.switch::part(label),
-.choice::part(label) { white-space: normal; margin-block: var(--space-2); }
+.action.small { align-self: flex-start; min-height: var(--small-height); font-size: var(--text-main); line-height: normal; }
+.action.link { min-height: var(--touch); --background: transparent; --border-width: 0; --color: var(--transit-action-link); }
 .link-row {
   display: flex;
   align-items: center;
@@ -202,80 +190,206 @@
   color: inherit;
   text-decoration: none;
 }
-.link-row .text { flex: 1; }
-.choice {
+
+/* Keyboard focus: white on the header, dark on everything else */
+.back.ion-focused::part(native) { outline: var(--focus) solid var(--transit-text-inverse); outline-offset: calc(-1 * var(--focus)); border-radius: var(--corner-badge); }
+.action.ion-focused::part(native),
+.card:focus-visible,
+.access-switch:focus-visible,
+.link-row:focus-visible,
+.field input:focus-visible { outline: var(--focus) solid var(--transit-text-heading); outline-offset: var(--focus); }
+.setting:focus-visible,
+.setting.ion-focused,
+.tab.ion-focused::part(native) {
+  outline: var(--focus) solid var(--transit-text-heading);
+  outline-offset: calc(-1 * var(--focus));
+  border-radius: var(--corner-field);
+}
+
+/* Head of the list */
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  padding-inline: var(--space-1) var(--switch-end);
+}
+.list-head .small { margin-top: var(--title-gap); }
+.list-head .small + .small { margin-top: 0; }
+
+/* The step-free switch: the words, then a circle on the chosen side */
+.access-switch {
+  flex: 1 1 var(--switch-column);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--switch-down);
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner-round);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: end;
+  cursor: pointer;
+}
+.sides {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  width: var(--sides-width);
+  height: var(--sides-height);
+  border-radius: var(--corner-round);
+  background: var(--transit-access-track);
+  box-shadow: var(--shadow-sides);
+}
+.side {
+  display: grid;
+  place-items: center;
+  width: var(--side);
+  height: var(--side);
+  border-radius: var(--corner-round);
+  color: var(--transit-access-inactive);
+}
+/* The light circle alone has too little contrast to show which side is chosen. */
+.side.chosen {
+  background: var(--transit-access-selection);
+  box-shadow: inset 0 0 0 var(--ring) var(--transit-access-active);
+  color: var(--transit-access-active);
+}
+
+/* Journeys */
+.journeys { display: flex; flex-direction: column; gap: var(--card-gap); margin: 0; padding: 0; list-style: none; }
+.row { cursor: pointer; }
+.row:active { background: var(--pressed-light); }
+.row[aria-disabled] { cursor: default; background: var(--transit-surface-card); }
+.journey { display: flex; flex-direction: column; gap: var(--line-gap); }
+.journey-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+}
+.times { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--times-gap); font-size: var(--text-times); color: var(--transit-text-time); }
+.difference { font-size: var(--text-action); font-weight: var(--weight-bold); line-height: var(--leading); color: var(--transit-text-delay); }
+.journey-line { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--beside-gap); }
+/* Out of the way of the text, which can take a second line. */
+.journey-line:has(> .chevron) { padding-inline-end: calc(var(--chevron-width) + var(--space-2)); }
+.journey-line > .chevron { position: absolute; inset: calc((var(--badge-height) - var(--chevron-height)) / 2) 0 auto auto; }
+.journey-line > .vehicle { margin-inline-end: calc(var(--vehicle-gap) - var(--beside-gap)); color: var(--transit-route-vehicle); }
+.beside { flex: 1 1 var(--access-column); text-wrap: balance; }
+.badge {
+  padding: 0 var(--badge-side);
+  border-radius: var(--corner-badge);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-bold);
+  line-height: var(--badge-height);
+  color: var(--transit-route-rail-text);
+}
+.badge.blue { background: var(--transit-route-blue-line); }
+.badge.green { background: var(--transit-route-green-line); }
+.badge.bus { background: var(--transit-route-bus); color: var(--transit-route-bus-text); }
+
+/* Ticket and step-free status: two columns that line up, or two lines when there is no room */
+.facts { display: flex; flex-wrap: wrap; row-gap: var(--space-1); margin-top: var(--facts-gap); }
+.ticket { box-sizing: border-box; min-width: min(100%, var(--ticket-column)); padding-inline-end: var(--space-2); font-weight: var(--weight-bold); }
+.valid { color: var(--transit-pass-valid); }
+.not-valid { color: var(--transit-pass-invalid); font-weight: var(--weight-bold); }
+.unknown { color: var(--transit-text-secondary); }
+.access { flex: 1 1 var(--access-column); gap: var(--vehicle-gap); }
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+.pair > * { font-weight: var(--weight-medium); }
+.pair > .value { color: var(--transit-text-heading); }
+.card > .pair { padding-top: var(--space-3); border-top: var(--line) solid var(--transit-navigation-divider); }
+
+/* Settings and forms: the whole row is the control. */
+.setting {
   display: block;
   width: 100%;
   min-height: var(--touch);
   font-size: var(--text-main);
-  border-top: var(--line) solid var(--color-line);
-  --color-checked: var(--color-main);
+  line-height: var(--leading);
 }
-
-/* Trip card */
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border-radius: var(--corner);
-  background: var(--color-page);
-  box-shadow: var(--shadow-card);
+.setting::part(label) { white-space: normal; margin-block: var(--space-2); }
+.setting + .setting { border-top: var(--line) solid var(--transit-navigation-divider); }
+.switch { --track-background: var(--transit-access-inactive); --track-background-checked: var(--transit-action-link); }
+.field { display: flex; flex-direction: column; gap: var(--space-1); }
+.field input {
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: var(--line) solid var(--transit-access-inactive);
+  border-radius: var(--corner-field);
+  background: var(--transit-surface-card);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  font-size: var(--text-main);
 }
-.card-times { font-size: var(--text-page); line-height: var(--leading-title); font-weight: var(--weight-bold); }
-.mark { display: flex; align-items: flex-start; gap: var(--space-1); }
-.mark ion-icon { flex: none; font-size: var(--icon); }
-.card .notice { margin-top: var(--space-1); }
 
 /* Sheet: as high as its content, then the content scrolls. */
 .sheet {
   align-items: flex-end;
   --width: 100%;
   --height: auto;
-  --max-height: calc(100% - var(--sheet-gap));
+  --max-height: calc(100% - var(--sheet-above));
   --border-radius: var(--corner-sheet) var(--corner-sheet) 0 0;
-  --backdrop-opacity: var(--shade);
+  --background: var(--transit-surface-sheet);
+  --backdrop-opacity: 1;
   --box-shadow: none;
 }
 .sheet > .ion-page { position: relative; display: block; contain: content; overflow-y: auto; }
 .sheet-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-6) var(--margin) calc(var(--space-4) + var(--ion-safe-area-bottom, 0px));
+  gap: var(--section-gap);
+  padding: var(--sheet-top) var(--margin) calc(var(--space-4) + var(--safe-bottom));
 }
-.sheet-body .title:focus { outline: none; }
-
-/* Form field */
-.field { display: flex; flex-direction: column; gap: var(--space-1); }
-.field input {
-  min-height: var(--touch);
-  padding: 0 var(--space-3);
-  border: var(--line) solid var(--color-switch-off);
-  border-radius: var(--corner);
-  background: var(--color-page);
-  color: inherit;
-  font: inherit;
-  font-size: var(--text-main);
-}
+.sheet-body > .question,
+.sheet-body > .text { padding-inline: var(--sheet-title-side); }
+.sheet-body > .question + .text { margin-top: calc(-1 * var(--space-3)); }
+.sheet-body > .pair { margin-top: var(--space-1); padding-inline: var(--space-2); }
 
 /* Tab bar: the height grows with the text, so that nothing is cut. */
-.tabs { height: var(--tab-bar-height); }
-.tab { font-size: var(--text-tab); min-height: var(--tab-bar-height); --background-focused-opacity: 0; }
+.tabs {
+  height: var(--tab-bar-height);
+  padding-bottom: max(var(--tab-bar-bottom), var(--safe-bottom));
+}
+.tab {
+  justify-content: flex-end;
+  font-size: var(--text-tab);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking);
+  --background-focused-opacity: 0;
+}
+.tab.tab-selected { font-weight: var(--weight-bold); }
+.tab ion-label { margin: 0; font-size: inherit; font-weight: inherit; line-height: var(--leading); }
+.tab-selected .shape { fill: currentColor; }
+.tab-selected .inside { stroke: var(--transit-surface-tabs); }
+/* On the upper half of the icon. Ionic places it for its own icons only. */
 .tab ion-badge {
-  --background: var(--color-problem);
-  --color: var(--color-on-line);
+  inset: auto auto calc(var(--text-tab) * var(--leading) + var(--tab-icon) / 2) calc(50% + var(--space-1));
+  --background: var(--transit-pass-invalid);
+  --color: var(--transit-text-inverse);
   --padding-start: var(--space-1);
   --padding-end: var(--space-1);
-  border-radius: var(--corner-count);
+  border-radius: var(--corner-round);
   height: auto;
-  font-size: var(--text-count);
+  font-size: var(--text-tab);
   line-height: var(--leading);
 }
-
-.waiting { display: flex; align-items: center; gap: var(--space-2); }
-.waiting ion-spinner { --color: var(--color-quiet); }
-.centered { text-align: center; }
 
 @media (prefers-reduced-motion: reduce) {
   .switch, .action { --transition: none; --handle-transition: none; }

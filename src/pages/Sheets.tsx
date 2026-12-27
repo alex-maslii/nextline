@@ -1,11 +1,11 @@
 import { useRef, type ReactNode } from 'react';
 import { plain, say } from '../copy';
-import { Actions, Block, Button, Facts, Labelled, Sheet } from '../parts';
+import { Actions, Button, JourneyCard, Pair, Sheet } from '../parts';
 import { useRider, type OpenSheet } from '../state/rider';
 import { clock } from '../state/time';
-import { checkSwitch, offers, originalDisruption } from '../state/trip';
-import type { Journey, TripState } from '../state/types';
-import { backWhileDisrupted, journeyView, keptText } from '../state/words';
+import { checkSwitch, isLaterOnLine, offers, originalDisruption, type Offer } from '../state/trip';
+import type { TripState } from '../state/types';
+import { backWhileDisrupted, keptText, sheetView } from '../state/words';
 
 type Content = { title: string; body: ReactNode };
 
@@ -22,7 +22,7 @@ export function Sheets() {
       closeSheet();
     };
     const dismiss = (
-      <Button look="second" onPress={closeSheet}>{plain(say(back ? 'back.keep' : 'confirm.dismiss'))}</Button>
+      <Button look="link" onPress={closeSheet}>{plain(say(back ? 'back.keep' : 'confirm.dismiss'))}</Button>
     );
     const buttons = (action: string, onPress: () => void) => (
       <Actions>
@@ -39,7 +39,7 @@ export function Sheets() {
             <p className="text">{plain(say('confirm.failed.body'))}</p>
             <Actions>
               <Button look="main" onPress={goAndClose}>{plain(say('error.action'))}</Button>
-              <Button look="second" onPress={closeSheet}>{plain(say('confirm.dismiss'))}</Button>
+              <Button look="link" onPress={closeSheet}>{plain(say('confirm.dismiss'))}</Button>
             </Actions>
           </>
         ),
@@ -58,9 +58,9 @@ export function Sheets() {
 
     const check = checkSwitch(s, open.id);
     if (check === 'offline') return offline;
-    const journey = s.planner.journeys.find((j) => j.id === open.id);
-    if (check !== 'ok' || !journey) {
-      const departs = journey ? clock(journey.departs) : '';
+    const offer = offers(s).find((o) => o.journey.id === open.id);
+    if (check !== 'ok' || !offer) {
+      const departs = clock(s.planner.journeys.find((j) => j.id === open.id)?.departs ?? s.now);
       return {
         title: plain(say(check === 'too-late' ? 'confirm.late.title' : 'confirm.disrupted.title', { departs })),
         body: (
@@ -70,9 +70,7 @@ export function Sheets() {
         ),
       };
     }
-    return journey.ticket === 'not-valid'
-      ? ticketWarning(s, journey, buttons, goAndClose)
-      : confirm(s, journey, buttons, goAndClose);
+    return confirm(s, offer, buttons, goAndClose);
   };
 
   // Keep the last content while the sheet slides away. It is a finished element, not a component,
@@ -90,60 +88,43 @@ export function Sheets() {
 
 type Buttons = (action: string, onPress: () => void) => ReactNode;
 
-const named = (j: Journey) => ({
-  departs: clock(j.departs),
-  journey: j.name,
-  arrives: clock(j.arrives),
-});
-
-function viewOf(s: TripState, j: Journey) {
-  return journeyView(s, j, offers(s).find((o) => o.journey.id === j.id)?.dependsOn);
-}
-
-function confirm(s: TripState, j: Journey, buttons: Buttons, go: () => void): Content {
-  const { departs, journey } = named(j);
-  return {
-    title: plain(say('confirm.title', { departs, journey })),
-    body: (
-      <>
-        <Labelled strong label={plain(say('confirm.new.label'))} value={plain(say('confirm.new', named(j)))} />
-        <p className="text">{plain(say('confirm.from', { from: j.stops[0]! }))}</p>
-        {j.ticket === 'unknown' && (
-          <p className="text strong">{plain(say('confirm.ticket.unknown', { ticket: s.ticketName }))}</p>
-        )}
-        <Facts journey={viewOf(s, j)} ticketAbove={j.ticket === 'unknown'} />
-        <Block>
-          <Labelled
-            label={plain(say('confirm.original.label'))}
-            value={plain(say('confirm.original', named(s.original)))}
-          />
-        </Block>
-        <p className="small">{keptText(s)}</p>
-        {buttons(plain(say('confirm.action')), go)}
-      </>
-    ),
+/** The same layout for every ticket. Without a valid one, the title, the text and the button warn. */
+function confirm(s: TripState, offer: Offer, buttons: Buttons, go: () => void): Content {
+  const { journey: j } = offer;
+  const { original } = s;
+  const notValid = j.ticket === 'not-valid';
+  const trip = {
+    departs: clock(original.departs),
+    journey: original.name,
+    arrives: clock(original.arrives),
   };
-}
-
-function ticketWarning(s: TripState, j: Journey, buttons: Buttons, go: () => void): Content {
-  const view = viewOf(s, j);
+  const question = isLaterOnLine(s, j)
+    ? say('confirm.title.later', { departs: clock(j.departs), journey: j.name })
+    : say('confirm.title', { journey: j.name });
   return {
-    title: plain(say('confirm.ticket.title', { ticket: s.ticketName })),
+    title: plain(notValid ? say('confirm.ticket.title', { ticket: s.ticketName }) : question),
     body: (
       <>
-        <p className="text">{plain(say('confirm.ticket.body'))}</p>
-        <Block>
-          <Labelled label={plain(say('confirm.new.label'))} value={plain(say('confirm.new', named(j)))} />
-          {view.depends && <p className="small">{view.depends}</p>}
-        </Block>
-        {buttons(plain(say('confirm.ticket.action')), go)}
+        {notValid && <p className="text">{plain(say('confirm.ticket.body'))}</p>}
+        <JourneyCard journey={sheetView(s, offer)} />
+        {j.ticket === 'unknown' && (
+          <p className="text">{plain(say('confirm.ticket.unknown', { ticket: s.ticketName }))}</p>
+        )}
+        <Pair
+          label={plain(say('trip.original.label'))}
+          value={plain(say('confirm.original', trip))}
+          spoken={plain(say('sr.original', trip))}
+        />
+        <p className="small quiet centered">{keptText(s)}</p>
+        {buttons(plain(say(notValid ? 'confirm.ticket.action' : 'confirm.action')), go)}
       </>
     ),
   };
 }
 
 function switchBack(s: TripState, buttons: Buttons, go: () => void): Content {
-  const { departs, arrives } = named(s.original);
+  const departs = clock(s.original.departs);
+  const arrives = clock(s.original.arrives);
   const disruption = originalDisruption(s);
   return {
     title: plain(say(disruption ? 'back.early.title' : 'back.title', { departs })),

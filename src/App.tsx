@@ -1,7 +1,6 @@
 import {
   IonApp,
   IonBadge,
-  IonIcon,
   IonLabel,
   IonRouterOutlet,
   IonTabBar,
@@ -10,16 +9,6 @@ import {
   setupIonicReact,
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import {
-  home,
-  homeOutline,
-  map,
-  mapOutline,
-  person,
-  personOutline,
-  ticket,
-  ticketOutline,
-} from 'ionicons/icons';
 import { useEffect } from 'react';
 import { Navigate, Route, useLocation } from 'react-router-dom';
 import { plain, say } from './copy';
@@ -28,6 +17,7 @@ import { DisruptionPage } from './pages/DisruptionPage';
 import { HomePage } from './pages/HomePage';
 import { AccountPage, PlanPage, TicketsPage } from './pages/OtherPages';
 import { Sheets } from './pages/Sheets';
+import { AccountIcon, HomeIcon, PlanIcon, TicketsIcon } from './parts/icons';
 import { useRider } from './state/rider';
 import { homeBadge } from './state/trip';
 
@@ -45,10 +35,10 @@ setupIonicReact({
 });
 
 const tabs = [
-  { id: 'home', icon: homeOutline, open: home },
-  { id: 'plan', icon: mapOutline, open: map },
-  { id: 'tickets', icon: ticketOutline, open: ticket },
-  { id: 'account', icon: personOutline, open: person },
+  { id: 'home', Icon: HomeIcon },
+  { id: 'plan', Icon: PlanIcon },
+  { id: 'tickets', Icon: TicketsIcon },
+  { id: 'account', Icon: AccountIcon },
 ] as const;
 
 export function App({ query = '' }: { query?: string }) {
@@ -64,7 +54,6 @@ export function App({ query = '' }: { query?: string }) {
 }
 
 function Tabs() {
-  const { pathname } = useLocation();
   const alerts = homeBadge(useRider().s);
   const count = { count: String(alerts) };
   const spoken = alerts > 0 ? plain(say(alerts === 1 ? 'sr.badge' : 'sr.badge.many', count)) : undefined;
@@ -81,14 +70,9 @@ function Tabs() {
         <Route path="*" element={<Navigate to="/home" replace />} />
       </IonRouterOutlet>
       <IonTabBar slot="bottom" className="tabs">
-        {tabs.map(({ id, icon, open }) => (
-          <IonTabButton
-            key={id}
-            className="tab"
-            tab={id}
-            href={`/${id}`}
-          >
-            <IonIcon icon={pathname.startsWith(`/${id}`) ? open : icon} aria-hidden="true" />
+        {tabs.map(({ id, Icon }) => (
+          <IonTabButton key={id} className="tab" tab={id} href={`/${id}`}>
+            <Icon />
             {id === 'home' && spoken ? (
               <>
                 {/* As text, because Ionic reads a label on a tab only once. */}

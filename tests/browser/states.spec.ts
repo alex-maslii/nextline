@@ -13,16 +13,17 @@ const sizes = [
 const VALUE = [
   String.raw`\d\d:\d\d`,
   String.raw`\d+(?: (?:min|minutes?|changes?))?`,
-  'Blue line train', 'Blue line', 'Green line', 'Replacement bus',
+  'Blue line', 'Green line', 'Replacement bus', 'Replacement',
   'Alder Street', 'Northgate', 'Castle Quay',
-  'Signal failure', 'Staff shortage', 'Network Control', 'pass',
+  'Signal failure', 'Staff shortage', 'Network Control', 'pass', 'Pass',
 ].join('|');
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 const templates = Object.values(copy)
   .map((t) => t.split(/\*\*\{\w+\}\*\*/).map(escape).join(`(?:${VALUE})`))
   .join('|');
 const approved = new RegExp(String.raw`^(?:(?:${templates})\.? ?)+$`);
-const data = /^(?:\d\d:\d\d – \d\d:\d\d|[BG]|\d)$/;
+/** Values that stand alone: times, the name on a badge, the place above the list, the count on a tab. */
+const data = /^(?:\d\d:\d\d|Blue line|Green line|Castle Quay|\d)$/;
 
 for (const { id } of scenarios) {
   for (const size of sizes) {
@@ -44,7 +45,7 @@ for (const { id } of scenarios) {
           [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent!.trim()).map((n) => n.textContent!.trim()),
         );
         const wide = all
-          .filter((el) => el.closest('.page-body, .sheet-body') && !el.closest('.spoken'))
+          .filter((el) => el.closest('.page-head, .page-body, .sheet-body') && !el.closest('.spoken'))
           .filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5 || (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0 && !el.matches('ion-icon, input')))
           .map((el) => `${el.tagName}.${el.className}`);
         const small = [...app.querySelectorAll('button, ion-button, ion-toggle, ion-radio, a, ion-tab-button, ion-back-button, input')]

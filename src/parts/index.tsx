@@ -4,7 +4,6 @@ import {
   IonButtons,
   IonContent,
   IonHeader,
-  IonIcon,
   IonModal,
   IonPage,
   IonRadio,
@@ -13,8 +12,20 @@ import {
   IonToggle,
   IonToolbar,
 } from '@ionic/react';
-import { alertCircle, checkmark, checkmarkCircle, chevronForward, close, helpOutline } from 'ionicons/icons';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type Ref } from 'react';
+import {
+  AlertIcon,
+  ArrowIcon,
+  BusIcon,
+  CheckIcon,
+  ChevronIcon,
+  CrossIcon,
+  StairsIcon,
+  StepFreeIcon,
+  TrainIcon,
+  UnknownIcon,
+  WalkIcon,
+} from './icons';
 import './parts.css';
 
 /**
@@ -23,24 +34,34 @@ import './parts.css';
  */
 
 export type JourneyView = {
-  id: string;
-  times: string;
-  /** The times as a sentence, for screen readers. */
-  spokenTimes: string;
+  departs: string;
+  arrives: string;
+  /** Compared with the original trip. */
+  difference?: string;
+  vehicle: 'train' | 'bus';
   badge: { text: string; color: 'blue' | 'green' | 'bus' };
+  /** Beside the badge. */
   line: string;
-  ticket: { status: 'valid' | 'not-valid' | 'unknown'; text: string };
-  access: string;
+  problem?: string;
+  ticket?: { status: 'valid' | 'not-valid' | 'unknown'; text: string };
+  access?: { icon: 'step-free' | 'stairs' | 'unknown'; text: string };
   depends?: string;
+  /** All of it as sentences, for screen readers. */
+  spoken: string;
 };
 
-export function Page({ title, back, children }: {
+// ---------------------------------------------------------------- Page
+
+export function Page({ title, back, news, children }: {
+  /** Leave it out if the news has the heading. */
   title?: string;
   back?: { text: string; href: string };
+  /** Stands on the dark header. */
+  news?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <IonPage>
+    <IonPage className="page">
       <IonHeader className="ion-no-border">
         <IonToolbar className={back ? 'top-bar with-back' : 'top-bar'}>
           {back && (
@@ -51,25 +72,90 @@ export function Page({ title, back, children }: {
         </IonToolbar>
       </IonHeader>
       <IonContent>
-        <div className="page-body">
-          {title && <h1 className="page-title">{title}</h1>}
-          {children}
+        <div className="page-head">
+          {title && <h1 className="place">{title}</h1>}
+          {news}
         </div>
+        <div className="page-body">{children}</div>
       </IonContent>
     </IonPage>
   );
 }
 
+const NEWS_ICON = { problem: AlertIcon, done: CheckIcon };
+
+/** What has happened, as the heading of a page. */
+export function News({ icon, title, children }: {
+  icon: 'problem' | 'done';
+  title: string;
+  children: ReactNode;
+}) {
+  const Icon = NEWS_ICON[icon];
+  return (
+    <div className="news">
+      <div className="with-icon">
+        <Icon className={icon} />
+        <h1 className="headline">{title}</h1>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** A message on a card, among other things on the page. */
+export function Notice({ icon, title, level = 2, children }: {
+  icon?: 'problem' | 'done';
+  title: string;
+  level?: 2 | 3;
+  children: ReactNode;
+}) {
+  const Heading = `h${level}` as const;
+  const Icon = icon && NEWS_ICON[icon];
+  return (
+    <section className="card" aria-label={title}>
+      <div className="with-icon">
+        {Icon && <Icon className={icon} />}
+        <Heading className="title">{title}</Heading>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+export const Card = ({ children }: { children: ReactNode }) => <div className="card">{children}</div>;
+
+/** A heading for the cards below it. */
+export function SectionHead({ title, text }: { title: string; text?: string }) {
+  return (
+    <div className="section-head">
+      <h2 className="title">{title}</h2>
+      {text && <p className="small quiet">{text}</p>}
+    </div>
+  );
+}
+
+export function Waiting({ children }: { children: string }) {
+  return (
+    <p className="with-icon text">
+      <IonSpinner aria-hidden="true" />
+      <span>{children}</span>
+    </p>
+  );
+}
+
+// ---------------------------------------------------------------- Actions
+
+/** `second` is as wide as `main`. `small` stands inside a card, and `link` below another button. */
 export function Button({ look, onPress, children }: {
-  look: 'main' | 'second' | 'outline';
+  look: 'main' | 'second' | 'small' | 'link';
   onPress: () => void;
   children: string;
 }) {
   return (
     <IonButton
       className={`action ${look}`}
-      expand={look === 'outline' ? undefined : 'block'}
-      fill={look === 'outline' ? 'outline' : 'solid'}
+      expand={look === 'small' ? undefined : 'block'}
+      fill={look === 'link' ? 'clear' : look === 'main' ? 'solid' : 'outline'}
       onClick={onPress}
     >
       {children}
@@ -81,193 +167,233 @@ export const Actions = ({ children }: { children: ReactNode }) => (
   <div className="actions">{children}</div>
 );
 
-export function Notice({ icon, title, level = 2, children }: {
-  icon?: 'problem' | 'done';
-  title: string;
-  level?: 1 | 2 | 3;
-  children?: ReactNode;
-}) {
-  const Heading = `h${level}` as const;
-  return (
-    <section className="notice" aria-label={title}>
-      <div className="notice-top">
-        {icon && (
-          <IonIcon
-            className={icon === 'problem' ? 'notice-icon bad' : 'notice-icon'}
-            icon={icon === 'problem' ? alertCircle : checkmarkCircle}
-            aria-hidden="true"
-          />
-        )}
-        <Heading className="title">{title}</Heading>
-      </div>
-      {children}
-    </section>
-  );
-}
-
-export function LineName({ badge, children, more }: {
-  badge: JourneyView['badge'];
+export function LinkRow({ href, onOpen, children }: {
+  href: string;
+  onOpen: () => void;
   children: string;
-  more?: boolean;
 }) {
   return (
-    <span className="line-name">
-      <span className={`line-badge ${badge.color}`} aria-hidden="true">
-        {badge.text}
-      </span>
-      <span className="text">{children}</span>
-      {more && <IonIcon className="journey-more" icon={chevronForward} aria-hidden="true" />}
-    </span>
+    <a
+      className="link-row text"
+      href={href}
+      onClick={(e) => {
+        e.preventDefault();
+        onOpen();
+      }}
+    >
+      <span>{children}</span>
+      <ChevronIcon />
+    </a>
   );
 }
 
-/** A pause between the parts of a row when it is read aloud. */
-const Pause = () => <span className="spoken">. </span>;
+// ---------------------------------------------------------------- Journeys
 
-const TICKET_ICON = { valid: checkmark, 'not-valid': close, unknown: helpOutline };
+const TICKET_ICON = { valid: CheckIcon, 'not-valid': CrossIcon, unknown: UnknownIcon };
+const ACCESS_ICON = { 'step-free': StepFreeIcon, stairs: StairsIcon, unknown: UnknownIcon };
 
-export function TicketStatus({ status, text }: JourneyView['ticket']) {
+export function TicketStatus({ status, text }: NonNullable<JourneyView['ticket']>) {
+  const Icon = TICKET_ICON[status];
   return (
-    <span className={`ticket text ${status === 'not-valid' ? 'problem' : 'strong'}`}>
-      <IonIcon icon={TICKET_ICON[status]} aria-hidden="true" />
+    <span className={`with-icon text ticket ${status}`}>
+      <Icon />
       <span>{text}</span>
     </span>
   );
 }
 
-export function Facts({ journey, ticketAbove }: {
-  journey: JourneyView;
-  /** The ticket status is already in a sentence above. */
-  ticketAbove?: boolean;
-}) {
+/** A journey looks the same on the list, on a sheet and on Home. */
+function Journey({ journey: j, opens }: { journey: JourneyView; opens?: boolean }) {
+  const Vehicle = j.vehicle === 'bus' ? BusIcon : TrainIcon;
+  const Access = j.access && ACCESS_ICON[j.access.icon];
   return (
     <>
-      <span className="facts">
-        {!ticketAbove && (
-          <>
-            <TicketStatus {...journey.ticket} />
-            <Pause />
-          </>
+      <span className="spoken">{j.spoken}</span>
+      <span className="journey" aria-hidden="true">
+        <span className="journey-top">
+          <span className="times">
+            <span>{j.departs}</span>
+            <ArrowIcon />
+            <span>{j.arrives}</span>
+          </span>
+          {j.difference && <span className="difference">{j.difference}</span>}
+        </span>
+        <span className="journey-line">
+          <Vehicle />
+          <span className={`badge ${j.badge.color}`}>{j.badge.text}</span>
+          <span className="beside text">{j.line}</span>
+          {opens && <ChevronIcon />}
+        </span>
+        {j.problem && (
+          <span className="with-icon text not-valid">
+            <AlertIcon />
+            <span>{j.problem}</span>
+          </span>
         )}
-        <span className="access small quiet">{journey.access}</span>
-        <Pause />
+        {j.ticket && j.access && Access && (
+          <span className="facts">
+            <TicketStatus {...j.ticket} />
+            <span className="with-icon small quiet access">
+              <Access />
+              <span>{j.access.text}</span>
+            </span>
+          </span>
+        )}
+        {j.depends && (
+          <span className="with-icon small strong">
+            <AlertIcon className="problem" />
+            <span>{j.depends}</span>
+          </span>
+        )}
       </span>
-      {journey.depends && <span className="small quiet strong">{journey.depends}</span>}
     </>
   );
 }
 
-export function JourneyRow({ journey, difference, spoken, problem, onChoose }: {
-  journey: JourneyView;
-  difference: string;
-  /** The times and the difference as a sentence. The rest is read as it is shown. */
-  spoken: string;
-  /** Why it cannot be chosen. The row stays in place and is not dimmed. */
-  problem?: string;
-  onChoose: () => void;
-}) {
+export function JourneyRow({ journey, onChoose }: { journey: JourneyView; onChoose: () => void }) {
+  // The row stays in place and is not dimmed. Its text says why it cannot be chosen.
+  const chosen = journey.problem ? undefined : onChoose;
   return (
     <li>
-      <button
-        type="button"
-        className="journey"
-        aria-disabled={problem ? true : undefined}
-        onClick={problem ? undefined : onChoose}
-      >
-        <span className="spoken">{spoken}</span>
-        <span className="journey-top" aria-hidden="true">
-          <span className="times">{journey.times}</span>
-          <span className="text strong">{difference}</span>
-        </span>
-        <LineName badge={journey.badge} more={!problem}>
-          {journey.line}
-        </LineName>
-        <Pause />
-        {problem && (
-          <span className="mark text problem">
-            <IonIcon icon={alertCircle} aria-hidden="true" />
-            <span>{problem}</span>
-            <Pause />
-          </span>
-        )}
-        <Facts journey={journey} />
+      <button type="button" className="card row" aria-disabled={!chosen || undefined} onClick={chosen}>
+        <Journey journey={journey} opens={!!chosen} />
       </button>
     </li>
   );
 }
 
+/** One journey that is not a choice. Children stand below its facts. */
+export function JourneyCard({ journey, note, children }: {
+  journey: JourneyView;
+  /** Above the times, such as what has just changed. */
+  note?: { text: string; done: boolean };
+  children?: ReactNode;
+}) {
+  return (
+    <div className="card">
+      {note && (
+        <p className="with-icon text strong">
+          {note.done && <CheckIcon className="done" />}
+          <span>{note.text}</span>
+        </p>
+      )}
+      <Journey journey={journey} />
+      {children}
+    </div>
+  );
+}
+
+/** A grey label and its value, at the two ends of a line. */
+export function Pair({ label, value, spoken }: { label: string; value: string; spoken?: string }) {
+  return (
+    <p className="pair">
+      <span className="small quiet">{label}</span>
+      {spoken && <span className="spoken">{spoken}</span>}
+      <span className="value text" aria-hidden={spoken ? true : undefined}>{value}</span>
+    </p>
+  );
+}
+
+/** Where the rider wants to go. The filter stands beside it. */
+export function ListHead({ title, place, text, hidden, heading, children }: {
+  /** Read aloud. */
+  title: string;
+  /** Shown. */
+  place: string;
+  text: string;
+  /** How many journeys the filter hides. */
+  hidden?: string;
+  heading?: Ref<HTMLHeadingElement>;
+  children: ReactNode;
+}) {
+  return (
+    <div className="list-head">
+      <div>
+        <h2 className="place" ref={heading} tabIndex={-1}>
+          <span className="spoken">{title}</span>
+          <span aria-hidden="true">{place}</span>
+        </h2>
+        <p className="small quiet">{text}</p>
+        {hidden && <p className="small strong">{hidden}</p>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Settings and forms
+
+/** A switch with two icons. Its words are always visible, because icons alone can be misread. */
+export function AccessSwitch({ label, on, onChange }: {
+  label: string;
+  on: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      className="access-switch"
+      aria-checked={on}
+      onClick={() => onChange(!on)}
+    >
+      <span className="small">{label}</span>
+      <span className="sides" aria-hidden="true">
+        <span className={on ? 'side' : 'side chosen'}><WalkIcon /></span>
+        <span className={on ? 'side chosen' : 'side'}><StepFreeIcon /></span>
+      </span>
+    </button>
+  );
+}
+
 export function SwitchRow({ label, help, on, onChange }: {
   label: string;
-  help?: string;
+  help: string;
   on: boolean;
   onChange: (on: boolean) => void;
 }) {
   return (
     <IonToggle
-      className="switch"
+      className="setting switch"
       justify="space-between"
       checked={on}
       onIonChange={(e) => onChange(e.detail.checked)}
     >
       {label}
-      {help && <div className="small quiet">{help}</div>}
+      <div className="small quiet">{help}</div>
     </IonToggle>
   );
 }
 
-/** The rider's own trip. Children stand below its facts. */
-export function TripCard({ journey, note, mark, children }: {
-  journey: Omit<JourneyView, 'ticket' | 'access'>;
-  /** Above the times, such as what has just changed. */
-  note?: { text: string; done: boolean };
-  /** Below the line name, in red with an icon. */
-  mark?: string;
-  children?: ReactNode;
+export function Choice<T extends string>({ label, value, options, onChange }: {
+  label: string;
+  value: T;
+  options: { value: T; label: string; help: string }[];
+  onChange: (value: T) => void;
 }) {
   return (
-    <section className="card">
-      {note && (
-        <p className="mark text strong">
-          {note.done && <IonIcon icon={checkmark} aria-hidden="true" />}
-          <span>{note.text}</span>
-        </p>
-      )}
-      <p className="text">
-        <span className="card-times" aria-hidden="true">{journey.times}</span>
-        <span className="spoken">{journey.spokenTimes}</span>
-      </p>
-      <LineName badge={journey.badge}>{journey.line}</LineName>
-      {mark && (
-        <p className="mark text problem">
-          <IonIcon icon={alertCircle} aria-hidden="true" />
-          <span>{mark}</span>
-        </p>
-      )}
-      {children}
-    </section>
+    <IonRadioGroup aria-label={label} value={value} onIonChange={(e) => onChange(e.detail.value as T)}>
+      {options.map((o) => (
+        <IonRadio key={o.value} className="setting" value={o.value} justify="space-between">
+          {o.label}
+          <div className="small quiet">{o.help}</div>
+        </IonRadio>
+      ))}
+    </IonRadioGroup>
   );
 }
 
-/** A small grey label with its value below it. */
-export function Labelled({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+/** Filled in by the app. The rider can change it. */
+export function TextField({ label, value }: { label: string; value: string }) {
   return (
-    <div className="group">
-      <p className="small quiet">{label}</p>
-      <p className={strong ? 'title' : 'text'}>{value}</p>
-    </div>
+    <label className="field">
+      <span className="small quiet">{label}</span>
+      <input type="text" defaultValue={value} />
+    </label>
   );
 }
 
-export const Block = ({ children }: { children: ReactNode }) => <div className="notice">{children}</div>;
-
-export function Waiting({ children }: { children: string }) {
-  return (
-    <p className="waiting text">
-      <IonSpinner aria-hidden="true" />
-      <span>{children}</span>
-    </p>
-  );
-}
+// ---------------------------------------------------------------- Sheet
 
 export function Sheet({ open, title, onClosed, children }: {
   open: boolean;
@@ -284,57 +410,9 @@ export function Sheet({ open, title, onClosed, children }: {
   return (
     <IonModal ref={modal} className="sheet" isOpen={open} onWillPresent={nameIt} onDidDismiss={onClosed}>
       <div className="sheet-body">
-        <h2 className="title">{title}</h2>
+        <h2 className="question">{title}</h2>
         {children}
       </div>
     </IonModal>
-  );
-}
-
-/** Filled in by the app. The rider can change it. */
-export function TextField({ label, value }: { label: string; value: string }) {
-  return (
-    <label className="field">
-      <span className="small quiet">{label}</span>
-      <input type="text" defaultValue={value} />
-    </label>
-  );
-}
-
-export function LinkRow({ href, onOpen, children }: {
-  href: string;
-  onOpen: () => void;
-  children: string;
-}) {
-  return (
-    <a
-      className="link-row"
-      href={href}
-      onClick={(e) => {
-        e.preventDefault();
-        onOpen();
-      }}
-    >
-      <span className="text">{children}</span>
-      <IonIcon className="journey-more" icon={chevronForward} aria-hidden="true" />
-    </a>
-  );
-}
-
-export function Choice<T extends string>({ label, value, options, onChange }: {
-  label: string;
-  value: T;
-  options: { value: T; label: string; help: string }[];
-  onChange: (value: T) => void;
-}) {
-  return (
-    <IonRadioGroup aria-label={label} value={value} onIonChange={(e) => onChange(e.detail.value as T)}>
-      {options.map((o) => (
-        <IonRadio key={o.value} className="choice" value={o.value} justify="space-between">
-          {o.label}
-          <div className="small quiet">{o.help}</div>
-        </IonRadio>
-      ))}
-    </IonRadioGroup>
   );
 }

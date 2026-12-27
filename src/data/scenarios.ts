@@ -13,14 +13,14 @@ const TO = 'Castle Quay';
 
 const blueLine = {
   name: 'Blue line',
-  badge: { text: 'B', color: 'blue' as const },
+  color: 'blue' as const,
   vehicle: 'train' as const,
   lines: ['Blue line'],
   stops: [FROM, 'Mill Lane', TO],
 };
 const greenLine = {
   name: 'Green line',
-  badge: { text: 'G', color: 'green' as const },
+  color: 'green' as const,
   vehicle: 'train' as const,
   lines: ['Green line'],
   stops: [FROM, 'Northgate', TO],

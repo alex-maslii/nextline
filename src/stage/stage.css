@@ -8,7 +8,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: var(--color-page);
+  background: var(--transit-surface-page);
 }
 .status-bar { display: none; }
 
@@ -20,10 +20,10 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0 12px;
-  border: 1px solid var(--color-switch-off);
+  border: 1px solid #fff;
   border-radius: 22px;
-  background: #fff;
-  color: var(--color-text);
+  background: var(--transit-surface-header);
+  color: #fff;
   font: 600 0.8125rem var(--font);
 }
 .panel {
@@ -34,7 +34,7 @@
   overflow-y: auto;
   padding: 24px;
   background: #fff;
-  color: var(--color-text);
+  color: var(--transit-text-body);
   font-size: 0.9375rem;
   line-height: 1.4;
 }
@@ -45,28 +45,29 @@
 .panel ul { list-style: none; margin: 0 0 24px; padding: 0; }
 .panel a { color: inherit; }
 .panel li a { display: grid; grid-template-columns: 7.5rem 1fr; gap: 8px; padding: 8px; border-radius: 8px; text-decoration: none; }
-.panel li a:hover { background: var(--color-soft); }
-.panel li a[aria-current] { background: var(--color-text); color: #fff; }
+.panel li a:hover { background: var(--transit-surface-page); }
+.panel li a[aria-current] { background: var(--transit-surface-header); color: #fff; }
 .panel li b { overflow-wrap: anywhere; }
 .panel-close { min-height: 44px; margin-bottom: 12px; font: inherit; }
-.panel :focus-visible,
-.panel-open:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.panel :focus-visible { outline: 2px solid var(--transit-text-heading); outline-offset: 2px; }
+.panel-open:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* A computer: the phone in the middle, the panel beside it. */
 @media (min-width: 800px) {
-  .stage { display: flex; gap: 48px; background: #e6e9ee; }
+  .stage { display: flex; gap: 48px; background: var(--transit-board-background); }
   .panel { position: static; display: block; flex: 0 0 340px; box-sizing: border-box; }
   .panel-open, .panel-close { display: none; }
   .phone {
     position: relative;
     inset: auto;
     flex: none;
-    width: 390px;
-    height: min(844px, calc(100% - 48px));
+    width: 402px;
+    height: min(874px, calc(100% - 32px));
     margin: auto;
-    border-radius: 44px;
-    box-shadow: 0 0 0 1px #c3c8d1, 0 16px 48px rgba(22, 24, 29, 0.18);
-    --ion-safe-area-top: 36px;
+    border-radius: 33px;
+    box-shadow: 0 0 0 1px var(--transit-board-phone-border);
+    --ion-safe-area-top: 35px;
+    --safe-bottom: 24px;
   }
   .status-bar {
     position: absolute;
@@ -76,13 +77,21 @@
     justify-content: space-between;
     align-items: center;
     height: 36px;
-    padding: 8px 28px 0;
+    padding: 10px 26px 0;
+    color: #fff;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     pointer-events: none;
   }
-  .status-bar.on-dark { color: #fff; }
-  .battery { width: 22px; height: 11px; border: 1.5px solid currentColor; border-radius: 3px; }
+  .battery {
+    box-sizing: border-box;
+    width: 24px;
+    height: 12px;
+    margin-inline-end: 3px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    background: linear-gradient(currentColor, currentColor) 1px 1px / 17px 8px no-repeat;
+  }
 }
 
 .lock {
@@ -93,7 +102,7 @@
   flex-direction: column;
   align-items: center;
   padding: 72px 12px 48px;
-  background: #505766;
+  background: #1b2a4a;
   color: #fff;
 }
 .lock-day { margin: 0; font-size: 1.125rem; font-weight: 500; }
@@ -107,12 +116,11 @@
   border: 0;
   border-radius: 20px;
   background: #f7f8fa;
-  color: #16181d;
+  color: var(--transit-text-body);
   font: 1rem/1.3 var(--font);
   text-align: start;
   cursor: pointer;
 }
-/* White: near-black has too little contrast on this background. */
 .push:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .push-icon {
   flex: none;
@@ -121,10 +129,11 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: #16181d;
+  background: var(--transit-surface-header);
   color: #fff;
-  font-size: 24px;
 }
+.push-icon .icon { --size: 26px; }
+.push-icon .cut { fill: var(--transit-surface-header); }
 .push-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
 .push-top { display: flex; justify-content: space-between; gap: 8px; }
-.push-now { color: #565b66; font-size: 0.8125rem; }
+.push-now { color: var(--transit-text-secondary); font-size: 0.8125rem; }

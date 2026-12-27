@@ -2,7 +2,7 @@ import { useIonRouter } from '@ionic/react';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { plain, say } from '../copy';
-import { Actions, Block, Button, Facts, Labelled, Notice, Page, TripCard, type JourneyView } from '../parts';
+import { Actions, Button, Card, JourneyCard, Notice, Page, Pair, SectionHead } from '../parts';
 import { useRider } from '../state/rider';
 import { clock } from '../state/time';
 import {
@@ -15,11 +15,10 @@ import {
   homeBanner,
   listStatus,
   newArrivalHolds,
-  newTripDependsOn,
   originalDisruption,
 } from '../state/trip';
 import type { TripState } from '../state/types';
-import { journeyView, sourceText } from '../state/words';
+import { sourceText, tripView } from '../state/words';
 
 /** A journey we found is neither a problem nor something the rider has done. */
 const BANNER_ICON = {
@@ -49,18 +48,18 @@ export function HomePage() {
   return (
     <Page title={plain(say('tab.home'))}>
       {!s.disruptionsKnown && (
-        <Block>
+        <Card>
           <p className="text">
             {plain(say('home.unchecked', { checked: clock(s.disruptionsChecked) }))}
           </p>
-        </Block>
+        </Card>
       )}
       {banner && (
         <Notice icon={BANNER_ICON[banner.kind]} title={alertText(banner).title}>
           <p className="text">{alertText(banner).body}</p>
           {/* Not for a journey we found: its times come from the journey planner. */}
           {disruption && banner.kind !== 'found' && (
-            <p className="small quiet">{sourceText(disruption)}</p>
+            <p className="tiny">{sourceText('screen.source', disruption)}</p>
           )}
           <Actions>
             <Button look="main" onPress={openDisruption}>
@@ -69,11 +68,11 @@ export function HomePage() {
           </Actions>
         </Notice>
       )}
-      {(banner || !s.switchedTo) && <h2 className="title">{plain(say('home.today'))}</h2>}
+      {(banner || !s.switchedTo) && <SectionHead title={plain(say('home.today'))} />}
       <Trip s={s} banner={banner !== undefined} onOpen={openDisruption} onSwitchBack={() => openSheet({ kind: 'back' })} />
-      {record && <p className="small quiet">{plain(record)}</p>}
+      {record && <p className="tiny">{plain(record)}</p>}
       {s.settings.alerts === 'off' && record && (
-        <Button look="outline" onPress={() => router.push('/account/alerts', 'forward', 'push')}>
+        <Button look="small" onPress={() => router.push('/account/alerts', 'forward', 'push')}>
           {plain(say('home.trip.alerts-off.action'))}
         </Button>
       )}
@@ -95,60 +94,42 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
 }) {
   const router = useIonRouter();
   const trip = currentTrip(s);
-  const view = journeyView(s, trip, newTripDependsOn(s));
-  const disrupted = currentDisruption(s) !== undefined;
-  const mark = disrupted ? plain(say('home.trip.disrupted')) : undefined;
+  const view = tripView(s);
   // Without a banner, the trip itself is the way to the other journeys.
-  const open = disrupted && !banner && (
+  const open = currentDisruption(s) && !banner && (
     <Button look="main" onPress={onOpen}>
       {plain(say('home.action'))}
     </Button>
   );
 
-  if (!s.switchedTo) {
-    const line = plain(
-      say('home.trip.line', { line: trip.name, destination: trip.stops.at(-1)! }),
-    );
-    return (
-      <TripCard journey={{ ...view, line, depends: undefined }} mark={mark}>
-        {open}
-      </TripCard>
-    );
-  }
+  if (!s.switchedTo) return <JourneyCard journey={view}>{open}</JourneyCard>;
 
   const holds = newArrivalHolds(s);
   const note = holds
     ? say('trip.switched', { arrives: clock(trip.arrives) })
     : say('home.trip.switched', { departs: clock(s.original.departs) });
-  const notValid = trip.ticket === 'not-valid';
-  const facts: JourneyView = notValid
-    ? { ...view, ticket: { ...view.ticket, text: plain(say('trip.ticket', { ticket: s.ticketName })) } }
-    : view;
   const original = { departs: clock(s.original.departs), journey: s.original.name };
 
   return (
-    <TripCard journey={view} note={{ text: plain(note), done: holds }} mark={mark}>
+    <JourneyCard journey={view} note={{ text: plain(note), done: holds }}>
       <p className="text">{plain(say('confirm.from', { from: trip.stops[0]! }))}</p>
-      <Facts journey={facts} />
-      {notValid && (
-        <Button look="outline" onPress={() => router.push('/tickets', 'none', 'push')}>
+      {trip.ticket === 'not-valid' && (
+        <Button look="small" onPress={() => router.push('/tickets', 'none', 'push')}>
           {plain(say('trip.ticket.action'))}
         </Button>
       )}
       {open}
-      <Block>
-        <Labelled
-          label={plain(say('trip.original.label'))}
-          value={plain(
-            originalDisruption(s) ? say('trip.original', original) : say('trip.original.ended', original),
-          )}
-        />
-        {canSwitchBack(s) && (
-          <Button look="outline" onPress={onSwitchBack}>
-            {plain(say('trip.switch-back'))}
-          </Button>
+      <Pair
+        label={plain(say('trip.original.label'))}
+        value={plain(
+          originalDisruption(s) ? say('trip.original', original) : say('trip.original.ended', original),
         )}
-      </Block>
-    </TripCard>
+      />
+      {canSwitchBack(s) && (
+        <Button look="small" onPress={onSwitchBack}>
+          {plain(say('trip.switch-back'))}
+        </Button>
+      )}
+    </JourneyCard>
   );
 }

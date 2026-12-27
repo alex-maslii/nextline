@@ -1,0 +1,69 @@
+/* A. You choose | Compare and Check | sRGB */
+:root {
+
+  /* surface */
+  --transit-surface-page: #F4F4F4;
+  --transit-surface-sheet: #F4F4F4;
+  --transit-surface-card: #FFFFFF;
+  --transit-surface-tabs: #FFFFFF;
+  --transit-surface-header: #073590;
+
+  /* text */
+  --transit-text-heading: #062B71;
+  --transit-text-time: #062B71;
+  --transit-text-body: #2E2E2E;
+  --transit-text-secondary: #525962;
+  --transit-text-inverse: #FFFFFF;
+  --transit-text-delay: #0D49C0;
+
+  /* notice */
+  --transit-notice-icon: #F1C933;
+  --transit-notice-mark: #062B71;
+
+  /* action */
+  --transit-action-primary: #F1C933;
+  --transit-action-primary-text: #062B71;
+  --transit-action-secondary: #FFFFFF;
+  --transit-action-secondary-border: #0D49C0;
+  --transit-action-secondary-text: #0D49C0;
+  --transit-action-link: #0D49C0;
+
+  /* navigation */
+  --transit-navigation-active: #0D49C0;
+  --transit-navigation-inactive: #525962;
+  --transit-navigation-divider: #DEDFE5;
+
+  /* route */
+  --transit-route-vehicle: #2E2E2E;
+  --transit-route-arrow: #2091EB;
+  --transit-route-chevron: #525962;
+  --transit-route-green-line: #087B47;
+  --transit-route-blue-line: #073590;
+  --transit-route-rail-text: #FFFFFF;
+  --transit-route-bus: #F1C933;
+  --transit-route-bus-text: #062B71;
+
+  /* pass */
+  --transit-pass-valid: #087B47;
+  --transit-pass-invalid: #C22632;
+  --transit-pass-symbol: #FFFFFF;
+
+  /* access */
+  --transit-access-icon: #525962;
+  --transit-access-track: #FFFFFF;
+  --transit-access-selection: #CDD7E9;
+  --transit-access-active: #062B71;
+  --transit-access-inactive: #737781;
+  --transit-access-shadow: rgba(6, 43, 113, 0.07);
+
+  /* overlay */
+  --transit-overlay-check: rgba(9, 13, 19, 0.49);
+
+  /* board */
+  --transit-board-background: #DDE5F2;
+  --transit-board-title: #062B71;
+  --transit-board-empty-label: #525962;
+  --transit-board-phone-border: rgba(25, 35, 58, 0.14);
+  --transit-board-empty-fill: rgba(255, 255, 255, 0.47);
+  --transit-board-empty-border: rgba(138, 148, 158, 0.47);
+}

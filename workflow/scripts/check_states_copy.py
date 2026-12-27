@@ -25,7 +25,7 @@ FULL = {
     'alert.none.body': 'alert.can.none screen.end screen.reason',
     'alert.end-moved.body': 'alert.told alert.can.see',
     'alert.again.body': 'alert.can.see line.affected screen.reason',
-    'sr.journey': 'sr.journey.later journey.changes journey.ticket.valid journey.access.stairs',
+    'sr.journey': 'sr.journey.later sr.line.changes journey.ticket.valid journey.access.stairs',
 }
 # Texts that the app puts together: the limit, then the sentences that can stand in each place.
 WAYS = 'alert.can.see alert.can.none alert.can.none.step-free error.title'
@@ -36,9 +36,9 @@ BUILT = [
     (120, ['alert.told alert.end-withdrawn.body', WAYS]),
     (120, [WAYS, 'line.affected', 'screen.reason']),
     (200, ['sr.journey.later sr.journey.same sr.journey.earlier',
-           'journey.changes journey.direct journey.direct.later',
+           'sr.line.changes sr.line.direct sr.line.depends',
            'journey.ticket.valid journey.ticket.not-valid journey.ticket.unknown',
-           'journey.access.step-free journey.access.bus journey.access.stairs '
+           'journey.access.step-free sr.access.bus journey.access.stairs '
            'journey.access.bus-steps journey.access.unknown',
            'journey.depends journey.late journey.disrupted']),
 ]

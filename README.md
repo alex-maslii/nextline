@@ -32,4 +32,4 @@ Open the address that `npm run dev` prints. It starts with the alert on the lock
 
 `npm run test:browser` builds the app and tests it in the Chrome on your computer: the main flow, changes that arrive on their own, and every state at three sizes with an automated accessibility check.
 
-The wording is in `src/copy.ts`, the rules are in `src/state/trip.ts`, the look is in `src/theme.css`, and the example data is in `src/data/scenarios.ts`. All stations, times and names are invented.
+The wording is in `src/copy.ts`, the rules are in `src/state/trip.ts`, the look is in `src/theme.css` with its colors in `src/palette.css`, and the example data is in `src/data/scenarios.ts`. All stations, times and names are invented.

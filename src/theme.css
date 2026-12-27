@@ -1,92 +1,151 @@
+@import './palette.css';
+
 /*
- * The whole look in one place. To change the look, change the values here.
- * No screen and no part contains a raw color or size: `tests/theme.test.ts` checks it.
- * Text sizes are in rem, so they grow with the text size of the phone.
+ * The look: type, space, sizes and corners, measured in the designer's picture in `workflow/look/`.
+ * The colors are in `palette.css`, which is the designer's own file. To change the look, change
+ * these two files. `tests/theme.test.ts` checks that no screen and no part has a raw color or size.
+ * Sizes of text and icons are in rem, so they grow with the text size of the phone.
  */
 :root {
-  /* Color */
-  --color-text: #16181d;
-  --color-quiet: #565b66;
-  --color-problem: #a8200d;
-  --color-page: #ffffff;
-  --color-soft: #f0f1f4;
-  --color-soft-pressed: #e3e5ea;
-  --color-line: #d9dce3;
-  --color-main: #16181d;
-  --color-main-pressed: #2d2f34;
-  --color-on-main: #ffffff;
-  --color-switch-off: #868b96;
-  --color-line-blue: #0a55c4;
-  --color-line-green: #11652b;
-  --color-line-bus: #565b66;
-  --color-on-line: #ffffff;
+  /* A pressed button: its own color, mixed with the color of its text. */
+  --pressed-main: color-mix(in srgb, var(--transit-action-primary) 86%, var(--transit-action-primary-text));
+  --pressed-light: color-mix(in srgb, var(--transit-action-secondary) 88%, var(--transit-action-secondary-text));
 
   /* Type */
-  --font: -apple-system, system-ui, 'Helvetica Neue', sans-serif;
-  --text-page: 1.75rem;
-  --text-list: 1.5rem;
-  --text-times: 1.375rem;
+  --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  /* At most 15vw, so that "Notifications" stays in one piece at 320px with text twice as large. */
+  --text-place: min(1.6875rem, 15vw);
+  --text-times: 1.5625rem;
+  --text-question: 1.5rem;
+  --text-headline: 1.4375rem;
   --text-title: 1.25rem;
+  --text-main-action: 1.125rem;
+  --text-action: 1.0625rem;
   --text-main: 1rem;
-  --text-small: 0.875rem;
-  --text-badge: 0.8125rem;
-  --text-count: 0.75rem;
-  --text-tab: 0.625rem;
+  --text-small: 0.9375rem;
+  --text-tiny: 0.875rem;
+  --text-tab: 0.75rem;
   --weight-bold: 700;
-  --weight-semibold: 600;
+  --weight-medium: 500;
   --leading: 1.3;
   --leading-title: 1.2;
+  --tracking: -0.0075em;
+  --tracking-title: -0.026em;
 
   /* Space */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
   --margin: 16px;
+  --icon-gap: 9px;
+  --head-side: 22px;
+  --head-top: 5px;
+  --head-gap: 9px;
+  --head-bottom: 25px;
+  --body-top: 17px;
+  --section-gap: 21px;
+  --title-gap: 5px;
+  --card-gap: 12px;
+  --card-top: 13px;
+  --card-bottom: 14px;
+  --card-side: 20px;
+  --line-gap: 9px;
+  --facts-gap: 4px;
+  --times-gap: 15px;
+  --beside-gap: 8px;
+  --vehicle-gap: 5px;
+  --switch-down: 9px;
+  --switch-end: 2px;
+  --sheet-top: 38px;
+  --sheet-title-side: 6px;
 
   /* Size */
-  --button-height: 50px;
-  --button-small-height: 44px;
+  --main-height: 54px;
+  --second-height: 52px;
   --touch: 48px;
-  --row-height: 126px;
-  --row-gap: 6px;
-  --notice-gap: 2px;
+  --small-height: 44px;
+  --top-bar: 44px;
+  --top-bar-empty: 8px;
   --icon: 1.25rem;
-  --icon-large: 1.5rem;
-  --badge-width: 2.125rem;
-  --badge-height: 1.3125rem;
-  --ticket-column: 11.75rem;
-  --access-column: 8rem;
+  --icon-large: 1.375rem;
+  --icon-back: 1.5rem;
+  --arrow-width: 2.1875rem;
+  --arrow-height: 0.875rem;
+  --chevron-width: 0.4375rem;
+  --chevron-height: 0.75rem;
+  --badge-height: 1.375rem;
+  --badge-side: 8px;
+  --ticket-column: 10.25rem;
+  --access-column: 7rem;
+  --switch-column: 9.75rem;
+  --sides-width: 5.25rem;
+  --sides-height: 2.875rem;
+  --side: 2.5rem;
+  --tab-icon: 1.75rem;
+  --tab-bar-height: calc(16px + 2.75rem);
+  --tab-bar-bottom: 8px;
   --line: 1px;
   --focus: 2px;
-  --tab-bar-height: calc(26px + 1.5rem);
-  --header-height: 8px;
-  --sheet-gap: 36px;
+  --ring: 2px;
+  --sheet-above: 36px;
+  --pulled-down: 100vh;
+  /* Free space for the line at the bottom of the screen. Ionic's own value is not set on a sheet. */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 
   /* Corner and shadow */
-  --corner: 12px;
-  --corner-badge: 6px;
-  --corner-sheet: 20px;
-  --corner-count: 1rem;
-  --shadow-card: 0 0 0 1px #d9dce3, 0 4px 14px rgba(22, 24, 29, 0.1);
-  --shade: 0.45;
+  --corner-page: 26px;
+  --corner-sheet: 30px;
+  --corner-card: 19px;
+  --corner-field: 13px;
+  --corner-badge: 4px;
+  --corner-round: 999px;
+  --shadow-sides: 0 1.5px 0 var(--transit-access-shadow);
+}
+
+/* The journey on a sheet has a little more room. */
+.sheet-body {
+  --card-top: 16px;
+  --card-bottom: 18px;
+  --line-gap: 12px;
+  --facts-gap: 2px;
+}
+
+/* Narrower than the phone in the picture. */
+@media (max-width: 400px) {
+  :root { --card-side: 16px; }
+}
+
+/* A short screen, such as a phone browser with its bars: three journeys still fit. */
+@media (max-height: 700px) {
+  :root {
+    --head-top: 0px;
+    --head-bottom: 14px;
+    --body-top: 13px;
+    --section-gap: 14px;
+    --card-gap: 8px;
+    --card-top: 9px;
+    --card-bottom: 11px;
+    --line-gap: 6px;
+    --tab-bar-height: calc(10px + 2.75rem);
+    --tab-bar-bottom: 6px;
+    --sheet-top: 26px;
+  }
 }
 
 /* The same values under Ionic's own names. */
 :root {
   --ion-font-family: var(--font);
-  --ion-text-color: var(--color-text);
-  --ion-background-color: var(--color-page);
-  --ion-border-color: var(--color-line);
-  --ion-item-border-color: var(--color-line);
-  --ion-toolbar-background: var(--color-page);
+  --ion-text-color: var(--transit-text-body);
+  --ion-background-color: var(--transit-surface-page);
+  --ion-border-color: var(--transit-navigation-divider);
+  --ion-backdrop-color: var(--transit-overlay-check);
+  --ion-toolbar-background: var(--transit-surface-header);
   --ion-toolbar-border-color: transparent;
-  --ion-tab-bar-background: var(--color-page);
-  --ion-tab-bar-border-color: var(--color-line);
-  --ion-tab-bar-color: var(--color-quiet);
-  --ion-tab-bar-color-selected: var(--color-text);
-  --ion-color-primary: var(--color-main);
-  --ion-color-primary-contrast: var(--color-on-main);
+  --ion-tab-bar-background: var(--transit-surface-tabs);
+  --ion-tab-bar-border-color: var(--transit-navigation-divider);
+  --ion-tab-bar-color: var(--transit-navigation-inactive);
+  --ion-tab-bar-color-selected: var(--transit-navigation-active);
+  --ion-color-primary: var(--transit-action-link);
+  --ion-color-primary-contrast: var(--transit-text-inverse);
 }

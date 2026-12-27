@@ -4,12 +4,23 @@ const said = (page: Page) => page.getByRole('status');
 const row = (page: Page, departs: string) => page.getByRole('button', { name: `Leaves ${departs}` });
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
-test('a row is read as sentences', async ({ page }) => {
+// What the screen shortens is still read in full.
+test('a journey is read as sentences', async ({ page }) => {
   await page.goto('/?state=S1');
-  await page.goto('/home/disruption');
-  await expect(row(page, '08:35')).toHaveAccessibleName(
-    /^Leaves 08:35, arrives 09:01, 30 minutes later than planned\. Later Blue line train, direct ?\. Your pass is valid ?\. Step-free ?\. Runs only if the Blue line is back ?\.?$/,
-  );
+  for (const [departs, words] of [
+    ['08:02', 'arrives 08:43, 12 minutes later than planned. Green line via Northgate, 1 change. Pass valid. Stairs at Northgate.'],
+    ['08:10', 'arrives 08:52, 21 minutes later than planned. Replacement bus, direct. Pass not valid. Step-free, low-floor bus.'],
+    ['08:35', 'arrives 09:01, 30 minutes later than planned. Blue line, direct if service resumes. Pass valid. Step-free.'],
+  ] as const) {
+    await expect(row(page, departs)).toHaveAccessibleName(`Leaves ${departs}, ${words}`);
+  }
+});
+
+test('the sheet for a later train says that it needs the line back', async ({ page }) => {
+  await page.goto('/?state=S1');
+  await row(page, '08:35').click();
+  await expect(page.getByRole('dialog', { name: 'Switch to the 08:35 Blue line?' })).toBeVisible();
+  await expect(page.getByText('Runs only if the Blue line is back', { exact: true })).toBeVisible();
 });
 
 // The rider sits on a control while the news arrives. It is announced, and the focus stays.
@@ -100,7 +111,7 @@ test('S20 keep the new trip, or switch back', async ({ page }) => {
   await button(page, 'Switch back').click();
   await page.getByRole('dialog', { name: 'Switch back to the 08:05?' }).waitFor();
   await page.locator('ion-modal').getByRole('button', { name: 'Switch back', exact: true }).click();
-  await expect(page.getByText('Blue line to Castle Quay')).toBeVisible();
+  await expect(page.getByText('to Castle Quay', { exact: true })).toBeVisible();
 });
 
 test('S21 shows later journeys, and moves the focus to them', async ({ page }) => {
@@ -133,7 +144,7 @@ test('S23 and S24 work on the second try', async ({ page }) => {
 test('the lock screen shows the alert of a state', async ({ page }) => {
   await page.goto('/?state=S8&lock');
   await page.getByRole('button', { name: 'Blue line now expected back about 09:15' }).click();
-  await expect(page.getByText('Blue line now expected back about 09:15, not 08:30')).toBeVisible();
+  await expect(page.getByText('Now expected back around 09:15, not 08:30.')).toBeVisible();
 });
 
 test('on a phone, the panel is behind a button', async ({ page }) => {

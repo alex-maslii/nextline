@@ -1,0 +1,284 @@
+{
+  "name": "A. You choose",
+  "source": "Transit-Route-Badges.svg",
+  "colorSpace": "sRGB",
+  "usage": [
+    "Use tokens by role. Opacity ranges from 0 to 1. Apply it only to the specified layer.",
+    "Keep journey cards equal. Badge colors identify services, not rankings.",
+    "Use a white check on green and a white cross on red. Match the pass label to the icon background.",
+    "Use sky blue for arrows. Use ink on yellow for the primary button and bus badge.",
+    "The Check scrim covers Compare beneath the sheet. Board tokens are presentation-only."
+  ],
+  "palette": {
+    "navy": "#073590",
+    "ink": "#062B71",
+    "blue": "#0D49C0",
+    "sky": "#2091EB",
+    "yellow": "#F1C933",
+    "green": "#087B47",
+    "red": "#C22632",
+    "white": "#FFFFFF",
+    "gray": "#F4F4F4",
+    "charcoal": "#2E2E2E",
+    "slate": "#525962",
+    "muted": "#737781",
+    "wash": "#CDD7E9",
+    "divider": "#DEDFE5",
+    "scrim": "#090D13",
+    "canvas": "#DDE5F2",
+    "frame": "#19233A",
+    "outline": "#8A949E"
+  },
+  "tokens": {
+    "surface": {
+      "page": {
+        "color": "gray",
+        "hex": "#F4F4F4",
+        "opacity": 1
+      },
+      "sheet": {
+        "color": "gray",
+        "hex": "#F4F4F4",
+        "opacity": 1
+      },
+      "card": {
+        "color": "white",
+        "hex": "#FFFFFF",
+        "opacity": 1
+      },
+      "tabs": {
+        "color": "white",
+        "hex": "#FFFFFF",
+        "opacity": 1
+      },
+      "header": {
+        "color": "navy",
+        "hex": "#073590",
+        "opacity": 1
+      }
+    },
+    "text": {
+      "heading": {
+        "color": "ink",
+        "hex": "#062B71",
+        "opacity": 1
+      },
+      "time": {
+        "color": "ink",
+        "hex": "#062B71",
+        "opacity": 1
+      },
+      "body": {
+        "color": "charcoal",
+        "hex": "#2E2E2E",
+        "opacity": 1
+      },
+      "secondary": {
+        "color": "slate",
+        "hex": "#525962",
+        "opacity": 1
+      },
+      "inverse": {
+        "color": "white",
+        "hex": "#FFFFFF",
+        "opacity": 1
+      },
+      "delay": {
+        "color": "blue",
+        "hex": "#0D49C0",
+        "opacity": 1
+      }
+    },
+    "notice": {
+      "icon": {
+        "color": "yellow",
+        "hex": "#F1C933",
+        "opacity": 1
+      },
+      "mark": {
+        "color": "ink",
+        "hex": "#062B71",
+        "opacity": 1
+      }
+    },
+    "action": {
+      "primary": {
+        "color": "yellow",
+        "hex": "#F1C933",
+        "opacity": 1
+      },
+      "primary-text": {
+        "color": "ink",
+        "hex": "#062B71",
+        "opacity": 1
+      },
+      "secondary": {
+        "color": "white",
+        "hex": "#FFFFFF",
+        "opacity": 1
+      },
+      "secondary-border": {
+        "color": "blue",
+        "hex": "#0D49C0",
+        "opacity": 1
+      },
+      "secondary-text": {
+        "color": "blue",
+        "hex": "#0D49C0",
+        "opacity": 1
+      },
+      "link": {
+        "color": "blue",
+        "hex": "#0D49C0",
+        "opacity": 1
+      }
+    },
+    "navigation": {
+      "active": {
+        "color": "blue",
+        "hex": "#0D49C0",
+        "opacity": 1
+      },
+      "inactive": {
+        "color": "slate",
+        "hex": "#525962",
+        "opacity": 1
+      },
+      "divider": {
+        "color": "divider",
+        "hex": "#DEDFE5",
+        "opacity": 1
+      }
+    },
+    "route": {
+      "vehicle": {
+        "color": "charcoal",
+        "hex": "#2E2E2E",
+        "opacity": 1
+      },
+      "arrow": {
+        "color": "sky",
+        "hex": "#2091EB",
+        "opacity": 1
+      },
+      "chevron": {
+        "color": "slate",
+        "hex": "#525962",
+        "opacity": 1
+      },
+      "green-line": {
+        "color": "green",
+        "hex": "#087B47",
+        "opacity": 1
+      },
+      "blue-line": {
+        "color": "navy",
+        "hex": "#073590",
+        "opacity": 1
+      },
+      "rail-text": {
+        "color": "white",
+        "hex": "#FFFFFF",
+        "opacity": 1
+      },
+      "bus": {
+        "color": "yellow",
+        "hex": "#F1C933",
+        "opacity": 1
+      },
+      "bus-text": {
+        "color": "ink",
+        "hex": "#062B71",
+        "opacity": 1
+      }
+    },
+    "pass": {
+      "valid": {
+        "color": "green",
+        "hex": "#087B47",
+        "opacity": 1
+      },
+      "invalid": {
+        "color": "red",
+        "hex": "#C22632",
+        "opacity": 1
+      },
+      "symbol": {
+        "color": "white",
+        "hex": "#FFFFFF",
+        "opacity": 1
+      }
+    },
+    "access": {
+      "icon": {
+        "color": "slate",
+        "hex": "#525962",
+        "opacity": 1
+      },
+      "track": {
+        "color": "white",
+        "hex": "#FFFFFF",
+        "opacity": 1
+      },
+      "selection": {
+        "color": "wash",
+        "hex": "#CDD7E9",
+        "opacity": 1
+      },
+      "active": {
+        "color": "ink",
+        "hex": "#062B71",
+        "opacity": 1
+      },
+      "inactive": {
+        "color": "muted",
+        "hex": "#737781",
+        "opacity": 1
+      },
+      "shadow": {
+        "color": "ink",
+        "hex": "#062B71",
+        "opacity": 0.07
+      }
+    },
+    "overlay": {
+      "check": {
+        "color": "scrim",
+        "hex": "#090D13",
+        "opacity": 0.49
+      }
+    },
+    "board": {
+      "background": {
+        "color": "canvas",
+        "hex": "#DDE5F2",
+        "opacity": 1
+      },
+      "title": {
+        "color": "ink",
+        "hex": "#062B71",
+        "opacity": 1
+      },
+      "empty-label": {
+        "color": "slate",
+        "hex": "#525962",
+        "opacity": 1
+      },
+      "phone-border": {
+        "color": "frame",
+        "hex": "#19233A",
+        "opacity": 0.14
+      },
+      "empty-fill": {
+        "color": "white",
+        "hex": "#FFFFFF",
+        "opacity": 0.47
+      },
+      "empty-border": {
+        "color": "outline",
+        "hex": "#8A949E",
+        "opacity": 0.47
+      }
+    }
+  }
+}
