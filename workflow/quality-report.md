@@ -1,72 +1,41 @@
 # Quality report
 
-Second full run of the [quality checklist](quality-checklist.md), on December 27, 2026. Tested version: commit `68474da`, the four main flows, iPhone version.
+Third run of the [quality checklist](quality-checklist.md), on December 27, 2026. Tested version: commit `e930238`, the four main flows, iPhone version.
 
 | Result | Checks |
 |---|---|
-| Passed | 114 |
-| Failed | 4 |
+| Passed | 116 |
+| Failed | 2 |
 | Accepted by the designer | 2 |
 | Not applicable | 3 |
 | Not checked | 6 |
 | **Total** | **129** |
 
-All four flows can be finished with touch and with the keyboard alone. The four failures come from three problems. The first two are new to this report: focus is still lost in some cases that the first run did not try, and some taps are ignored for about a second.
+All four flows can be finished with touch and with the keyboard alone. The three problems of the second run are fixed. One problem is left: with a mouse on them, the outlined and text buttons are too pale. I had not measured that state in the first two runs, so it may have been there from the start.
+
+This run repeated the four failed checks and what is next to them. The other results come from the full run of `68474da`, see [What this run repeated](#what-this-run-repeated).
 
 ## Failures
 
-### 1. Focus is still lost in two cases
+### 1. Buttons without a fill are too pale under the mouse
 
-**Check:** WCAG-2.4.3 Focus Order (A). **Severity: medium.**
+**Check:** WCAG-1.4.3 Contrast (AA). **Severity: low.** It shows with a mouse or a trackpad, so it affects people who try the prototype on a computer. On a phone, the held-down colors may show for a moment under the finger. I did not measure that.
 
-**A. In WebKit, the engine of Safari, after a tap or click on a sheet**
+- **Steps:** on a computer, move the mouse over "Plan a different trip", "Go back", "Switch back", "Keep my new trip", "Open Tickets" or "Change alerts". Then hold the button down.
+- **Expected:** text of at least 4.5:1 in every state.
+- **Actual**, measured on the picture of the screen:
 
-| Flow | Steps, by tap or click | Where focus goes |
+| State | Outlined and text buttons | Blue buttons |
 |---|---|---|
-| 1 | Switch to a journey, "Switch back", "Switch back anyway" | Nowhere |
-| 3 | "Keep my new trip", then "Switch back" on Home, "Switch back" | Nowhere |
-| 1 | Open a journey, "Go back" | Nowhere |
-| 1 | Switch to a journey, "Switch back", "Keep my new trip" | Nowhere |
+| Normal | 6.99:1 or more | 7.69:1 |
+| Mouse over it | **2.96:1 to 3.16:1** | 5.12:1 |
+| Held down | **1.22:1 to 1.92:1** | 5.66:1 |
 
-- **Expected:** after switching back, the title of Home. After "Go back" or "Keep my new trip", the control that opened the sheet.
-- **What works:** the same steps with the keyboard, everything in Chromium, and sheets that lead to another screen, such as "Switch trip".
+- **Smallest change:** keep the normal text color in both states, and change only the background.
+- **Repeated:** twice, in Chromium and WebKit.
+- **Screenshot:** [normal, mouse over it, held down](quality/button-states.png).
 
-**B. After the browser's back button, in both engines**
-
-- **Steps:** flow 1, open "Plan a different trip" or "Open Tickets", or the "Home" link on the disruption screen. Then go back in the browser.
-- **Actual:** focus is nowhere. The next press of Tab goes to the tab bar and skips the content of the screen.
-- **Expected:** the title of the screen, or the control that was used before.
-
-**For a rider:** keyboard users have to find their place again in case B. Case A matters if VoiceOver on an iPhone behaves like a tap. That is not checked, so HUMAN-1 and HUMAN-3 should look at it.
-
-**Repeated:** both cases, twice.
-
-### 2. Some taps are ignored for about a second
-
-**Check:** RUN-9. **Severity: medium.** It happens in the main step of flow 2.
-
-| First | Then, 0.6 to 0.9 seconds later | Result |
-|---|---|---|
-| "Check again" | A journey, or "Plan a different trip" | Nothing happens |
-| "Check again" | The Plan tab, after 0.9 seconds | Nothing happens |
-| Close a sheet by tapping beside it | "Home", or another journey | Nothing happens |
-
-- **Expected:** only the second click of a double click is ignored. A tap on something else works.
-- **What works:** the same taps after 1.3 seconds, and a second tap. After "Go back", "Switch trip" and the alert, a quick tap works too.
-- **For a rider:** the journeys appear, the rider taps one, and nothing happens. It looks broken for a moment.
-- **Repeated:** every row twice, in Chromium and WebKit, with the same result.
-
-### 3. One text is not in the approved copy
-
-**Check:** COPY-13. **Severity: low.**
-
-- **Steps:** open the Plan or the Tickets tab.
-- **Actual:** "This page is part of the existing app. It is not in this prototype."
-- **Expected:** every text in the app is in `copy.md`.
-- **For a rider:** none. The note is for people who try the prototype, and it helps them. The smallest fix is one line in `copy.md` that says so.
-- **Screenshot:** [Plan](quality/plan.png).
-
-### Failed because of the problems above
+### Failed because of the problem above
 
 **REQ-B6** asks for every WCAG 2.2 A and AA check that applies to pass, unless the designer has accepted the finding. It fails until problem 1 is fixed or accepted.
 
@@ -79,18 +48,21 @@ Both are strict readings of WCAG. The reasons are in [decision 39](decision-log.
 | WCAG-2.5.3 Label in Name (A) | The spoken name of a journey has other words than the screen, for example "12 minutes later than planned" for "+12 min" ([screenshot](quality/disruption-screen.png)) | It has all the facts, as a sentence that is easier to follow. Engineers can give voice control names of its own in an iPhone app |
 | WCAG-2.4.5 Multiple Ways (AA) | Only one way to Notifications, unless alerts are off | For software, W3C applies this only to a set of programs, and this is one app |
 
-## The first run
+## The earlier runs
 
-The first run tested `a5dc667` with 126 checks: 112 passed and 6 failed.
+| Run | Version | Passed | Failed |
+|---|---|---|---|
+| First | `a5dc667` | 112 of 126 | 6 |
+| Second | `68474da` | 114 of 129 | 4 |
+| Third | `e930238` | 116 of 129 | 2 |
 
 | Failed then | Now |
 |---|---|
-| Focus was lost after "Switch back anyway", "Check again", "Plan a different trip" and "Open Tickets" (WCAG-2.4.3, RULE-7) | Fixed, except "Switch back anyway" by tap in WebKit. RULE-7 passes. See problem 1 |
-| Every screen had the same page title (WCAG-2.4.2) | Fixed. Each screen of the app has its own title |
+| Focus was lost after switching back, "Check again", a link to another tab, a closed sheet in WebKit and the browser's back button (WCAG-2.4.3, RULE-7) | Fixed |
+| Every screen had the same page title (WCAG-2.4.2) | Fixed |
+| Some taps were ignored for about a second (RUN-9) | Fixed |
+| A note on Plan and Tickets was not in the approved copy (COPY-13) | Solved. `copy.md` now says that it belongs to the presentation around the app |
 | The spoken name of a journey (WCAG-2.5.3) and the single way to Notifications (WCAG-2.4.5) | Accepted |
-| REQ-B6, because of the others | Still fails, because of problem 1 |
-
-The observations about the old alert time, the missing destination, the missing times at the end and the focus ring in the settings are also solved.
 
 ## Not checked
 
@@ -101,14 +73,20 @@ The observations about the old alert time, the missing destination, the missing 
 | HUMAN-5 | The prototype only imitates the lock screen, so there is no real push |
 | HUMAN-6 | The swipe back of Safari itself needs a real iPhone |
 
+**What we know from a simulated iPhone.** Source: Coordinator, in Safari on a simulated iPhone 17 with iOS 27, not on a real phone. I did not repeat it. [Picture](quality/iphone-safari.png).
+
+- All four flows work with touch. A double tap on the alert opens the list once.
+- **For HUMAN-4:** the text follows the size set on the phone. It grows up to 251%, nothing is cut off, and there it stops.
+- **For HUMAN-3:** with a sheet open, the phone offers only the sheet to a screen reader. VoiceOver itself does not run in the simulator.
+
 **About the swipe back:** a drag from the left edge, imitated with a mouse, goes back from Notifications in both engines. On the disruption screen, on Plan and with a sheet open, it does nothing. Safari has its own swipe as well. On Notifications, the two could act together and go back twice, so look there first.
 
 Limits inside checks that passed:
 
 - **COPY-7:** `confirm.kept.tonight` is for trips after midnight. No flow shows it.
-- **Browsers:** every check ran in Chromium. In WebKit I ran the back button, the double click, the sheets and the changed screens. Nothing was tested on a real phone or in the Safari app.
+- **Browsers:** every check ran in Chromium. In WebKit I ran the back button, the double click, quick taps, the sheets, the focus lines and the changed screens. Nothing was tested on a real phone or in the Safari app.
 - **WCAG-1.4.4:** 200% text was tested by doubling the base font size of the page.
-- **RUN-8 and RUN-9** are new, and I wrote down their expected results after the first tries.
+- **RUN-8 and RUN-9** were new in the second run, and I wrote down their expected results after the first tries.
 
 ## Not applicable
 
@@ -123,14 +101,13 @@ Limits inside checks that passed:
 - **"Switch back" at the end cannot be undone.** It acts at once, as decided, and the original trip returns. After that, nothing on Home leads back to the new trip. It passes WCAG-3.3.4, because both trips can be compared first ([screenshot](quality/disruption-ended.png)).
 - **Going back after a switch starts the flow again.** The back button leads from Home to the lock screen. Opening the alert there shows the original trip, as if there had been no switch.
 - **The step-free switch** passes WCAG-3.3.2, with the same doubt as in the first run: the two icons can look like a choice between walking and wheelchair. The designer keeps it (decision 37), and it is the first thing to test with riders.
-- **The page title on the lock screen** is the name of the project at the start, and the title of the last screen after going back.
 - **The automated scan** has one best-practice remark that is not part of WCAG: the names of the tabs are outside the page landmarks.
 
 ## The page around the app
 
 **RUN-7 passed.** A click on an empty place shows what can be clicked for about a second. It does not block the next click, is hidden from the accessibility tree, and works with reduced motion.
 
-**Can a first-time visitor see what to do?** Yes, in my judgment. The flows now have numbers, and on a phone "Close" and "Flows" are clear buttons. One small thing on a phone: with the list of flows open, the back button changes the screen behind it and the list stays open. No real visitor has tried the page.
+**Can a first-time visitor see what to do?** Yes, in my judgment. The flows now have numbers, and on a phone "Close" and "Flows" are clear buttons. No real visitor has tried the page.
 
 ## Results by group
 
@@ -142,22 +119,32 @@ Limits inside checks that passed:
 | Flow 3 (6) | 6 | | | | |
 | Flow 4 (5) | 5 | | | | |
 | Answers and rules (11) | 11 | | | | |
-| Text (13) | 12 | COPY-13 | | | |
-| WCAG 2.2 A and AA (44) | 38 | 2.4.3 | 2.4.5, 2.5.3 | 1.4.13, 3.3.1, 3.3.3 | |
-| Whole run (9) | 8 | RUN-9 | | | |
+| Text (13) | 13 | | | | |
+| WCAG 2.2 A and AA (44) | 38 | 1.4.3 | 2.4.5, 2.5.3 | 1.4.13, 3.3.1, 3.3.3 | |
+| Whole run (9) | 9 | | | | |
 | For a person (6) | | | | | HUMAN-1 to HUMAN-6 |
 
 Main measurements:
 
 - **Back button (RUN-8):** it opens the previous screen, and an open sheet closes first without a switch. The same in both engines.
 - **Double click:** on the alert, a journey and seven buttons, at three speeds in both engines, the second click never did anything on the new screen.
-- **Text contrast:** lowest 5.34:1 (needed 4.5:1), the green of "Pass valid" and the L4 badge.
+- **Quick taps (RUN-9):** 13 pairs of taps on different controls, 0.6 to 3 seconds apart, in both engines. None was ignored.
+- **Focus lines:** after a tap or click none shows, except in a text field. From the first Tab on, every control has one, in both engines.
+- **Sheets:** while one is open, a screen reader and the Tab key reach only the sheet.
+- **Text contrast, normal state:** lowest 5.34:1 (needed 4.5:1), the green of "Pass valid" and the L4 badge.
 - **Contrast of icons and controls:** lowest 4.48:1 (needed 3:1), the side of the step-free switch that is not chosen.
 - **Touch targets:** none in the app is under 44 × 44.
-- **Layout:** 320 px wide, 200% text, both together, landscape and wider text spacing. Nothing was cut off and nothing scrolled sideways.
+- **Layout:** 320 px wide, 200% text, both together, landscape and wider text spacing. Also on short screens, such as 402 × 714 px with normal text, 200% and 251%. Nothing was cut off and nothing scrolled sideways.
 - **Focus:** never hidden behind the tab bar, a header or a sheet, in five sizes.
 - **Automated scan (axe-core):** 30 screens in each of four sizes, no WCAG violations. Results marked "needs review" were checked by hand.
 
+## What this run repeated
+
+- WCAG-2.4.3, RUN-9, COPY-13 and REQ-B6, which had failed.
+- Next to them: RULE-7, RUN-8, WCAG-2.4.7, WCAG-2.4.11, WCAG-4.1.2, WCAG-1.4.4, WCAG-1.4.10, WCAG-1.4.3, WCAG-2.5.8, the wording, and the automated scan at normal size and at 200% text.
+
+Everything else was last checked in `68474da`.
+
 ## How it was tested
 
-Own scripts in a real browser, with screenshots checked by eye. The code, the tests of Prototype build and its conversations were not opened. For this run I also read `first-look.md`, so I knew which bugs had been found and fixed.
+Own scripts in a real browser, with screenshots checked by eye. The code, the tests of Prototype build and its conversations were not opened. I also read `first-look.md` and the Coordinator's list of fixes, so I knew which bugs had been found.
