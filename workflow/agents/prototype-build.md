@@ -32,13 +32,15 @@ Then report to the Coordinator and wait.
 
 ## Part 2: screens
 
-**Goal:** the designer can use the whole flow in a browser, from the alert to the new trip and back. The UI is basic on purpose. The designer picks the final look later, from three concepts. So get the flow, the states and the accessibility right, do not polish the look, and make it easy to replace.
+**Done on December 27.** The flow and all 24 states were first built with a basic UI. Then the designer's [final look](../visual-direction.md) replaced it (decisions 28 and 29). What this part says about the look is history: the page on the final look counts.
+
+**Goal:** the designer can use the whole flow in a browser, from the alert to the new trip and back. The UI is basic on purpose. The final look comes later. So get the flow, the states and the accessibility right, do not polish the look, and make it easy to replace.
 
 ### Sources
 
 - **Flow:** direction A in [directions](../directions.md). **What each state shows:** [state matrix](../state-matrix.md). **Words:** [copy](../copy.md).
 - **Layout:** the designer's basic UI below, for "Compare" and "Check". Give the other screens the same parts and spacing. Their content and order are in [our sketches](../sketches/).
-- **Colors, type sizes and accessibility rules:** [visual direction](../visual-direction.md). The near-black button and the plain check mark are approved. The colors in the picture are almost the same as ours, so use ours. They passed the contrast check.
+- **Colors, type sizes and accessibility rules:** [visual direction](../visual-direction.md). The colors in the picture are almost the same as ours, so use ours. They passed the contrast check.
 
 <img src="../sketches/basic-ui.png" width="480" alt="The designer's basic UI. Left: the disruption screen with three journeys. Right: the check sheet over it">
 

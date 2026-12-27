@@ -13,7 +13,7 @@ An app feature that tells riders when their own trip is disrupted and helps them
 | [AI error log](workflow/ai-error-log.md) | Real AI mistakes, how they were found and fixed |
 | [Research summary](workflow/research-summary.md) | What riders need, and where the product covers it |
 | [State matrix](workflow/state-matrix.md) and [interface copy](workflow/copy.md) | Approved scope and wording |
-| [Directions](workflow/directions.md) and [look](workflow/visual-direction.md) | Three directions, and why A is chosen. The final look is still open |
+| [Directions](workflow/directions.md) and [look](workflow/visual-direction.md) | Three directions, why A is chosen, and the rules behind the final look |
 
 `main` holds finished and checked work. Proposals that wait for the designer say so at the top. Work in progress is on `phase-3-build`.
 

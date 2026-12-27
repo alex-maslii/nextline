@@ -30,6 +30,7 @@ import tempfile
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 WORKFLOW = Path(__file__).resolve().parents[1]
 PAGES = WORKFLOW / "conversations"
@@ -37,6 +38,7 @@ PRIVATE = Path.home() / "orca/projects/transit-disruption-prototype-private"
 CHATS = Path.home() / ".claude/projects"
 QUOTE = 6  # this many words in a row from the source pack count as a quote
 BRANCH = "refs/heads/conversations"
+CET = ZoneInfo("Europe/Berlin")  # by name, because the clock of the Mac changes when the designer travels
 
 CHAT_ROW = re.compile(r"^\| (.+?) \| `([0-9a-f-]{36})` \| (.+?) \| (.+?) \|$", re.M)
 NOTICE = re.compile(r"\s*You have \d+ orchestration messages?\.")
@@ -122,7 +124,7 @@ def read_chat(path, agent, started_by):
 
     def add(row, speaker, text):
         if text.strip():
-            time = datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00")).astimezone()
+            time = datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00")).astimezone(CET)
             events.append((time, speaker, text.strip()))
 
     def add_prompt(row, content, from_person):
@@ -192,7 +194,7 @@ def build_page(agent, covers, events, cleaner):
     """Return (page, removed details, private details that are still there)."""
     removed, day = Counter(), None
     lines = [f"# {agent}", "", f"{covers}.", "",
-             "Times are local to the designer (CET). Commands and file contents are left out. "
+             "Times are in CET. Commands and file contents are left out. "
              "Text in [square brackets] replaces private details or screenshots.", ""]
     for time, speaker, text in events:
         if time.date() != day:
