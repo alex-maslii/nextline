@@ -57,7 +57,7 @@ One thing to improve: the text in the notice is only about 5 px from its edge. G
 
 ### iPhone first, Android later
 
-The designer decided on December 26 that the prototype covers both phones, and that the iPhone version is finished first. Part 2 is iPhone only. Android becomes part 3, with its own brief, when the iPhone version and its final look are done: the same app, following Google's interface guidelines.
+The designer decided on December 26 that the prototype covers both phones, and that the iPhone version is finished first. Part 2 is iPhone only. Android becomes part 4, with its own brief, when the iPhone version and its final look are done: the same app, following Google's interface guidelines.
 
 One rule already counts now: whatever would differ between the phones is a value in the theme file. No part or screen has iPhone sizes or `.ios` selectors.
 
@@ -95,6 +95,22 @@ Commit after each step that passes its checks.
 - Do not open `quality-checklist.md`. Quality check tests your work with it, and that only helps if you did not build towards it.
 
 **Stop at decision 4.** Report what works, what does not, what you did not check, and how to open the prototype on this Mac.
+
+## Part 3: main flows only
+
+**Goal:** a person who opens the prototype for the first time sees four flows and can follow them without help. The designer cut the scope on December 27 (decision 34). The list is in [main flows](../flows.md).
+
+1. **First commit the changes of decisions 30 to 33.** The Coordinator saves that version as `all-states`, so nothing is lost. Then cut in a second commit.
+2. **Panel:** four links instead of the list of states, with the names and the order of the list and one short sentence each on what to try. No state numbers. "Start again" restarts the open flow. On a phone, the button says "Flows". Each flow has its own address: `?flow=switch`, `?flow=none`, `?flow=ended` and `?flow=alerts`. `/` starts flow 1.
+3. **Start of a flow:** flows 1 to 3 start with the alert on the lock screen, and flow 4 on the Account tab.
+4. **The alert choice of flow 4 counts** when another flow starts again. In-app only: it starts on Home with the message, nothing on the lock screen. Off: it starts on Home without a message, and the trip is marked as disrupted. Then one line in the panel says why there is no alert, with a link back to push. Without it, a reviewer could think that the flow is broken.
+5. **No dead ends:** in flow 2, "Check again" finds journeys and opens the normal list. Every flow ends on Home or in the list.
+6. **Cut what nobody can reach any more:** example data, texts in `src/copy.ts`, parts, rules in `trip.ts`, and their tests. `copy.md` keeps all texts, because the engineering notes need them. So the test has to check that every text in the app is in `copy.md`, and no longer the other way round. If a rule is hard to remove safely, leave it whole and tell the Coordinator.
+7. **Keep** hotspots, focus, spoken text and announcements as they are.
+
+**Checks:** every screen of the four flows at 390 px, 320 px, and 320 px with 200% text, with the automated accessibility check. Each flow by click and by keyboard only. Then go through all four like someone who has never seen them, and fix what is unclear.
+
+**Report:** the commit, what you cut, what is left in the code without a use, and what you did not check. Then stop.
 
 ## Rules
 
