@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 /**
  * The icons of the designer's picture, `workflow/look/Transit-Route-Badges.svg`, with its shapes.
  * They take the color of the text around them. `cut` lies on top, in the color of what is behind.
- * Words always stand beside them, so screen readers skip them.
+ * Words stand beside them, or are read aloud instead, so screen readers skip them.
  */
 const icon = (name: string, box: string, shapes: ReactNode) =>
   function Icon({ className = '' }: { className?: string }) {

@@ -14,6 +14,7 @@ import {
   homeBadge,
   homeBanner,
   listStatus,
+  nameOf,
   newArrivalHolds,
   originalDisruption,
 } from '../state/trip';
@@ -108,7 +109,7 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
   const note = holds
     ? say('trip.switched', { arrives: clock(trip.arrives) })
     : say('home.trip.switched', { departs: clock(s.original.departs) });
-  const original = { departs: clock(s.original.departs), journey: s.original.name };
+  const original = { departs: clock(s.original.departs), journey: nameOf(s.original) };
 
   return (
     <JourneyCard journey={view} note={{ text: plain(note), done: holds }}>

@@ -3,7 +3,7 @@ import { plain, say } from '../copy';
 import { Actions, Button, JourneyCard, Pair, Sheet } from '../parts';
 import { useRider, type OpenSheet } from '../state/rider';
 import { clock } from '../state/time';
-import { checkSwitch, isLaterOnLine, offers, originalDisruption, type Offer } from '../state/trip';
+import { checkSwitch, isLaterOnLine, nameOf, offers, originalDisruption, type Offer } from '../state/trip';
 import type { TripState } from '../state/types';
 import { backWhileDisrupted, keptText, sheetView } from '../state/words';
 
@@ -95,12 +95,12 @@ function confirm(s: TripState, offer: Offer, buttons: Buttons, go: () => void): 
   const notValid = j.ticket === 'not-valid';
   const trip = {
     departs: clock(original.departs),
-    journey: original.name,
+    journey: nameOf(original),
     arrives: clock(original.arrives),
   };
   const question = isLaterOnLine(s, j)
-    ? say('confirm.title.later', { departs: clock(j.departs), journey: j.name })
-    : say('confirm.title', { journey: j.name });
+    ? say('confirm.title.later', { departs: clock(j.departs), journey: nameOf(j) })
+    : say('confirm.title', { journey: nameOf(j) });
   return {
     title: plain(notValid ? say('confirm.ticket.title', { ticket: s.ticketName }) : question),
     body: (

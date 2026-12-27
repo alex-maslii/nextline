@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { NUMBER } from '../../src/data/scenarios';
 
 const alert = (page: Page) => page.getByRole('button', { name: 'Your 08:05 to Castle Quay is disrupted' });
 const row = (page: Page, departs: string) => page.getByRole('button', { name: `Leaves ${departs}` });
@@ -15,16 +16,16 @@ test('from the alert to the new trip, and back', async ({ page }) => {
   await expect(alert(page)).toContainText('You can still arrive by 08:43, 12 min later.');
   await alert(page).click();
 
-  await expect(heading(page, '08:05 Blue line disrupted')).toBeVisible();
+  await expect(heading(page, `08:05 ${NUMBER.blue} disrupted`)).toBeVisible();
   await expect(page.getByText('Disruption issued 07:28 by Network Control. Updated 07:31')).toBeVisible();
   await expect(page.getByText('Times from the journey planner, checked 07:31')).toBeVisible();
   await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
   await expect(page.getByRole('listitem').filter({ has: page.locator('.times') })).toHaveCount(3);
   await row(page, '08:02').click();
 
-  await expect(sheet(page, 'Switch to the Green line?')).toBeVisible();
+  await expect(sheet(page, `Switch to ${NUMBER.green}?`)).toBeVisible();
   await expect(page.getByText('From Alder Street · 1 change')).toBeVisible();
-  await expect(page.getByText('08:05 – 08:31 · Blue line')).toBeVisible();
+  await expect(page.getByText(`08:05 – 08:31 · ${NUMBER.blue}`)).toBeVisible();
   await button(page, 'Switch trip').click();
 
   await expect(page.getByRole('dialog')).toBeHidden();
@@ -97,8 +98,7 @@ test('"Step-free only" hides journeys, and says how many', async ({ page }) => {
   await page.goto('/home/disruption');
   const filter = page.getByRole('switch', { name: 'Step-free only' });
   await expect(filter).not.toBeChecked();
-  // The words are part of the switch, so a tap on them works too.
-  await page.getByText('Step-free only', { exact: true }).click();
+  await filter.click();
   await expect(filter).toBeChecked();
   await expect(page.getByText('1 journey hidden')).toBeVisible();
   await expect(row(page, '08:02')).toHaveCount(0);

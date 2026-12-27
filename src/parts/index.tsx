@@ -195,7 +195,7 @@ const ACCESS_ICON = { 'step-free': StepFreeIcon, stairs: StairsIcon, unknown: Un
 export function TicketStatus({ status, text }: NonNullable<JourneyView['ticket']>) {
   const Icon = TICKET_ICON[status];
   return (
-    <span className={`with-icon text ticket ${status}`}>
+    <span className={`with-icon small ticket ${status}`}>
       <Icon />
       <span>{text}</span>
     </span>
@@ -225,7 +225,7 @@ function Journey({ journey: j, opens }: { journey: JourneyView; opens?: boolean 
           {opens && <ChevronIcon />}
         </span>
         {j.problem && (
-          <span className="with-icon text not-valid">
+          <span className="with-icon text strong not-valid">
             <AlertIcon />
             <span>{j.problem}</span>
           </span>
@@ -323,7 +323,7 @@ export function ListHead({ title, place, text, hidden, heading, children }: {
 
 // ---------------------------------------------------------------- Settings and forms
 
-/** A switch with two icons. Its words are always visible, because icons alone can be misread. */
+/** A switch with two icons. Its words are read aloud, and shown in the alert settings. */
 export function AccessSwitch({ label, on, onChange }: {
   label: string;
   on: boolean;
@@ -337,7 +337,7 @@ export function AccessSwitch({ label, on, onChange }: {
       aria-checked={on}
       onClick={() => onChange(!on)}
     >
-      <span className="small">{label}</span>
+      <span className="spoken">{label}</span>
       <span className="sides" aria-hidden="true">
         <span className={on ? 'side' : 'side chosen'}><WalkIcon /></span>
         <span className={on ? 'side chosen' : 'side'}><StepFreeIcon /></span>

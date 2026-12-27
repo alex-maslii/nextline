@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { copy } from '../../src/copy';
-import { scenarios } from '../../src/data/scenarios';
+import { NUMBER, scenarios } from '../../src/data/scenarios';
 
 const sizes = [
   { name: '390 px', width: 390, height: 664, text: 100 },
@@ -13,7 +13,7 @@ const sizes = [
 const VALUE = [
   String.raw`\d\d:\d\d`,
   String.raw`\d+(?: (?:min|minutes?|changes?))?`,
-  'Blue line', 'Green line', 'Replacement bus', 'Replacement',
+  NUMBER.blue, NUMBER.green, `(?:Replacement b|[Bb])us ${NUMBER.bus}`, 'Replacement',
   'Alder Street', 'Northgate', 'Castle Quay',
   'Signal failure', 'Staff shortage', 'Network Control', 'pass', 'Pass',
 ].join('|');
@@ -22,8 +22,8 @@ const templates = Object.values(copy)
   .map((t) => t.split(/\*\*\{\w+\}\*\*/).map(escape).join(`(?:${VALUE})`))
   .join('|');
 const approved = new RegExp(String.raw`^(?:(?:${templates})\.? ?)+$`);
-/** Values that stand alone: times, the name on a badge, the place above the list, the count on a tab. */
-const data = /^(?:\d\d:\d\d|Blue line|Green line|Castle Quay|\d)$/;
+/** Values that stand alone: times, the number on a badge, the place above the list, the count on a tab. */
+const data = new RegExp(String.raw`^(?:\d\d:\d\d|${Object.values(NUMBER).join('|')}|Castle Quay|\d)$`);
 
 for (const { id } of scenarios) {
   for (const size of sizes) {

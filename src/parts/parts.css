@@ -123,9 +123,9 @@ h2:focus { outline: none; }
 
 .news { display: flex; flex-direction: column; gap: var(--head-gap); }
 .news .with-icon { font-size: var(--text-headline); line-height: var(--leading-title); }
-/* Green is too dark on the header. */
-.news .icon.done { color: var(--transit-text-inverse); }
-.news .icon.done .stroke.cut { stroke: var(--transit-surface-header); }
+/* White on the header, where blue and green are too dark. */
+.news .with-icon > .icon { color: var(--transit-text-inverse); }
+.news .with-icon > .icon .stroke.cut { stroke: var(--transit-surface-header); }
 
 /* Card */
 .card {
@@ -218,22 +218,20 @@ h2:focus { outline: none; }
 .list-head .small { margin-top: var(--title-gap); }
 .list-head .small + .small { margin-top: 0; }
 
-/* The step-free switch: the words, then a circle on the chosen side */
+/* The step-free switch: a circle on the chosen side. The touch area is higher than what shows. */
 .access-switch {
-  flex: 1 1 var(--switch-column);
+  position: relative;
+  flex: none;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-2);
-  margin-top: var(--switch-down);
+  min-height: var(--small-height);
+  margin: var(--switch-down) 0 0 auto;
   padding: 0;
   border: 0;
   border-radius: var(--corner-round);
   background: none;
   color: inherit;
   font: inherit;
-  letter-spacing: inherit;
-  text-align: end;
   cursor: pointer;
 }
 .sides {
@@ -255,6 +253,7 @@ h2:focus { outline: none; }
   border-radius: var(--corner-round);
   color: var(--transit-access-inactive);
 }
+.sides .icon { --size: var(--side-icon); }
 /* The light circle alone has too little contrast to show which side is chosen. */
 .side.chosen {
   background: var(--transit-access-selection);
@@ -297,9 +296,9 @@ h2:focus { outline: none; }
 
 /* Ticket and step-free status: two columns that line up, or two lines when there is no room */
 .facts { display: flex; flex-wrap: wrap; row-gap: var(--space-1); margin-top: var(--facts-gap); }
-.ticket { box-sizing: border-box; min-width: min(100%, var(--ticket-column)); padding-inline-end: var(--space-2); font-weight: var(--weight-bold); }
+.ticket { box-sizing: border-box; min-width: min(100%, var(--ticket-column)); padding-inline-end: var(--space-2); }
 .valid { color: var(--transit-pass-valid); }
-.not-valid { color: var(--transit-pass-invalid); font-weight: var(--weight-bold); }
+.not-valid { color: var(--transit-pass-invalid); }
 .unknown { color: var(--transit-text-secondary); }
 .access { flex: 1 1 var(--access-column); gap: var(--vehicle-gap); }
 

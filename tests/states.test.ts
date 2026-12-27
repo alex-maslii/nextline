@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { copy, plain } from '../src/copy';
 import {
+  NUMBER,
   blue0820,
   blue0835,
   bus0810,
@@ -28,6 +29,8 @@ import {
   checkSwitch,
   currentDisruption,
   currentTrip,
+  nameFirst,
+  nameOf,
   ended,
   expectedEnd,
   hiddenByFilter,
@@ -102,7 +105,7 @@ describe('finding out', () => {
     const s = openScenario('S1');
     expect(listed(s)).toEqual([green0802.id, bus0810.id, blue0835.id]);
     expect(offers(s).map((o) => o.difference)).toEqual([12, 21, 30]);
-    expect(offers(s).map((o) => o.dependsOn)).toEqual([undefined, undefined, 'Blue line']);
+    expect(offers(s).map((o) => o.dependsOn)).toEqual([undefined, undefined, NUMBER.blue]);
     expect(s.planner.checked).toBe(at('07:31'));
   });
 
@@ -410,7 +413,7 @@ describe('after switching', () => {
     const fits = then(chosen, record('07:40', { expectedEnd: at('08:35') }));
     expect(currentDisruption(fits)).toBeUndefined();
     const s = then(fits, record('07:41', { expectedEnd: at('09:15') }), found('07:41', usual));
-    expect(currentDisruption(s)?.line).toBe('Blue line');
+    expect(currentDisruption(s)?.line).toBe(NUMBER.blue);
     expect(sent(s)).toEqual(['new push', 'again push']);
   });
 });
@@ -516,7 +519,7 @@ describe('connection', () => {
     expect(listStatus(s)).toBe('failed');
     expect(s.waiting).toBe(false);
     expect(lastAlert(s).body).toBe(
-      'We could not load other journeys. Blue line expected back about 08:30. Reason: Signal failure.',
+      `We could not load other journeys. ${NUMBER.blue} expected back around 08:30. Reason: Signal failure.`,
     );
     const retried = then(s, { at: at('07:32'), type: 'search' }, found('07:32', usual));
     expect(listStatus(retried)).toBe('journeys');
@@ -563,7 +566,7 @@ describe('the "Decide first" answers', () => {
     expect(alert(withSettings({ stepFreeOnly: true }), [green0802, direct]).body).toContain(
       'arrive by 08:52, 21 min later',
     );
-    expect(alert(start, [bus0810]).body).toMatch(/^Other journeys need a different ticket\. Blue/);
+    expect(alert(start, [bus0810]).body).toMatch(/^Other journeys need a different ticket\. /);
   });
 
   test('S16 answer 5: after a switch, only a disrupted new trip and the end send an alert', () => {
@@ -606,7 +609,7 @@ describe('the "Decide first" answers', () => {
   test('S18 answer 8: the new trip is disrupted, there are no journeys, and then we find one', () => {
     const none = openScenario('S18-none');
     expect(lastAlert(none).body).toBe(
-      "No other journeys yet. We're still looking. Green line is affected. Reason: Staff shortage.",
+      `No other journeys yet. We're still looking. ${NUMBER.green} is affected. Reason: Staff shortage.`,
     );
     const s = then(none, found('07:48', [bus0810]));
     expect(sent(s)).toEqual(['new push', 'again push', 'found push']);
@@ -622,7 +625,7 @@ describe('the "Decide first" answers', () => {
       greenDisrupted('07:45'),
       { at: at('07:46'), type: 'planner', result: 'failed' },
     ]);
-    expect(lastAlert(failed).body).toMatch(/^We could not load other journeys\. Green line/);
+    expect(lastAlert(failed).body).toMatch(new RegExp(`^We could not load other journeys\\. ${NUMBER.green}`));
   });
 
   test('S1 answer 9: a trip after midnight counts, a trip after the last service does not', () => {
@@ -668,7 +671,7 @@ describe('the "Decide first" answers', () => {
 describe('sentences of a new alert', () => {
   const body = (journeys: typeof usual, change = {}, from = start) =>
     lastAlert(play(from, disrupted(journeys, change))).body;
-  const rest = 'Blue line expected back about 08:30. Reason: Signal failure.';
+  const rest = `${NUMBER.blue} expected back around 08:30. Reason: Signal failure.`;
   const green = (departs: string, arrives: string) => ({
     ...green0802,
     departs: at(departs),
@@ -697,9 +700,9 @@ describe('sentences of a new alert', () => {
 
   test('S9 without an end, or with one that has passed', () => {
     expect(body(usual, { expectedEnd: undefined })).toContain(
-      'later. Blue line is affected. No end time yet. Reason',
+      `later. ${NUMBER.blue} is affected. No end time yet. Reason`,
     );
-    expect(body(usual, { expectedEnd: at('07:29'), issued: at('07:26') })).toContain('about 07:29.');
+    expect(body(usual, { expectedEnd: at('07:29'), issued: at('07:26') })).toContain('around 07:29.');
   });
 });
 
@@ -725,4 +728,11 @@ test('S9 a trip that leaves after an unconfirmed end is affected too', () => {
   const s = play({ ...start, trip }, disrupted([green0840]));
   expect(currentDisruption(s)).toBeUndefined();
   expect(currentDisruption(then(s, tick('08:31')))).toBeDefined();
+});
+
+test('a number says that it is a bus, but not that it is a line', () => {
+  expect([nameOf(bus0810), nameFirst(bus0810)]).toEqual([`bus ${NUMBER.bus}`, `Bus ${NUMBER.bus}`]);
+  expect([nameOf(green0802), nameFirst(green0802)]).toEqual([NUMBER.green, NUMBER.green]);
+  const [alert] = openScenario('S7').log.slice(-1);
+  expect(alertText(alert!).body).toMatch(new RegExp(`^Bus ${NUMBER.bus} at 08:10, arrives 08:52\\. `));
 });

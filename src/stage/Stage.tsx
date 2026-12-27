@@ -3,6 +3,7 @@ import { App } from '../App';
 import { openScenario, scenarios } from '../data/scenarios';
 import { RiderProvider, useRider } from '../state/rider';
 import { clock } from '../state/time';
+import { Hotspots } from './Hotspots';
 import { LockScreen } from './LockScreen';
 import { Panel } from './Panel';
 import { beforeNews, hasNews, pushed, viewOf } from './views';
@@ -68,6 +69,7 @@ function Phone({ locked, query }: { locked: boolean; query: string }) {
       ) : (
         <App query={query} />
       )}
+      <Hotspots />
     </div>
   );
 }

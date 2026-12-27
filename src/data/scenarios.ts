@@ -8,28 +8,32 @@ import type { DisruptionRecord, Journey, Start, Trip, TripEvent, TripState } fro
  * at fixed times, so a state looks the same every time it opens.
  */
 
+/** The invented numbers of the lines and the replacement bus. Change them only here and in `copy.md`. */
+export const NUMBER = { blue: 'L1', green: 'L4', bus: '901' };
+
 const FROM = 'Alder Street';
 const TO = 'Castle Quay';
 
 const blueLine = {
-  name: 'Blue line',
+  name: NUMBER.blue,
   color: 'blue' as const,
   vehicle: 'train' as const,
-  lines: ['Blue line'],
+  lines: [NUMBER.blue],
   stops: [FROM, 'Mill Lane', TO],
 };
 const greenLine = {
-  name: 'Green line',
+  name: NUMBER.green,
   color: 'green' as const,
   vehicle: 'train' as const,
-  lines: ['Green line'],
+  lines: [NUMBER.green],
   stops: [FROM, 'Northgate', TO],
   via: 'Northgate',
 };
 const bus = {
-  name: 'Replacement bus',
+  name: NUMBER.bus,
+  service: 'Replacement',
   vehicle: 'bus' as const,
-  lines: ['Replacement bus'],
+  lines: [NUMBER.bus],
   stops: [FROM, TO],
 };
 
@@ -107,7 +111,7 @@ export const bus0845: Journey = {
 
 export const signalFailure: DisruptionRecord = {
   id: 'blue-signal',
-  line: 'Blue line',
+  line: NUMBER.blue,
   stops: ['Mill Lane', TO],
   reason: 'Signal failure',
   starts: at('07:25'),
@@ -119,7 +123,7 @@ export const signalFailure: DisruptionRecord = {
 
 export const staffShortage: DisruptionRecord = {
   id: 'green-staff',
-  line: 'Green line',
+  line: NUMBER.green,
   stops: ['Northgate', TO],
   reason: 'Staff shortage',
   starts: at('07:40'),

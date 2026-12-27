@@ -18,8 +18,19 @@ test.each(files)('%s takes every color and size from the theme file', (file) => 
 
 const palette = readFileSync('src/palette.css', 'utf8');
 
-test("the colors are the designer's own file", () => {
-  expect(palette).toBe(readFileSync('workflow/look/Transit-Palette.css', 'utf8'));
+test("the palette has every color role of the designer's file, and no yellow", () => {
+  const roles = (css: string) => css.match(/--transit-[\w-]+(?=:)/g);
+  expect(roles(palette)).toEqual(roles(readFileSync('workflow/look/Transit-Palette.css', 'utf8')));
+  const all = readdirSync('src', { recursive: true, encoding: 'utf8' })
+    .filter((name) => /\.(css|tsx?)$/.test(name))
+    .map((name) => readFileSync(join('src', name), 'utf8'));
+  // Yellow has far more red and green than blue.
+  const colors = all.join().match(/#[\da-f]{6}\b/gi)!;
+  const yellow = colors.filter((hex) => {
+    const [red, green, blue] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    return Math.min(red!, green!) - blue! > 60;
+  });
+  expect(yellow).toEqual([]);
 });
 
 /** WCAG 2.2 contrast of two colors from the palette. */
@@ -41,8 +52,20 @@ test.each([
   ['action-secondary-border', 'surface-page'],
   ['text-inverse', 'surface-header'],
   ['notice-mark', 'notice-icon'],
+  ['notice-icon', 'surface-card'],
+  ['route-arrow', 'surface-card'],
   ['pass-symbol', 'pass-valid'],
   ['pass-symbol', 'pass-invalid'],
 ])('%s stands out from %s', (a, b) => {
   expect(contrast(a, b)).toBeGreaterThanOrEqual(3);
+});
+
+test.each([
+  ['action-primary-text', 'action-primary'],
+  ['route-bus-text', 'route-bus'],
+  ['text-heading', 'surface-page'],
+  ['text-time', 'surface-card'],
+  ['text-delay', 'surface-card'],
+])('text in %s can be read on %s', (a, b) => {
+  expect(contrast(a, b)).toBeGreaterThanOrEqual(4.5);
 });

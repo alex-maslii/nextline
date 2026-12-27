@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { NUMBER } from '../../src/data/scenarios';
 
 const said = (page: Page) => page.getByRole('status');
 const row = (page: Page, departs: string) => page.getByRole('button', { name: `Leaves ${departs}` });
@@ -8,9 +9,9 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 test('a journey is read as sentences', async ({ page }) => {
   await page.goto('/?state=S1');
   for (const [departs, words] of [
-    ['08:02', 'arrives 08:43, 12 minutes later than planned. Green line via Northgate, 1 change. Pass valid. Stairs at Northgate.'],
-    ['08:10', 'arrives 08:52, 21 minutes later than planned. Replacement bus, direct. Pass not valid. Step-free, low-floor bus.'],
-    ['08:35', 'arrives 09:01, 30 minutes later than planned. Blue line, direct if service resumes. Pass valid. Step-free.'],
+    ['08:02', `arrives 08:43, 12 minutes later than planned. ${NUMBER.green} via Northgate, 1 change. Pass valid. Stairs at Northgate.`],
+    ['08:10', `arrives 08:52, 21 minutes later than planned. Replacement bus ${NUMBER.bus}, direct. Pass not valid. Step-free, low-floor bus.`],
+    ['08:35', `arrives 09:01, 30 minutes later than planned. ${NUMBER.blue}, direct if service resumes. Pass valid. Step-free.`],
   ] as const) {
     await expect(row(page, departs)).toHaveAccessibleName(`Leaves ${departs}, ${words}`);
   }
@@ -19,8 +20,8 @@ test('a journey is read as sentences', async ({ page }) => {
 test('the sheet for a later train says that it needs the line back', async ({ page }) => {
   await page.goto('/?state=S1');
   await row(page, '08:35').click();
-  await expect(page.getByRole('dialog', { name: 'Switch to the 08:35 Blue line?' })).toBeVisible();
-  await expect(page.getByText('Runs only if the Blue line is back', { exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: `Switch to the 08:35 ${NUMBER.blue}?` })).toBeVisible();
+  await expect(page.getByText(`Runs only if ${NUMBER.blue} is back`, { exact: true })).toBeVisible();
 });
 
 // The rider sits on a control while the news arrives. It is announced, and the focus stays.
@@ -106,7 +107,7 @@ test('S13 shows all journeys again', async ({ page }) => {
 test('S20 keep the new trip, or switch back', async ({ page }) => {
   await page.goto('/?state=S20');
   await button(page, 'Keep my new trip').click();
-  await expect(page.getByText('08:05 Blue line, no longer affected')).toBeVisible();
+  await expect(page.getByText(`08:05 ${NUMBER.blue}, no longer affected`)).toBeVisible();
   await page.goto('/?state=S20');
   await button(page, 'Switch back').click();
   await page.getByRole('dialog', { name: 'Switch back to the 08:05?' }).waitFor();
@@ -143,7 +144,7 @@ test('S23 and S24 work on the second try', async ({ page }) => {
 
 test('the lock screen shows the alert of a state', async ({ page }) => {
   await page.goto('/?state=S8&lock');
-  await page.getByRole('button', { name: 'Blue line now expected back about 09:15' }).click();
+  await page.getByRole('button', { name: `${NUMBER.blue} now expected back around 09:15` }).click();
   await expect(page.getByText('Now expected back around 09:15, not 08:30.')).toBeVisible();
 });
 

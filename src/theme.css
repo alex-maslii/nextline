@@ -2,7 +2,7 @@
 
 /*
  * The look: type, space, sizes and corners, measured in the designer's picture in `workflow/look/`.
- * The colors are in `palette.css`, which is the designer's own file. To change the look, change
+ * The colors are in `palette.css`, which began as the designer's own file. To change the look, change
  * these two files. `tests/theme.test.ts` checks that no screen and no part has a raw color or size.
  * Sizes of text and icons are in rem, so they grow with the text size of the phone.
  */
@@ -55,7 +55,7 @@
   --times-gap: 15px;
   --beside-gap: 8px;
   --vehicle-gap: 5px;
-  --switch-down: 9px;
+  --switch-down: 10px;
   --switch-end: 2px;
   --sheet-top: 38px;
   --sheet-title-side: 6px;
@@ -78,10 +78,10 @@
   --badge-side: 8px;
   --ticket-column: 10.25rem;
   --access-column: 7rem;
-  --switch-column: 9.75rem;
-  --sides-width: 5.25rem;
-  --sides-height: 2.875rem;
-  --side: 2.5rem;
+  --sides-width: 4.5rem;
+  --sides-height: 2.5rem;
+  --side: 2.125rem;
+  --side-icon: 1.1875rem;
   --tab-icon: 1.75rem;
   --tab-bar-height: calc(16px + 2.75rem);
   --tab-bar-bottom: 8px;

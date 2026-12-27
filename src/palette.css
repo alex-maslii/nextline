@@ -1,4 +1,7 @@
-/* A. You choose | Compare and Check | sRGB */
+/*
+ * The palette that counts. It started as the designer's file in `workflow/look/`, then decision 31
+ * removed the yellow. Blue is for what the rider can tap, the header, the L1 badge and warning icons.
+ */
 :root {
 
   /* surface */
@@ -9,20 +12,20 @@
   --transit-surface-header: #073590;
 
   /* text */
-  --transit-text-heading: #062B71;
-  --transit-text-time: #062B71;
+  --transit-text-heading: #2E2E2E;
+  --transit-text-time: #2E2E2E;
   --transit-text-body: #2E2E2E;
   --transit-text-secondary: #525962;
   --transit-text-inverse: #FFFFFF;
-  --transit-text-delay: #0D49C0;
+  --transit-text-delay: #2E2E2E;
 
   /* notice */
-  --transit-notice-icon: #F1C933;
-  --transit-notice-mark: #062B71;
+  --transit-notice-icon: #0D49C0;
+  --transit-notice-mark: #FFFFFF;
 
   /* action */
-  --transit-action-primary: #F1C933;
-  --transit-action-primary-text: #062B71;
+  --transit-action-primary: #0D49C0;
+  --transit-action-primary-text: #FFFFFF;
   --transit-action-secondary: #FFFFFF;
   --transit-action-secondary-border: #0D49C0;
   --transit-action-secondary-text: #0D49C0;
@@ -35,12 +38,12 @@
 
   /* route */
   --transit-route-vehicle: #2E2E2E;
-  --transit-route-arrow: #2091EB;
+  --transit-route-arrow: #525962;
   --transit-route-chevron: #525962;
   --transit-route-green-line: #087B47;
   --transit-route-blue-line: #073590;
   --transit-route-rail-text: #FFFFFF;
-  --transit-route-bus: #F1C933;
+  --transit-route-bus: #CDD7E9;
   --transit-route-bus-text: #062B71;
 
   /* pass */

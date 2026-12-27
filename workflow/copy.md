@@ -8,6 +8,8 @@
 - For direction A (decision 23): the texts of B and C are gone. "New", "Original" and "Original trip" are now labels on their own line, without a colon, as in the pictures of A.
 - For the build: twelve short texts that the screens needed (`home.today`, `home.trip.line`, `journey.direct.later`, `journey.badge.bus`, `plan.from`, `plan.to`, `settings.page`, `sr.trip` and the four `tab` names), `home.action` on the trip card in S4, and the rule for `home.trip.switched` in section 8. `home.trip.alerts-off` is gone, because `trip.log.off` says the same.
 - For the final look (decisions 28 and 29): shorter texts on the disruption screen and the check sheet, as in the [designer's picture](look/). The same short ticket status is on the new trip and under Tickets. The texts of the alerts and the Home banner stay. Texts that the picture shortens are still read aloud in full, see section 11. Four facts that the picture left out stay: who issued the disruption, where the times come from, the words "Step-free only", and "Low-floor bus".
+- After the designer tried the final look (decision 30): lines and buses have numbers. L1 replaces Blue line, L4 replaces Green line, and 901 is the replacement bus. A number has no "the" of its own, so three texts lost it: `alert.new.body.later-train`, `journey.depends` and `confirm.title`. `journey.badge.bus` is gone, because the badge shows the number. On the disruption screen, `filter.label` is now only read aloud.
+- "Around" replaces "about" for the expected end in every text (decision 33).
 
 **How to read it**
 - **Bold** marks parts that come from data. Keep them bold; the example values are fictional and listed at the end.
@@ -21,6 +23,7 @@
 - No "Cancel" button. Next to a train, it could mean the train.
 - Promise an alert only when push works on that phone.
 - An alert never mentions step-free access. People nearby can read a locked phone.
+- Lines and buses have numbers. A line is "L4". A bus is "bus 901" in a sentence, "Bus 901" at the start of one, and "901" on its badge. No "the" in front of the number alone: "Switch to bus 901?", "Runs only if L1 is back". "The" stays where it belongs to another word: "Switch to the 08:35 L1?", "The L1 disruption has ended".
 - Say "journeys", not "trains", in a text for every rider. The rider's own trip can be by bus.
 
 ## 1. Alerts
@@ -30,19 +33,19 @@ Push and the Home banner use the same words.
 | Key | State | Copy | Max |
 |---|---|---|---|
 | alert.new.title | S1 S2 S3 | Your **08:05** to **Castle Quay** is disrupted | 40 |
-| alert.new.body | S1 S2 S3 | You can still arrive by **08:43**, **12 min** later. **Blue line** expected back about **08:30**. Reason: **Signal failure**. | 120 |
-| alert.new.body.later-train | S1 S2 S3 S7 | You can wait for the **08:35**. It runs only if the **Blue line** is back, expected about **08:30**. Reason: **Signal failure**. | 120 |
-| alert.none.body | S6 | No other journeys yet. We're still looking. **Blue line** expected back about **08:30**. Reason: **Signal failure**. | 120 |
+| alert.new.body | S1 S2 S3 | You can still arrive by **08:43**, **12 min** later. **L1** expected back around **08:30**. Reason: **Signal failure**. | 120 |
+| alert.new.body.later-train | S1 S2 S3 S7 | You can wait for the **08:35**. It runs only if **L1** is back, expected around **08:30**. Reason: **Signal failure**. | 120 |
+| alert.none.body | S6 | No other journeys yet. We're still looking. **L1** expected back around **08:30**. Reason: **Signal failure**. | 120 |
 | alert.found.title | S7 | We found a journey to **Castle Quay** | 40 |
-| alert.found.body | S7 | **Replacement bus** at **08:10**, arrives **08:52**. Your **pass** is not valid on it. | 120 |
-| alert.found.body.valid | S7 | **Replacement bus** at **08:10**, arrives **08:52**. Your **pass** is valid on it. | 120 |
-| alert.found.body.unknown | S7 | **Replacement bus** at **08:10**, arrives **08:52**. We could not check your **pass**. | 120 |
-| alert.end-moved.title | S8 S9 | **Blue line** now expected back about **09:15** | 40 |
+| alert.found.body | S7 | **Bus 901** at **08:10**, arrives **08:52**. Your **pass** is not valid on it. | 120 |
+| alert.found.body.valid | S7 | **Bus 901** at **08:10**, arrives **08:52**. Your **pass** is valid on it. | 120 |
+| alert.found.body.unknown | S7 | **Bus 901** at **08:10**, arrives **08:52**. We could not check your **pass**. | 120 |
+| alert.end-moved.title | S8 S9 | **L1** now expected back around **09:15** | 40 |
 | alert.end-moved.body | S8 | We told you **08:30** before. See other ways to **Castle Quay**. | 120 |
-| alert.end-withdrawn.title | S8 S9 | **Blue line** may not be back by **08:30** | 40 |
+| alert.end-withdrawn.title | S8 S9 | **L1** may not be back by **08:30** | 40 |
 | alert.again.title | S18 | Your new trip is disrupted too | 40 |
-| alert.again.body | S18 | See other ways to **Castle Quay**. **Green line** is affected. Reason: **Staff shortage**. | 120 |
-| alert.ended.title | S19 S20 S21 | The **Blue line** disruption has ended | 40 |
+| alert.again.body | S18 | See other ways to **Castle Quay**. **L4** is affected. Reason: **Staff shortage**. | 120 |
+| alert.ended.title | S19 S20 S21 | The **L1** disruption has ended | 40 |
 | alert.ended.body | S19 | Your **08:05** to **Castle Quay** is no longer affected. | 120 |
 | alert.ended-switched.body | S20 | Keep your new trip, or switch back to the **08:05**. Nothing changes unless you choose. | 120 |
 | alert.ended-late.body | S21 | It's too late for the **08:05**. See later journeys. | 120 |
@@ -64,9 +67,9 @@ The full texts above are the usual cases. For the others, the app puts these sen
 | alert.can.see | S8 S9 S18 | See other ways to **Castle Quay** | 54 |
 | alert.told | S8 | We told you **08:30** before | 54 |
 | alert.end-withdrawn.body | S8 S9 | No new end time yet | 54 |
-| alert.end.unknown | S1 S2 S3 S9 | **Blue line** is affected. No end time yet | 39 |
-| alert.end.passed | S1 S2 S3 S9 | **Blue line** was expected back about **07:30** | 39 |
-| line.affected | S9 S18 | **Green line** is affected | 39 |
+| alert.end.unknown | S1 S2 S3 S9 | **L1** is affected. No end time yet | 39 |
+| alert.end.passed | S1 S2 S3 S9 | **L1** was expected back around **07:30** | 39 |
+| line.affected | S9 S18 | **L4** is affected | 39 |
 
 ### What the rider can do
 
@@ -113,7 +116,7 @@ The Home banner also shows `screen.source`, below the reason. Push does not: it 
 
 With alerts off (S4) there is no banner, so `home.action` is on the trip card. Below the card is `trip.log.off`, with `home.trip.alerts-off.action` beside it.
 
-`home.trip.to` follows the badge with the name of the line.
+`home.trip.to` follows the badge with the number of the line.
 
 The tabs already exist in the app. Page titles and back links use the same words.
 
@@ -121,13 +124,13 @@ The tabs already exist in the app. Page titles and back links use the same words
 
 | Key | State | Copy | Max |
 |---|---|---|---|
-| screen.title | S1 | **08:05** **Blue line** disrupted | 40 |
+| screen.title | S1 | **08:05** **L1** disrupted | 40 |
 | screen.now | S1 | **Signal failure**. Expected back around **08:30**. | 70 |
 | screen.now.moved | S8 | **Signal failure**. Now expected back around **09:15**, not **08:30**. | 70 |
 | screen.now.unknown | S9 | **Signal failure**. No expected end given yet. | 70 |
 | screen.now.passed | S9 | **Signal failure**. Was expected back around **08:30**. Not confirmed yet. | 80 |
 | screen.issued | S1 S6 S8 S9 S18 | Disruption issued **07:28** by **Network Control**. Updated **07:31** | 60 |
-| screen.end | S1 | **Blue line** expected back about **08:30** | 60 |
+| screen.end | S1 | **L1** expected back around **08:30** | 60 |
 | screen.reason | S1 | Reason: **Signal failure** | 60 |
 | screen.source | S1 S2 S3 S5 S6 S8 S18 | Issued **07:28** by **Network Control**. Updated **07:31** | 60 |
 | screen.loading | S1 | Looking for other journeys | 40 |
@@ -149,8 +152,7 @@ The tabs already exist in the app. Page titles and back links use the same words
 | journey.direct | S16 S21 | Direct | 40 |
 | journey.direct.bus | S1 S16 | **Replacement** · Direct | 40 |
 | journey.direct.depends | S1 S10 | Direct if service resumes | 40 |
-| journey.badge.bus | S1 S16 | BUS | 8 |
-| journey.depends | S10 S16 | Runs only if the **Blue line** is back | 40 |
+| journey.depends | S10 S16 | Runs only if **L1** is back | 40 |
 | journey.ticket.valid | S1 S16 | **Pass** valid | 32 |
 | journey.ticket.not-valid | S10 | **Pass** not valid | 32 |
 | journey.ticket.unknown | S11 | **Pass** not checked | 32 |
@@ -164,9 +166,9 @@ The tabs already exist in the app. Page titles and back links use the same words
 | journey.source | S1 | Times from the journey planner, checked **07:31** | 60 |
 
 - **Heading:** the screen shows only the place. "Other ways to" is read aloud.
-- **Badge:** the full name of the line in its color, or `journey.badge.bus`. The text after it does not repeat the name.
+- **Badge:** the number of the line or bus, from the operator. The text after it does not repeat the number.
 - **A train that needs the line back:** `journey.direct.depends` on the list. The check sheet, the ticket sheet and the new trip say `journey.depends`. So does a journey with a change on the list, on a line of its own. A rider who picks that train has to know it.
-- **Icons** stand beside words, never alone. The wheelchair beside "Low-floor bus" means step-free, so the text read aloud says both.
+- **Icons** stand beside words. Only the step-free switch has icons alone, see section 5. The wheelchair beside "Low-floor bus" means step-free, so the text read aloud says both.
 
 ## 5. Step-free filter
 
@@ -179,7 +181,7 @@ The tabs already exist in the app. Page titles and back links use the same words
 | filter.none | S13 | No step-free journeys right now | 40 |
 | filter.show-all | S13 | Show all journeys | 28 |
 
-On the disruption screen, `filter.label` stands beside a switch with two icons, and is always visible. The number of hidden journeys stands below `list.order`. `filter.help` is only in the alert settings.
+On the disruption screen, the switch shows two icons without words. `filter.label` is its spoken name. In the alert settings the words are visible. The number of hidden journeys stands below `list.order`. `filter.help` is only in the alert settings.
 
 ## 6. No journeys, offline and errors
 
@@ -205,9 +207,9 @@ On the disruption screen, `filter.label` stands beside a switch with two icons, 
 
 | Key | State | Copy | Max |
 |---|---|---|---|
-| confirm.title | S16 | Switch to the **Green line**? | 40 |
-| confirm.title.later | S16 S21 | Switch to the **08:35** **Blue line**? | 40 |
-| confirm.original | S10 S11 S16 | **08:05** – **08:31** · **Blue line** | 60 |
+| confirm.title | S16 | Switch to **L4**? | 40 |
+| confirm.title.later | S16 S21 | Switch to the **08:35** **L1**? | 40 |
+| confirm.original | S10 S11 S16 | **08:05** – **08:31** · **L1** | 60 |
 | confirm.from | S16 | Leaves from **Alder Street** | 60 |
 | confirm.from.changes | S10 S11 S16 | From **Alder Street** · **1 change** | 60 |
 | confirm.from.direct | S10 S11 S16 | From **Alder Street** · Direct | 60 |
@@ -236,8 +238,8 @@ On the disruption screen, `filter.label` stands beside a switch with two icons, 
 |---|---|---|---|
 | trip.switched | S16 | You've switched. You now arrive at **08:43**. | 60 |
 | trip.original.label | S10 S11 S16 S20 | Original trip | 28 |
-| trip.original | S16 | **08:05** **Blue line**, disrupted | 60 |
-| trip.original.ended | S20 | **08:05** **Blue line**, no longer affected | 60 |
+| trip.original | S16 | **08:05** **L1**, disrupted | 60 |
+| trip.original.ended | S20 | **08:05** **L1**, no longer affected | 60 |
 | trip.switch-back | S16 S20 | Switch back | 28 |
 | trip.ticket | S10 | Your **pass** is not valid on this trip | 60 |
 | trip.ticket.action | S10 | Open Tickets | 28 |
@@ -254,9 +256,9 @@ The trip card says `trip.switched` as long as the new arrival time holds. `home.
 | back.title | S20 | Switch back to the **08:05**? | 40 |
 | back.body | S20 | Planned arrival **08:31**. | 110 |
 | back.early.title | S17 | The **08:05** is still disrupted | 40 |
-| back.early.body | S17 | **Blue line** expected back about **08:30**. You can still switch back. | 110 |
+| back.early.body | S17 | **L1** expected back around **08:30**. You can still switch back. | 110 |
 | back.early.body.unknown | S17 | No expected end given yet. You can still switch back. | 110 |
-| back.early.body.passed | S17 | **Blue line** was expected back about **08:30**. Not confirmed yet. You can still switch back. | 110 |
+| back.early.body.passed | S17 | **L1** was expected back around **08:30**. Not confirmed yet. You can still switch back. | 110 |
 | back.early.action | S17 | Switch back anyway | 28 |
 | back.keep | S17 S20 S21 | Keep my new trip | 28 |
 | ended.title | S19 S20 S21 | The disruption has ended | 40 |
@@ -293,16 +295,16 @@ In Account, under Notifications. `filter.label` and `filter.help` are below the 
 
 | Key | State | Copy | Max |
 |---|---|---|---|
-| sr.journey | S1 | Leaves **08:02**, arrives **08:43**, **12 minutes** later than planned. **Green line** via **Northgate**, **1 change**. **Pass** valid. Stairs at **Northgate**. | 200 |
+| sr.journey | S1 | Leaves **08:02**, arrives **08:43**, **12 minutes** later than planned. **L4** via **Northgate**, **1 change**. **Pass** valid. Stairs at **Northgate**. | 200 |
 | sr.journey.later | S1 | Leaves **08:02**, arrives **08:43**, **12 minutes** later than planned | 70 |
 | sr.journey.same | S1 | Leaves **07:50**, arrives **08:31** as planned | 70 |
 | sr.journey.earlier | S1 | Leaves **07:47**, arrives **08:28**, **3 minutes** earlier than planned | 70 |
-| sr.line.changes | S1 S16 | **Green line** via **Northgate**, **1 change** | 50 |
-| sr.line.direct | S1 S16 | **Replacement bus**, direct | 50 |
-| sr.line.depends | S1 S10 | **Blue line**, direct if service resumes | 50 |
-| sr.line.to | S1 S4 | **Blue line** to **Castle Quay** | 50 |
+| sr.line.changes | S1 S16 | **L4** via **Northgate**, **1 change** | 50 |
+| sr.line.direct | S1 S16 | **Replacement bus 901**, direct | 50 |
+| sr.line.depends | S1 S10 | **L1**, direct if service resumes | 50 |
+| sr.line.to | S1 S4 | **L1** to **Castle Quay** | 50 |
 | sr.access.bus | S1 S12 S16 | Step-free, low-floor bus | 32 |
-| sr.original | S10 S11 S16 | **08:05** **Blue line**, arrives **08:31** | 60 |
+| sr.original | S10 S11 S16 | **08:05** **L1**, arrives **08:31** | 60 |
 | sr.trip | S1 S16 | Leaves **08:05**, arrives **08:31** | 60 |
 | sr.badge | S3 | Home, **1** new alert | 60 |
 | sr.badge.many | S3 | Home, **2** new alerts | 60 |
@@ -322,16 +324,16 @@ In Account, under Notifications. `filter.label` and `filter.help` are below the 
 | Value | What it is | Source |
 |---|---|---|
 | 08:05, 08:31, Castle Quay | The rider's trip: leaves, arrives, destination | Saved trip |
-| Blue line, Signal failure, 08:30, 09:15, 07:30 | Affected line, reason, expected end, new expected end, expected end that has passed | Disruption record |
+| L1, Signal failure, 08:30, 09:15, 07:30 | Affected line, reason, expected end, new expected end, expected end that has passed | Disruption record |
 | Staff shortage | Reason for the second disruption | Disruption record |
 | 07:28, 07:31, 07:50, Network Control | Issued, updated, end confirmed, issuer | Not in the record yet; see engineering questions 2 and 3 |
 | 07:29 | Alert sent | App log |
-| 08:02, 08:43, Green line, Northgate, 1 change, Alder Street | First journey | Journey planner |
-| 08:10, 08:52, Replacement bus | Second journey | Journey planner |
+| 08:02, 08:43, L4, Northgate, 1 change, Alder Street | First journey | Journey planner |
+| 08:10, 08:52, Bus 901, Replacement bus 901 | Second journey | Journey planner |
 | 08:35 | Later train on the rider's own line | Journey planner |
-| 07:47, 08:28 | Green line journey that arrives earlier | Journey planner |
-| 07:50 | Green line journey that arrives as planned | Journey planner |
-| Replacement | What the badge "BUS" does not say | Journey planner |
+| 07:47, 08:28 | L4 journey that arrives earlier | Journey planner |
+| 07:50 | L4 journey that arrives as planned | Journey planner |
+| Replacement | Kind of service, beside the badge | Journey planner |
 | 12 min, 12 minutes, 3 min, 3 minutes | Difference from the planned arrival | Worked out by the app |
 | 1, 2 | Number of alerts or journeys | Counted by the app |
 | pass, Pass | Type of ticket the rider holds | Ticketing system |

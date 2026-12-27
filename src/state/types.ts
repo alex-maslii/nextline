@@ -14,8 +14,10 @@ export type Access =
 /** What the journey planner offers, with the answer from ticketing. */
 export type Journey = {
   id: string;
-  /** Shown to the rider, such as "Green line" or "Replacement bus". */
+  /** The number on the badge, such as "L4" or "901". In a sentence, a bus is "bus 901". */
   name: string;
+  /** What kind of service it is, if it is not a regular one, such as "Replacement". */
+  service?: string;
   /** Color of the line, set by the operator. A replacement bus has none. */
   color?: 'blue' | 'green';
   vehicle: 'train' | 'bus';

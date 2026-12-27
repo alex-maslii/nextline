@@ -94,6 +94,10 @@ export function isLaterOnLine(s: TripState, j: Journey): boolean {
   );
 }
 
+/** The name in a sentence, and at the start of one. A number alone does not say that it is a bus. */
+export const nameOf = (j: Journey) => (j.vehicle === 'bus' ? `bus ${j.name}` : j.name);
+export const nameFirst = (j: Journey) => (j.vehicle === 'bus' ? `Bus ${j.name}` : j.name);
+
 export type Offer = {
   journey: Journey;
   /** Minutes compared with the original trip. Negative is earlier. */
@@ -333,7 +337,7 @@ function wording(s: TripState, kind: AlertKind, r: DisruptionRecord): Pick<Alert
         unknown: 'alert.found.body.unknown',
       } as const;
       const values = {
-        journey: journey.name,
+        journey: nameFirst(journey),
         departs: clock(journey.departs),
         arrives: clock(journey.arrives),
         ticket: s.ticketName,

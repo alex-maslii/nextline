@@ -7,11 +7,11 @@ export const copy = {
   // 1. Alerts
   'alert.new.title': 'Your **{departs}** to **{destination}** is disrupted',
   'alert.new.body':
-    'You can still arrive by **{arrives}**, **{difference}** later. **{line}** expected back about **{end}**. Reason: **{reason}**.',
+    'You can still arrive by **{arrives}**, **{difference}** later. **{line}** expected back around **{end}**. Reason: **{reason}**.',
   'alert.new.body.later-train':
-    'You can wait for the **{departs}**. It runs only if the **{line}** is back, expected about **{end}**. Reason: **{reason}**.',
+    'You can wait for the **{departs}**. It runs only if **{line}** is back, expected around **{end}**. Reason: **{reason}**.',
   'alert.none.body':
-    "No other journeys yet. We're still looking. **{line}** expected back about **{end}**. Reason: **{reason}**.",
+    "No other journeys yet. We're still looking. **{line}** expected back around **{end}**. Reason: **{reason}**.",
   'alert.found.title': 'We found a journey to **{destination}**',
   'alert.found.body':
     '**{journey}** at **{departs}**, arrives **{arrives}**. Your **{ticket}** is not valid on it.',
@@ -19,7 +19,7 @@ export const copy = {
     '**{journey}** at **{departs}**, arrives **{arrives}**. Your **{ticket}** is valid on it.',
   'alert.found.body.unknown':
     '**{journey}** at **{departs}**, arrives **{arrives}**. We could not check your **{ticket}**.',
-  'alert.end-moved.title': '**{line}** now expected back about **{end}**',
+  'alert.end-moved.title': '**{line}** now expected back around **{end}**',
   'alert.end-moved.body': 'We told you **{previousEnd}** before. See other ways to **{destination}**.',
   'alert.end-withdrawn.title': '**{line}** may not be back by **{previousEnd}**',
   'alert.again.title': 'Your new trip is disrupted too',
@@ -45,7 +45,7 @@ export const copy = {
   'alert.told': 'We told you **{previousEnd}** before',
   'alert.end-withdrawn.body': 'No new end time yet',
   'alert.end.unknown': '**{line}** is affected. No end time yet',
-  'alert.end.passed': '**{line}** was expected back about **{end}**',
+  'alert.end.passed': '**{line}** was expected back around **{end}**',
   'line.affected': '**{line}** is affected',
 
   // 2. Home
@@ -69,7 +69,7 @@ export const copy = {
   'screen.now.unknown': '**{reason}**. No expected end given yet.',
   'screen.now.passed': '**{reason}**. Was expected back around **{end}**. Not confirmed yet.',
   'screen.issued': 'Disruption issued **{issued}** by **{issuer}**. Updated **{updated}**',
-  'screen.end': '**{line}** expected back about **{end}**',
+  'screen.end': '**{line}** expected back around **{end}**',
   'screen.reason': 'Reason: **{reason}**',
   'screen.source': 'Issued **{issued}** by **{issuer}**. Updated **{updated}**',
   'screen.loading': 'Looking for other journeys',
@@ -84,8 +84,7 @@ export const copy = {
   'journey.direct': 'Direct',
   'journey.direct.bus': '**{service}** · Direct',
   'journey.direct.depends': 'Direct if service resumes',
-  'journey.badge.bus': 'BUS',
-  'journey.depends': 'Runs only if the **{line}** is back',
+  'journey.depends': 'Runs only if **{line}** is back',
   'journey.ticket.valid': '**{ticket}** valid',
   'journey.ticket.not-valid': '**{ticket}** not valid',
   'journey.ticket.unknown': '**{ticket}** not checked',
@@ -122,7 +121,7 @@ export const copy = {
   'plan.to': 'To',
 
   // 7. Confirming a switch
-  'confirm.title': 'Switch to the **{journey}**?',
+  'confirm.title': 'Switch to **{journey}**?',
   'confirm.title.later': 'Switch to the **{departs}** **{journey}**?',
   'confirm.original': '**{departs}** – **{arrives}** · **{journey}**',
   'confirm.from': 'Leaves from **{from}**',
@@ -160,10 +159,10 @@ export const copy = {
   'back.body': 'Planned arrival **{arrives}**.',
   'back.early.title': 'The **{departs}** is still disrupted',
   'back.early.body':
-    '**{line}** expected back about **{end}**. You can still switch back.',
+    '**{line}** expected back around **{end}**. You can still switch back.',
   'back.early.body.unknown': 'No expected end given yet. You can still switch back.',
   'back.early.body.passed':
-    '**{line}** was expected back about **{end}**. Not confirmed yet. You can still switch back.',
+    '**{line}** was expected back around **{end}**. Not confirmed yet. You can still switch back.',
   'back.early.action': 'Switch back anyway',
   'back.keep': 'Keep my new trip',
   'ended.title': 'The disruption has ended',

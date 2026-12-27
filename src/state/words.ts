@@ -6,6 +6,8 @@ import {
   currentTrip,
   expectedEnd,
   leavesAfterMidnight,
+  nameFirst,
+  nameOf,
   newTripDependsOn,
   sentences,
   type Offer,
@@ -44,16 +46,15 @@ const ACCESS_ICON = {
 
 const isDirect = (j: Journey) => !j.via || j.changes === 0;
 
-/** What stands beside the badge. The badge already names the line, or says that it is a bus. */
+/** What stands beside the badge. The badge already has the number. */
 function besideBadge(j: Journey): Phrase {
   if (!isDirect(j)) return say('journey.changes', { via: j.via!, changes: changes(j) });
-  const service = j.color ? '' : j.name.replace(/ ?bus$/i, '');
-  return service ? say('journey.direct.bus', { service }) : say('journey.direct');
+  return j.service ? say('journey.direct.bus', { service: j.service }) : say('journey.direct');
 }
 
 /** The badge and the words beside it, for screen readers. */
 function spokenLine(j: Journey): Phrase {
-  const journey = j.name;
+  const journey = j.service ? `${j.service} ${nameOf(j)}` : nameFirst(j);
   if (isDirect(j)) return say('sr.line.direct', { journey });
   return say('sr.line.changes', { journey, via: j.via!, changes: changes(j) });
 }
@@ -70,9 +71,7 @@ function view(s: TripState, j: Journey) {
   return {
     ...span(j),
     vehicle: j.vehicle,
-    badge: j.color
-      ? { text: j.name, color: j.color }
-      : { text: plain(say('journey.badge.bus')), color: 'bus' as const },
+    badge: { text: j.name, color: j.color ?? ('bus' as const) },
     ticket: { status: j.ticket, text: plain(ticketText(s, j)) },
     access: { icon: ACCESS_ICON[j.access.kind], text: plain(accessText(j)) },
   };
@@ -108,7 +107,7 @@ export function offerView(s: TripState, offer: Offer): JourneyView {
     depends: depends && plain(depends),
     spoken: read([
       spokenTimes(offer),
-      short ? say('sr.line.depends', { journey: j.name }) : spokenLine(j),
+      short ? say('sr.line.depends', { journey: nameFirst(j) }) : spokenLine(j),
       problem,
       ticketText(s, j),
       spokenAccess(j),
@@ -156,7 +155,7 @@ export function tripView(s: TripState): JourneyView {
       access: undefined,
       line: plain(say('home.trip.to', { destination })),
       problem: problem && plain(problem),
-      spoken: read([times, say('sr.line.to', { line: trip.name, destination }), problem]),
+      spoken: read([times, say('sr.line.to', { line: nameFirst(trip), destination }), problem]),
     };
   }
 
