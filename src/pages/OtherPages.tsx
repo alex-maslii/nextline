@@ -1,6 +1,7 @@
 import { useIonRouter } from '@ionic/react';
 import { plain, say } from '../copy';
 import { Card, LinkRow, Page, TextField, TicketStatus } from '../parts';
+import { Note } from '../stage/Note';
 import { useRider } from '../state/rider';
 import { currentTrip } from '../state/trip';
 import { ticketText } from '../state/words';
@@ -15,6 +16,7 @@ export function PlanPage() {
         <TextField label={plain(say('plan.from'))} value={stops[0]!} />
         <TextField label={plain(say('plan.to'))} value={stops.at(-1)!} />
       </Card>
+      <Note />
     </Page>
   );
 }
@@ -29,6 +31,7 @@ export function TicketsPage() {
       <Card>
         <TicketStatus status={trip.ticket} text={plain(text)} />
       </Card>
+      <Note />
     </Page>
   );
 }

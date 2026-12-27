@@ -1,16 +1,5 @@
-import { expect, test as base, type Page } from '@playwright/test';
 import { NUMBER } from '../../src/data/scenarios';
-
-/** Every test also fails on an error or a warning in the console. */
-const test = base.extend({
-  page: async ({ page }, use) => {
-    const problems: string[] = [];
-    page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(m.text()));
-    page.on('pageerror', (e) => problems.push(e.message));
-    await use(page);
-    expect(problems).toEqual([]);
-  },
-});
+import { expect, test, type Page } from './base';
 
 const row = (page: Page, departs: string) => page.getByRole('button', { name: `Leaves ${departs}` });
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
@@ -79,6 +68,7 @@ test('flow 1: a later train says that it needs the line back', async ({ page }) 
   await expect(sheet(page, `Switch to the 08:35 ${NUMBER.blue}?`)).toBeVisible();
   await expect(page.getByText(`Runs only if ${NUMBER.blue} is back`, { exact: true })).toBeVisible();
   await button(page, 'Switch trip').click();
+  await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page.getByText('Switched from the 08:05')).toBeVisible();
   await expect(page.getByText(`Runs only if ${NUMBER.blue} is back`, { exact: true })).toBeVisible();
 });
@@ -330,6 +320,149 @@ test('the minutes stand in line with the times and the chevron, or below the tim
   await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
   const [below, above] = [await box('.difference'), await box('.times')];
   expect(below.y - above.y - above.height).toBeGreaterThanOrEqual(6);
+});
+
+// ---------------------------------------------------------------- Quick clicks
+
+test('a second quick click does nothing', async ({ page }) => {
+  await page.goto('/');
+  await push(page).dblclick();
+  await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
+  await page.waitForTimeout(600);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page).toHaveURL(/disruption/);
+  // Not on what is behind a sheet either.
+  await row(page, '08:02').click();
+  await page.waitForTimeout(600);
+  await button(page, 'Go back').dblclick();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await page.waitForTimeout(600);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('quick clicks on "Check again" open no journey', async ({ page }) => {
+  await open(page, 'none');
+  await page.waitForTimeout(600);
+  const { x, y, width, height } = (await button(page, 'Check again').boundingBox())!;
+  for (let i = 0; i < 6; i++) {
+    await page.mouse.click(x + width / 2, y + height / 2);
+    await page.waitForTimeout(200);
+  }
+  await expect(row(page, '08:02')).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('a keyboard or a screen reader does not have to wait', async ({ page }) => {
+  await page.goto('/');
+  await push(page).press('Enter');
+  // Sent at once, with `detail` 0, as a screen reader does.
+  await row(page, '08:02').dispatchEvent('click', { detail: 0 });
+  await expect(page.getByRole('dialog')).toBeVisible();
+});
+
+// ---------------------------------------------------------------- The back button of the browser
+
+const onLockScreen = async (page: Page, title: RegExp) => {
+  await expect(push(page)).toContainText(title);
+  await expect(page.locator('ion-app')).toHaveCount(0);
+};
+
+test('back closes a sheet, then leads to the start of the flow, and only then away', async ({ page }) => {
+  await page.goto('about:blank');
+  await open(page, 'switch');
+  await row(page, '08:02').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
+  // Forward shows no sheet, but the next tap opens one.
+  await page.goForward();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  // "Go back" on a sheet leaves no step behind.
+  await row(page, '08:02').click();
+  await button(page, 'Go back').click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await page.goBack();
+  await onLockScreen(page, /is disrupted/);
+  await page.goBack();
+  await expect(page).toHaveURL('about:blank');
+});
+
+test('back after a switch leads to the start of the flow, which begins anew', async ({ page }) => {
+  await open(page, 'switch');
+  await row(page, '08:02').click();
+  await button(page, 'Switch trip').click();
+  await expect(heading(page, 'Home')).toBeVisible();
+  await button(page, 'Switch back').click();
+  await page.goBack();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page.getByText("You've switched.")).toBeVisible();
+  await page.goBack();
+  await onLockScreen(page, /is disrupted/);
+  await push(page).click();
+  await expect(row(page, '08:02')).toBeVisible();
+  await row(page, '08:02').click();
+  await button(page, 'Switch trip').click();
+  await expect(page.getByText("You've switched.")).toBeVisible();
+});
+
+test('back goes one screen at a time, also without a lock screen', async ({ page }) => {
+  await page.goto('about:blank');
+  await page.goto('/?flow=alerts&alerts=in-app');
+  await button(page, 'Notifications').or(page.getByRole('link', { name: 'Notifications' })).click();
+  await expect(heading(page, 'Notifications')).toBeVisible();
+  await page.goBack();
+  await expect(heading(page, 'Account')).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL('about:blank');
+
+  await page.goto('/?flow=switch');
+  await button(page, 'See other journeys').click();
+  await row(page, '08:02').click();
+  await button(page, 'Go back').click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
+  await row(page, '08:02').click();
+  await button(page, 'Switch trip').click();
+  await expect(page.getByText("You've switched.")).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL('about:blank');
+});
+
+test('back after a tab leads to the page before', async ({ page }) => {
+  await open(page, 'switch');
+  await button(page, 'Plan a different trip').click();
+  await expect(heading(page, 'Plan')).toBeVisible();
+  await page.goBack();
+  await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
+  await page.goBack();
+  await onLockScreen(page, /is disrupted/);
+  await page.goForward();
+  await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
+});
+
+test('the mouse on a tab does not change its color', async ({ page }) => {
+  await open(page, 'switch');
+  const label = page.locator('ion-tab-button[tab="tickets"] ion-label');
+  const color = () => label.evaluate((el) => getComputedStyle(el).color);
+  const before = await color();
+  await label.hover();
+  expect(await color()).toBe(before);
+});
+
+// ---------------------------------------------------------------- The panel
+
+test('the note about alerts moves no flow in the panel', async ({ page }) => {
+  await page.setViewportSize(wide);
+  const places = async (alerts: string) => {
+    await page.goto(`/?flow=switch&alerts=${alerts}`);
+    const flows = page.locator('.flow a:not(.panel-note a)');
+    return flows.evaluateAll((links) => links.map((el) => el.getBoundingClientRect().top));
+  };
+  const usual = await places('push');
+  expect(usual).toHaveLength(5);
+  expect(await places('in-app')).toEqual(usual);
+  expect(await places('off')).toEqual(usual);
 });
 
 test('on a phone, the panel is behind a button', async ({ page }) => {

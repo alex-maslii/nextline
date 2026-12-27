@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './base';
 
 /** The disruption screen of flow 1. */
 const openList = async (page: Page) => {

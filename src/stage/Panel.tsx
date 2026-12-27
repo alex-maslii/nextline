@@ -33,7 +33,7 @@ const flows: Flow[] = [
 
 const NO_PUSH = {
   'in-app': 'You chose in-app alerts only, so nothing shows on the lock screen.',
-  off: 'You turned alerts off, so this flow starts without one.',
+  off: 'You turned alerts off, so the flow you opened has no alert.',
 };
 
 /** For reviewers. It is outside the phone and not part of the app. */
@@ -60,7 +60,7 @@ export function Panel({ current, alerts }: { current: FlowId; alerts: AlertSetti
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
-        Flows
+        <span>Flows</span>
       </button>
       <aside
         className={open ? 'panel open' : 'panel'}
@@ -72,11 +72,6 @@ export function Panel({ current, alerts }: { current: FlowId; alerts: AlertSetti
         </button>
         <h2>Transit disruption prototype</h2>
         <p>Four flows to try on the phone.</p>
-        {current !== 'alerts' && alerts !== 'push' && (
-          <p className="panel-note">
-            {NO_PUSH[alerts]} <a href={`/?flow=${current}&alerts=push`}>Turn push back on</a>
-          </p>
-        )}
         <ol>
           {flows.map(({ name, text, starts }) => (
             <li key={name} className={starts.some(({ id }) => id === current) ? 'flow now' : 'flow'}>
@@ -92,6 +87,11 @@ export function Panel({ current, alerts }: { current: FlowId; alerts: AlertSetti
                 </a>
               ))}
               {starts.length === 1 && <p>{text}</p>}
+              {name === 'Choose your alerts' && current !== 'alerts' && alerts !== 'push' && (
+                <p className="panel-note">
+                  {NO_PUSH[alerts]} <a href={`/?flow=${current}&alerts=push`}>Turn push back on</a>
+                </p>
+              )}
             </li>
           ))}
         </ol>
@@ -99,7 +99,6 @@ export function Panel({ current, alerts }: { current: FlowId; alerts: AlertSetti
           <a className="panel-again" href={`/?flow=${current}`}>Start again</a>
         </p>
         <p className="panel-small">
-          Plan and Tickets belong to the existing app. Here they show only what these flows need.
           All stations, times and names are invented.
         </p>
       </aside>

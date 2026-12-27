@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
 import { copy } from '../../src/copy';
 import { NUMBER } from '../../src/data/scenarios';
+import { expect, test, type Page } from './base';
 
 const sizes = [
   { name: '390 px', width: 390, height: 664, text: 100 },
@@ -103,7 +103,8 @@ for (const [name, shows, address, ...clicks] of screens) {
         const visible = (el: Element) => el.checkVisibility({ visibilityProperty: true });
         const app = document.querySelector('ion-app, .lock')!;
         const all = [...app.querySelectorAll('*')].filter(visible);
-        const words = all.flatMap((el) =>
+        // The note for reviewers on Plan and Tickets is not part of the app.
+        const words = all.filter((el) => !el.matches('.prototype-note')).flatMap((el) =>
           [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent!.trim()).map((n) => n.textContent!.trim()),
         );
         const wide = all

@@ -16,11 +16,10 @@ export function Sheets() {
   const make = (open: OpenSheet): Content => {
     const back = open.kind === 'back';
     const goAndClose = () => {
-      act(back ? { type: 'switch-back' } : { type: 'switch', id: open.id });
-      closeSheet();
+      closeSheet(() => act(back ? { type: 'switch-back' } : { type: 'switch', id: open.id }));
     };
     const dismiss = (
-      <Button look="link" onPress={closeSheet}>{plain(say(back ? 'back.keep' : 'confirm.dismiss'))}</Button>
+      <Button look="link" onPress={() => closeSheet()}>{plain(say(back ? 'back.keep' : 'confirm.dismiss'))}</Button>
     );
     const buttons = (action: string, onPress: () => void) => (
       <Actions>

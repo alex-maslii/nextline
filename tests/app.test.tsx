@@ -1,5 +1,4 @@
-import { render, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import { beforeEach, expect, test } from 'vitest';
 import { openAddress, Stage } from '../src/stage/Stage';
 
@@ -12,12 +11,12 @@ const open = (address: string) => {
 };
 
 test.each([
-  ['/', { id: 'switch', alerts: 'push', at: '/home/disruption?flow=switch' }],
-  ['/?flow=none', { id: 'none', alerts: 'push', at: '/home/disruption?flow=none' }],
-  ['/?flow=ended-kept', { id: 'ended-kept', alerts: 'push', at: '/home/disruption?flow=ended-kept' }],
+  ['/', { id: 'switch', alerts: 'push', at: '/?flow=switch' }],
+  ['/?flow=none', { id: 'none', alerts: 'push', at: '/?flow=none' }],
+  ['/?flow=ended-kept', { id: 'ended-kept', alerts: 'push', at: '/?flow=ended-kept' }],
   ['/?flow=alerts', { id: 'alerts', alerts: 'push', at: '/account?flow=alerts' }],
-  ['/tickets?flow=ended', { id: 'ended', alerts: 'push', at: '/home/disruption?flow=ended' }],
-  ['/?flow=unknown', { id: 'switch', alerts: 'push', at: '/home/disruption?flow=switch' }],
+  ['/tickets?flow=ended', { id: 'ended', alerts: 'push', at: '/?flow=ended' }],
+  ['/?flow=unknown', { id: 'switch', alerts: 'push', at: '/?flow=switch' }],
   ['/?flow=none&alerts=off', { id: 'none', alerts: 'off', at: '/home?flow=none' }],
 ])('%s starts a flow', (address, expected) => {
   expect(open(address)).toEqual(expected);
@@ -38,6 +37,6 @@ test('the app opens on Home, in iOS mode, with four tabs that work', async () =>
   await waitFor(() => expect(location.pathname).toBe('/home'));
   expect(document.documentElement).toHaveAttribute('mode', 'ios');
 
-  await userEvent.click(tabs[2]!);
+  fireEvent.click(tabs[2]!);
   await waitFor(() => expect(location.pathname).toBe('/tickets'));
 });

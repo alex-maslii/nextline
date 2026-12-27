@@ -184,6 +184,8 @@ test('flow 3 without a switch: the trip is no longer affected', () => {
   expect(sent(s)).toEqual(['new push', 'ended push']);
   expect(lastAlert(s)).toEqual({ title: words('alert.ended.title'), body: words('alert.ended.body') });
   expect(ended(s)?.switched).toBe(false);
+  // The line about the first alert would be out of date.
+  expect(recorded(s)).toBeUndefined();
   expect(currentDisruption(s)).toBeUndefined();
 });
 
@@ -208,7 +210,8 @@ test('in the app only: the same alerts, as a message on Home', () => {
     const s = openFlow(id, 'in-app');
     expect(sent(s)).toEqual(sent(openFlow(id)).map((a) => a.replace('push', 'in-app')));
     expect(homeBanner(s)).toBe(s.log.at(-1));
-    expect(recorded(s)).toBe('In the app since 07:29. No push sent');
+    const over = id.startsWith('ended');
+    expect(recorded(s)).toBe(over ? undefined : 'In the app since 07:29. No push sent');
   }
 });
 

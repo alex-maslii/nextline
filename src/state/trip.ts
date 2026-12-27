@@ -96,8 +96,9 @@ export function homeBanner(s: TripState): Alert | undefined {
   return s.bannerOpen && s.alerts !== 'off' ? s.log.at(-1) : undefined;
 }
 
-/** What Home says below the trip about its alerts, so that support can ask the rider. */
+/** What Home says below the trip about its alerts, so that support can ask the rider. Not after the end. */
 export function alertRecord(s: TripState): Phrase | undefined {
+  if (s.disruption?.ended !== undefined) return undefined;
   const pushed = s.log.find((a) => a.channel === 'push');
   if (pushed) return say('trip.log.sent', { sent: clock(pushed.sent) });
   const first = s.log[0];

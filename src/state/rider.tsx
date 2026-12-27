@@ -10,8 +10,10 @@ import {
   type ReactNode,
 } from 'react';
 import { plain } from '../copy';
+import { pauseClicks } from '../parts/pause';
 import { usual } from '../data/scenarios';
 import { announcement } from './announce';
+import { useSteps } from './steps';
 import { nextState } from './trip';
 import type { TripEvent, TripState } from './types';
 
@@ -28,7 +30,8 @@ type Rider = {
   /** Ask the journey planner again. */
   search: () => void;
   openSheet: (sheet: OpenSheet) => void;
-  closeSheet: () => void;
+  /** What `then` does happens once the sheet is closed. */
+  closeSheet: (then?: () => void) => void;
 };
 
 const RiderContext = createContext<Rider | undefined>(undefined);
@@ -42,13 +45,57 @@ export function useRider(): Rider {
 /** How long our stand-in for the services takes to answer. */
 const ANSWER_AFTER = 700;
 
+/**
+ * An open sheet is a step in the history, so the back button closes it. Every other way to close it
+ * goes back too. So there is one way to close a sheet, and no step is left behind.
+ */
+function useSheet() {
+  const [sheet, setSheet] = useState<OpenSheet>();
+  /** The page below the sheet, while the browser is on the step of a sheet. */
+  const page = useRef<string>(undefined);
+  const closing = useRef<{ then?: () => void }>(undefined);
+
+  useSteps(
+    useCallback(({ state }) => {
+      const from = page.current;
+      const { pathname } = window.location;
+      page.current = state?.sheet ? pathname : undefined;
+      if (from) {
+        pauseClicks();
+        setSheet(undefined);
+        closing.current?.then?.();
+        closing.current = undefined;
+      }
+      // The page stays the same.
+      return from === pathname || page.current !== undefined;
+    }, []),
+  );
+
+  const openSheet = useCallback((next: OpenSheet) => {
+    // After "forward", the browser may already be on the step of a sheet.
+    if (!page.current) {
+      page.current = window.location.pathname;
+      window.history.pushState({ ...window.history.state, sheet: true }, '');
+    }
+    pauseClicks();
+    setSheet(next);
+  }, []);
+
+  const closeSheet = useCallback((then?: () => void) => {
+    if (!page.current || closing.current) return;
+    closing.current = { then };
+    window.history.back();
+  }, []);
+
+  return { sheet, openSheet, closeSheet };
+}
+
 export function RiderProvider({ start, children }: { start: TripState; children: ReactNode }) {
   // An event without a time happens now.
   const [s, send] = useReducer(
     (state: TripState, event: Now & { at?: number }) => nextState(state, { at: state.now, ...event }),
     start,
   );
-  const [sheet, setSheet] = useState<OpenSheet>();
   const answer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(answer.current), []);
 
@@ -62,7 +109,7 @@ export function RiderProvider({ start, children }: { start: TripState; children:
     );
   }, [s.now]);
 
-  const closeSheet = useCallback(() => setSheet(undefined), []);
+  const { sheet, openSheet, closeSheet } = useSheet();
 
   // Say what changed, without moving the focus. A new key makes a repeated sentence new again.
   const last = useRef(s);
@@ -74,8 +121,8 @@ export function RiderProvider({ start, children }: { start: TripState; children:
   }, [s]);
 
   const rider = useMemo(
-    () => ({ s, sheet, act: send, search, openSheet: setSheet, closeSheet }),
-    [s, sheet, search, closeSheet],
+    () => ({ s, sheet, act: send, search, openSheet, closeSheet }),
+    [s, sheet, search, openSheet, closeSheet],
   );
 
   return (

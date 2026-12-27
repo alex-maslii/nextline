@@ -382,6 +382,8 @@ h2:focus,
   letter-spacing: var(--tracking);
   --background-focused-opacity: 0;
 }
+/* Ionic shows a tab under the mouse as if it were open. */
+.tab:not(.tab-selected) { --color-selected: var(--color); }
 .tab.tab-selected { font-weight: var(--weight-bold); }
 .tab ion-label { margin: 0; font-size: inherit; font-weight: inherit; line-height: var(--leading); }
 .tab-selected .shape { fill: currentColor; }

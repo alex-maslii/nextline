@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { App } from '../App';
 import { flowIds, openFlow } from '../data/scenarios';
+import { pauseClicks, usePause } from '../parts/pause';
 import { RiderProvider, useRider } from '../state/rider';
+import { useSteps } from '../state/steps';
 import { clock } from '../state/time';
 import { alertText } from '../state/trip';
 import type { AlertSetting, TripState } from '../state/types';
@@ -22,7 +24,7 @@ function pushed(s: TripState) {
 /**
  * `/?flow=none` starts a flow, and `/` starts the first one. Loading the page again starts it again.
  * Only the alert choice carries over. `&alerts=push` sets it.
- * Called once, before the app starts. It changes the address, so it cannot run while rendering.
+ * It changes the address, so it cannot run while rendering.
  */
 export function openAddress() {
   const params = new URLSearchParams(window.location.search);
@@ -30,27 +32,51 @@ export function openAddress() {
   const chosen = params.get('alerts') ?? sessionStorage.getItem(CHOICE);
   const start = openFlow(id, choices.find((choice) => choice === chosen));
   const query = `?flow=${id}`;
-  // The disruption screen is what the alert on the lock screen opens.
-  const path = id === 'alerts' ? '/account' : pushed(start) ? '/home/disruption' : '/home';
-  window.history.replaceState(null, '', path + query);
-  return { id, start, query };
+  const alert = pushed(start);
+  const path = id === 'alerts' ? '/account' : '/home';
+  // The lock screen is a step of its own, so the back button leads to it from the app.
+  window.history.replaceState(alert ? { start: true } : null, '', (alert ? '/' : path) + query);
+  return { id, start, query, alert };
 }
 
-export function Stage({ id, start, query }: ReturnType<typeof openAddress>) {
+type Opening = ReturnType<typeof openAddress>;
+
+export function Stage(first: Opening) {
+  const [{ run, opening }, setRun] = useState({ run: 0, opening: first });
+  const { id, start, query, alert } = opening;
+  const [locked, setLocked] = useState(alert !== undefined);
+  usePause();
+
+  useSteps(
+    useCallback(({ state }) => {
+      setLocked(Boolean(state?.start));
+      if (!state?.start) return false;
+      // Back at the start: the flow begins anew.
+      const next = openAddress();
+      setRun(({ run }) => ({ run: run + 1, opening: next }));
+      return true;
+    }, []),
+  );
+
+  const openAlert = () => {
+    // The alert opens the disruption screen.
+    window.history.pushState(null, '', `/home/disruption${query}`);
+    pauseClicks();
+    setLocked(false);
+  };
+
   return (
     <div className="stage">
       <Panel current={id} alerts={start.alerts} />
-      <RiderProvider start={start}>
-        <Phone query={query} />
+      <RiderProvider key={run} start={start}>
+        <Phone query={query} alert={locked ? alert : undefined} onOpen={openAlert} />
       </RiderProvider>
     </div>
   );
 }
 
-function Phone({ query }: { query: string }) {
+function Phone({ query, alert, onOpen }: { query: string; alert: Opening['alert']; onOpen: () => void }) {
   const { s } = useRider();
-  // Nothing in the four flows sends a new alert, so the lock screen shows only at the start.
-  const [alert, setAlert] = useState(() => pushed(s));
   useEffect(() => sessionStorage.setItem(CHOICE, s.alerts), [s.alerts]);
 
   return (
@@ -60,7 +86,7 @@ function Phone({ query }: { query: string }) {
         <span className="battery" />
       </div>
       {alert ? (
-        <LockScreen time={clock(alert.sent)} alert={alert} onOpen={() => setAlert(undefined)} />
+        <LockScreen time={clock(alert.sent)} alert={alert} onOpen={onOpen} />
       ) : (
         <App query={query} />
       )}

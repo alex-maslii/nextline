@@ -14,6 +14,7 @@ import {
   Waiting,
 } from '../parts';
 import { focusIsLost, focusNextPage, focusOn } from '../parts/focus';
+import { pauseClicks } from '../parts/pause';
 import { useRider } from '../state/rider';
 import { clock } from '../state/time';
 import {
@@ -39,7 +40,10 @@ export function DisruptionPage() {
   // After a switch, or once the rider has answered, there is nothing left to decide here.
   const relevant = Boolean(currentDisruption(s) || ended(s));
   useEffect(() => {
-    if (!relevant && pathname === HERE) router.push('/home', 'back', 'pop');
+    if (relevant || pathname !== HERE) return;
+    // From Home, one step back. From the lock screen, Home takes the place of this page.
+    if (router.routeInfo.pushedByRoute === '/home') router.goBack();
+    else router.push('/home', 'back', 'pop');
     // `router` is a new object each time. Only these two values matter.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [relevant, pathname]);
@@ -123,6 +127,7 @@ function Choices({ s, source }: {
   useEffect(() => {
     if (before.current === status) return;
     before.current = status;
+    pauseClicks();
     if (focusIsLost()) focusOn(sources.current?.parentElement?.querySelector<HTMLElement>('h2, .waiting'));
   }, [status]);
 
