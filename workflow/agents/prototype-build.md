@@ -100,6 +100,8 @@ Commit after each step that passes its checks.
 
 **Done on December 27** in commit `a5dc667`.
 
+**Changed later:** the look and the list of flows, in decisions 36 to 42. Flow 4 and its rules below are gone.
+
 **Goal:** a person who opens the prototype for the first time sees four flows and can follow them without help. The designer cut the scope on December 27 (decision 34). The list is in [main flows](../flows.md).
 
 1. **First commit the changes of decisions 30 to 33.** The Coordinator saves that version as `all-states`, so nothing is lost. Then cut in a second commit.
@@ -118,7 +120,7 @@ Commit after each step that passes its checks.
 
 **Not started.** It begins when the designer has approved the iPhone version (decision 4). The designer decided on December 26 that the prototype covers both phones (decision 27).
 
-**Goal:** the same four flows on an Android phone. A reviewer changes between iPhone and Android with one small control in the panel, and nothing else gets more complicated.
+**Goal:** the same three flows on an Android phone. A reviewer changes between iPhone and Android with one small control in the panel, and nothing else gets more complicated.
 
 **Stays the same:** flows, words, rules, order on the screen, colors, and our own parts (journey card, line badge, step-free switch).
 

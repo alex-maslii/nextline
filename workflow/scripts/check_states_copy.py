@@ -90,7 +90,12 @@ def main(matrix, copy):
             served.update(links)
     # Requirements marked "(every state)" are checked on the built screens instead.
     everywhere = {i for i, text in needs.items() if '(every state)' in text}
-    problems += [f'{i}: no state in scope serves it' for i in needs if i not in served | everywhere]
+    # Requirements marked "(notes only)" have no screen in the prototype, but a state that explains them.
+    notes_only = {i for i, text in needs.items() if '(notes only)' in text}
+    explained = {i for s in states if s['Build'] == 'Notes' for i in s['Serves'].split()}
+    problems += [f'{i}: no state in scope serves it' for i in needs if i not in served | everywhere | notes_only]
+    problems += [f'{i}: marked "(notes only)", but no state with "Notes" explains it' for i in notes_only - explained]
+    problems += [f'{i}: marked "(notes only)", but a state in scope serves it' for i in notes_only & served]
 
     known, worded, used = {s['ID'] for s in states}, set(), set()
     for s in strings:

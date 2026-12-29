@@ -9,6 +9,8 @@
 
 **Changed on December 27, at the designer's request** (decision 34). The prototype shows only the [main flows](flows.md): S1, S3, S4, S6, S10, S12, S16, S17, S19 and S20. All other states have "Notes" in the Build column: they are instructions for engineers, without a screen in the prototype. After the first look (decisions 37 and 38): S12, S16 and S20.
 
+**Changed on December 29, at the designer's request** (decision 42). The prototype has no alert settings any more, so S3 and S4 have "Notes" in the Build column, and the requirements B8 and U3 are only in the notes for engineers. The rules for them stay the same.
+
 ## Decide first
 
 The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26.
@@ -40,12 +42,12 @@ The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26
 | B5 | Say plainly when it is over | Brief, scope 4 |
 | B6 | WCAG 2.2 AA (every state) | Brief, constraints |
 | B7 | Fits the Home, Plan, Tickets and Account tabs (every state) | Brief, constraints |
-| B8 | Follow the alert setting of the rider: on the phone, only in the app, or none | Brief, constraints |
+| B8 | Follow the alert setting of the rider: on the phone, only in the app, or none (notes only) | Brief, constraints |
 | B9 | Ticketing says if a ticket is valid. The app only repeats the answer | Brief, constraints |
 | B10 | State only what the disruption record or another system supplies (every state) | Brief, constraints |
 | U1 | Issue time and source of the alert, and a source for journey times | R1, R027 |
 | U2 | Step-free status, also when a bus has no low floor, and a filter that riders can set before a disruption | R2, R005, R040 |
-| U3 | Disruption alerts separate from marketing | R3, R011 |
+| U3 | Disruption alerts separate from marketing (notes only) | R3, R011 |
 | U4 | Only the rider's own trips | R5, R003 |
 | U5 | Stay on their line and leave later | R6, R030 |
 | U6 | Expected end time | R6, R014 |
@@ -61,8 +63,8 @@ The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26
 | | **Finding out** | | | | |
 | S1 | Trip disrupted, leaves within 60 minutes | A record matches the line, stops and time of a saved or planned trip (answer 9) | Push and Home banner: reason, expected end, new arrival time. The banner also says who issued the alert and when. Opens the disruption screen: the same facts, up to three equal journeys to compare, the source of their times, and a way to plan a different trip. A rider who does nothing keeps the trip, still marked as disrupted. Below it, Home shows when the alert was sent | B1 B2 U1 U4 U5 U6 U8 U9 U10 | P0 |
 | S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead, but before service ends for the night | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, Home says that no push was sent | B1 U4 U8 U9 | Notes |
-| S3 | Alerts set to in-app only | Rider's setting | Home banner, and a badge on the Home tab until the rider opens Home. No push, and Home says so below the trip | B8 U9 | P0 |
-| S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted" and links to the other journeys. Below it, Home says that no alert was sent, because alerts are off, and links to the alert setting | B8 U3 U9 | P0 |
+| S3 | Alerts set to in-app only | Rider's setting | Home banner, and a badge on the Home tab until the rider opens Home. No push, and Home says so below the trip | B8 U9 | Notes |
+| S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted" and links to the other journeys. Below it, Home says that no alert was sent, because alerts are off, and links to the alert setting | B8 U3 U9 | Notes |
 | S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work, and Home says that no push was sent. The setting explains why and opens the phone's settings | B8 U9 | Notes |
 | | **Choosing** | | | | |
 | S6 | No journeys yet | Journey planner finds none | Says so, with the last check time and the expected end. Check again, or plan a different trip | B4 U6 U10 | P0 |
