@@ -180,8 +180,7 @@ function Choices({ s, source }: {
         <>
           <Card>
             <h2 className="title">{plain(say('none.title', { destination: place }))}</h2>
-            {/* We promise an alert only if one will really come. */}
-            <p className="text">{plain(say(s.alerts === 'push' ? 'wait.push' : 'wait.no-push'))}</p>
+            <p className="text">{plain(say('wait.push'))}</p>
             {checked && <p className="small quiet">{plain(say('none.checked', { checked }))}</p>}
           </Card>
           <Actions>

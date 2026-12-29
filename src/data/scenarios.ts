@@ -1,9 +1,9 @@
 import { at } from '../state/time';
 import { nextState, startTrip } from '../state/trip';
-import type { AlertSetting, DisruptionRecord, Journey, Start, TripEvent, TripState } from '../state/types';
+import type { DisruptionRecord, Journey, Start, TripEvent, TripState } from '../state/types';
 
 /**
- * Example data for the four flows in `workflow/flows.md`.
+ * Example data for the three flows in `workflow/flows.md`.
  * All stations, times and names are invented. Each flow replays fixed events at fixed times,
  * so it starts the same way every time.
  */
@@ -82,7 +82,7 @@ const signalFailure: DisruptionRecord = {
   updated: at('07:28'),
 };
 
-const start: Omit<Start, 'alerts'> = { now: at('07:20'), trip: savedTrip, ticketName: 'pass' };
+const start: Start = { now: at('07:20'), trip: savedTrip, ticketName: 'pass' };
 
 // ---------------------------------------------------------------- Events
 
@@ -115,15 +115,13 @@ const flows = {
     confirmedEnd,
   ],
   'ended-kept': [...disrupted(usual), confirmedEnd],
-  /** Before anything has happened. */
-  alerts: [],
 } satisfies Record<string, TripEvent[]>;
 
 export type FlowId = keyof typeof flows;
 
 export const flowIds = Object.keys(flows) as FlowId[];
 
-export function openFlow(id: FlowId, alerts: AlertSetting = 'push'): TripState {
+export function openFlow(id: FlowId): TripState {
   const events: TripEvent[] = flows[id];
-  return events.reduce(nextState, startTrip({ ...start, alerts }));
+  return events.reduce(nextState, startTrip(start));
 }

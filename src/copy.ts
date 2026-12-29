@@ -1,5 +1,5 @@
 /**
- * The approved texts of the four flows, under their keys from `workflow/copy.md`.
+ * The approved texts of the three flows, under their keys from `workflow/copy.md`.
  * `copy.md` has more: it keeps the texts of every state, for engineers.
  * `**{name}**` marks a value that comes from data and is shown in bold.
  * `tests/copy.test.ts` fails if a text here is not in `copy.md` or has other words.
@@ -23,7 +23,6 @@ export const copy = {
   'home.trip.to': 'to **{destination}**',
   'home.trip.disrupted': 'Disrupted',
   'home.trip.switched': 'Switched from the **{departs}**',
-  'home.trip.alerts-off.action': 'Change alerts',
   'tab.home': 'Home',
   'tab.plan': 'Plan',
   'tab.tickets': 'Tickets',
@@ -61,7 +60,6 @@ export const copy = {
   'none.title': 'No other journeys to **{destination}** yet',
   'none.checked': 'Last checked **{checked}**',
   'wait.push': "We'll alert you when we find one.",
-  'wait.no-push': 'This screen updates when we find one.',
   'none.check': 'Check again',
   'none.plan': 'Plan a different trip',
   'plan.from': 'From',
@@ -91,8 +89,6 @@ export const copy = {
   'trip.ticket': 'Your **{ticket}** is not valid on this trip',
   'trip.ticket.action': 'Open Tickets',
   'trip.log.sent': 'Alert sent **{sent}**',
-  'trip.log.in-app': 'In the app since **{sent}**. No push sent',
-  'trip.log.off': 'No alert sent. Disruption alerts are off',
 
   // 9. Switching back, and when the disruption ends
   'back.title': 'Switch back to the **{departs}**?',
@@ -107,19 +103,6 @@ export const copy = {
   'ended.choose': 'Keep your new trip, or switch back to the **{departs}**.',
   'ended.source': 'Confirmed **{confirmed}** by **{issuer}**',
   'ended.done': 'Back to my trip',
-
-  // 10. Alert settings
-  'settings.page': 'Notifications',
-  'settings.title': 'Disruption alerts',
-  'settings.help': 'Only about trips you saved or planned',
-  'settings.push': 'Push',
-  'settings.push.help': 'On your lock screen and in the app',
-  'settings.in-app': 'In-app only',
-  'settings.in-app.help': 'You see alerts when you open the app',
-  'settings.off': 'Off',
-  'settings.off.help': 'No alerts. Disrupted trips are still marked',
-  'settings.offers': 'Offers and news',
-  'settings.offers.help': 'Separate from disruption alerts',
 
   // 11. Screen reader text
   'sr.journey.later':

@@ -136,7 +136,6 @@ h2:focus,
 }
 .section-head,
 .page-body > .tiny { padding-inline: var(--space-1); }
-.section-head .small { margin-top: var(--title-gap); }
 
 .news { display: flex; flex-direction: column; gap: var(--head-gap); }
 .news .with-icon { font-size: var(--text-headline); line-height: var(--leading-title); }
@@ -203,25 +202,12 @@ h2:focus,
 }
 .action.small { align-self: flex-start; min-height: var(--small-height); font-size: var(--text-main); line-height: normal; }
 .action.link { min-height: var(--touch); --background: transparent; --border-width: 0; --color: var(--transit-action-link); }
-.link-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  min-height: var(--touch);
-  color: inherit;
-  text-decoration: none;
-}
-
 /* Keyboard focus: white on the header, dark on everything else */
 .back.ion-focused::part(native) { outline: var(--focus) solid var(--transit-text-inverse); outline-offset: calc(-1 * var(--focus)); border-radius: var(--corner-badge); }
 .action.ion-focused::part(native),
 .card:focus-visible,
 .access-switch:focus-visible,
-.link-row:focus-visible,
 .field input:focus-visible { outline: var(--focus) solid var(--transit-text-heading); outline-offset: var(--focus); }
-.setting:focus-visible,
-.setting.ion-focused { outline: var(--focus) solid var(--transit-text-heading); outline-offset: var(--space-1); border-radius: var(--corner-badge); }
 .tab.ion-focused::part(native) {
   outline: var(--focus) solid var(--transit-text-heading);
   outline-offset: calc(-1 * var(--focus));
@@ -346,17 +332,7 @@ h2:focus,
 .pair > .value { color: var(--transit-text-heading); }
 .card > .pair { padding-top: var(--space-3); border-top: var(--line) solid var(--transit-navigation-divider); }
 
-/* Settings and forms: the whole row is the control. */
-.setting {
-  display: block;
-  width: 100%;
-  min-height: var(--touch);
-  font-size: var(--text-main);
-  line-height: var(--leading);
-}
-.setting::part(label) { white-space: normal; margin-block: var(--space-2); }
-.setting + .setting { border-top: var(--line) solid var(--transit-navigation-divider); }
-.switch { --track-background: var(--transit-access-inactive); --track-background-checked: var(--transit-action-link); }
+/* Form */
 .field { display: flex; flex-direction: column; gap: var(--space-1); }
 .field input {
   min-height: var(--touch);
@@ -415,5 +391,5 @@ h2:focus,
 .tab-selected .shape { fill: currentColor; }
 .tab-selected .inside { stroke: var(--transit-surface-tabs); }
 @media (prefers-reduced-motion: reduce) {
-  .switch, .action { --transition: none; --handle-transition: none; }
+  .action { --transition: none; }
 }

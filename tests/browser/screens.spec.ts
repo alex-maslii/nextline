@@ -25,7 +25,7 @@ const approved = new RegExp(String.raw`^(?:(?:${templates})\.? ?)+$`);
 /** Values that stand alone: times, the number on a badge, the place above the list. */
 const data = new RegExp(String.raw`^(?:\d\d:\d\d|${Object.values(NUMBER).join('|')}|Castle Quay)$`);
 
-/** Every screen of the four flows: a text that only it shows, and the controls that lead to it. */
+/** Every screen of the three flows: a text that only it shows, and the controls that lead to it. */
 const screens: [name: string, shows: string, address: string, ...clicks: (string | RegExp)[]][] = [
   ['flow 1, lock screen', 'to arrive by 08:43', 'switch'],
   ['flow 1, journeys', 'Planned arrival 08:31', 'switch', /is disrupted/],
@@ -35,34 +35,27 @@ const screens: [name: string, shows: string, address: string, ...clicks: (string
   ['flow 1, sheet for the later train', 'Switch to the 08:35', 'switch', /is disrupted/, /^Leaves 08:35/],
   ['flow 1, new trip', 'You now arrive at 08:43', 'switch', /is disrupted/, /^Leaves 08:02/, 'Switch trip'],
   ['flow 1, new trip by bus', 'You now arrive at 08:52', 'switch', /is disrupted/, /^Leaves 08:10/, 'Switch anyway'],
-  ['flow 1, Tickets for the bus', 'Your pass is not valid on this trip', 'switch', /is disrupted/, /^Leaves 08:10/, 'Switch anyway', 'Open Tickets'],
+  ['flow 1, Tickets for the bus', 'Your pass is not valid on this tripThis page', 'switch', /is disrupted/, /^Leaves 08:10/, 'Switch anyway', 'Open Tickets'],
   ['flow 1, new trip by later train', 'Switched from the 08:05', 'switch', /is disrupted/, /^Leaves 08:35/, 'Switch trip'],
   ['flow 1, sheet to switch back', 'You can still switch back', 'switch', /is disrupted/, /^Leaves 08:02/, 'Switch trip', 'Switch back'],
   ['flow 1, switched back', 'Disrupted', 'switch', /is disrupted/, /^Leaves 08:02/, 'Switch trip', 'Switch back', 'Switch back anyway'],
   ['flow 1, Plan', 'From', 'switch', /is disrupted/, 'Plan a different trip'],
-  ['flow 1, in the app', 'to arrive by 08:43', 'switch&alerts=in-app'],
-  ['flow 1, alerts off', 'No alert sent', 'switch&alerts=off'],
+  ['flow 1, in the app', 'to arrive by 08:43', 'switch', /is disrupted/, 'Home'],
   ['flow 2, lock screen', 'No other journeys yet', 'none'],
   ['flow 2, no journeys', "We'll alert you when we find one", 'none', /is disrupted/],
   ['flow 2, after "Check again"', 'Planned arrival 08:31', 'none', /is disrupted/, 'Check again'],
-  ['flow 2, in the app', 'No other journeys yet', 'none&alerts=in-app'],
-  ['flow 2, no journeys, no push', 'This screen updates when we find one', 'none&alerts=in-app', 'See details'],
-  ['flow 2, alerts off', 'See details', 'none&alerts=off'],
+  ['flow 2, in the app', 'No other journeys yet', 'none', /is disrupted/, 'Home'],
   ['flow 3, lock screen', 'Nothing changes unless you choose', 'ended'],
   ['flow 3, after a switch', 'Confirmed 07:50', 'ended', /has ended/],
   ['flow 3, switched back', 'Today', 'ended', /has ended/, 'Switch back'],
   ['flow 3, new trip kept', 'Switched from the 08:05', 'ended', /has ended/, 'Keep my new trip'],
   ['flow 3, sheet to switch back', 'Planned arrival 08:31.', 'ended', /has ended/, 'Keep my new trip', 'Switch back'],
-  ['flow 3, in the app', 'Nothing changes unless you choose', 'ended&alerts=in-app'],
-  ['flow 3, alerts off', 'no longer affected', 'ended&alerts=off'],
+  ['flow 3, in the app', 'Nothing changes unless you choose', 'ended', /has ended/, 'Home'],
   ['flow 3, lock screen, trip kept', 'is no longer affected', 'ended-kept'],
   ['flow 3, trip kept', 'Your 08:05 trip is no longer affected', 'ended-kept', /has ended/],
   ['flow 3, back on Home', 'to Castle Quay', 'ended-kept', /has ended/, 'Back to my trip'],
-  ['flow 3, trip kept, in the app', 'is no longer affected', 'ended-kept&alerts=in-app'],
-  ['flow 3, trip kept, alerts off', 'to Castle Quay', 'ended-kept&alerts=off'],
-  ['flow 4, Account', 'Notifications', 'alerts'],
-  ['flow 4, Notifications', 'On your lock screen', 'alerts', 'Notifications'],
-  ['flow 4, Notifications, off', 'On your lock screen', 'alerts&alerts=off', 'Notifications'],
+  ['flow 3, trip kept, in the app', 'to Castle Quay is no longer affected', 'ended-kept', /has ended/, 'Home'],
+  ['Account', 'This page is part of', 'switch', /is disrupted/, 'tab Account'],
 ];
 
 /** The page or sheet in front. During a change of page, Ionic has two of them. */
@@ -90,6 +83,10 @@ for (const [name, shows, address, ...clicks] of screens) {
       await page.goto(`/?flow=${address}`);
       await page.evaluate((text) => (document.documentElement.style.fontSize = `${text}%`), size.text);
       for (const click of clicks) {
+        if (click === 'tab Account') {
+          await page.getByRole('tab', { name: 'Account' }).click();
+          continue;
+        }
         const exact = typeof click === 'string';
         const control = (role: 'button' | 'link' | 'switch') => page.locator('.phone').getByRole(role, { name: click, exact });
         await control('button').or(control('link')).or(control('switch')).last().click();
@@ -104,7 +101,7 @@ for (const [name, shows, address, ...clicks] of screens) {
         const visible = (el: Element) => el.checkVisibility({ visibilityProperty: true });
         const app = document.querySelector('ion-app, .lock')!;
         const all = [...app.querySelectorAll('*')].filter(visible);
-        // The note for reviewers on Plan and Tickets is not part of the app.
+        // The note for reviewers on Plan, Tickets and Account is not part of the app.
         // The heading of the list has two sizes, but is one text.
         const heading = all.filter((el) => el.matches('.place')).map((el) => el.textContent!);
         const words = all.filter((el) => !el.matches('.prototype-note, .place *')).flatMap((el) =>
@@ -114,7 +111,7 @@ for (const [name, shows, address, ...clicks] of screens) {
           .filter((el) => el.closest('.lock, .page-head, .page-body, .sheet-body') && !el.closest('.spoken'))
           .filter((el) => el.getBoundingClientRect().right > innerWidth + 0.5 || (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0 && !el.matches('ion-icon, input')))
           .map((el) => `${el.tagName}.${el.className}`);
-        const small = [...app.querySelectorAll('button, ion-button, ion-toggle, ion-radio, a, ion-tab-button, ion-back-button, input')]
+        const small = [...app.querySelectorAll('button, ion-button, a, ion-tab-button, ion-back-button, input')]
           .filter(visible)
           .filter((el) => { const r = el.getBoundingClientRect(); return r.width < 44 || r.height < 44; })
           .map((el) => `${el.tagName} ${el.textContent}`);
@@ -137,8 +134,7 @@ for (const [name, shows, address, ...clicks] of screens) {
 
 test('the panel for reviewers', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/?flow=ended&alerts=off');
-  await expect(page.getByRole('link', { name: 'Turn push back on' })).toBeVisible();
+  await page.goto('/?flow=ended');
   const { violations } = await new AxeBuilder({ page }).include('.panel').analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
 });

@@ -50,11 +50,6 @@ export function HomePage() {
       {(banner || !s.switchedTo) && <SectionHead title={plain(say('home.today'))} />}
       <Trip s={s} banner={banner !== undefined} onOpen={openDisruption} onSwitchBack={() => openSheet({ kind: 'back' })} />
       {record && <p className="tiny">{plain(record)}</p>}
-      {s.alerts === 'off' && record && (
-        <Button look="small" onPress={() => router.push('/account/alerts', 'forward', 'push')}>
-          {plain(say('home.trip.alerts-off.action'))}
-        </Button>
-      )}
     </Page>
   );
 }

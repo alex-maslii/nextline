@@ -34,7 +34,7 @@ const to = (id: string): Now => ({ type: 'switch', id });
 const back: Now = { type: 'switch-back' };
 
 const listed = (s: TripState) => offers(s).map((o) => o.journey.id);
-const sent = (s: TripState) => s.log.map((a) => `${a.kind} ${a.channel}`);
+const sent = (s: TripState) => s.log.map((a) => a.kind);
 const lastAlert = (s: TripState) => alertText(s.log.at(-1)!);
 const recorded = (s: TripState) => {
   const phrase = alertRecord(s);
@@ -54,9 +54,9 @@ test('a flow always starts the same way, with the step-free switch off', () => {
 
 // ---------------------------------------------------------------- Flow 1
 
-test('flow 1 starts with one push alert, with the approved words', () => {
+test('flow 1 starts with one alert, with the approved words', () => {
   const s = openFlow('switch');
-  expect(sent(s)).toEqual(['new push']);
+  expect(sent(s)).toEqual(['new']);
   expect(lastAlert(s)).toEqual({ title: words('alert.new.title'), body: words('alert.new.body') });
   expect(recorded(s)).toBe('Alert sent 07:29');
 });
@@ -79,7 +79,7 @@ test('a bus is called a bus in a sentence', () => {
 
 test('the alert promises no arrival that the ticket or the line cannot keep', () => {
   const start = openFlow('none');
-  const fresh: TripState = { ...start, told: false, log: [] };
+  const fresh: TripState = { ...start, log: [] };
   const alertFor = (journeys: typeof usual) =>
     lastAlert(nextState(fresh, { at: fresh.now, type: 'planner', journeys })).body;
   expect(alertFor(usual)).toContain(`Take the 08:02 ${NUMBER.green} to arrive by 08:43`);
@@ -117,7 +117,7 @@ test('switching back early shows the disruption again, without a second alert', 
   const s = then(openFlow('switch'), to(green0802.id), back);
   expect(currentTrip(s)).toEqual(savedTrip);
   expect(currentDisruption(s)).toBeDefined();
-  expect(sent(s)).toEqual(['new push']);
+  expect(sent(s)).toEqual(['new']);
   expect(listed(s)).toHaveLength(3);
 });
 
@@ -143,7 +143,7 @@ test('a journey is read as sentences', () => {
 
 test('flow 2 says that there are no journeys, with the approved words', () => {
   const s = openFlow('none');
-  expect(sent(s)).toEqual(['new push']);
+  expect(sent(s)).toEqual(['new']);
   expect(lastAlert(s).body).toBe(words('alert.none.body'));
   expect(listStatus(s)).toBe('none');
 });
@@ -156,7 +156,7 @@ test('"Check again" finds journeys, without another alert or an old message on H
   expect(announced(s, looking)).toBe('Looking for other journeys');
   const found = then(looking, { type: 'planner', journeys: usual });
   expect(listed(found)).toEqual(listed(openFlow('switch')));
-  expect(sent(found)).toEqual(['new push']);
+  expect(sent(found)).toEqual(['new']);
   expect(announced(looking, found)).toBe('Journeys updated');
 });
 
@@ -164,7 +164,7 @@ test('"Check again" finds journeys, without another alert or an old message on H
 
 test('flow 3 after a switch: keep the new trip, or switch back', () => {
   const s = openFlow('ended');
-  expect(sent(s)).toEqual(['new push', 'ended push']);
+  expect(sent(s)).toEqual(['new', 'ended']);
   expect(lastAlert(s)).toEqual({ title: words('alert.ended.title'), body: words('alert.ended-switched.body') });
   expect(ended(s)?.switched).toBe(true);
   // Nothing changes unless the rider chooses.
@@ -181,7 +181,7 @@ test('flow 3 after a switch: keep the new trip, or switch back', () => {
 
 test('flow 3 without a switch: the trip is no longer affected', () => {
   const s = openFlow('ended-kept');
-  expect(sent(s)).toEqual(['new push', 'ended push']);
+  expect(sent(s)).toEqual(['new', 'ended']);
   expect(lastAlert(s)).toEqual({ title: words('alert.ended.title'), body: words('alert.ended.body') });
   expect(ended(s)?.switched).toBe(false);
   // The line about the first alert would be out of date.
@@ -196,42 +196,14 @@ test('an expected end that has passed does not end the disruption', () => {
   expect(ended(later)).toBeUndefined();
 });
 
-// ---------------------------------------------------------------- Flow 4
+// ---------------------------------------------------------------- The message on Home
 
-test('flow 4 starts before anything has happened', () => {
-  const s = openFlow('alerts');
-  expect(sent(s)).toEqual([]);
-  expect(recorded(s)).toBeUndefined();
-  expect(currentDisruption(s)).toBeUndefined();
-});
-
-test('in the app only: the same alerts, as a message on Home', () => {
-  for (const id of ['switch', 'none', 'ended', 'ended-kept'] as const) {
-    const s = openFlow(id, 'in-app');
-    expect(sent(s)).toEqual(sent(openFlow(id)).map((a) => a.replace('push', 'in-app')));
+test('the alert is also a message on Home, until the rider answers', () => {
+  for (const id of flowIds) {
+    const s = openFlow(id);
     expect(homeBanner(s)).toBe(s.log.at(-1));
-    const over = id.startsWith('ended');
-    expect(recorded(s)).toBe(over ? undefined : 'In the app since 07:29. No push sent');
+    expect(homeBanner(s)).toBeDefined();
   }
-});
-
-test('alerts off: nothing is sent, and a disrupted trip is still marked', () => {
-  for (const id of ['switch', 'none'] as const) {
-    const s = openFlow(id, 'off');
-    expect(sent(s)).toEqual([]);
-    expect(homeBanner(s)).toBeUndefined();
-    expect(tripView(s).problem).toBe('Disrupted');
-    expect(recorded(s)).toBe('No alert sent. Disruption alerts are off');
-  }
-  for (const id of ['ended', 'ended-kept'] as const) {
-    const s = openFlow(id, 'off');
-    expect(sent(s)).toEqual([]);
-    expect(tripView(s).problem).toBeUndefined();
-  }
-});
-
-test('a new choice counts for the next flow, and sends nothing in this one', () => {
-  const s = then(openFlow('switch', 'off'), { type: 'set-alerts', value: 'push' });
-  expect(s.alerts).toBe('push');
-  expect(sent(s)).toEqual([]);
+  expect(homeBanner(then(openFlow('switch'), to(green0802.id)))).toBeUndefined();
+  expect(homeBanner(then(openFlow('ended'), { type: 'close' }))).toBeUndefined();
 });

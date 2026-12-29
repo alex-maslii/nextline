@@ -3,7 +3,7 @@ import { clock } from './time';
 import type { Alert, AlertKind, DisruptionRecord, Journey, Start, TripEvent, TripState } from './types';
 
 /**
- * The rules for the four flows in `workflow/flows.md`. The rules for every other state are in
+ * The rules for the three flows in `workflow/flows.md`. The rules for every other state are in
  * `workflow/state-matrix.md`, and their code is in the version with the tag `all-states`.
  */
 
@@ -92,18 +92,14 @@ export function ended(s: TripState): Ended | undefined {
   return { record: { ...disruption, ended: disruption.ended }, switched: s.switchedTo !== null };
 }
 
-export function homeBanner(s: TripState): Alert | undefined {
-  return s.bannerOpen && s.alerts !== 'off' ? s.log.at(-1) : undefined;
-}
+/** The last alert, also as a message on Home. */
+export const homeBanner = (s: TripState): Alert | undefined => (s.bannerOpen ? s.log.at(-1) : undefined);
 
-/** What Home says below the trip about its alerts, so that support can ask the rider. Not after the end. */
+/** When the alert was sent, so that support can ask the rider. Not after the end. */
 export function alertRecord(s: TripState): Phrase | undefined {
-  if (s.disruption?.ended !== undefined) return undefined;
-  const pushed = s.log.find((a) => a.channel === 'push');
-  if (pushed) return say('trip.log.sent', { sent: clock(pushed.sent) });
   const first = s.log[0];
-  if (first) return say('trip.log.in-app', { sent: clock(first.sent) });
-  return currentDisruption(s) && s.alerts === 'off' ? say('trip.log.off') : undefined;
+  if (!first || s.disruption?.ended !== undefined) return undefined;
+  return say('trip.log.sent', { sent: clock(first.sent) });
 }
 
 // ---------------------------------------------------------------- Alerts
@@ -140,38 +136,35 @@ function wording(s: TripState, kind: AlertKind, r: DisruptionRecord): Pick<Alert
   }
 }
 
-/** The one alert that is due now, if any. */
+/** The one alert that is due now, if any. Each kind is sent once. */
 function alertDue(s: TripState): AlertKind | undefined {
-  if (s.alerts === 'off') return undefined;
+  const sent = (kind: AlertKind) => s.log.some((a) => a.kind === kind);
   if (currentDisruption(s)) {
     // Wait for the planner, so that the alert can say whether there is another way.
-    return s.told || s.planner.status === 'loading' ? undefined : 'new';
+    return sent('new') || s.planner.status === 'loading' ? undefined : 'new';
   }
-  const over = s.disruption?.ended !== undefined && s.told;
-  return over && !s.log.some((a) => a.kind === 'ended') ? 'ended' : undefined;
+  const over = s.disruption?.ended !== undefined && sent('new');
+  return over && !sent('ended') ? 'ended' : undefined;
 }
 
 function send(s: TripState, kind: AlertKind): TripState {
   const alert: Alert = {
     kind,
     sent: s.now,
-    channel: s.alerts === 'push' ? 'push' : 'in-app',
     ...wording(s, kind, s.disruption!),
   };
-  return { ...s, log: [...s.log, alert], bannerOpen: true, told: true };
+  return { ...s, log: [...s.log, alert], bannerOpen: true };
 }
 
 // ---------------------------------------------------------------- Changing the state
 
-export function startTrip({ now, trip, ticketName, alerts }: Start): TripState {
+export function startTrip({ now, trip, ticketName }: Start): TripState {
   return {
     now,
     original: trip,
     switchedTo: null,
     ticketName,
-    told: false,
     planner: { status: 'loading', journeys: [] },
-    alerts,
     stepFreeOnly: false,
     log: [],
     bannerOpen: false,
@@ -194,8 +187,6 @@ function apply(s: TripState, event: TripEvent): TripState {
       return { ...s, planner: { ...s.planner, status: 'loading' }, bannerOpen: false };
     case 'planner':
       return { ...s, planner: { status: 'ready', journeys: event.journeys, checked: s.now } };
-    case 'set-alerts':
-      return { ...s, alerts: event.value };
     case 'set-step-free':
       return { ...s, stepFreeOnly: event.value };
     case 'switch': {
@@ -206,7 +197,7 @@ function apply(s: TripState, event: TripEvent): TripState {
     case 'switch-back':
       if (!s.switchedTo) return s;
       // The sheet has just said whether the trip is still disrupted. No repeat alert.
-      return { ...s, switchedTo: null, told: true, bannerOpen: false, endedClosed: true };
+      return { ...s, switchedTo: null, bannerOpen: false, endedClosed: true };
     case 'close':
       return { ...s, bannerOpen: false, endedClosed: true };
   }

@@ -1,6 +1,5 @@
-import { useIonRouter } from '@ionic/react';
 import { plain, say } from '../copy';
-import { Card, LinkRow, Page, TextField, TicketStatus } from '../parts';
+import { Card, Page, TextField, TicketStatus } from '../parts';
 import { Note } from '../stage/Note';
 import { useRider } from '../state/rider';
 import { currentTrip } from '../state/trip';
@@ -37,17 +36,9 @@ export function TicketsPage() {
 }
 
 export function AccountPage() {
-  const router = useIonRouter();
   return (
     <Page title={plain(say('tab.account'))}>
-      <Card>
-        <LinkRow
-          href="/account/alerts"
-          onOpen={() => router.push('/account/alerts', 'forward', 'push')}
-        >
-          {plain(say('settings.page'))}
-        </LinkRow>
-      </Card>
+      <Note />
     </Page>
   );
 }

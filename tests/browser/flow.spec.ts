@@ -178,34 +178,6 @@ test('flow 3 without a switch: back to the trip', async ({ page }) => {
   await expect(page.getByText('to Castle Quay', { exact: true })).toBeVisible();
 });
 
-test('flow 4: the choice counts when another flow starts', async ({ page }) => {
-  await page.setViewportSize(wide);
-  await page.goto('/?flow=alerts');
-  await page.getByRole('link', { name: 'Notifications' }).or(button(page, 'Notifications')).click();
-  await expect(page.getByRole('radio', { name: /^Push/ })).toBeChecked();
-  await page.getByRole('radio', { name: /^In-app only/ }).click();
-  await expect(page.getByRole('radio', { name: /^In-app only/ })).toBeChecked();
-
-  await link(page, 'Switch to another journey').click();
-  await expect(heading(page, 'Your 08:05 to Castle Quay is disrupted')).toBeVisible();
-  await expect(page.getByText('You chose in-app alerts only')).toBeVisible();
-  await button(page, 'See other journeys').click();
-  await expect(row(page, '08:02')).toBeVisible();
-
-  await link(page, 'Choose your alerts').click();
-  await page.getByRole('link', { name: 'Notifications' }).or(button(page, 'Notifications')).click();
-  await page.getByRole('radio', { name: /^Off/ }).click();
-  await link(page, 'No other journeys yet').click();
-  await expect(page.getByText('You turned alerts off')).toBeVisible();
-  await expect(page.getByText('Disrupted', { exact: true })).toBeVisible();
-  await expect(page.getByText('No alert sent. Disruption alerts are off')).toBeVisible();
-  await button(page, 'See details').click();
-  await expect(heading(page, 'No other journeys to Castle Quay yet')).toBeVisible();
-
-  await link(page, 'Turn push back on').click();
-  await expect(push(page)).toContainText('No other journeys yet.');
-});
-
 // ---------------------------------------------------------------- Keyboard only
 
 const isActive = (el: Element) => {
@@ -261,14 +233,6 @@ test('flow 3 with the keyboard only', async ({ page }) => {
   await press(page, new RegExp(`^The ${NUMBER.blue} disruption has ended`));
   await press(page, /^Back to my trip$/);
   await expect(heading(page, 'Home')).toBeVisible();
-});
-
-test('flow 4 with the keyboard only', async ({ page }) => {
-  await page.goto('/?flow=alerts');
-  const role = (await page.getByRole('link', { name: 'Notifications' }).count()) ? 'link' : 'button';
-  await press(page, /^Notifications$/, 'Enter', role);
-  await press(page, /^Push/, 'ArrowDown', 'radio');
-  await expect(page.getByRole('radio', { name: /^In-app only/ })).toBeChecked();
 });
 
 // ---------------------------------------------------------------- Focus and page title
@@ -333,8 +297,6 @@ test('the page title names the screen', async ({ page }) => {
     await page.getByRole('tab', { name: tab }).click();
     await expect(page).toHaveTitle(tab);
   }
-  await button(page, 'Notifications').or(page.getByRole('link', { name: 'Notifications' })).click();
-  await expect(page).toHaveTitle('Notifications');
   await page.getByRole('tab', { name: 'Home' }).click();
   await expect(page).toHaveTitle(`08:05 ${NUMBER.blue} disrupted`);
   await row(page, '08:02').click();
@@ -468,27 +430,23 @@ test('back after a switch leads to the start of the flow, which begins anew', as
   await expect(page.getByText("You've switched.")).toBeVisible();
 });
 
-test('back goes one screen at a time, also without a lock screen', async ({ page }) => {
-  await page.goto('about:blank');
-  await page.goto('/?flow=alerts&alerts=in-app');
-  await button(page, 'Notifications').or(page.getByRole('link', { name: 'Notifications' })).click();
-  await expect(heading(page, 'Notifications')).toBeVisible();
-  await page.goBack();
-  await expect(heading(page, 'Account')).toBeVisible();
-  await page.goBack();
-  await expect(page).toHaveURL('about:blank');
-
-  await page.goto('/?flow=switch');
+test('the message on Home leads to the journeys, and back goes one screen at a time', async ({ page }) => {
+  await open(page, 'switch');
+  await button(page, 'Home').click();
+  await expect(heading(page, 'Your 08:05 to Castle Quay is disrupted')).toBeVisible();
+  await expect(page.getByText('Issued 07:28 by Network Control. Updated 07:31')).toBeVisible();
   await button(page, 'See other journeys').click();
   await row(page, '08:02').click();
   await button(page, 'Go back').click();
   await expect(page.getByRole('dialog')).toBeHidden();
-  await expect(heading(page, 'Other ways to Castle Quay')).toBeVisible();
+  await page.goBack();
+  await expect(heading(page, 'Your 08:05 to Castle Quay is disrupted')).toBeVisible();
+  await button(page, 'See other journeys').click();
   await row(page, '08:02').click();
   await button(page, 'Switch trip').click();
   await expect(page.getByText("You've switched.")).toBeVisible();
   await page.goBack();
-  await expect(page).toHaveURL('about:blank');
+  await onLockScreen(page, /is disrupted/);
 });
 
 test('back after a tab leads to the page before', async ({ page }) => {
@@ -658,17 +616,15 @@ test('on a phone, back closes the list of flows, and the page behind stays', asy
   await onLockScreen(page, /is disrupted/);
 });
 
-test('the note about alerts moves no flow in the panel', async ({ page }) => {
+test('the panel lists three flows', async ({ page }) => {
   await page.setViewportSize(wide);
-  const places = async (alerts: string) => {
-    await page.goto(`/?flow=switch&alerts=${alerts}`);
-    const flows = page.locator('.flow a:not(.panel-note a)');
-    return flows.evaluateAll((links) => links.map((el) => el.getBoundingClientRect().top));
-  };
-  const usual = await places('push');
-  expect(usual).toHaveLength(5);
-  expect(await places('in-app')).toEqual(usual);
-  expect(await places('off')).toEqual(usual);
+  // An address from before opens the first one.
+  await page.goto('/?flow=alerts');
+  await expect(page.getByText('Three flows to try on the phone.')).toBeVisible();
+  await expect(page.locator('.flow a')).toHaveText([
+    'Switch to another journey', 'No other journeys yet', 'You switched', 'You kept your trip',
+  ]);
+  await expect(page.locator('.flow a[aria-current]')).toHaveText('Switch to another journey');
 });
 
 test('on a phone, the panel is behind a button', async ({ page }) => {

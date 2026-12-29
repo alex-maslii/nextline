@@ -6,10 +6,7 @@ import {
   IonHeader,
   IonModal,
   IonPage,
-  IonRadio,
-  IonRadioGroup,
   IonSpinner,
-  IonToggle,
   IonToolbar,
   useIonViewDidEnter,
   useIonViewWillEnter,
@@ -144,14 +141,11 @@ export function Notice({ icon, title, children }: {
 export const Card = ({ children }: { children: ReactNode }) => <div className="card">{children}</div>;
 
 /** A heading for the cards below it. */
-export function SectionHead({ title, text }: { title: string; text?: string }) {
-  return (
-    <div className="section-head">
-      <h2 className="title">{title}</h2>
-      {text && <p className="small quiet">{text}</p>}
-    </div>
-  );
-}
+export const SectionHead = ({ title }: { title: string }) => (
+  <div className="section-head">
+    <h2 className="title">{title}</h2>
+  </div>
+);
 
 export function Waiting({ children }: { children: string }) {
   return (
@@ -185,26 +179,6 @@ export function Button({ look, onPress, children }: {
 export const Actions = ({ children }: { children: ReactNode }) => (
   <div className="actions">{children}</div>
 );
-
-export function LinkRow({ href, onOpen, children }: {
-  href: string;
-  onOpen: () => void;
-  children: string;
-}) {
-  return (
-    <a
-      className="link-row text"
-      href={href}
-      onClick={(e) => {
-        e.preventDefault();
-        onOpen();
-      }}
-    >
-      <span>{children}</span>
-      <ChevronIcon />
-    </a>
-  );
-}
 
 // ---------------------------------------------------------------- Journeys
 
@@ -333,7 +307,7 @@ export function ListHead({ title, text, children }: {
   );
 }
 
-// ---------------------------------------------------------------- Settings and forms
+// ---------------------------------------------------------------- Switch and form
 
 /** A switch with two icons. Its words are only read aloud. */
 export function AccessSwitch({ label, on, onChange }: {
@@ -355,43 +329,6 @@ export function AccessSwitch({ label, on, onChange }: {
         <span className={on ? 'side chosen' : 'side'}><StepFreeIcon /></span>
       </span>
     </button>
-  );
-}
-
-export function SwitchRow({ label, help, on, onChange }: {
-  label: string;
-  help: string;
-  on: boolean;
-  onChange: (on: boolean) => void;
-}) {
-  return (
-    <IonToggle
-      className="setting switch"
-      justify="space-between"
-      checked={on}
-      onIonChange={(e) => onChange(e.detail.checked)}
-    >
-      {label}
-      <div className="small quiet">{help}</div>
-    </IonToggle>
-  );
-}
-
-export function Choice<T extends string>({ label, value, options, onChange }: {
-  label: string;
-  value: T;
-  options: { value: T; label: string; help: string }[];
-  onChange: (value: T) => void;
-}) {
-  return (
-    <IonRadioGroup aria-label={label} value={value} onIonChange={(e) => onChange(e.detail.value as T)}>
-      {options.map((o) => (
-        <IonRadio key={o.value} className="setting" value={o.value} justify="space-between">
-          {o.label}
-          <div className="small quiet">{o.help}</div>
-        </IonRadio>
-      ))}
-    </IonRadioGroup>
   );
 }
 

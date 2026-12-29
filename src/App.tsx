@@ -11,7 +11,6 @@ import { IonReactRouter } from '@ionic/react-router';
 import { useEffect } from 'react';
 import { Navigate, Route, useLocation } from 'react-router-dom';
 import { plain, say } from './copy';
-import { AlertsPage } from './pages/AlertsPage';
 import { DisruptionPage } from './pages/DisruptionPage';
 import { HomePage } from './pages/HomePage';
 import { AccountPage, PlanPage, TicketsPage } from './pages/OtherPages';
@@ -60,7 +59,6 @@ function Tabs() {
         <Route path="/plan" element={<PlanPage />} />
         <Route path="/tickets" element={<TicketsPage />} />
         <Route path="/account" element={<AccountPage />} />
-        <Route path="/account/alerts" element={<AlertsPage />} />
         <Route path="*" element={<Navigate to="/home" replace />} />
       </IonRouterOutlet>
       <IonTabBar slot="bottom" className="tabs">

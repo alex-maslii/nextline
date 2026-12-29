@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FlowId } from '../data/scenarios';
 import { useSteps } from '../state/steps';
-import type { AlertSetting } from '../state/types';
 
 type Flow = { name: string; text: string; starts: { id: FlowId; name: string }[] };
 
@@ -25,20 +24,10 @@ const flows: Flow[] = [
       { id: 'ended-kept', name: 'You kept your trip' },
     ],
   },
-  {
-    name: 'Choose your alerts',
-    text: 'Open Notifications and change the choice. Then start another flow to see the difference.',
-    starts: [{ id: 'alerts', name: 'Choose your alerts' }],
-  },
 ];
 
-const NO_PUSH = {
-  'in-app': 'You chose in-app alerts only, so nothing shows on the lock screen.',
-  off: 'You turned alerts off, so the flow you opened has no alert.',
-};
-
 /** For reviewers. It is outside the phone and not part of the app. */
-export function Panel({ current, alerts }: { current: FlowId; alerts: AlertSetting }) {
+export function Panel({ current }: { current: FlowId }) {
   const [open, setOpen] = useState(false);
   const wasOpen = useRef(false);
   const opener = useRef<HTMLButtonElement>(null);
@@ -84,7 +73,7 @@ export function Panel({ current, alerts }: { current: FlowId; alerts: AlertSetti
           Close
         </button>
         <h2>Transit disruption prototype</h2>
-        <p>Four flows to try on the phone.</p>
+        <p>Three flows to try on the phone.</p>
         <ol>
           {flows.map(({ name, text, starts }) => (
             <li key={name} className={starts.some(({ id }) => id === current) ? 'flow now' : 'flow'}>
@@ -100,11 +89,6 @@ export function Panel({ current, alerts }: { current: FlowId; alerts: AlertSetti
                 </a>
               ))}
               {starts.length === 1 && <p>{text}</p>}
-              {name === 'Choose your alerts' && current !== 'alerts' && alerts !== 'push' && (
-                <p className="panel-note">
-                  {NO_PUSH[alerts]} <a href={`/?flow=${current}&alerts=push`}>Turn push back on</a>
-                </p>
-              )}
             </li>
           ))}
         </ol>

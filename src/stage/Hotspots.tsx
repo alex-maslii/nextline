@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 const CONTROLS =
-  'button, a[href], input:not([type="hidden"]), ion-button, ion-toggle, ion-radio, ion-tab-button, ion-back-button';
+  'button, a[href], input:not([type="hidden"]), ion-button, ion-tab-button, ion-back-button';
 /** These react to a click too, but there is nothing to mark. Behind a sheet, a click closes it. */
 const REACTS = `${CONTROLS}, label, ion-backdrop`;
 const OFF = '[aria-disabled="true"]';

@@ -59,11 +59,8 @@
 .flow h3 { padding: 10px 0 4px; font-weight: 600; }
 .flow p { margin: 0; }
 .flow a { display: flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
-.flow a span,
-.flow .panel-note a { text-decoration: underline; }
+.flow a span { text-decoration: underline; }
 .flow a[aria-current]::after { content: 'Open now'; margin-inline-start: auto; padding-inline-start: 12px; font-size: 0.8125rem; font-weight: 400; }
-.flow .panel-note { margin-top: 12px; padding: 12px; border-inline-start: 4px solid var(--transit-surface-header); background: var(--transit-surface-page); }
-.panel-note a { display: flex; align-items: center; min-height: 44px; margin-bottom: -10px; font-weight: 600; }
 .panel-again,
 .panel-close { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid currentColor; border-radius: 22px; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
 .panel-close { margin-bottom: 16px; }

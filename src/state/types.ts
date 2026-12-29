@@ -41,14 +41,11 @@ export type DisruptionRecord = {
   ended?: Time;
 };
 
-export type AlertSetting = 'push' | 'in-app' | 'off';
-
 export type AlertKind = 'new' | 'ended';
 
 export type Alert = {
   kind: AlertKind;
   sent: Time;
-  channel: 'push' | 'in-app';
   title: Phrase;
   /** Sentences, in the order they are read. */
   body: Phrase[];
@@ -64,12 +61,9 @@ export type TripState = {
 
   /** The disruption of the original trip. It stays after the end is confirmed. */
   disruption?: DisruptionRecord;
-  /** The rider knows about it, from an alert or from switching back. */
-  told: boolean;
 
   planner: { status: 'loading' | 'ready'; journeys: Journey[]; checked?: Time };
 
-  alerts: AlertSetting;
   stepFreeOnly: boolean;
 
   /** Every alert sent for this trip, oldest first. */
@@ -83,7 +77,6 @@ export type TripEvent = { at: Time } & (
   | { type: 'record'; record: DisruptionRecord }
   | { type: 'search' }
   | { type: 'planner'; journeys: Journey[] }
-  | { type: 'set-alerts'; value: AlertSetting }
   | { type: 'set-step-free'; value: boolean }
   | { type: 'switch'; id: string }
   | { type: 'switch-back' }
@@ -94,6 +87,4 @@ export type Start = {
   now: Time;
   trip: Journey;
   ticketName: string;
-  /** The rider's own choice. The app never makes it for them. */
-  alerts: AlertSetting;
 };
