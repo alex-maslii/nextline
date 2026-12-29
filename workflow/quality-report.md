@@ -1,6 +1,6 @@
 # Quality report
 
-Sixth run of the [quality checklist](quality-checklist.md), on December 29, 2026: the Android version, commit `f5a3ed8`. The iPhone results come from the fifth run on `c6870d2`. The Coordinator compared 80 iPhone screens of both versions and found them the same. I only walked through each iPhone flow once more, and all of them work.
+Seventh run of the [quality checklist](quality-checklist.md), on December 29, 2026: a short run on commit `52e35fd`, with the name NextLine, new text sizes on Android and more space in low windows. The full Android check was the sixth run, on `f5a3ed8`. The full iPhone check was the fifth, on `c6870d2`.
 
 | Result | iPhone | Android | Together |
 |---|---|---|---|
@@ -13,7 +13,24 @@ Sixth run of the [quality checklist](quality-checklist.md), on December 29, 2026
 
 **No check failed.** On both phones, all three flows can be finished with touch and with the keyboard alone. The four Android checks that are open need a person with an Android phone.
 
+## The seventh run
+
+| Asked | Result |
+|---|---|
+| Name | NextLine is in the Android alert ("NextLine · now", also the first words of its spoken name), in the page title at the start and in the heading of the panel. Checked in both engines. The old names are gone from the app, its tests and the package files. Two files there still point to `Transit-Palette.css` and `Transit-Route-Badges.svg`, which are the names of the designer's files |
+| Text sizes on Android | Every text of the app has a size from [Google's page](https://m3.material.io/styles/typography/type-scale-tokens): 12, 14, 16, 22, 24 or 28. The line heights are Google's too, except inside three small labels: the line badges have 22 instead of 20, the time differences ("+12 min") 24 instead of 20, and the note of the prototype on Plan and Tickets 19.6. Buttons and fields set no line height of their own. No text is cut because of that |
+| Space on Android | At 1453 × 843 the last line of the list is whole, 14 px above the tabs, and "Plan a different trip" is on the first screen. Nothing is cut off or overlaps in six layouts, also at 320 px with 200% text |
+| iPhone | Unchanged. 75 screens in three sizes are the same as in `f5a3ed8`, pixel by pixel and in every spoken word. Only the page title at the start and the heading of the panel are new |
+
+Also repeated on Android: all three flows and their words, the automated scan in three sizes (no WCAG violations), text and icon contrast, touch sizes, and 40 walks with the Tab key. The results are the same as in the sixth run.
+
+**Not repeated:** the contrast of buttons under the mouse and while pressed, the back button, the double click and reduced motion. Their colors and behavior were not part of this change.
+
+**Seen, but not a failure:** at 320 px with 200% text, the tab names "Tickets" and "Account" touch on Android and look like one word, "TicketsAccount". No letter is cut, and the icons above are apart. It was the same in `f5a3ed8`, and I missed it then. At 360 px there are 6 px between them, and on the iPhone 4 px at 320 px.
+
 ## Android
+
+This section is from the sixth run. The sizes in the table are still right.
 
 ![Flow 1 on Android: the alert, the disruption screen, the sheet and Home after the switch](quality/android-flow-1.png)
 
@@ -21,7 +38,7 @@ Sixth run of the [quality checklist](quality-checklist.md), on December 29, 2026
 
 | | Measured | Google |
 |---|---|---|
-| 1. Font | Roboto. Titles of pages 22, title of the disruption 28, buttons 16 and 14, all medium | 22, 28 and 14: code. **16 for the larger button: not confirmed** |
+| 1. Font | Roboto. Titles of pages 22, title of the disruption 28, buttons 16 and 14, all medium | 22, 28 and 14: page. 16 is one of its sizes, but **that larger buttons use it is not confirmed** |
 | 2. Header | Bar 64 high, arrow in a touch area of 48 × 48, spoken name "Home" | Page |
 | 3. Tabs | 64 high plus a line of 1, icons 24, pill 56 × 32 | Page |
 | 4. Buttons | 56 high. "Open Tickets" shows 40 and reacts on 48. "Go back" and "Keep my new trip" as plain text are 48 | Page, for 56, 40 and the touch area |
@@ -29,7 +46,7 @@ Sixth run of the [quality checklist](quality-checklist.md), on December 29, 2026
 | 6. Corners and fields | Cards 12, sheet 28, fields 4. Fields 56 high | Cards and fields: page. Sheet: code. **Height of fields: not confirmed** |
 | 7. Sheet | Never less than 72 free above it, in six sizes and at 200% text | Page |
 | 8. Touch size | Nothing in the app is under 48 × 48. 8 or more between cards and buttons | Page |
-| 9. Alert | Round icon, "Transit · now", title, text, below the clock | Not compared. `theme.css` names no page for it |
+| 9. Alert | Round icon, "NextLine · now" (then "Transit"), title, text, below the clock | Not compared. `theme.css` names no page for it |
 | 10. Frame | 412 wide, with camera, signal, battery and gesture line | Part of the presentation |
 
 "Not confirmed" means that I could not read the number in what Google publishes. It does not mean that it is wrong.
@@ -57,15 +74,11 @@ Sixth run of the [quality checklist](quality-checklist.md), on December 29, 2026
 - **Automated scan:** 39 screens in each of three sizes, no WCAG violations.
 - **Switch between iPhone and Android:** it keeps the flow and starts it from the lock screen. The chosen side is marked, also for a screen reader.
 
-**Seen, but not a failure:**
-
-- **The last line at 1453 × 843.** On Android, "Disruption from Network Control, issued 07:28" is mostly behind the tabs on the disruption screen. On the iPhone it is visible at that size. All journeys and "Plan a different trip" are visible, and the line appears after scrolling. For the presentation, the designer may want to know.
-- **"Transit" is not in `copy.md`, and it is a real app.** It is the app name in the alert, and it is also read aloud. After this run I found that [a real public transport app](https://en.wikipedia.org/wiki/Transit_(app)) has this name, so it breaks the rule of RUN-5, only invented names. My Android checks did not include RUN-5, so the numbers above do not show it. The designer wants a new, invented name.
-- **Three sizes are the app's own.** The times are 25, some titles are 20 and the time on the lock screen is 80. I did not find 20, 25 or 80 among Google's sizes.
+**Seen in the sixth run, now fixed:** the last line of the list was behind the tabs at 1453 × 843. The alert had the name of [a real app](https://en.wikipedia.org/wiki/Transit_(app)), "Transit". The sizes 20 and 25 were not Google's.
 
 ## Known, and it stays (both phones)
 
-- **Low windows:** at 1366 × 650, "Plan a different trip" is completely behind the tabs on the disruption screen. The third journey ends right at the tabs, so nothing shows that the page goes on. Scrolling brings the button up, and it works. At 1440 × 755 the button is visible, and only the last small line is slightly cut. On Android, a little more is hidden: at 1366 × 650 also the lower edge of the third journey, and at 1440 × 755 both small lines. The prototype is shown on the designer's own Mac, so this stays as it is.
+- **Low windows:** at 1366 × 650, "Plan a different trip" is completely behind the tabs on the disruption screen. The third journey ends right at the tabs, so nothing shows that the page goes on. Scrolling brings the button up, and it works. At 1440 × 755 the button is visible, and only the last small line is slightly cut. On Android, a little more is hidden: at 1366 × 650 also the lower edge of the third journey, and at 1440 × 755 both small lines. This is still so in `52e35fd`. The prototype is shown on the designer's own Mac, so this stays as it is.
 
 ## Accepted by the designer
 
@@ -95,6 +108,7 @@ This is from the fifth run. The screen changed most ([screenshot](quality/home-s
 | Fourth | `6f40f93` | 116 of 129 | 2 |
 | Fifth | `c6870d2` | 111 of 122 | 0 |
 | Sixth, with Android | `f5a3ed8` | 132 of 147 | 0 |
+| Seventh, short | `52e35fd` | 132 of 147 | 0 |
 
 | Failed then | Now |
 |---|---|
@@ -191,6 +205,7 @@ Main measurements on the iPhone:
 
 ## What was repeated on the iPhone
 
+- **`52e35fd`:** 75 screens in all flows, compared with `f5a3ed8`.
 - **`f5a3ed8`:** one short walk through each flow.
 - **`c6870d2`, the final version:** Home after a switch in all forms, the automated scan, contrast, layout at 320 px, 200%, 251% and wider spacing, focus, focus lines, the back button and reduced motion.
 - **`bb473e8`:** all three flows and their words, the disruption screen, the three window sizes, the sheets, the keyboard, the double click, touch targets and the other layout sizes. After this version, only Home after a switch changed.
@@ -199,4 +214,4 @@ Main measurements on the iPhone:
 
 ## How it was tested
 
-Own scripts in a real browser, with screenshots checked by eye. The tests of Prototype build and its conversations were not opened, and neither was the code, with one exception: for Android I read the comment lines in `src/theme.css` that name Google's pages, because the task refers to them. I also read `first-look.md` and the Coordinator's messages about the changes, so I knew which bugs had been found.
+Own scripts in a real browser, with screenshots checked by eye. The tests of Prototype build and its conversations were not opened, and neither was the code, with one exception: for Android I read the comment lines in `src/theme.css` that name Google's pages, because the task refers to them. In the seventh run I searched the app, tests and package files for the old names, and saw only the lines that were found. I also read `first-look.md` and the Coordinator's messages about the changes, so I knew which bugs had been found.
