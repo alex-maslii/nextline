@@ -4,7 +4,6 @@ import { Actions, Button, JourneyCard, Notice, Page, Pair, SectionHead } from '.
 import { useRider } from '../state/rider';
 import { clock } from '../state/time';
 import {
-  alertRecord,
   alertText,
   currentDisruption,
   currentTrip,
@@ -29,7 +28,6 @@ export function HomePage() {
 
   const banner = homeBanner(s);
   const disruption = currentDisruption(s);
-  const record = alertRecord(s);
   const openDisruption = () => router.push('/home/disruption', 'forward', 'push');
 
   return (
@@ -49,7 +47,6 @@ export function HomePage() {
       )}
       {(banner || !s.switchedTo) && <SectionHead title={plain(say('home.today'))} />}
       <Trip s={s} banner={banner !== undefined} onOpen={openDisruption} onSwitchBack={() => openSheet({ kind: 'back' })} />
-      {record && <p className="tiny">{plain(record)}</p>}
     </Page>
   );
 }

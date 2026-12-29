@@ -3,7 +3,6 @@ import { plain } from '../src/copy';
 import { NUMBER, blue0835, bus0810, flowIds, green0802, openFlow, savedTrip, usual } from '../src/data/scenarios';
 import { announcement } from '../src/state/announce';
 import {
-  alertRecord,
   alertText,
   currentDisruption,
   currentTrip,
@@ -36,10 +35,6 @@ const back: Now = { type: 'switch-back' };
 const listed = (s: TripState) => offers(s).map((o) => o.journey.id);
 const sent = (s: TripState) => s.log.map((a) => a.kind);
 const lastAlert = (s: TripState) => alertText(s.log.at(-1)!);
-const recorded = (s: TripState) => {
-  const phrase = alertRecord(s);
-  return phrase && plain(phrase);
-};
 const announced = (before: TripState, after: TripState) => {
   const phrase = announcement(before, after);
   return phrase && plain(phrase);
@@ -58,7 +53,6 @@ test('flow 1 starts with one alert, with the approved words', () => {
   const s = openFlow('switch');
   expect(sent(s)).toEqual(['new']);
   expect(lastAlert(s)).toEqual({ title: words('alert.new.title'), body: words('alert.new.body') });
-  expect(recorded(s)).toBe('Alert sent 07:29');
 });
 
 test('flow 1 lists three journeys by arrival', () => {
@@ -184,8 +178,6 @@ test('flow 3 without a switch: the trip is no longer affected', () => {
   expect(sent(s)).toEqual(['new', 'ended']);
   expect(lastAlert(s)).toEqual({ title: words('alert.ended.title'), body: words('alert.ended.body') });
   expect(ended(s)?.switched).toBe(false);
-  // The line about the first alert would be out of date.
-  expect(recorded(s)).toBeUndefined();
   expect(currentDisruption(s)).toBeUndefined();
 });
 

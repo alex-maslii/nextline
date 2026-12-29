@@ -134,8 +134,7 @@ h2:focus,
   border-radius: var(--corner-page) var(--corner-page) 0 0;
   background: var(--transit-surface-page);
 }
-.section-head,
-.page-body > .tiny { padding-inline: var(--space-1); }
+.section-head { padding-inline: var(--space-1); }
 
 .news { display: flex; flex-direction: column; gap: var(--head-gap); }
 .news .with-icon { font-size: var(--text-headline); line-height: var(--leading-title); }

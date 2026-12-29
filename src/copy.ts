@@ -87,7 +87,6 @@ export const copy = {
   'trip.switch-back': 'Switch back',
   'trip.ticket': 'Your **{ticket}** is not valid on this trip',
   'trip.ticket.action': 'Open Tickets',
-  'trip.log.sent': 'Alert sent **{sent}**',
 
   // 9. Switching back, and when the disruption ends
   'back.title': 'Switch back to the **{departs}**?',

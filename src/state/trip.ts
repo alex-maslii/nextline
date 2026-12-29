@@ -95,13 +95,6 @@ export function ended(s: TripState): Ended | undefined {
 /** The last alert, also as a message on Home. */
 export const homeBanner = (s: TripState): Alert | undefined => (s.bannerOpen ? s.log.at(-1) : undefined);
 
-/** When the alert was sent, so that support can ask the rider. Not after the end. */
-export function alertRecord(s: TripState): Phrase | undefined {
-  const first = s.log[0];
-  if (!first || s.disruption?.ended !== undefined) return undefined;
-  return say('trip.log.sent', { sent: clock(first.sent) });
-}
-
 // ---------------------------------------------------------------- Alerts
 
 function wording(s: TripState, kind: AlertKind, r: DisruptionRecord): Pick<Alert, 'title' | 'body'> {
