@@ -37,6 +37,6 @@ These states stay in the [state matrix](state-matrix.md), as instructions for en
 - **Disruption ends:** too late for the original trip (S21)
 - **Connection:** offline (S22), journeys could not load (S23), the switch does not go through (S24)
 - **Alert settings (B8):** the screen where a rider chooses push, only in the app, or no alerts. Also "Step-free only" as a setting before a disruption, because flow 1 would then need a different alert
-- **Record of alerts (U9):** when an alert was sent, or why not. It belongs on a notifications screen ([decision 45](decision-log.md))
+- **Record of alerts (U9):** when an alert was sent, or why not. It belongs in an alert history, a screen of its own ([decision 45](decision-log.md))
 
 The version with all states is saved under the tag `all-states`.

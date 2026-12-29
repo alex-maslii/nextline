@@ -209,6 +209,8 @@ On the disruption screen, the switch shows two icons without words. `filter.labe
 | error.body | S23 | There may be some we cannot show right now. | 110 |
 | error.action | S22 S23 S24 | Try again | 28 |
 
+`wait.push` shows only when the rider has chosen push and the phone allows it. In every other case it is `wait.no-push`: alerts only in the app, alerts off, or push blocked.
+
 `none.plan` is also at the end of the list of journeys. It opens the Plan tab, with the start and the destination filled in under `plan.from` and `plan.to`.
 
 ## 7. Confirming a switch
@@ -259,7 +261,7 @@ On the disruption screen, the switch shows two icons without words. `filter.labe
 
 Below the card are `trip.original.label` with `trip.original`, and `trip.switch-back` as a button.
 
-The three `trip.log` texts are the record of what the rider was told. They belong on a notifications screen, which is not in the prototype (decision 45). There, `home.trip.alerts-off.action` stands beside `trip.log.off`.
+The three `trip.log` texts are the record of what the rider was told. They belong in an alert history: a screen of its own with past alerts, not the page with the alert settings (section 10). It is not in the prototype (decision 45). There, `home.trip.alerts-off.action` stands beside `trip.log.off`.
 
 ## 9. Switching back, and when the disruption ends
 

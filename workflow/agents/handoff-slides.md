@@ -7,7 +7,7 @@
 
 ## Makes
 
-1. **Engineering notes**, one page, as PDF or Word. The video and prototype links come first. Then the flow, states, rules, key wording, interactions, accessibility, how to measure success, what differs between iPhone and Android, what is out of scope, open data questions, how alerts follow the three settings (push, only in the app, off) and that the record of sent alerts belongs on a notifications screen, because the prototype shows neither, and a short statement on AI tools and confidentiality.
+1. **Engineering notes**, one page, as PDF or Word. At the very top are four links ([decision 47](../decision-log.md)): the video (Loom, from the designer), the prototype, the Figma file with all screens in their flows, and the FigJam moodboard. A link that does not exist yet says "to be added". Then the flow, states, rules, key wording, interactions, accessibility, how to measure success, what differs between iPhone and Android, what is out of scope, open data questions, how alerts follow the three settings (push, only in the app, off) and that the record of sent alerts belongs in an alert history, because the prototype shows neither, and a short statement on AI tools and confidentiality.
 2. **Slides**, about 10, as a `.pptx` file. The designer uploads it to their own Google account.
 3. **Video outline**, about 5 minutes. The designer records the video.
 

@@ -114,7 +114,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | The prototype works in Safari on a simulated iPhone. Nothing has been checked on a real phone or with a screen reader yet | Designer, with an iPhone: checks HUMAN-1 to HUMAN-6 in the [quality checklist](quality-checklist.md) |
 | Nothing is published (decision 40), but the hand-in list asks for a link to the prototype that opens without signing in | The designer decides at decision 6 |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
-| Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | This matters for the final slides. Credit and link every screen. Designer decides before sharing |
+| Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | Credit and link every screen. Decided for the FigJam moodboard (decision 47). For the slides, the designer decides before sharing |
 | The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |
 | Seven short phrases in the state matrix and the quality checklist are nearly the words of the brief | Reword them before anyone else gets access to the repository (decision 6). It is private until then |
 | The full plan is only on the designer's Mac, because it names the client | Agents read it there. The parts everyone needs are in this file |

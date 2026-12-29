@@ -11,7 +11,7 @@
 
 **Changed on December 29, at the designer's request** (decision 42). The prototype has no alert settings any more, so S3 and S4 have "Notes" in the Build column, and the requirements B8 and U3 are only in the notes for engineers. The rules for them stay the same.
 
-Later that evening (decisions 43 to 46): Home no longer says when the alert was sent. This record (U9) belongs on a notifications screen, which is not in the prototype. It changes S1 to S5 and S16. After a switch, the trip card shows only the new trip. The message is in the header, the original trip and "Switch back" are below the card.
+Later that evening (decisions 43 to 46): Home no longer says when the alert was sent. This record (U9) belongs in an **alert history**: a screen of its own with past alerts, not the page with the alert settings. It is not in the prototype. This changes S1 to S5 and S16. After a switch, the trip card shows only the new trip. The message is in the header, the original trip and "Switch back" are below the card.
 
 ## Decide first
 
@@ -64,10 +64,10 @@ The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26
 |---|---|---|---|---|---|
 | | **Finding out** | | | | |
 | S1 | Trip disrupted, leaves within 60 minutes | A record matches the line, stops and time of a saved or planned trip (answer 9) | Push and Home banner: reason, expected end, new arrival time. The banner also says who issued the alert and when. Opens the disruption screen: the same facts, up to three equal journeys to compare, the source of their times, and a way to plan a different trip. A rider who does nothing keeps the trip, still marked as disrupted | B1 B2 U1 U4 U5 U6 U8 U10 | P0 |
-| S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead, but before service ends for the night | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, the notifications screen says that no push was sent | B1 U4 U8 U9 | Notes |
-| S3 | Alerts set to in-app only | Rider's setting | Home banner, and a badge on the Home tab until the rider opens Home. No push, and the notifications screen says so | B8 U9 | Notes |
-| S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted" and links to the other journeys. The notifications screen says that no alert was sent, because alerts are off, and links to the alert setting | B8 U3 U9 | Notes |
-| S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work, and the notifications screen says that no push was sent. The setting explains why and opens the phone's settings | B8 U9 | Notes |
+| S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead, but before service ends for the night | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, the alert history says that no push was sent | B1 U4 U8 U9 | Notes |
+| S3 | Alerts set to in-app only | Rider's setting | Home banner, and a badge on the Home tab until the rider opens Home. No push, and the alert history says so | B8 U9 | Notes |
+| S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted" and links to the other journeys. The alert history says that no alert was sent, because alerts are off, and links to the alert setting | B8 U3 U9 | Notes |
+| S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work, and the alert history says that no push was sent. The setting explains why and opens the phone's settings | B8 U9 | Notes |
 | | **Choosing** | | | | |
 | S6 | No journeys yet | Journey planner finds none | Says so, with the last check time and the expected end. Check again, or plan a different trip | B4 U6 U10 | P0 |
 | S7 | First journey found after none | Journey planner finds one | New alert, then the normal list | B1 B4 | Notes |
@@ -113,7 +113,7 @@ The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26
 2. Sort journeys by arrival. Keep one of the three places for a later train on the same line, when decision 3 allows it.
 3. The app never switches a trip by itself. A switch changes today's trip only, not the saved trip. However often the rider switches, the first trip stays the original.
 4. Journeys come from the journey planner and ticket answers from ticketing. The app does not guess. "Valid" means valid for the whole journey.
-5. The alert setting starts from the rider's current choice. We never turn alerts on for them.
+5. The alert setting starts from the rider's current choice. We never turn alerts on for them. It counts for every alert about the disruption, not only for the first one (answer 5 lists them). **Push:** on the lock screen and in the app. **In-app only, or push blocked on the phone:** only in the app. **Off:** no alert at all, but a disrupted trip is still marked.
 6. Status is always in words, never color alone (WCAG 1.4.1).
 7. Changes are announced to screen readers without moving focus (WCAG 4.1.3).
 8. Opening an old alert shows the situation now, not when it was sent.
