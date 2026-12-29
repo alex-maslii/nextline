@@ -72,7 +72,6 @@ export const copy = {
   'confirm.from': 'Leaves from **{from}**',
   'confirm.from.changes': 'From **{from}** · **{changes}**',
   'confirm.from.direct': 'From **{from}** · Direct',
-  'confirm.kept': 'Today only. You can switch back.',
   'confirm.action': 'Switch trip',
   'confirm.dismiss': 'Go back',
   'confirm.ticket.title': 'Your **{ticket}** is not valid on this journey',

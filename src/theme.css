@@ -18,7 +18,7 @@
 
   /* Type */
   --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  /* At most 15vw, so that "Notifications" stays in one piece at 320px with text twice as large. */
+  /* At most 15vw, so that "Castle Quay" stays on one line at the largest text size. */
   --text-place: min(1.6875rem, 15vw);
   --text-times: 1.5625rem;
   --text-question: 1.5rem;

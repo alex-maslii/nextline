@@ -73,7 +73,6 @@ function confirm(s: TripState, offer: Offer, buttons: Buttons, go: () => void): 
           value={plain(say('confirm.original', trip))}
           spoken={plain(say('sr.original', trip))}
         />
-        <p className="small quiet centered">{plain(say('confirm.kept'))}</p>
         {buttons(plain(say(notValid ? 'confirm.ticket.action' : 'confirm.action')), go)}
       </>
     ),
