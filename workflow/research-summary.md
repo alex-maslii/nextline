@@ -35,7 +35,7 @@ Checked again on December 26 from the raw survey, before reading this page. The 
 | 13 | Work it out themselves | 6 of 41 prefer it, 5 of them daily commuters; 14 of 41 did not rate trust 4 or 5 | S1, S6 | Covered since December 26. "Plan a different trip" is also below the journeys |
 | 14 | Choose push or in-app alerts | Push 25, in-app only 8 | S3 to S5 | Covered |
 | 15 | Know where journey times come from | R1 | S1 | Covered |
-| 16 | Prove whether they were alerted | Support sessions | S1 to S5, S16 | Covered since December 26. Home says when the alert was sent, or that no push was sent, also before a switch |
+| 16 | Prove whether they were alerted | Support sessions | S2 to S5 | Covered in the notes for engineers: a notifications screen says when the alert was sent, or that no push was sent. Until December 29, it was on Home (decision 45) |
 | 17 | Get alerts by email or SMS | 9 of 42 (email 6, SMS 3) | | Left out |
 | 18 | Get a taxi or rideshare voucher | 6 of 42 want it first | | Left out |
 | 19 | Get refunds in the app | R033; support sessions | | Left out |

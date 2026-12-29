@@ -17,6 +17,10 @@ The note on Plan and Tickets, the list of flows and the lines around clickable p
 - The prototype shows only the four [main flows](flows.md) (decision 34). This page keeps the texts for every state, because engineers need them. The prototype also has no "Step-free only" in the alert settings. No text has changed.
 - Shorter and clearer after the first look (decisions 37 and 38). An alert now says which train to take: `alert.can.later`, `.same` and `.earlier`. New is `trip.route`, on the new trip. `journey.source` and `screen.issued` are shorter. `filter.hidden.one` and `filter.hidden.many` are gone: only screen readers hear how many journeys are hidden.
 
+**Changed on December 29**
+- The prototype has three flows and no alert settings any more (decision 42). The texts of the settings stay here for engineers.
+- After the designer went through the iPhone version (decisions 43 to 45): `trip.switched` is now a title, and the new `trip.switched.arrives` is the line below it. Together they have the same words as before. `confirm.kept` and `confirm.kept.tonight` are gone. The three `trip.log` texts are not on Home any more, see section 8.
+
 **How to read it**
 - **Bold** marks parts that come from data. Keep them bold; the example values are fictional and listed at the end.
 - Max is in characters. It is our own working limit, not a platform rule.
@@ -118,9 +122,9 @@ After a withdrawal, the next time we get counts as given for the first time. The
 | tab.tickets | S1 | Tickets | 28 |
 | tab.account | S1 | Account | 28 |
 
-The Home banner also shows `screen.source`, below the reason. Push does not: it has no room, and the phone already shows when it arrived. `trip.log.sent` or `trip.log.in-app` is below the trip.
+The Home banner also shows `screen.source`, below the reason. Push does not: it has no room, and the phone already shows when it arrived.
 
-With alerts off (S4) there is no banner, so `home.action` is on the trip card. Below the card is `trip.log.off`, with `home.trip.alerts-off.action` beside it.
+With alerts off (S4) there is no banner, so `home.action` is on the trip card.
 
 `home.trip.to` follows the badge with the number of the line.
 
@@ -217,8 +221,6 @@ On the disruption screen, the switch shows two icons without words. `filter.labe
 | confirm.from | S10 S11 S16 | Leaves from **Alder Street** | 60 |
 | confirm.from.changes | S10 S11 S16 | From **Alder Street** · **1 change** | 60 |
 | confirm.from.direct | S10 S11 S16 | From **Alder Street** · Direct | 60 |
-| confirm.kept | S10 S11 S16 | Today only. You can switch back. | 110 |
-| confirm.kept.tonight | S10 S11 S16 | Tonight only. You can switch back. | 110 |
 | confirm.action | S16 | Switch trip | 28 |
 | confirm.dismiss | S10 S11 S16 S24 | Go back | 28 |
 | confirm.ticket.title | S10 | Your **pass** is not valid on this journey | 40 |
@@ -231,16 +233,17 @@ On the disruption screen, the switch shows two icons without words. `filter.labe
 | confirm.failed.title | S24 | We could not switch your trip | 40 |
 | confirm.failed.body | S24 | Nothing has changed. | 110 |
 
-- **One layout for all three sheets** (S10, S11, S16): the journey as a card, `trip.original.label` with `confirm.original`, then `confirm.kept`. S10 has its own title, text and button. S11 adds `confirm.ticket.unknown`.
+- **One layout for all three sheets** (S10, S11, S16): the journey as a card, then `trip.original.label` with `confirm.original`. S10 has its own title, text and button. S11 adds `confirm.ticket.unknown`.
 - `confirm.title.later` is for a later train on the line of the original trip. Without the time, the question would name the disrupted line.
 - `confirm.from` is only read aloud, on the sheets.
-- `confirm.kept.tonight` is for a trip that leaves after midnight. `confirm.late.action` is the button below both S15 titles.
+- `confirm.late.action` is the button below both S15 titles.
 
 ## 8. After switching
 
 | Key | State | Copy | Max |
 |---|---|---|---|
-| trip.switched | S16 | You've switched. You now arrive at **08:43**. | 60 |
+| trip.switched | S16 | You've switched | 28 |
+| trip.switched.arrives | S16 | You now arrive at **08:43**. | 60 |
 | trip.original.label | S10 S11 S16 S20 | Original trip | 28 |
 | trip.route | S16 S18 S20 S21 | From **Alder Street** to **Castle Quay** | 60 |
 | trip.original | S16 | **08:05** **L1**, disrupted | 60 |
@@ -252,7 +255,11 @@ On the disruption screen, the switch shows two icons without words. `filter.labe
 | trip.log.in-app | S2 S3 S5 | In the app since **07:29**. No push sent | 60 |
 | trip.log.off | S4 | No alert sent. Disruption alerts are off | 60 |
 
-The trip card says `trip.switched` as long as the new arrival time holds. `home.trip.switched` replaces it when the new trip runs only if the disrupted line is back, when it is disrupted too, and when the first disruption has ended.
+`trip.switched` stands above the trip card, with `trip.switched.arrives` below it, as long as the new arrival time holds. `home.trip.switched` replaces both when the new trip runs only if the disrupted line is back, when it is disrupted too, and when the first disruption has ended.
+
+Below the card are `trip.original.label` with `trip.original`, and `trip.switch-back` as a button.
+
+The three `trip.log` texts are the record of what the rider was told. They belong on a notifications screen, which is not in the prototype (decision 45). There, `home.trip.alerts-off.action` stands beside `trip.log.off`.
 
 ## 9. Switching back, and when the disruption ends
 

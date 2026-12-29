@@ -11,6 +11,8 @@
 
 **Changed on December 29, at the designer's request** (decision 42). The prototype has no alert settings any more, so S3 and S4 have "Notes" in the Build column, and the requirements B8 and U3 are only in the notes for engineers. The rules for them stay the same.
 
+Later that evening (decisions 43 to 45): Home no longer says when the alert was sent. This record (U9) belongs on a notifications screen, which is not in the prototype. It changes S1 to S5 and S16. After a switch, the trip card shows only the new trip: the message is above it, the original trip and "Switch back" are below it.
+
 ## Decide first
 
 The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26.
@@ -53,7 +55,7 @@ The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26
 | U6 | Expected end time | R6, R014 |
 | U7 | Know when service is back, and return to the original trip | R023, support sessions |
 | U8 | Alert early enough to change plans | R1, R019 |
-| U9 | A record of what the rider was told | Support sessions |
+| U9 | A record of what the rider was told (notes only) | Support sessions |
 | U10 | A way to plan their own journey, also when we offer some | 6 of 41 riders prefer it |
 
 ## States to build
@@ -61,11 +63,11 @@ The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26
 | ID | State | Starts when | Rider sees and can do | Serves | Build |
 |---|---|---|---|---|---|
 | | **Finding out** | | | | |
-| S1 | Trip disrupted, leaves within 60 minutes | A record matches the line, stops and time of a saved or planned trip (answer 9) | Push and Home banner: reason, expected end, new arrival time. The banner also says who issued the alert and when. Opens the disruption screen: the same facts, up to three equal journeys to compare, the source of their times, and a way to plan a different trip. A rider who does nothing keeps the trip, still marked as disrupted. Below it, Home shows when the alert was sent | B1 B2 U1 U4 U5 U6 U8 U9 U10 | P0 |
-| S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead, but before service ends for the night | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, Home says that no push was sent | B1 U4 U8 U9 | Notes |
-| S3 | Alerts set to in-app only | Rider's setting | Home banner, and a badge on the Home tab until the rider opens Home. No push, and Home says so below the trip | B8 U9 | Notes |
-| S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted" and links to the other journeys. Below it, Home says that no alert was sent, because alerts are off, and links to the alert setting | B8 U3 U9 | Notes |
-| S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work, and Home says that no push was sent. The setting explains why and opens the phone's settings | B8 U9 | Notes |
+| S1 | Trip disrupted, leaves within 60 minutes | A record matches the line, stops and time of a saved or planned trip (answer 9) | Push and Home banner: reason, expected end, new arrival time. The banner also says who issued the alert and when. Opens the disruption screen: the same facts, up to three equal journeys to compare, the source of their times, and a way to plan a different trip. A rider who does nothing keeps the trip, still marked as disrupted | B1 B2 U1 U4 U5 U6 U8 U10 | P0 |
+| S2 | Trip disrupted, leaves later than that | Same, more than 60 minutes ahead, but before service ends for the night | Home banner only. Push follows at 60 minutes if the trip is still disrupted. Until then, the notifications screen says that no push was sent | B1 U4 U8 U9 | Notes |
+| S3 | Alerts set to in-app only | Rider's setting | Home banner, and a badge on the Home tab until the rider opens Home. No push, and the notifications screen says so | B8 U9 | Notes |
+| S4 | Alerts off | Rider's setting | No push, banner or badge. The trip itself still says "Disrupted" and links to the other journeys. The notifications screen says that no alert was sent, because alerts are off, and links to the alert setting | B8 U3 U9 | Notes |
+| S5 | Push chosen, but blocked on the phone | Phone permission is denied | In-app alerts still work, and the notifications screen says that no push was sent. The setting explains why and opens the phone's settings | B8 U9 | Notes |
 | | **Choosing** | | | | |
 | S6 | No journeys yet | Journey planner finds none | Says so, with the last check time and the expected end. Check again, or plan a different trip | B4 U6 U10 | P0 |
 | S7 | First journey found after none | Journey planner finds one | New alert, then the normal list | B1 B4 | Notes |
@@ -78,7 +80,7 @@ The designer accepted answers 1 to 6 with the matrix, and 7 to 13 on December 26
 | S14 | Step-free access not known | No access data for a stop or vehicle | Says it is not confirmed. Hidden when the filter is on | U2 | Notes |
 | S15 | A journey drops out while the rider is deciding | Its departure time passes, or it is disrupted too | It stays in place, marked with the reason, and cannot be chosen | B2 | Notes |
 | | **After switching** | | | | |
-| S16 | Switched | Rider confirms | Today's trip shows the new journey, where it leaves from and where it goes, with the original below it and "Switch back". Shows when the alert was sent. If the journey runs only when the disrupted line is back, the confirmation and the trip say so | B3 U7 U9 | P0 |
+| S16 | Switched | Rider confirms | Today's trip shows the new journey, where it leaves from and where it goes, with the original below it and "Switch back". If the journey runs only when the disrupted line is back, the confirmation and the trip say so | B3 U7 | P0 |
 | S17 | Switching back while the original is still disrupted | Rider taps "Switch back" early | Says it is still disrupted and when the line is expected back. The rider decides | B3 | P0 |
 | S18 | The new trip is disrupted too | A record, or a new expected end, affects the chosen journey | New alert and a new list. The first trip stays the original. If there are no journeys, a new alert follows when we find one | B1 B2 B3 | Notes |
 | | **Disruption ends** | | | | |
