@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Disruption alerts and other journeys: engineering notes</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 210mm; font: 7.9pt/1.31 "Helvetica Neue", Arial, sans-serif; color: #2e2e2e; -webkit-print-color-adjust: exact; }
+  header { padding: 5mm 8mm 3.2mm; background: #073590; color: #fff; }
+  h1 { margin: 0 0 1mm; font-size: 16pt; line-height: 1.15; }
+  header p { margin: 0; font-size: 8.6pt; }
+  .links { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; margin: 2.2mm 0 0; padding: 0; list-style: none; }
+  .links b { display: block; }
+  .links a { color: #fff; }
+  main { columns: 2; column-gap: 5.5mm; padding: 3mm 8mm 0; }
+  h2 { margin: 2.1mm 0 .6mm; font-size: 9.6pt; line-height: 1.2; color: #073590; break-after: avoid; }
+  h2:first-child { margin-top: 0; }
+  p { margin: 0 0 .7mm; }
+  ul, ol { margin: 0; padding-left: 3.2mm; }
+  li { margin-bottom: .25mm; }
+  main a { color: #0d49c0; }
+  table { width: 100%; border-collapse: collapse; margin: .4mm 0 .8mm; }
+  tr { break-inside: avoid; }
+  th, td { padding: .35mm 1.5mm .35mm 0; border-bottom: .2mm solid #dedfe5; text-align: left; vertical-align: top; }
+  thead th { color: #525962; font-weight: 500; }
+  tbody th { font-weight: 700; white-space: nowrap; }
+  .todo { padding: 0 1mm; background: #cdd7e9; color: #062b71; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Disruption alerts and other journeys: engineering notes</h1>
+  <p>The app tells riders when their own trip is disrupted. It shows other journeys, and lets them switch and switch back.</p>
+  <ul class="links">
+    <li><b>1. Video</b>To be added</li>
+    <li><b>2. Prototype</b>To be added</li>
+    <li><b>3. All screens</b><a href="https://www.figma.com/design/d25gMYMIoAG4UwbMbBeJww">Figma file</a></li>
+    <li><b>4. Moodboard</b><a href="https://www.figma.com/board/MT1Uo8aVrANxEa0YfKBixi">FigJam board</a></li>
+    <li><b>5. Code and process</b><a href="https://github.com/alex-maslii/transit-disruption-prototype">GitHub repository</a></li>
+  </ul>
+</header>
+<main>
+
+<h2>Flows in the prototype</h2>
+<ol>
+  <li><b>Switch to another journey.</b> Alert, up to three journeys, check sheet, Home with the new trip. “Switch back” stays below it.</li>
+  <li><b>No other journeys yet.</b> The alert says so. The screen shows the last check, “Check again” and “Plan a different trip”.</li>
+  <li><b>The disruption ends.</b> After a switch, the rider sees both trips: keep the new one or switch back. Without a switch, the trip is no longer affected.</li>
+</ol>
+
+<h2>States</h2>
+<p>There are 24. The prototype shows 8: trip disrupted (S1), no journeys (S6), pass not valid (S10), step-free only (S12), switched (S16), switching back early (S17), and ended without or after a switch (S19, S20). The other 16 are only described:</p>
+<table>
+<tbody>
+  <tr><th>S2</th><td>Leaves in over 60 minutes: only on Home. Push at 60 minutes.</td></tr>
+  <tr><th>S3–5</th><td>In-app only, off, or push blocked: see “Alert setting”.</td></tr>
+  <tr><th>S7</th><td>First journey found: new alert, then the list.</td></tr>
+  <tr><th>S8</th><td>End moves by 5 minutes or more: show both times. Remove later trains that no longer fit.</td></tr>
+  <tr><th>S9</th><td>No end time: say so. It has passed: “not confirmed”, never “ended”.</td></tr>
+  <tr><th>S11</th><td>Pass could not be checked: say so. Never show it as valid.</td></tr>
+  <tr><th>S13–14</th><td>No step-free journey: say so, offer all journeys. Access not known: “not confirmed”, and hidden by the filter.</td></tr>
+  <tr><th>S15</th><td>A journey drops out: it stays, with the reason, but is not a button.</td></tr>
+  <tr><th>S18</th><td>New trip disrupted too: new alert and new list.</td></tr>
+  <tr><th>S21</th><td>Ended, but too late for the original: say so, offer later journeys.</td></tr>
+  <tr><th>S22</th><td>Offline: last known facts with their time. Switching waits.</td></tr>
+  <tr><th>S23–24</th><td>Journeys do not load, or a switch fails: say what happened. “Try again”.</td></tr>
+</tbody>
+</table>
+
+<h2>Rules</h2>
+<ul>
+  <li>The app never switches a trip by itself. A switch changes only today’s trip. The first trip always stays the original.</li>
+  <li>Sort journeys by arrival. Keep one of the three places for a later train on the same line, but only when an end time is known. It says “Runs only if L1 is back”.</li>
+  <li>An alert may promise an arrival time only for a journey that the pass covers, that fits the step-free choice, and that does not need the disrupted line.</li>
+  <li>Alert again when: a first journey is found; the end time moves by 5 minutes or more, becomes known or is withdrawn; the new trip is disrupted; the disruption ends. After a switch, only the last two count, and a first journey if the new trip is disrupted.</li>
+  <li>Only an update can end a disruption, never the clock.</li>
+  <li>Ticketing says if the pass is valid for the whole journey. If it is not, warn the rider. They may still switch.</li>
+  <li>Alerts cover saved trips and trips planned in the app, until service ends that night. A search alone does not count.</li>
+</ul>
+<p>The 60 and 5 minutes are our assumptions. Please check them.</p>
+
+<h2>Alert setting</h2>
+<table>
+<thead><tr><th>Setting</th><th style="white-space: nowrap">Lock screen</th><th>In the app</th><th>Alert history says</th></tr></thead>
+<tbody>
+  <tr><th>Push</th><td>Yes</td><td>Yes</td><td>“Alert sent 07:29”</td></tr>
+  <tr><th>In-app only</th><td>No</td><td>Yes</td><td>“In the app since 07:29. No push sent”</td></tr>
+  <tr><th>Off</th><td>No</td><td>Trip is marked</td><td>“No alert sent. Disruption alerts are off”</td></tr>
+</tbody>
+</table>
+<p>If the phone blocks push, it works like in-app only. The setting counts for every alert, also later ones. Start from the rider’s current choice, and keep it apart from offers and news. The record of sent alerts belongs in an alert history, a screen of its own. The prototype shows neither.</p>
+
+<h2>Key wording</h2>
+<table>
+<tbody>
+  <tr><th>Alert</th><td>“Your 08:05 to Castle Quay is disrupted. Take the 08:02 L4 to arrive by 08:43, 12 min later. L1 expected back around 08:30. Reason: Signal failure.”</td></tr>
+  <tr><th>None yet</th><td>“No other journeys yet. We’re still looking.”</td></tr>
+  <tr><th>Pass</th><td>“Your pass is not valid on this journey. You’ll need a different ticket to travel.”</td></tr>
+  <tr><th>Ended</th><td>“Keep your new trip, or switch back to the 08:05.”</td></tr>
+</tbody>
+</table>
+<p>Say “disrupted”, not “cancelled”: the data has no field for that. Show the reason as it comes. An alert never mentions step-free access, because others can read a locked phone. All texts are in <a href="https://github.com/alex-maslii/transit-disruption-prototype/blob/main/workflow/copy.md">copy.md</a>.</p>
+
+<h2>Interactions</h2>
+<ul>
+  <li>The whole journey card is one button. It opens the check sheet.</li>
+  <li>“Switch back” on Home asks first. When the disruption has ended, both buttons act at once.</li>
+  <li>“Step-free only” must search again for up to three journeys, and the choice is remembered. The prototype only hides the journey with stairs.</li>
+  <li>Back closes an open sheet first, without a switch. The second tap of a double tap does nothing on new content.</li>
+</ul>
+
+<h2>Accessibility: WCAG 2.2 AA</h2>
+<ul>
+  <li>Status is always in words, never only in color. Text has at least 4.5:1, also while pressed. Touch targets are at least 44 × 44.</li>
+  <li>At 200% text and at 320 px width, nothing is cut. With reduced motion, nothing slides.</li>
+  <li>Changes on a screen are read aloud without moving the focus. An open sheet keeps the focus inside, and it is not lost when the sheet closes.</li>
+  <li>The spoken name of a journey is a full sentence, so it differs from the screen (2.5.3). In an iPhone app, add names for voice control.</li>
+  <li>Last check of the iPhone version: 111 of 122 passed, none failed, 2 accepted by the designer, 3 do not apply, 6 need a person with an iPhone.</li>
+  <li><b>Not checked yet:</b> a real phone, VoiceOver, TalkBack, and riders. Test the step-free switch first: its two icons have no visible words.</li>
+</ul>
+
+<h2>iPhone and Android</h2>
+<p>Both have the same flows, words, order and colors. Android uses Roboto, touch targets of 48 × 48, and Ionic’s Android back button, tab bar and sheet. <span class="todo">Full list: to be added after the Android check.</span></p>
+
+<h2>How to measure success</h2>
+<p>Log four events, if the systems allow it: alert sent, journeys opened, switched, switched back. Then watch three things: how many affected riders open the other journeys, how many ask support what to do, and how many say that nobody told them.</p>
+
+<h2>Out of scope</h2>
+<p>The operator’s tool that publishes disruptions, the trip planner itself, riders who are already traveling, email and SMS alerts, vouchers, and refunds.</p>
+
+<h2>Open questions about the data</h2>
+<ol>
+  <li>Does a disruption record give the direction, the departures, and whether a train is cancelled or late?</li>
+  <li>Does an update confirm the end, or withdraw a wrong alert?</li>
+  <li>Does it have an ID, an issuer, an issue time and an update time?</li>
+  <li>Do saved trips store a departure time and days?</li>
+  <li>When does service end each night? 03:00 is a placeholder.</li>
+  <li>Can the planner avoid disrupted lines and include replacement buses? Are its times live?</li>
+  <li>Is there step-free data for stops and vehicles?</li>
+  <li>Does ticketing answer for a whole journey, and when there is no ticket? Can the answer change when the disruption ends?</li>
+  <li>Can ticketing give the extra cost of another ticket?</li>
+</ol>
+
+<h2>AI tools and confidentiality</h2>
+<p>Agents in Claude Code did the research, texts, code and tests. The designer made the main decisions. 18 AI errors are logged, with how each was found. <span class="todo">ChatGPT and Figma Make: to confirm.</span> Raw research, quotes and the client’s name stay out of the repository. All names, lines and times here are invented.</p>
+</main>
+</body>
+</html>
