@@ -1,54 +1,99 @@
 # Visual direction
 
-**Proposal for decision 3, December 25, 2026, updated December 26 after the survey check. Not approved yet.** White pages, plain rows and one near-black button, after Airbnb, Uber and Bolt. Pictures: [our screens](sketches/).
+**Decision 3 is made.** The look started with the designer's own files of December 26, 2026: a [picture](look/Transit-Route-Badges.svg) of "Compare" and "Check", and a [palette](look/Transit-Palette.css). The designer then tried it in the app and changed it on December 27 and 29. This page describes the look as it is now. See decisions 28 to 31, 36 to 38, 41 and 42 in the [decision log](decision-log.md).
 
-## Open decisions
+<img src="look/Transit-Route-Badges.svg" width="960" alt="The designer's picture, where the look started. Compare: the disruption screen with three journeys. Check: a sheet over it. The frames for Alert, Home and New trip are empty">
 
-- **Buttons: near-black or blue?** We propose near-black, because blue is also the disrupted line.
-- **Valid ticket: plain or green check mark?** We propose plain, because green is also a line.
-- **Left out:** the [extra cost](https://d3cez36w5wymxj.cloudfront.net/wp-content/uploads/2026/01/22092923/Disruption-Improving-Passenger-Experience-Jan26.pdf#page=12) of another ticket. We do not know if ticketing has it, so engineering has to answer.
+## What changed since the picture
 
-## Color and contrast
+| In the picture | In the app | Decision |
+|---|---|---|
+| Yellow main button, warning icon and bus badge | Blue button, blue or white icon, light blue badge | 31 |
+| Blue headings, times and arrows | Black, with grey arrows | 31 |
+| Minutes later ("+12 min") in bold blue | A small grey chip with black text, so the times stand out | 36 |
+| "Blue line", "Green line", "BUS" | L1, L4, 901 | 30 |
+| "Pass valid" in bold | Regular, like the step-free status beside it | 30 |
+| Step-free switch, 84 × 46, with a light circle on the chosen side | 72 × 40, centered beside the place and the planned arrival. The circle has a dark ring, because it is too faint alone | 29, 30, 41 |
+| 21 between parts, 12 between journeys | 14 and 10, so that "Plan a different trip" is on the first screen | 41 |
+| "Updated 07:31" below the list | Two short lines: where the times come from, and who issued the disruption | 29, 38 |
+| "Step-free" for the bus | "Low-floor bus" | 29 |
 
-| Color | Value | Use | On white | On grey |
-|---|---|---|---|---|
-| Near-black | `#16181D` | Text, main button, keyboard focus | 17.8:1 | 15.7:1 |
-| Grey | `#565B66` | Small details, bus badge | 6.8:1 | 6.0:1 |
-| Red | `#A8200D` | Problems, with words. Alert badge | 7.3:1 | 6.5:1 |
-| Blue line | `#0A55C4` | Line badge only. Set by the operator | 6.8:1 | 6.0:1 |
-| Green line | `#11652B` | Line badge only. Set by the operator | 7.2:1 | 6.4:1 |
-| Switch | `#868B96` | A switch that is off | 3.4:1 | 3.0:1 |
-| Light grey | `#F0F1F4` | Notices, second button | | |
-| Border | `#D9DCE3` | Thin lines, card borders | | |
-
-## Type and size
-
-- iOS system font. Sizes in rem, so text grows with the phone setting.
-- **28 bold:** page title, main time. **20 bold:** headings, times in rows. **16 semibold:** buttons, minutes later.
-- **16:** main text, ticket status. **14:** step-free, source. **13 bold:** line badge. **12:** alert badge. **10:** tabs.
-- Margin 16. Main button 56 high, second 50, small 44. Rows 48 or more. Corners 12, line badge 6.
+**In the code:** colors are in `src/palette.css`, everything else in `src/theme.css`. Tests fail if a screen uses any other value or if a contrast is too low. The frame around the phone and the hotspots (decision 32) belong to the presentation, not to the app.
 
 ## Rules
 
-1. Color marks lines and problems, nothing else. At most one near-black button on each screen or sheet.
-2. Journeys are rows with thin lines between them. Cards are for the rider's own trip and B's suggestion. Every list ends with the source of its times, then "Plan a different trip" as a second button.
-3. Bold times on the left, bold minutes later on the right. Line, ticket and step-free status below. The ticket comes first and is larger, because 33 of 42 riders rated it important. On a short screen (664 px high), all three journeys still fit above the tab bar.
-4. A journey that cannot be chosen is not dimmed. Words say why.
-5. Text starts at the left edge, also in sheets. No drawings and no offers on disruption screens.
-6. Icons are Ionicons: outline, filled for the open tab, always with text beside them.
-7. Keyboard focus is a 2 px near-black line with a 2 px gap. On rows and tabs it is inside the edge.
-8. At 200% text nothing is cut, hidden or shortened. Pages and sheets scroll, and the tab bar grows.
+1. The dark header says what happened. White cards below it hold what the rider can do.
+2. Blue marks what the rider can tap. Apart from that, only the header, warning icons, and the L1 and bus badges are blue.
+3. At most one filled button on each screen or sheet. When two answers are equal, both are white with a blue border.
+4. Color never stands alone. A word, a number or an icon always says what is meant.
+5. A journey looks the same on the list, on the sheet and on Home: times first, then the line, then ticket and step-free status. The ticket stands first, because 33 of 42 riders rated it important. On the list, the whole card is one button.
+6. A list ends with "Plan a different trip", then one line on the source of the times and one on who issued the disruption.
+7. Icons have words beside them. The exceptions are arrows and the step-free switch.
+8. Keyboard focus is a 2 px line: black on light areas, white on the header. After a tap it does not show, except on a text field.
+9. At 200% text nothing is cut or shortened. Columns move below each other, and pages and sheets scroll.
 
-## Ionic parts, version 9.1.2 in iOS mode
+## Color
 
-| Part | Component | What we change |
-|---|---|---|
-| Buttons | `ion-button` | Color, corner, height |
-| Journey row | `ion-item` | Own layout inside |
-| Badges | `ion-badge` | Line: color, corner. Alert on the Home tab (S3): red, white number |
-| Notice | None | Our own light grey block with `ion-icon` |
-| Sheets | `ion-modal` | Corner. As high as the content, then it scrolls |
-| Switches | `ion-toggle` | Darker "off" color. The default is about 1.2:1 |
-| Alert setting | `ion-radio-group` | Second line under each choice |
-| Tabs | `ion-tab-bar` | Color. Label and height in rem, so they grow |
-| Focus | `.ion-focused` | Our own line. The default fill is about 1.4:1 |
+| Color | Value | Use | Contrast |
+|---|---|---|---|
+| Header blue | `#073590` | Header, L1 badge | White on it: 10.9:1 |
+| Action blue | `#0D49C0` | Main button, second button, links, open tab, warning icon on a card | On white, and white on it: 7.7:1. On the page: 7.0:1 |
+| Dark blue | `#062B71` | Number on the bus badge, ring and icon on the chosen side of the switch | On light blue 9.1:1, on white 13.2:1 |
+| Light blue | `#CDD7E9` | Bus badge, circle on the chosen side of the switch | Never carries meaning alone |
+| Black | `#2E2E2E` | Headings, times, minutes later, main text, vehicle icons, keyboard focus | On white 13.6:1, on the page 12.3:1, on the chip 11.5:1 |
+| Grey | `#525962` | Step-free status, small text, arrows, other tabs | On white 7.1:1, on the page 6.4:1 |
+| Control grey | `#737781` | Side of the switch that is not chosen, field border | On white 4.48:1 |
+| Green | `#087B47` | Valid pass, L4 badge, check mark after a switch | On white, and white on it: 5.3:1 |
+| Red | `#C22632` | Pass not valid, disrupted trip | On white, and white on it: 5.8:1 |
+| Chip | `#EBECF0` | Behind the minutes later. Not in the designer's palette | Never carries meaning alone |
+| Page | `#F4F4F4` | Page and sheet. Cards are white | |
+
+Icons on the header are white. Blue and green are too dark there, with 1.4:1 and 2.0:1.
+
+**Under the mouse and while pressed,** a button keeps the color of its text, and only the ground behind it changes. White buttons then have 7.1:1 and 6.3:1, the back button 8.9:1 and 6.8:1, blue buttons 5.7:1. A pressed journey gets a lighter ground than a pressed button, because of its green text: 4.6:1 or more.
+
+## Type, space and size
+
+- **Font:** Helvetica Neue, as in the picture. Sizes are in rem, and 1rem is 16 px at the normal text size of the phone. Text and icons grow with that setting until 1rem is a tenth of the screen width: 200% at 320 px, 251% on an iPhone 17.
+- **Bold:** 27 place and page title, 25 times, 24 title of a sheet, 23 title on the header, 20 title on a card, 18 main button, 17 second button, 16 small button, 14 badge.
+- **Regular:** 16 main text, 15 ticket, step-free status and details, 14 sources. **Medium:** 14 minutes later, 12 tabs, which are bold when open.
+- **Space:** 16 at the sides, 10 between journeys, 14 between other parts. Inside a card, 20 at the sides, or 16 on phones up to 400 px wide.
+- **Corners:** sheet 30, page 26, card 19, field 13, badge 4. Buttons and the chip have round ends.
+- **Chip:** 24 high, with 9 of space at each side. Without room beside the times, for example at 320 px or with 200% text, it moves below them.
+- **Touch:** main button 54 high, second 52, small 44. The step-free switch is 40 high, but reacts on 44. Nothing is smaller than 44 × 44.
+- **Short screens** (up to 760 px high on a phone, such as an iPhone 17 in Safari, or a window up to 820 px high on a computer) have 8 between journeys and 12 between other parts. Three journeys and "Plan a different trip" then fit above the tab bar, down to 390 × 664. At 360 × 640, only the journeys fit.
+
+## The other screens
+
+The picture shows only "Compare" and "Check". The other screens of the [three flows](flows.md) follow it:
+
+| Screen | How |
+|---|---|
+| Alert on the lock screen | The phone's own style, with the train icon on header blue |
+| Home with a disruption | Only the title is on the header. A white card has the warning icon, the news and the main button. The trip below it looks like a journey |
+| Home after a switch | The new trip looks like a journey, with a green check mark above it and its start and destination below. Then the original trip and a small "Switch back" |
+| Pass not valid, switch back | Sheets like "Check", with their own title, sentence and button |
+| No other journeys | A white card says so. Below it: "Check again" in blue, then "Plan a different trip" |
+| The disruption has ended | A white check mark on the header. After a switch, two cards: the new trip with its chip, then the original one. Each has its own white button |
+| Plan, Tickets, Account | The title on the header. These pages belong to the existing app, so they have only what the flows need |
+
+## What is weak
+
+All text has at least 4.5:1, also under the mouse and while pressed. Every shape that carries meaning has at least 3:1. An automated check (axe, WCAG 2.2 AA) finds no problem on any screen, at three sizes. These points are weak:
+
+- **The step-free switch has no visible words.** The designer decided this twice (decisions 30 and 37). Two reviews by AI agents, the [quality check](quality-report.md) and the [first look](first-look.md), found its two icons hard to understand. So it is the first thing to test with riders. Screen readers hear "Step-free only". If riders do not understand it, the words can go back next to it.
+- **The list has no visible title.** Above it stands only "Castle Quay". The first look missed words such as "Other ways to" there. The designer added them and took them out again for space (decisions 38 and 41). Screen readers still hear them.
+- **Blue and green each mean two things.** Blue is the next step and the disrupted L1. Green is a valid pass and L4. Only the words and numbers make the difference.
+- **White cards are faint on the grey page** (1.1:1). Their words identify them, so WCAG does not ask for more. If riders miss a card in a test, a line in control grey is enough.
+- **Tab names almost touch** at the largest text size: 4 px are left between "Tickets" and "Account". Nothing is cut.
+- **Not checked yet:** a real phone, VoiceOver, Android. The version of December 27 works in [Safari on a simulated iPhone 17](quality/iphone-safari.png) with iOS 27. The spacing has changed since then.
+
+## iPhone and Android
+
+The prototype will cover both (decision 27). The iPhone version comes first. This page describes the iPhone. Android is then the same app, with the same flows, words, order on the screen and colors. It follows Google's interface guidelines: Roboto, a touch size of 48 × 48 instead of 44 × 44, and Ionic's Android versions of the back button, tab bar and sheet.
+
+**From Ionic 9:** back button, buttons, sheet and tab bar. **Our own:** journey cards, line badges and the step-free switch. Two of Ionic's defaults are too faint, so we changed them: the keyboard focus (about 1.4:1) and the text of some buttons while they are pressed (down to 1.2:1).
+
+## Still open
+
+The [extra cost](https://d3cez36w5wymxj.cloudfront.net/wp-content/uploads/2026/01/22092923/Disruption-Improving-Passenger-Experience-Jan26.pdf#page=12) of another ticket. We do not know if ticketing has it, so engineering has to answer.

@@ -1,8 +1,10 @@
 # Directions
 
-Three ways from an alert to a new trip, for decision 1. **Proposal, December 25, 2026. We recommend A.**
+Three ways from an alert to a new trip. **The designer chose A, "You choose", on December 26, 2026** (decision 1). B and C stay on this page as the rejected options, so a reviewer can see what we compared.
 
-This set comes from research into transit apps, rider studies and the business. It replaces the first sketches, which are saved under the tag `directions`. All pictures come from [screens.html](sketches/screens.html). Download it to see every screen in a browser. The sources are linked below and in [references](references.md).
+**Old names on this page:** the comparison stays as it was when the designer chose, so its pictures and texts say Blue line (now L1), Green line (now L4), replacement bus (now 901), and "about" (now "around"). Since December 27, the alert in A also says which train to take, as in B ([decision 38](decision-log.md)).
+
+This set comes from research into transit apps, rider studies and the business. It replaces the first sketches, which are saved under the tag `directions`. All pictures come from [screens.html](sketches/screens.html). Download it to see every screen in a browser. The prototype has the designer's [final look](visual-direction.md), with shorter words on "Compare" and "Check". The sources are linked below and in [references](references.md).
 
 ## Why these three
 
@@ -21,7 +23,7 @@ So the directions differ in what the rider decides first: which journey to take 
 - Every journey shows its times, minutes later, line, ticket status and step-free status. "Plan a different trip" is below them.
 - After a switch, Home shows the new trip. The original trip and "Switch back" are below it.
 
-## A. You choose
+## A. You choose (chosen)
 
 **The difference:** we show up to three equal journeys, and the rider compares them.
 
@@ -38,9 +40,9 @@ So the directions differ in what the rider decides first: which journey to take 
 - **For the business:** one screen shows riders what they can do next. It works in every approved state, also with one journey or none.
 - **Main risk:** riders have the most to read in a hurry: three rows with time, line, ticket and step-free status.
 - **Our survey, for:** no first choice has a majority, and 10 of 18 daily commuters did not rate trust in our suggestions 4 or 5. **Against:** 26 of 42 did not know what to do, and three rows still leave the choice to them.
-- **Extra work:** none of its own. The states and the alert are approved, and its two texts in section 12 of the [copy](copy.md) are drafted.
+- **Extra work:** none of its own. Its [states](state-matrix.md) and all its [texts](copy.md) are approved.
 
-## B. We suggest
+## B. We suggest (rejected)
 
 **The difference:** we put one journey first and say why, and the rider accepts it or opens the others.
 
@@ -61,7 +63,7 @@ So the directions differ in what the rider decides first: which journey to take 
 - **Extra work, the rule:** the [approved rule for the alert time](state-matrix.md) is a start. It does not say what to suggest when the pass covers no journey, when it could not be checked, or when it covers only a train that depends on the disrupted line. The alert and the step-free reason need new text.
 - **Extra work, the check:** three approved states use the check sheet that B skips: too late for this journey (S15), today's trip only (S16) and could not switch (S24). In B the card shows these texts itself: "This changes today's trip only" above the button, and the other two in place of it, with "See other journeys" or "Try again".
 
-## C. Wait or go
+## C. Wait or go (rejected)
 
 **The difference:** we ask one question first: wait for the line, or go another way?
 
@@ -77,8 +79,8 @@ So the directions differ in what the rider decides first: which journey to take 
 - **Supported by:** the 41% who would wait for updates, although that does not always mean waiting for their line. A UK passenger watchdog asks operators to say clearly when riders should wait ([page 9][tf9]). A later departure was the most common first choice of our riders, but only by two answers.
 - **Our survey, for:** R030 wants a later train on the same line, and R014 mostly needs the expected end. **Against:** 28 of 42 want something other than a later departure first.
 - **For the business:** riders who wait get a status to follow. In our research, riders want the expected end and a way back to their line.
-- **Main risk:** it needs an expected end, which can move or be missing. The alert also gives an arrival time that depends on the disrupted line. Choice 1 in [copy additions](copy-additions.md) recommends against that.
-- **Extra work:** a "waiting" state and screen that are not in the approved matrix, and about eight new texts. Section 12 of the copy still describes the first C, which compared journeys on a time line.
+- **Main risk:** it needs an expected end, which can move or be missing. The alert also gives an arrival time that depends on the disrupted line. The approved [alert rules](state-matrix.md) do not allow that.
+- **Extra work:** a "waiting" state and screen that are not in the approved matrix, and about eight new texts.
 
 ## Compare
 
@@ -91,13 +93,15 @@ So the directions differ in what the rider decides first: which journey to take 
 | **Extra work** | None | A rule, two texts, and three states on the card | A state, a screen and about eight texts |
 | **Choose it if you believe** | Riders know what they need | Riders want one answer, fast | Most riders would rather wait |
 
-## Why we recommend A
+## Why A
+
+The designer chose A as we recommended. These were our reasons.
 
 A hides nothing. In our example, its first row is the journey that B suggests and its last row is the wait that C offers. It also needs no new states.
 
 If a test shows that riders get stuck on three rows, we can make the first row larger. That is B, built from the same parts.
 
-**The survey was checked again on December 26, and A stays our recommendation.** The strongest point for B is that most riders want help, and A gives it too: its first row is the earliest arrival. The strongest point against B is that daily commuters trust suggestions least, and they ride most. The check also found five small gaps. They were the same in A, B and C, so they do not affect this choice, and they are now closed: see the [research summary](research-summary.md).
+**The survey was checked again on December 26, before the choice, and A stayed our recommendation.** The strongest point for B is that most riders want help, and A gives it too: its first row is the earliest arrival. The strongest point against B is that daily commuters trust suggestions least, and they ride most. The check also found five small gaps. They were the same in A, B and C, so they do not affect this choice, and they are now closed: see the [research summary](research-summary.md).
 
 Our survey is small and riders chose to take part, so its counts show a tendency, not proof. No direction has been tested with riders yet.
 
