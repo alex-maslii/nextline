@@ -11,7 +11,7 @@
 
 **Changed on December 29, at the designer's request** (decision 42). The prototype has no alert settings any more, so S3 and S4 have "Notes" in the Build column, and the requirements B8 and U3 are only in the notes for engineers. The rules for them stay the same.
 
-Later that evening (decisions 43 to 45): Home no longer says when the alert was sent. This record (U9) belongs on a notifications screen, which is not in the prototype. It changes S1 to S5 and S16. After a switch, the trip card shows only the new trip: the message is above it, the original trip and "Switch back" are below it.
+Later that evening (decisions 43 to 46): Home no longer says when the alert was sent. This record (U9) belongs on a notifications screen, which is not in the prototype. It changes S1 to S5 and S16. After a switch, the trip card shows only the new trip. The message is in the header, the original trip and "Switch back" are below the card.
 
 ## Decide first
 
