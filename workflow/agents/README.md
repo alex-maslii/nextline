@@ -2,7 +2,7 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 29, 2026, 21:45 CET
+**Last update:** December 29, 2026, 22:16 CET
 
 ## Now
 
@@ -10,8 +10,9 @@ Who does what, and what is happening now. The Coordinator updates this page at e
 - **The designer chose direction A** and answered the seven open choices. The [final look](../visual-direction.md) came from the designer the same day: dark blue header, white cards, line badges and icons. It is now in the app. On December 27, blue replaced its yellow.
 - **States + copy** moved the new texts and the seven answers into the approved [copy](../copy.md) and [state matrix](../state-matrix.md). The shorter words of the final look are in there too: 170 texts in total.
 - **Prototype build** made the screens of [direction A](../directions.md), first with a [basic UI](../sketches/basic-ui.png), now in the final look. All changes from the review are in ([decisions 30 to 46](../decision-log.md)). The biggest one: the prototype shows only the three [main flows](../flows.md) instead of a list of 24 states. It now makes the Android version.
-- **Visual direction** built the final look from the designer's files, with the shorter words of the picture. Its two pages wait for the designer's approval. It now makes a FigJam moodboard with the screens from other apps.
-- **Quality check** compared the four main flows with the brief, found one gap and shortened its [checklist](../quality-checklist.md) to 126 checks. It has run the list five times. In the last run, 111 of 122 checks passed and none failed, see the [quality report](../quality-report.md). Next it checks Android. **Handoff + slides** follows after the moodboard.
+- **Visual direction** built the final look from the designer's files, with the shorter words of the picture. The designer has approved its two pages. Its [FigJam moodboard](https://www.figma.com/board/MT1Uo8aVrANxEa0YfKBixi) shows 18 screens from 14 other apps, and what we took from each one.
+- **Quality check** compared the four main flows with the brief, found one gap and shortened its [checklist](../quality-checklist.md) to 126 checks. It has run the list five times. In the last run, 111 of 122 checks passed and none failed, see the [quality report](../quality-report.md). Next it checks Android.
+- **Handoff + slides** writes the engineering notes, then the slides and the script for the video.
 - **Next for the designer:** sign in to Vercel once, and decide how the reviewer gets into this repository. Open points are in the [project log](../project-log.md#open-issues).
 
 ## Who does what
@@ -22,11 +23,11 @@ A linked name opens the agent's written brief. The others were briefed in their 
 |---|---|---|---|---|---|
 | Coordinator | All | Briefs the agents, saves every decision point, keeps this page and the project log | `project-log.md`, `agents/` | Working | Every decision |
 | States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Done | Decision 2 |
-| Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/` | Final look done. Two pages wait for approval | Decision 3 |
+| Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/` | Final look and moodboard done | Decision 3 |
 | [User research](user-research.md) | 2 | Checks the rider survey again and makes sure the product covers what riders need | `research-summary.md`. Updated `directions.md`, `visual-direction.md` and the draft texts | Done | Before decisions 1 and 3 |
 | [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | iPhone done: three main flows, also tested in Safari on a [simulated iPhone](../quality/iphone-safari.png). Working on Android | Decision 5 |
 | [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Fifth check done, no failures. Waits for Android | Decision 5 |
-| [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, script for the video | `handoff/` | Next | Decision 6 |
+| [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, script for the video | `handoff/` | Working | Decision 6 |
 
 ## Chats
 
@@ -43,7 +44,7 @@ In Orca, open the tab with the agent's name. In a terminal, run `claude --resume
 | Prototype build | `c25b7a63-a079-4c4c-bf8c-5ac88c044f49` | Coordinator | Phase 3: setup, trip rules, tests, screens |
 | Quality check | `7d66fea4-955e-48db-937b-0753821ff1e7` | Coordinator | Phase 4: checklist and report |
 | User research | `4b3fbca4-686a-4a32-bd3e-fd3c2f9a9034` | Coordinator | Phase 2: second look at the rider survey, updates to the documents |
-| Handoff + slides | `34907dd1-5d83-4326-890a-5f7356cc8d4d` | Coordinator | Phase 5: notes, slides, video outline |
+| Handoff + slides | `34907dd1-5d83-4326-890a-5f7356cc8d4d` | Coordinator | Phase 5: notes, slides, script for the video |
 
 The first two chats belong to an older project folder. Resume them from there. Two more chats in that folder are not project work: a question about using Claude Code (`02a48336-78c8-4af8-b3e0-0ae10fb6e021`) and an empty one (`d7adda59-4af5-4612-bfcf-891dfc24b82e`).
 
