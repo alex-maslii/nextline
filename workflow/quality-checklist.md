@@ -1,6 +1,6 @@
 # Quality checklist
 
-Part 1 of the [Quality check](agents/quality-check.md) work. First written on December 25, 2026, before any screen existed. Shortened on December 27 to the [main flows](flows.md) (decision 34), after a comparison of the flows with the brief. Brought up to date later that day with decisions 36 to 39, and on December 29 with decisions 41 to 46: three flows, no alert settings. Results are in the [quality report](quality-report.md).
+Part 1 of the [Quality check](agents/quality-check.md) work. First written on December 25, 2026, before any screen existed. Shortened on December 27 to the [main flows](flows.md) (decision 34), after a comparison of the flows with the brief. Brought up to date later that day with decisions 36 to 39, and on December 29 with decisions 41 to 46: three flows, no alert settings. The Android checks were added that evening, when the Android version was ready. Results are in the [quality report](quality-report.md).
 
 **Sources:** the [main flows](flows.md), the requirements, answers and rules in the [state matrix](state-matrix.md), the [interface copy](copy.md), the [decision log](decision-log.md) up to decision 46, and [WCAG 2.2](https://www.w3.org/TR/WCAG22/), W3C Recommendation of December 12, 2024. Where [visual direction](visual-direction.md) and the decision log differ, the decision log counts.
 
@@ -14,8 +14,10 @@ Part 1 of the [Quality check](agents/quality-check.md) work. First written on De
 | Text | 12 |
 | WCAG 2.2 A and AA | 44 |
 | Whole run | 9 |
-| For a person | 6 |
-| **Total** | **122** |
+| For a person, iPhone | 6 |
+| Android | 21 |
+| For a person, Android | 4 |
+| **Total** | **147** |
 
 95 more checks are for states that are not in the prototype. They are at the end and are not counted. Of the 55 WCAG criteria at levels A and AA, 44 apply and 11 do not.
 
@@ -32,6 +34,7 @@ Part 1 of the [Quality check](agents/quality-check.md) work. First written on De
 | Name | Setting |
 |---|---|
 | Phone | 390 × 844 CSS px, touch, iPhone version. The default for every check |
+| Android | 412 × 915 CSS px, touch, Android version (`phone=android` in the address). The default for the `AND` checks |
 | Narrow | 320 CSS px wide |
 | Computer | Windows of 1453 × 843, 1440 × 755 and 1366 × 650, with the list of flows beside the phone. The first is the window for the presentation |
 | Large text | Text at 200% |
@@ -234,31 +237,42 @@ An agent cannot do these. The designer does them on a real iPhone. Until then th
 | HUMAN-5 | A real push on the lock screen | Title and body can be read, and tapping opens the disruption screen. If the prototype only imitates push, this stays "not checked" | S1 |
 | HUMAN-6 | Safari on an iPhone: swipe back from the left edge on the disruption screen, on Plan and with a sheet open | One swipe goes back one screen, once. An open sheet closes and nothing is switched | First look, point 11 |
 
-## 6. Android, later
+## 6. Android
 
-The iPhone version comes first (decision 27). These checks are **not in the total**. They become checks with IDs when the Android version starts.
+The Android version is the same app with a second style. What cannot differ is not checked again: the rules, the order of the journeys and the data. The numbers are in dp, which are CSS px in the prototype. "Google" means [Material Design 3](https://m3.material.io/).
 
-**Run again on Android**
+| ID | Steps | Expected result | Source |
+|---|---|---|---|
+| AND-1 | Each of the three flows from start to end, then every other way out | Each flow can be finished. No screen is broken, empty or a dead end, and the browser reports no errors | REQ-B7, RUN-2 |
+| AND-2 | Compare every visible and spoken text with the iPhone version | Same words in the same order. Only the first line of the alert may differ | COPY-1 to COPY-13, [visual direction](visual-direction.md) |
+| AND-3 | Measure the font, size and weight of titles and buttons | Roboto. Titles of pages 22, title of the disruption 28, buttons 16, small buttons 14. Titles and buttons are medium | Google: [type scale](https://m3.material.io/styles/typography/type-scale-tokens) |
+| AND-4 | Look at the header with a back button | The bar is 64 high. An arrow of 24 without a visible word, with the spoken name "Home" | Google: [app bars](https://m3.material.io/components/app-bars/specs), 4.1.2 |
+| AND-5 | Look at the tabs, and open each one | 64 high, icons 24, and a pill of 56 × 32 behind the icon of the open tab only | Google: [navigation bar](https://m3.material.io/components/navigation-bar/specs) |
+| AND-6 | Measure the buttons. Put the mouse over them, then hold them down | 56 high, small ones 40 with a touch area of 48. The color of the text covers the button by 8%, then 10% | Google: [buttons](https://m3.material.io/components/buttons/specs), [state layers](https://m3.material.io/foundations/interaction/states/state-layers) |
+| AND-7 | Measure corners and fields | Cards 12, sheet 28, fields 4. Fields are 56 high | Google: [cards](https://m3.material.io/components/cards/specs), [text fields](https://m3.material.io/components/text-fields/specs) |
+| AND-8 | Open every kind of sheet, also on short screens and at Large text | At least 72 free above it. All of it can be reached by scrolling. It closes with "Go back" and with a tap beside it | Google: [bottom sheets](https://m3.material.io/components/bottom-sheets/specs) |
+| AND-9 | Measure every control in the app, in four sizes | At least 48 × 48, with 8 or more between cards and buttons. Tabs touch each other, as in Google's own bar | [Google: touch target size](https://support.google.com/accessibility/android/answer/7101858) |
+| AND-10 | Look at the alert, on a phone and on a computer | Round app icon, then app name and time, then title and text, below the clock. On a computer, a frame 412 wide with camera, signal, battery and gesture line | S1-1, Coordinator |
+| AND-11 | In both engines: the browser's back button on every screen, with a sheet open, and after a switch | An open sheet closes first and nothing is switched. Then the previous screen opens | RUN-8, [Google: predictive back](https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back) |
+| AND-12 | In both engines: contrast of text, icons and controls, also under the mouse, held down, and under a finger | Text 4.5:1, large text, icons and controls 3:1 | 1.4.3, 1.4.11 |
+| AND-13 | 320 wide, Large text, both together, landscape, wider text spacing, short screens | Nothing is cut off, covers something else or scrolls sideways | 1.3.4, 1.4.4, 1.4.10, 1.4.12 |
+| AND-14 | Keyboard: all three flows | Everything can be used, in a sensible order. The focus can be seen, is never hidden and never lost | 2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.4.11 |
+| AND-15 | Read the accessibility tree of every screen and sheet, and the status messages | Headings, names and roles are right. An open sheet is the only thing that can be reached. The switch is spoken | 1.3.1, 4.1.2, 4.1.3 |
+| AND-16 | Reduced motion, all three flows | Pages and sheets appear without movement | RUN-3 |
+| AND-17 | Automated scan on every screen and sheet, at 390 wide, Narrow and Large text | No violations | RUN-4 |
+| AND-18 | Press a button, move away and let go. Click twice on the alert, a journey and each button | Moving away cancels. The second click does nothing on the new screen | 2.5.2, RUN-9 |
+| AND-19 | All flows in the three windows of a computer | Every button can be reached. At 1453 × 843 no button is cut off | RUN-2 |
+| AND-20 | Use the switch between iPhone and Android beside the phone | It changes the version and keeps the flow. The chosen side is marked, also for a screen reader | Coordinator |
+| AND-21 | Look at the colors, buttons and icons, and at what tells states apart | As in RUN-6 and 1.4.1. The open tab is not marked by color alone | RUN-6, 1.4.1 |
 
-| Checks | Why |
-|---|---|
-| REQ-B7, RUN-2 | Android versions of the tab bar and page header |
-| S1-1, HUMAN-5 | Push looks and works differently |
-| S10-1, S16-1, S17-1 and S20-2, wherever a sheet opens | Android version of the sheet, and the back button |
-| S12-1 | Android version of the switch |
-| WCAG 1.3.1, 1.3.4, 1.4.1, 1.4.3, 1.4.4, 1.4.10, 1.4.11, 1.4.12, 2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.4.11, 2.5.1, 2.5.2, 2.5.7, 2.5.8, 4.1.2 and 4.1.3 | Other components, font and sizes |
-| RUN-3, RUN-4, RUN-6 | Other movement, markup and styling |
-| COPY-1 to COPY-13, on a sample of screens | Same words, but a wider or narrower font |
+**For a person with an Android phone**
 
-**Different on Android**
-
-| Topic | Expected result | Source |
-|---|---|---|
-| Touch size | At least 48 × 48 dp, with 8 dp or more between targets | [Google: touch target size](https://support.google.com/accessibility/android/answer/7101858) |
-| Back button and back gesture | An open sheet closes first and nothing is switched. Then the previous screen opens. Never a way around "Go back" that changes the trip | [Google: predictive back](https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back) for the gesture. The order is our own expectation, to confirm with the designer |
-| Text size | The phone's largest font size, up to 200%, with nothing cut off | [Google: font scaling in Android 14](https://developer.android.com/about/versions/14/features) |
-| Screen reader | TalkBack instead of VoiceOver, for HUMAN-1 to HUMAN-3. A person does this on a real phone | B6 |
-| Same as on iPhone | Flow, words, order on the screen and colors | [Visual direction](visual-direction.md) |
+| ID | Steps | Expected result | Source |
+|---|---|---|---|
+| AND-22 | TalkBack, eyes closed: flow 1 to the new trip and back, "Check again" in flow 2, and every sheet | As in HUMAN-1 to HUMAN-3. The arrow is read as "Home" and "button" | B6 |
+| AND-23 | The largest font size of the phone, then also the largest display size, flow 1 | Text grows up to 200% and nothing is cut off | [Google: font scaling in Android 14](https://developer.android.com/about/versions/14/features) |
+| AND-24 | Chrome on Android: the back gesture from both edges, and the back button with three-button navigation. On the disruption screen, on Plan and with a sheet open | One gesture goes back one screen. An open sheet closes first and nothing is switched | Predictive back |
+| AND-25 | A real push on the lock screen | Title and body can be read, and tapping opens the disruption screen. If the prototype only imitates push, this stays "not checked" | HUMAN-5 |
 
 ## Not in the prototype
 

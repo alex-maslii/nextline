@@ -1,23 +1,71 @@
 # Quality report
 
-Fifth run of the [quality checklist](quality-checklist.md), on December 29, 2026. Tested version: commit `c6870d2`, the three main flows, iPhone version. The notes for engineers: `255a6fa`.
+Sixth run of the [quality checklist](quality-checklist.md), on December 29, 2026: the Android version, commit `f5a3ed8`. The iPhone results come from the fifth run on `c6870d2`. The Coordinator compared 80 iPhone screens of both versions and found them the same. I only walked through each iPhone flow once more, and all of them work.
 
-| Result | Checks |
-|---|---|
-| Passed | 111 |
-| Failed | 0 |
-| Accepted by the designer | 2 |
-| Not applicable | 3 |
-| Not checked | 6 |
-| **Total** | **122** |
+| Result | iPhone | Android | Together |
+|---|---|---|---|
+| Passed | 111 | 21 | 132 |
+| Failed | 0 | 0 | 0 |
+| Accepted by the designer | 2 | | 2 |
+| Not applicable | 3 | | 3 |
+| Not checked | 6 | 4 | 10 |
+| **Total** | **122** | **25** | **147** |
 
-**No check failed.** All three flows can be finished with touch and with the keyboard alone. In the window for the presentation, 1453 × 843, nothing is cut off on any screen.
+**No check failed.** On both phones, all three flows can be finished with touch and with the keyboard alone. The four Android checks that are open need a person with an Android phone.
 
-The checklist has 122 checks instead of 129, because the prototype has no alert settings any more (decision 42). Which checks were repeated is in [What was repeated](#what-was-repeated).
+## Android
 
-## Known, and it stays
+![Flow 1 on Android: the alert, the disruption screen, the sheet and Home after the switch](quality/android-flow-1.png)
 
-- **Low windows:** at 1366 × 650, "Plan a different trip" is completely behind the tabs on the disruption screen. The third journey ends right at the tabs, so nothing shows that the page goes on. Scrolling brings the button up, and it works. At 1440 × 755 the button is visible, and only the last small line is slightly cut. The prototype is shown on the designer's own Mac, so this stays as it is.
+**Are the ten differences true, and do they follow Google?** All ten are true. "Page" means that I read the number on Google's page. "Code" means that I found it only in the values that Google publishes for its [web components](https://github.com/material-components/material-web/tree/main/tokens/versions/v0_192), which are older than the page.
+
+| | Measured | Google |
+|---|---|---|
+| 1. Font | Roboto. Titles of pages 22, title of the disruption 28, buttons 16 and 14, all medium | 22, 28 and 14: code. **16 for the larger button: not confirmed** |
+| 2. Header | Bar 64 high, arrow in a touch area of 48 × 48, spoken name "Home" | Page |
+| 3. Tabs | 64 high plus a line of 1, icons 24, pill 56 × 32 | Page |
+| 4. Buttons | 56 high. "Open Tickets" shows 40 and reacts on 48. "Go back" and "Keep my new trip" as plain text are 48 | Page, for 56, 40 and the touch area |
+| 5. Mouse and pressing | Exactly 8% and 10% of the color of the text, in both engines | Page |
+| 6. Corners and fields | Cards 12, sheet 28, fields 4. Fields 56 high | Cards and fields: page. Sheet: code. **Height of fields: not confirmed** |
+| 7. Sheet | Never less than 72 free above it, in six sizes and at 200% text | Page |
+| 8. Touch size | Nothing in the app is under 48 × 48. 8 or more between cards and buttons | Page |
+| 9. Alert | Round icon, "Transit · now", title, text, below the clock | Not compared. `theme.css` names no page for it |
+| 10. Frame | 412 wide, with camera, signal, battery and gesture line | Part of the presentation |
+
+"Not confirmed" means that I could not read the number in what Google publishes. It does not mean that it is wrong.
+
+**Where it leaves Google's rules on purpose:** titles are medium instead of regular, the sheet has no drag handle, and buttons keep their corners while pressed. None of the three is a problem. Google calls the handle optional and says that buttons "can" change their corners. Without a handle, "Go back" or a tap beside the sheet closes it. Pulling the sheet down does nothing.
+
+**Contrast in every state:**
+
+| What | Lowest | Needed |
+|---|---|---|
+| Text, normal | 5.34:1, "Pass valid" and the L4 badge | 4.5:1 |
+| Buttons, tabs and the back arrow under the mouse | 6.43:1 | 4.5:1 |
+| The same, held down with the mouse | 5.18:1 | 4.5:1 |
+| The same, under an imitated finger, with the ripple | 5.57:1 | 4.5:1 |
+| "Pass valid" while its journey is held down | 4.62:1 | 4.5:1 |
+| Icon of the open tab on its pill | 5.31:1 | 3:1 |
+| Side of the step-free switch that is not chosen | 4.48:1 | 3:1 |
+
+**Everything else:**
+
+- **Words:** the same as on the iPhone on every screen of all flows, seen and spoken. Only the first line of the alert differs.
+- **Layout:** nothing cut off and nothing sideways in eight settings, from 320 px with 200% text to landscape.
+- **Focus, back button, sheets, reduced motion:** same results as on the iPhone. The focus was never hidden in 40 walks with the Tab key.
+- **Double click:** nothing happens on the new screen when the second click comes within half a second. A second click on the alert after more than half a second counts as a new click and can open a journey.
+- **Automated scan:** 39 screens in each of three sizes, no WCAG violations.
+- **Switch between iPhone and Android:** it keeps the flow and starts it from the lock screen. The chosen side is marked, also for a screen reader.
+
+**Seen, but not a failure:**
+
+- **The last line at 1453 × 843.** On Android, "Disruption from Network Control, issued 07:28" is mostly behind the tabs on the disruption screen. On the iPhone it is visible at that size. All journeys and "Plan a different trip" are visible, and the line appears after scrolling. For the presentation, the designer may want to know.
+- **"Transit" is not in `copy.md`.** It is the app name in the alert, and it is also read aloud. The rest of the lock screen, such as the day, is not in `copy.md` either. One line there would settle it.
+- **Three sizes are the app's own.** The times are 25, some titles are 20 and the time on the lock screen is 80. I did not find 20, 25 or 80 among Google's sizes.
+
+## Known, and it stays (both phones)
+
+- **Low windows:** at 1366 × 650, "Plan a different trip" is completely behind the tabs on the disruption screen. The third journey ends right at the tabs, so nothing shows that the page goes on. Scrolling brings the button up, and it works. At 1440 × 755 the button is visible, and only the last small line is slightly cut. On Android, a little more is hidden: at 1366 × 650 also the lower edge of the third journey, and at 1440 × 755 both small lines. The prototype is shown on the designer's own Mac, so this stays as it is.
 
 ## Accepted by the designer
 
@@ -30,7 +78,7 @@ Both are strict readings of WCAG. The reasons are in [decision 39](decision-log.
 
 ## Home after a switch
 
-This screen changed most ([screenshot](quality/home-switched.png)). It was checked in all its forms: the L4, the bus with a pass that is not valid, the later train, after the end with the new trip kept, after the end without an answer, and after switching back.
+This is from the fifth run. The screen changed most ([screenshot](quality/home-switched.png)). It was checked in all its forms: the L4, the bus with a pass that is not valid, the later train, after the end with the new trip kept, after the end without an answer, and after switching back.
 
 - **Screen reader:** after "Switch trip" and "Switch back", the focus is on the title "Home". The status message says "Trip switched", with the times of the trip that the rider has now. After "Keep my new trip" nothing is said, because nothing has changed.
 - **Headings:** "Home", then "You've switched". For the later train and after the end, "Switched from the 08:05" is normal text below "Home".
@@ -46,6 +94,7 @@ This screen changed most ([screenshot](quality/home-switched.png)). It was check
 | Third | `e930238` | 116 of 129 | 2 |
 | Fourth | `6f40f93` | 116 of 129 | 2 |
 | Fifth | `c6870d2` | 111 of 122 | 0 |
+| Sixth, with Android | `f5a3ed8` | 132 of 147 | 0 |
 
 | Failed then | Now |
 |---|---|
@@ -67,6 +116,10 @@ During the fifth run, the notes on the alert setting had three gaps (REQ-B8). Th
 | HUMAN-4 | The largest iPhone text sizes need a real phone |
 | HUMAN-5 | The prototype only imitates the lock screen, so there is no real push |
 | HUMAN-6 | The swipe back of Safari itself needs a real iPhone |
+| AND-22 | TalkBack needs a person with an Android phone |
+| AND-23 | The largest font and display sizes need a real phone |
+| AND-24 | The back gesture and back button of Android need a real phone. The browser's back button works |
+| AND-25 | There is no real push, as for HUMAN-5 |
 
 **What we know from a simulated iPhone.** Source: Coordinator, in Safari on a simulated iPhone 17 with iOS 27, not on a real phone. It was version `e930238`, before the changes of December 29. I did not repeat it. [Picture](quality/iphone-safari.png).
 
@@ -77,6 +130,7 @@ During the fifth run, the notes on the alert setting had three gaps (REQ-B8). Th
 Limits inside checks that passed:
 
 - **Browsers:** every check ran in Chromium. In WebKit I ran the flows in the three window sizes, Home after a switch, the back button, the double click, the sheets, the focus lines, reduced motion and the contrast of buttons. Nothing was tested on a real phone or in the Safari app.
+- **Android** was tested in the same two engines on a computer, not in Chrome on an Android phone. Sizes and pictures were taken at 412 px wide, and most other checks at 390 px or 320 px. In WebKit I ran the windows, the back button, the double click, focus lines, reduced motion, dragging and tapping beside the sheet, and the contrast of buttons.
 - **WCAG-1.4.4:** 200% text was tested by doubling the base font size of the page.
 - **RUN-8 and RUN-9** were new in the second run, and I wrote down their expected results after the first tries.
 
@@ -87,12 +141,11 @@ Limits inside checks that passed:
 | WCAG-1.4.13 Content on Hover or Focus | Nothing appears on hover or focus |
 | WCAG-3.3.1 Error Identification, WCAG-3.3.3 Error Suggestion | The only fields are on Plan. They cannot be sent, so no input is ever rejected |
 
-## Seen, but not a failure
+## Seen, but not a failure (both phones)
 
 - **The alert names a train with stairs.** "Take the 08:02 L4" is good advice for most riders, but that journey has stairs at Northgate. The alert may not mention step-free access, so a rider who needs it finds out only on the next screen. With "Step-free only" remembered, the state matrix has the alert follow the filter. The prototype does not show that case.
 - **"Switch back" at the end cannot be undone.** It acts at once, as decided, and the original trip returns. After that, nothing on Home leads back to the new trip. It passes WCAG-3.3.4, because both trips can be compared first ([screenshot](quality/disruption-ended.png)).
 - **Going back after a switch starts the flow again.** The back button leads from Home to the lock screen. Opening the alert there shows the original trip, as if there had been no switch.
-- **"Today" on Home after the end.** If the rider leaves without an answer, "Today" stands above the new trip, to separate it from the message. `copy.md` lists `home.today` only for S1 and S4, so S20 is missing there.
 - **The step-free switch** passes WCAG-3.3.2, with the same doubt as in the first run: the two icons can look like a choice between walking and wheelchair. The designer keeps it (decision 37), and it is the first thing to test with riders.
 - **The automated scan** has one best-practice remark that is not part of WCAG: the names of the tabs are outside the page landmarks.
 
@@ -116,9 +169,11 @@ Limits inside checks that passed:
 | Text (12) | 12 | | | | |
 | WCAG 2.2 A and AA (44) | 39 | | 2.4.5, 2.5.3 | 1.4.13, 3.3.1, 3.3.3 | |
 | Whole run (9) | 9 | | | | |
-| For a person (6) | | | | | HUMAN-1 to HUMAN-6 |
+| For a person, iPhone (6) | | | | | HUMAN-1 to HUMAN-6 |
+| Android (21) | 21 | | | | |
+| For a person, Android (4) | | | | | AND-22 to AND-25 |
 
-Main measurements:
+Main measurements on the iPhone:
 
 - **Windows on a computer:** all flows at 1453 × 843, 1440 × 755 and 1366 × 650, the same in both engines.
 - **Layout:** 320 px wide, 200% text, both together, landscape, wider text spacing, and short screens up to 251% text. Nothing was cut off and nothing scrolled sideways.
@@ -134,8 +189,9 @@ Main measurements:
 - **Reduced motion:** pages and sheets appear without movement.
 - **Automated scan (axe-core):** 39 screens in each of three sizes, no WCAG violations. Results marked "needs review" were checked by hand.
 
-## What was repeated
+## What was repeated on the iPhone
 
+- **`f5a3ed8`:** one short walk through each flow.
 - **`c6870d2`, the final version:** Home after a switch in all forms, the automated scan, contrast, layout at 320 px, 200%, 251% and wider spacing, focus, focus lines, the back button and reduced motion.
 - **`bb473e8`:** all three flows and their words, the disruption screen, the three window sizes, the sheets, the keyboard, the double click, touch targets and the other layout sizes. After this version, only Home after a switch changed.
 - **`e930238`:** quick taps on two different controls, 0.6 to 3 seconds apart (part of RUN-9).
@@ -143,4 +199,4 @@ Main measurements:
 
 ## How it was tested
 
-Own scripts in a real browser, with screenshots checked by eye. The code, the tests of Prototype build and its conversations were not opened. I also read `first-look.md` and the Coordinator's messages about the changes, so I knew which bugs had been found.
+Own scripts in a real browser, with screenshots checked by eye. The tests of Prototype build and its conversations were not opened, and neither was the code, with one exception: for Android I read the comment lines in `src/theme.css` that name Google's pages, because the task refers to them. I also read `first-look.md` and the Coordinator's messages about the changes, so I knew which bugs had been found.
