@@ -25,7 +25,7 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | 3 | Look: color, type, spacing, layout | `look-options`, `basic-ui` (main flow before the final look) | Audit | Dec 26 | **Chosen:** the designer's own look (decision 28). It replaces the basic UI. Blue replaced its yellow on Dec 27 (decision 31) |
 | 4 | First build: what to keep, change or cut | `first-build`, `all-states` (last version with all 24 states) | Audit | Dec 30 | **In review.** The changes that the designer asked for are in, and the prototype shows only the four [main flows](flows.md) (decisions 30 to 39) |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 30 | Not started |
-| 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 31 | Not started. Deadline: Jan 1, 17:02 CET |
+| 6 | Hand-in: what the reviewer gets, and how. Nothing is published before that (decision 40) | `release-candidate` | Submission | Dec 31 | Not started. Deadline: Jan 1, 17:02 CET |
 
 ### Return to a decision point
 
@@ -109,6 +109,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | The log has no reason of the designer's own for direction A and for the final look | One sentence each from the designer, for the decision log and the engineering notes |
 | Choices made while building that the state matrix does not cover: when a disruption ends after a switch (S20), "Switch back" and "Keep my new trip" look the same. The warning for a ticket that is not valid (S10) has the layout of the check sheet, so it also says where the journey leaves from and that only today's trip changes | The designer checks them at decision 4 |
 | The prototype works in Safari on a simulated iPhone. Nothing has been checked on a real phone or with a screen reader yet | Designer, with an iPhone: checks HUMAN-1 to HUMAN-6 in the [quality checklist](quality-checklist.md) |
+| Nothing is published (decision 40), but the hand-in list asks for a link to the prototype that opens without signing in | The designer decides at decision 6 |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | This matters for the final slides. Credit and link every screen. Designer decides before sharing |
 | The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |
