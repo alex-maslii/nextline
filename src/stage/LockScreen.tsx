@@ -1,4 +1,5 @@
 import { TrainIcon } from '../parts/icons';
+import { phone } from '../phone';
 
 /** Stands for the phone, not for the app. Its own words are not in `copy.md`. */
 export function LockScreen({ time, alert, onOpen }: {
@@ -15,10 +16,17 @@ export function LockScreen({ time, alert, onOpen }: {
           <TrainIcon />
         </span>
         <span className="push-text">
-          <span className="push-top">
-            <strong>{alert.title}</strong>
-            <span className="push-now">now</span>
-          </span>
+          {phone === 'android' ? (
+            <>
+              <span className="push-now">Transit · now</span>
+              <strong>{alert.title}</strong>
+            </>
+          ) : (
+            <span className="push-top">
+              <strong>{alert.title}</strong>
+              <span className="push-now">now</span>
+            </span>
+          )}
           <span>{alert.body}</span>
         </span>
       </button>

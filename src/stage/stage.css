@@ -73,6 +73,7 @@
 .panel-open:focus-visible span { outline: 2px solid #fff; outline-offset: 2px; }
 
 :root[data-phone='android'] .panel-open { min-width: 48px; min-height: 48px; }
+.gesture-line { display: none; }
 
 /* A computer: the phone in the middle, the panel beside it. */
 @media (min-width: 800px) {
@@ -118,6 +119,37 @@
 
 @media (min-width: 800px) and (max-height: 820px) {
   .phone { height: calc(100% - 16px); --safe-bottom: 12px; }
+}
+
+/*
+ * The frame of an Android phone, on a computer only. A real phone shows its own. The line for gestures is
+ * 108 x 4 dp, 10 dp above the edge, in an area of 24 dp (`navigation_*` in Android's own `dimens.xml`).
+ */
+@media (min-width: 800px) {
+  :root[data-phone='android'] .phone { width: 412px; height: min(915px, calc(100% - 32px)); --safe-bottom: 24px; }
+  :root[data-phone='android'] .status-bar { justify-content: flex-start; gap: 4px; font-size: 14px; font-weight: 500; }
+  :root[data-phone='android'] .status-bar::before { content: ''; order: 1; width: 13px; height: 13px; margin-inline-start: auto; background: currentColor; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  :root[data-phone='android'] .battery { order: 2; width: 8px; height: 13px; margin-inline-end: 0; border: 0; border-radius: 2px; background: currentColor; }
+  /* The camera */
+  :root[data-phone='android'] .status-bar::after { content: ''; position: absolute; top: 10px; left: calc(50% - 10px); width: 20px; height: 20px; border-radius: 50%; background: #000; }
+  .gesture-line {
+    position: absolute;
+    z-index: 30000;
+    bottom: 10px;
+    left: calc(50% - 54px);
+    display: block;
+    width: 108px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--transit-text-body);
+    pointer-events: none;
+  }
+  .lock ~ .gesture-line { background: #fff; }
+}
+@media (min-width: 800px) and (max-height: 820px) {
+  :root[data-phone='android'] .phone { height: calc(100% - 16px); --ion-safe-area-top: 28px; }
+  :root[data-phone='android'] .status-bar { height: 30px; padding-top: 6px; }
+  :root[data-phone='android'] .status-bar::after { top: 6px; }
 }
 
 /* On a page of the app, but not part of it. */
@@ -199,3 +231,13 @@
 .push-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
 .push-top { display: flex; justify-content: space-between; gap: 8px; }
 .push-now { color: var(--transit-text-secondary); font-size: 0.8125rem; }
+
+/* Android shows notifications below the clock: a round icon, then the name of the app and the time. */
+:root[data-phone='android'] .lock-clock { font-weight: 400; }
+:root[data-phone='android'] .push { gap: 12px; margin-top: 0; padding: 16px; border-radius: 28px; font-size: 0.875rem; }
+:root[data-phone='android'] .push-icon { width: 24px; height: 24px; border-radius: 50%; }
+:root[data-phone='android'] .push-icon .icon { --size: 16px; }
+:root[data-phone='android'] .push-now { font-size: 0.75rem; line-height: 24px; }
+:root[data-phone='android'] .push-text strong { font-weight: 500; }
+:root[data-phone='android'] .push-text { gap: 0; }
+:root[data-phone='android'] .lock { padding-inline: 16px; }

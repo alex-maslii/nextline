@@ -226,7 +226,7 @@ async function press(page: Page, name: RegExp, key = 'Enter', role: 'button' | '
 
 test('flow 1 with the keyboard only', async ({ page }) => {
   await page.goto('/');
-  await press(page, /^Your 08:05 to Castle Quay/);
+  await press(page, /Your 08:05 to Castle Quay/);
   await press(page, /^Leaves 08:02/);
   await expect(page.getByRole('dialog')).toBeVisible();
 
@@ -244,7 +244,7 @@ test('flow 1 with the keyboard only', async ({ page }) => {
 
 test('flow 2 with the keyboard only', async ({ page }) => {
   await page.goto('/?flow=none');
-  await press(page, /^Your 08:05 to Castle Quay/);
+  await press(page, /Your 08:05 to Castle Quay/);
   await press(page, /^Check again$/);
   await press(page, /^Leaves 08:02/);
   await press(page, /^Switch trip$/);
@@ -253,11 +253,11 @@ test('flow 2 with the keyboard only', async ({ page }) => {
 
 test('flow 3 with the keyboard only', async ({ page }) => {
   await page.goto('/?flow=ended');
-  await press(page, new RegExp(`^The ${NUMBER.blue} disruption has ended`));
+  await press(page, new RegExp(`The ${NUMBER.blue} disruption has ended`));
   await press(page, /^Keep my new trip$/);
   await expect(heading(page, 'Home')).toBeVisible();
   await page.goto('/?flow=ended-kept');
-  await press(page, new RegExp(`^The ${NUMBER.blue} disruption has ended`));
+  await press(page, new RegExp(`The ${NUMBER.blue} disruption has ended`));
   await press(page, /^Back to my trip$/);
   await expect(heading(page, 'Home')).toBeVisible();
 });
@@ -685,6 +685,18 @@ test('the app also starts where the browser blocks storage', async ({ page }) =>
   await page.goto('/?flow=switch&phone=android');
   await expect(push(page)).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-phone', 'android');
+});
+
+test('the alert and the frame are those of the phone', async ({ page, phone }) => {
+  const android = phone === 'android';
+  await page.setViewportSize(wide);
+  await page.goto('/?flow=switch');
+  // Android also names the app.
+  await expect(push(page)).toHaveText(android ? /^Transit · nowYour 08:05/ : /^Your 08:05.*disruptednow/);
+  await expect(page.locator('.gesture-line')).toBeVisible({ visible: android });
+  // A real phone shows its own line.
+  await page.setViewportSize({ width: 412, height: 839 });
+  await expect(page.locator('.gesture-line')).toBeHidden();
 });
 
 test('the font comes from the app itself', async ({ page, phone }) => {

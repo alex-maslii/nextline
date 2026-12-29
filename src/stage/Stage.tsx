@@ -3,7 +3,7 @@ import { App } from '../App';
 import { flowIds, openFlow } from '../data/scenarios';
 import { keepFocus, useFocus } from '../parts/focus';
 import { newContent, useRepeatedClicks } from '../parts/pause';
-import { flowQuery } from '../phone';
+import { flowQuery, phone } from '../phone';
 import { RiderProvider, useRider } from '../state/rider';
 import { useSteps } from '../state/steps';
 import { clock } from '../state/time';
@@ -93,6 +93,7 @@ function Phone({ query, locked, onOpen }: { query: string; locked: boolean; onOp
       ) : (
         <App query={query} />
       )}
+      {phone === 'android' && <span className="gesture-line" aria-hidden="true" />}
       <Hotspots />
     </div>
   );
