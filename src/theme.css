@@ -243,8 +243,11 @@
   --corner-field: 4px;
 }
 
-/* The header is less high on a short screen here too. The tabs keep Google's height. */
-@media (max-height: 760px), (min-width: 800px) and (max-height: 820px) {
+/*
+ * The header is less high on a short screen here too. The tabs keep Google's height. On a computer it starts
+ * earlier than on the iPhone, so that the whole list fits in a window of 843.
+ */
+@media (max-height: 760px), (min-width: 800px) and (max-height: 880px) {
   :root[data-phone='android'] { --head-bottom: 10px; }
 }
 

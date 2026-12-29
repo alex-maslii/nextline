@@ -609,7 +609,7 @@ const computers = [[1453, 843], [1512, 858], [1440, 788], [1440, 755]] as const;
 const iphones = [[402, 874], [390, 844], [402, 714], [390, 664]] as const;
 const androids = [[412, 839], [448, 921], [360, 732]] as const;
 for (const [width, height] of [...computers, ...iphones, ...androids]) {
-  test(`three journeys and "Plan a different trip" are in sight at ${width} × ${height}`, async ({ page, phone }) => {
+  test(`three journeys and what follows are in sight at ${width} × ${height}`, async ({ page, phone }) => {
     const others: readonly (readonly [number, number])[] = phone === 'android' ? iphones : androids;
     test.skip(others.some(([w, h]) => w === width && h === height), 'a size of the other phone');
     await page.setViewportSize({ width, height });
@@ -617,6 +617,10 @@ for (const [width, height] of [...computers, ...iphones, ...androids]) {
     const plan = (await button(page, 'Plan a different trip').boundingBox())!;
     const bar = (await page.locator('ion-tab-bar').boundingBox())!;
     expect(bar.y - plan.y - plan.height).toBeGreaterThanOrEqual(8);
+    // On a lower screen, the small lines at the end need a little scrolling. The iPhone has 7 px left at 843.
+    if (height < 830) return;
+    const last = (await page.getByText('Disruption from Network Control').filter({ visible: true }).boundingBox())!;
+    expect(bar.y - last.y - last.height).toBeGreaterThanOrEqual(phone === 'android' ? 8 : 6);
   });
 }
 
