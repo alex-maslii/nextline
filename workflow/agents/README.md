@@ -2,16 +2,16 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 29, 2026, 21:31 CET
+**Last update:** December 29, 2026, 21:45 CET
 
 ## Now
 
 - **User research** checked the rider survey again. Of [19 rider needs](../research-summary.md), 16 are covered, 3 left out on purpose and none missing. The Coordinator checked the result and put its five fixes into the approved states and copy, the trip rules, the tests and the pictures.
 - **The designer chose direction A** and answered the seven open choices. The [final look](../visual-direction.md) came from the designer the same day: dark blue header, white cards, line badges and icons. It is now in the app. On December 27, blue replaced its yellow.
 - **States + copy** moved the new texts and the seven answers into the approved [copy](../copy.md) and [state matrix](../state-matrix.md). The shorter words of the final look are in there too: 170 texts in total.
-- **Prototype build** made the screens of [direction A](../directions.md), first with a [basic UI](../sketches/basic-ui.png), now in the final look. All changes from the review are in ([decisions 30 to 42](../decision-log.md)). The biggest one: the prototype shows only the three [main flows](../flows.md) instead of a list of 24 states. Android follows after decision 4.
+- **Prototype build** made the screens of [direction A](../directions.md), first with a [basic UI](../sketches/basic-ui.png), now in the final look. All changes from the review are in ([decisions 30 to 45](../decision-log.md)). The biggest one: the prototype shows only the three [main flows](../flows.md) instead of a list of 24 states. Android follows after decision 4.
 - **Visual direction** built the final look from the designer's files, with the shorter words of the picture. Its two pages wait for the designer's approval.
-- **Quality check** compared the four main flows with the brief, found one gap and shortened its [checklist](../quality-checklist.md) to 126 checks. It has run the list four times. In the last run, 116 of 129 checks passed and 2 failed because of one color, see the [quality report](../quality-report.md). That color is fixed. It now checks the two changes from the designer's review. **Handoff + slides** waits for its turn.
+- **Quality check** compared the four main flows with the brief, found one gap and shortened its [checklist](../quality-checklist.md) to 126 checks. It has run the list four times. In the last run, 116 of 129 checks passed and 2 failed because of one color, see the [quality report](../quality-report.md). That color is fixed. It now checks the five changes from the designer's review. **Handoff + slides** waits for its turn.
 - **Next for the designer:** review the prototype in the final look (decision 4). Run `npm run dev` in the project folder. Open points are in the [project log](../project-log.md#open-issues).
 
 ## Who does what
