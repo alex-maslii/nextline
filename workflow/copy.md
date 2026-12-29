@@ -111,7 +111,7 @@ After a withdrawal, the next time we get counts as given for the first time. The
 |---|---|---|---|
 | home.action | S1 S2 S3 S4 S7 S8 S18 | See other journeys | 28 |
 | home.action.details | S6 S19 S20 S21 | See details | 28 |
-| home.today | S1 S4 | Today | 28 |
+| home.today | S1 S4 S20 | Today | 28 |
 | home.trip.to | S1 S4 | to **Castle Quay** | 40 |
 | home.trip.disrupted | S1 S4 | Disrupted | 28 |
 | home.trip.switched | S16 S18 S20 S21 | Switched from the **08:05** | 28 |

@@ -23,9 +23,9 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set), `directions-3` (new set after the survey check) | Build | Dec 26 | **Chosen: A, You choose** |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved.** Extended on Dec 26 after the survey check and with the seven open choices |
 | 3 | Look: color, type, spacing, layout | `look-options`, `basic-ui` (main flow before the final look) | Audit | Dec 26 | **Chosen:** the designer's own look (decision 28). It replaces the basic UI. Blue replaced its yellow on Dec 27 (decision 31) |
-| 4 | First build: what to keep, change or cut | `first-build`, `all-states` (last version with all 24 states) | Audit | Dec 30 | **In review.** The changes that the designer asked for are in, and the prototype shows only the three [main flows](flows.md) (decisions 30 to 45) |
+| 4 | First build: what to keep, change or cut | `first-build`, `all-states` (last version with all 24 states) | Audit | Dec 30 | **Done on Dec 29.** All changes from the designer's review are in, and the prototype shows only the three [main flows](flows.md) (decisions 30 to 48) |
 | 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 30 | Not started |
-| 6 | Hand-in: what the reviewer gets, and how. Nothing is published before that (decision 40) | `release-candidate` | Submission | Dec 31 | Not started. Deadline: Jan 1, 17:02 CET |
+| 6 | Hand-in: what the reviewer gets, and how. Until then, only the prototype goes online (decision 49) | `release-candidate` | Submission | Dec 31 | Not started. Deadline: Jan 1, 17:02 CET |
 
 ### Return to a decision point
 
@@ -103,16 +103,18 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 29, 21:19 | Fourth quality check, of `6f40f93`: the buttons are fixed. 116 of 129 checks passed, 2 failed because of one color | Quality check | While the mouse button is held down on a journey, the green "Pass valid" had 4.38:1. Fixed in `2cf50b8`, now 4.62:1. Visual direction found why one browser test had failed now and then: it started before the old page was gone. The app was right, and the test is fixed |
 | Dec 29, 21:31 | The designer looked at the iPhone version. "Plan a different trip" is now on the first screen (`03368d2`), and the alert settings are gone (`c800e92`) | Designer (decisions 41 and 42) | Three flows are left. On a fresh copy, 140 unit tests and 149 browser tests pass. The button fits at eight window and phone sizes, also in the designer's window. At 1366 × 650 and 375 × 667, riders have to scroll. `main` has this version. Quality check repeats what changed |
 | Dec 29, 21:45 | Three more changes from the designer's review: a shorter switch sheet (`fdae4b1`), no "Alert sent" (`a33d3fe`), and only the new trip on the card on Home after a switch (`bb473e8`) | Designer (decisions 43 to 45) | On a fresh copy, 139 unit tests and 152 browser tests pass. Compared with the version before, only the sheets and Home look different. `main` has this version. Quality check had paused for it and now checks everything since `6f40f93` |
+| Dec 29, 21:56 | "You've switched" stands in the blue header of Home (`c6870d2`), and the alert rules for engineers are clear (`255a6fa`). Fifth quality check: 111 of 122 checks passed, none failed | Designer (decision 46), Quality check | On a fresh copy, 139 unit tests and 152 browser tests pass. In Safari on the simulated iPhone, three walks pass, also the one for the focus. Compared with the version before, only Home after a switch looks different |
+| Dec 29, 22:00 | The iPhone version is ready. New work: Android, five links, Vercel, slides and a video script | Designer (decisions 47 to 50) | Prototype build makes the Android version. Visual direction makes the FigJam moodboard. The Coordinator makes the Figma file and prepares Vercel. Handoff + slides comes after the moodboard |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
-| Android is a new step without a place in the plan | Suggested: on Dec 30, right after decision 4. Quality check has already checked the iPhone version, and checks Android when it is ready. If time gets short, Android is the first part to make smaller |
+| Android was not in the first plan | Started on Dec 29, right after decision 4. Quality check checks it when it is ready. If time gets short, Android is the first part to make smaller |
 | The log has no reason of the designer's own for direction A and for the final look | One sentence each from the designer, for the decision log and the engineering notes |
 | Choices made while building that the state matrix does not cover: when a disruption ends after a switch (S20), "Switch back" and "Keep my new trip" look the same. The warning for a ticket that is not valid (S10) has the layout of the check sheet, so it also says where the journey leaves from and that only today's trip changes | The designer checks them at decision 4 |
 | The prototype works in Safari on a simulated iPhone. Nothing has been checked on a real phone or with a screen reader yet | Designer, with an iPhone: checks HUMAN-1 to HUMAN-6 in the [quality checklist](quality-checklist.md) |
-| Nothing is published (decision 40), but the hand-in list asks for a link to the prototype that opens without signing in | The designer decides at decision 6 |
+| The hand-in list asks for links that open without signing in. The prototype goes to Vercel (decision 49), but this repository is private | The Coordinator tests every link in a private window. The designer decides how the reviewer gets into the repository |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | Credit and link every screen. Decided for the FigJam moodboard (decision 47). For the slides, the designer decides before sharing |
 | The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |

@@ -118,7 +118,7 @@ Commit after each step that passes its checks.
 
 ## Part 4: Android
 
-**Not started.** It begins when the designer has approved the iPhone version (decision 4). The designer decided on December 26 that the prototype covers both phones (decision 27).
+**Started on December 29**, after the designer had finished the review of the iPhone version ([decision 48](../decision-log.md)). The designer decided on December 26 that the prototype covers both phones (decision 27).
 
 **Goal:** the same three flows on an Android phone. A reviewer changes between iPhone and Android with one small control in the panel, and nothing else gets more complicated.
 
