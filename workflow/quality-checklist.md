@@ -1,8 +1,8 @@
 # Quality checklist
 
-Part 1 of the [Quality check](agents/quality-check.md) work. First written on December 25, 2026, before any screen existed. Shortened on December 27 to the four [main flows](flows.md) (decision 34), after a comparison of the flows with the brief. Brought up to date later that day with decisions 36 to 39. Results are in the [quality report](quality-report.md).
+Part 1 of the [Quality check](agents/quality-check.md) work. First written on December 25, 2026, before any screen existed. Shortened on December 27 to the [main flows](flows.md) (decision 34), after a comparison of the flows with the brief. Brought up to date later that day with decisions 36 to 39, and on December 29 with decisions 41 to 46: three flows, no alert settings. Results are in the [quality report](quality-report.md).
 
-**Sources:** the [main flows](flows.md), the requirements, answers and rules in the [state matrix](state-matrix.md), the [interface copy](copy.md), the [decision log](decision-log.md) up to decision 39, and [WCAG 2.2](https://www.w3.org/TR/WCAG22/), W3C Recommendation of December 12, 2024. Where [visual direction](visual-direction.md) and the decision log differ, the decision log counts.
+**Sources:** the [main flows](flows.md), the requirements, answers and rules in the [state matrix](state-matrix.md), the [interface copy](copy.md), the [decision log](decision-log.md) up to decision 46, and [WCAG 2.2](https://www.w3.org/TR/WCAG22/), W3C Recommendation of December 12, 2024. Where [visual direction](visual-direction.md) and the decision log differ, the decision log counts.
 
 | Type | Checks |
 |---|---|
@@ -10,15 +10,14 @@ Part 1 of the [Quality check](agents/quality-check.md) work. First written on De
 | Flow 1, switch to another journey | 13 |
 | Flow 2, no other journeys yet | 4 |
 | Flow 3, the disruption ends | 6 |
-| Flow 4, choose your alerts | 5 |
-| Answers and rules for every screen | 11 |
-| Text | 13 |
+| Answers and rules for every screen | 10 |
+| Text | 12 |
 | WCAG 2.2 A and AA | 44 |
 | Whole run | 9 |
 | For a person | 6 |
-| **Total** | **129** |
+| **Total** | **122** |
 
-89 more checks are for states that are not in the prototype. They are at the end and are not counted. Of the 55 WCAG criteria at levels A and AA, 44 apply and 11 do not.
+95 more checks are for states that are not in the prototype. They are at the end and are not counted. Of the 55 WCAG criteria at levels A and AA, 44 apply and 11 do not.
 
 ## How to read it
 
@@ -34,11 +33,12 @@ Part 1 of the [Quality check](agents/quality-check.md) work. First written on De
 |---|---|
 | Phone | 390 × 844 CSS px, touch, iPhone version. The default for every check |
 | Narrow | 320 CSS px wide |
+| Computer | Windows of 1453 × 843, 1440 × 755 and 1366 × 650, with the list of flows beside the phone. The first is the window for the presentation |
 | Large text | Text at 200% |
 | Keyboard | No mouse or touch |
 | Reduced motion | The system setting "reduce motion" is on |
 
-"Every screen" means every screen and sheet that the four flows can reach.
+"Every screen" means every screen and sheet that the three flows can reach.
 
 ## 1. Requirements
 
@@ -50,17 +50,17 @@ Part 1 of the [Quality check](agents/quality-check.md) work. First written on De
 | REQ-B4 | Flow 2: open the disruption screen | It says that no journeys exist yet, when we last checked, and what the rider can do. It is not an empty screen or an error | B4 |
 | REQ-B5 | Flow 3 from both starts: after a switch, and with the original trip | Each says that the disruption has ended and what that means for this trip | B5 |
 | REQ-B6 | Collect the results of section 3 | Every WCAG 2.2 A and AA check that applies has passed, on every screen. Anything not checked is listed | B6 |
-| REQ-B7 | Go through the four flows and look at the tabs. Follow every link to another tab, such as "Open Tickets" and "Plan a different trip" | The tabs are Home, Plan, Tickets and Account, in that order. No tab is added, renamed or removed. Each link lands in the right tab, and the rider can get back | B7 |
-| REQ-B8 | Flow 4: choose push, in-app only and off in turn. After each, start flows 1, 2 and 3 | Push: lock screen, and the message on Home. In-app only: nothing on the lock screen, the message on Home, no badge on the tab. Off: no message at all, and the trip itself shows its status | B8 |
+| REQ-B7 | Go through the three flows and look at the tabs. Follow every link to another tab, such as "Open Tickets" and "Plan a different trip" | The tabs are Home, Plan, Tickets and Account, in that order. No tab is added, renamed or removed. Each link lands in the right tab, and the rider can get back | B7 |
+| REQ-B8 | Notes only. Read the state matrix and `copy.md` as an engineer who has to build the setting | For push, in-app only and off, the notes say what happens on the lock screen, on Home and on the tab: at the first alert, at every later alert, and while there are no journeys. They say where the setting is and what happens when push is blocked | B8, decision 42 |
 | REQ-B9 | Flow 1: compare the journeys with a valid and a not valid pass | The app shows the answer from ticketing on the list, on the sheet and on the new trip. It gives no reason or rule of its own | B9 |
 | REQ-B10 | On every screen, trace each fact to the table "Where each value comes from" in `copy.md` | Every fact has a source. Nothing says "cancelled" or "late" about the rider's train, and nothing says "ended" without a confirming update | B10 |
 | REQ-U1 | Flow 1: find who issued the disruption, when, and where the journey times come from | `screen.source` is on the Home message. At the end of the disruption screen: "Plan a different trip", then `journey.source`, then `screen.issued` | U1 |
-| REQ-U2 | Flow 1: read the step-free status of each journey, then find the filter | Every journey has a step-free status in words. The switch on the same screen has two icons and the spoken name `filter.label`. It is not in the alert settings | U2, decisions 30 and 34 |
-| REQ-U3 | Account: turn "Offers and news" off, then on. Change the disruption setting | Neither setting changes the other. No offers appear in disruption alerts | U3 |
+| REQ-U2 | Flow 1: read the step-free status of each journey, then find the filter | Every journey has a step-free status in words. The switch on the same screen has two icons and the spoken name `filter.label` | U2, decision 30 |
+| REQ-U3 | Notes only. Read the texts of the setting in `copy.md`. Read the alerts in all flows | Offers have a switch of their own, and its text says that it is separate. No offers appear in disruption alerts | U3, decision 42 |
 | REQ-U5 | Flow 1: look at the later train | It is one of the three journeys, on the rider's own line, with `journey.direct.depends` | U5 |
 | REQ-U6 | Flow 1: read the alert and the disruption screen | The expected end is in both, with "around", and is called expected, not certain | U6 |
 | REQ-U7 | Flow 3 | The rider learns that service is back and can return to the original trip from there | U7 |
-| REQ-U9 | Look at Home in flow 1 before and after the switch, with in-app only, and with alerts off | `trip.log.sent` before and after the switch. In-app only: `trip.log.in-app`. Off: `trip.log.off`. After the end of the disruption, none of the three | U9 |
+| REQ-U9 | Look for the record on every screen. Then read the notes | No screen shows a `trip.log` text. The notes say what the record tells the rider when an alert was sent, when it was only in the app and when alerts are off, and where it belongs | U9, decision 45 |
 | REQ-U10 | Flows 1 and 2: use "Plan a different trip" | In flow 1 it is below the journeys, in flow 2 below the message. It opens the Plan tab with the start and destination filled in | U10 |
 
 ## 2. Flows
@@ -69,18 +69,18 @@ Part 1 of the [Quality check](agents/quality-check.md) work. First written on De
 
 | ID | Steps | Expected result | Source |
 |---|---|---|---|
-| S1-1 | Setting on push. Start the flow | Lock screen alert with `alert.new.title` and `alert.new.body`. Home has a message with the same words, `screen.source` and "See other journeys". The trip is marked "Disrupted", with `trip.log.sent` | S1 |
-| S1-2 | Open the alert | From top to bottom: `screen.title` and `screen.now`; the destination and `list.order`, with the step-free switch; the journeys in order of arrival; "Plan a different trip"; `journey.source`; `screen.issued` | S1, direction A |
+| S1-1 | Start the flow | Lock screen alert with `alert.new.title` and `alert.new.body`. Home has a message with the same words, `screen.source` and "See other journeys". The trip is below `home.today` and marked "Disrupted" | S1 |
+| S1-2 | Open the alert | From top to bottom: `screen.title` and `screen.now`; the destination and `list.order`, with the step-free switch. "Other ways to" is only read aloud. Then the journeys in order of arrival; "Plan a different trip"; `journey.source`; `screen.issued`. In a window of 1453 × 843, "Plan a different trip" is on the first screen | S1, direction A, decision 41 |
 | S1-11 | Read the three journeys | 08:02 L4, 08:10 bus 901 and 08:35 L1. Each has its times, `journey.later`, a badge with the number, the way, the ticket status and the step-free status, as in section 4 of the copy | S1, decisions 28 to 30 |
 | S1-4 | Watch the disruption screen while the journeys load | If loading can be seen, it says `screen.loading` and the facts about the disruption are already there | S1 |
 | S1-3 | Go back to Home without choosing. Open the disruption screen again | The trip has not changed and is still marked "Disrupted". The way back to the journeys works | S1 |
 | S12-1 | Turn on "Step-free only". Turn it off again | The journey with stairs is hidden. The other two stay, in the same order. `sr.filter` is in the accessibility tree, and no text on the screen says how many are hidden. Nothing above the list moves. Off: all three are back | S12, decision 37 |
 | S12-2 | Turn the filter on, leave the disruption screen and come back | The filter is still on, and the list matches it. Then start flow 1 again and write down whether the filter is still on: if it is, the alert has to follow it (answer 4) | S12, answer 4 |
-| S16-1 | Choose the 08:02 L4 and read the sheet. Then "Go back" | `confirm.title`. The journey as a card, `trip.original.label` with `confirm.original`, and `confirm.kept`. "Switch trip" and "Go back". Going back changes nothing | S16, direction A |
-| S16-2 | Confirm | Home opens. The trip has the new journey, `trip.route` and `trip.switched`. The original with `trip.original` and "Switch back" are below it, and `trip.log.sent` | S16 |
-| S10-1 | Choose bus 901, which the pass does not cover | One sheet in place of the check sheet, with the same layout: the journey, `trip.original.label` with `confirm.original`, and `confirm.kept`. Only `confirm.ticket.title`, `confirm.ticket.body` and "Switch anyway" are different | S10 |
+| S16-1 | Choose the 08:02 L4 and read the sheet. Then "Go back" | `confirm.title`. The journey as a card, and `trip.original.label` with `confirm.original`. The sheet does not say "Today only" (decision 43). "Switch trip" and "Go back". Going back changes nothing | S16, direction A |
+| S16-2 | Confirm | Home opens. Below the page title, in the blue header, are `trip.switched` and `trip.switched.arrives`. The card shows only the new trip, with `trip.route`. Below it are `trip.original.label` with `trip.original`, and "Switch back" as a button | S16, decisions 44 and 46 |
+| S10-1 | Choose bus 901, which the pass does not cover | One sheet in place of the check sheet, with the same layout: the journey, and `trip.original.label` with `confirm.original`. Only `confirm.ticket.title`, `confirm.ticket.body` and "Switch anyway" are different | S10 |
 | S10-2 | "Go back", then repeat with "Switch anyway" | Back: nothing changes. Switch: the trip changes and shows `trip.ticket` and "Open Tickets" | S10 |
-| S16-3 | Choose the 08:35 L1. Look at the list, the sheet and, after the switch, the trip | List: `journey.direct.depends`. Sheet: `confirm.title.later` and `journey.depends`. New trip: `journey.depends` and `home.trip.switched`, not `trip.switched` | S10, S16 |
+| S16-3 | Choose the 08:35 L1. Look at the list, the sheet and, after the switch, the trip | List: `journey.direct.depends`. Sheet: `confirm.title.later` and `journey.depends`. New trip: `journey.depends` on the card, and `home.trip.switched` in the header, not `trip.switched` | S10, S16 |
 | S17-1 | After the switch, use "Switch back". Choose "Keep my new trip", then repeat with "Switch back anyway" | `back.early.title` and `back.early.body` before anything changes. Keep: nothing changes. Switch back: the original returns, still marked "Disrupted", and the way to the other journeys is there again | S17 |
 
 ### Flow 2: no other journeys yet
@@ -88,7 +88,7 @@ Part 1 of the [Quality check](agents/quality-check.md) work. First written on De
 | ID | Steps | Expected result | Source |
 |---|---|---|---|
 | S6-1 | Start the flow and open the alert | `alert.none.body` in the alert. The screen has `screen.title`, `screen.now`, `none.title`, `none.checked`, "Check again" and "Plan a different trip" | S6 |
-| S6-3 | S6 with push on, then with in-app only | Push: `wait.push`. In-app only: `wait.no-push` | S6 |
+| S6-3 | Read the text about waiting | `wait.push` | S6 |
 | S6-4 | Use "Check again", then choose a journey | The list from flow 1 opens, and the change is announced. The rest works as in flow 1, to the new trip | S6, flow 2 |
 | S6-5 | Leave without a journey: go to Home, and to the Plan tab | The trip is still marked "Disrupted" on Home. The rider can get back to the disruption screen from both | Flow 2 |
 
@@ -101,17 +101,7 @@ Part 1 of the [Quality check](agents/quality-check.md) work. First written on De
 | S20-1 | Start after a switch | Alert with `alert.ended.title` and `alert.ended-switched.body`. The new trip stays until the rider chooses. The screen has `ended.title`, `ended.choose` and `ended.source`. Below are both trips with their times: the new one with `journey.later` and `back.keep`, then the original with `home.trip.to` and `trip.switch-back` | S20, decision 38 |
 | S20-2 | On the screen at the end: "Switch back", then repeat and choose "Keep my new trip". After keeping, use "Switch back" on Home | On the screen, each button acts at once, without a second question. Back: the original returns. Keep: nothing changes. On Home: `back.title` and `back.body` first, without the "still disrupted" warning | S20, decision 38 |
 | S20-3 | Keep the new trip and look at the original below it | `trip.original.ended`, not "disrupted" | S20 |
-| S20-4 | Read the trip on Home after the end | `home.trip.switched`, not `trip.switched` | S20 |
-
-### Flow 4: choose your alerts
-
-| ID | Steps | Expected result | Source |
-|---|---|---|---|
-| S3-2 | Account, then Notifications. Read the choices, change one, leave and come back | Push, in-app only and off, each with its explanation. One is chosen, and the choice is kept | S3, S4, flow 4 |
-| S3-1 | Choose in-app only, then start flow 1 | The flow starts on Home, with the message there. Nothing on the lock screen. `trip.log.in-app` is below the trip | S3, S2 |
-| S4-1 | Choose off, then start flow 1 | The flow starts on Home without a message. The trip says "Disrupted" and has "See other journeys". Below it is `trip.log.off` with "Change alerts", which opens the setting | S4 |
-| S4-2 | S4: use "See other journeys" | The disruption screen opens and works as in flow 1 | S4 |
-| S4-3 | Choose off, then start flows 2 and 3 | No alert and no message. Flow 2: the trip is marked "Disrupted". Flow 3: the trip is not marked any more. After a switch, "Switch back" is still there | S4, B8 |
+| S20-4 | Read Home after the end, after "Keep my new trip" and after leaving without an answer | `home.trip.switched` in the header, not `trip.switched` | S20 |
 
 ### Answers and rules for every screen
 
@@ -123,30 +113,28 @@ Part 1 of the [Quality check](agents/quality-check.md) work. First written on De
 | ANS-13 | Filter on. Read the alert and the Home message in every flow | None mentions step-free access, stairs or low floors | Answer 13 |
 | RULE-1 | Read every screen | "Trip" for what the rider has, "journey" for what is offered | Rule 1 |
 | RULE-2 | Flow 1: read the arrival times in order | Earliest arrival first, whatever the ticket or step-free status. One of the places is for the later train | Rule 2 |
-| RULE-3 | Go through every flow without choosing anything. Then switch, and start a flow again | The app never switches by itself. The sheet says that only today's trip changes | Rule 3 |
-| RULE-5 | Start with each of the three settings. Trigger alerts and go through the flow | The setting is never changed by the app | Rule 5 |
+| RULE-3 | Go through every flow without choosing anything. Then switch, and start a flow again | The app never switches by itself | Rule 3 |
 | RULE-6 | View every screen in grayscale | Every status can still be told apart by its words | Rule 6 |
 | RULE-7 | Keep focus on "Check again" and on the filter while the list changes | Focus does not move or disappear, or it goes to a sensible place if the control is gone. A status message is in the accessibility tree | Rule 7 |
 | RULE-9 | Read the Home message in flows 1, 2 and 3 | `screen.source` in flows 1 and 2, with the issuer and times. Not in flow 3 | Rule 9 |
 
 ### Text
 
-Only the texts that the four flows show.
+Only the texts that the three flows show.
 
 | ID | Steps | Expected result | Source |
 |---|---|---|---|
 | COPY-1 | Compare all text of the alerts with section 1 of the copy | Same words, order and punctuation | S1, S6, S19, S20 |
-| COPY-2 | Same for Home, section 2 | Same | S1, S3, S4, S16 |
+| COPY-2 | Same for Home, section 2 | Same | S1, S16 |
 | COPY-3 | Same for the disruption screen, section 3 | Same | S1, S6 |
 | COPY-4 | Same for each journey, section 4 | Same | S1, S10, S12, S16 |
 | COPY-5 | Same for the filter, section 5 | Same. `filter.hidden` is gone (decision 37) | S12 |
 | COPY-6 | Same for no journeys, section 6 | Same | S6 |
-| COPY-7 | Same for the sheets before a switch, section 7 | Same. `confirm.kept.tonight` is for trips after midnight, which no flow shows: "not checked" | S10, S16 |
-| COPY-8 | Same for after switching, section 8 | Same | S1, S3, S4, S10, S16, S20 |
+| COPY-7 | Same for the sheets before a switch, section 7 | Same | S10, S16 |
+| COPY-8 | Same for after switching, section 8 | Same. No `trip.log` text | S1, S10, S16, S20 |
 | COPY-9 | Same for switching back and the end, section 9 | Same | S17, S19, S20 |
-| COPY-10 | Same for the alert settings, section 10 | Same. `filter.label` and `filter.help` are not in the settings any more | S3, S4 |
 | COPY-11 | Same for screen reader text, section 11 | Same | S1, S6, S12, S16 |
-| COPY-12 | Search every screen for words that were replaced: "about" before a time, "Blue line", "Green line", the texts of directions B and C, "Disruption alerts are off" as a line of its own, and the texts that decisions 37 and 38 replaced, such as "1 journey hidden", "You can still arrive by" and "Leaves from" as a line of its own | Not found. The expected end says "around". The last one appears only at the end of `trip.log.off` | Decisions 23, 26, 30, 33, 37 and 38 |
+| COPY-12 | Search every screen for words that were replaced: "about" before a time, "Blue line", "Green line", the texts of directions B and C, the texts that decisions 42 to 45 took out, such as "Today only", "Alert sent" and "Notifications", and the texts that decisions 37 and 38 replaced, such as "1 journey hidden", "You can still arrive by" and "Leaves from" as a line of its own | Not found. The expected end says "around" | Decisions 23, 26, 30, 33, 37, 38 and 42 to 45 |
 | COPY-13 | List every visible or spoken text that is not in `copy.md` | None in the app. Anything found goes to the designer. The page around the app is not part of this | B10 |
 
 ## 3. WCAG 2.2, levels A and AA
@@ -165,10 +153,10 @@ Run on every screen unless a check says otherwise. The short descriptions are ou
 | WCAG-1.4.4 Resize Text | AA | Large text, every screen and sheet | Nothing is cut off, overlaps or stops working. Sheets scroll and the tab bar grows |
 | WCAG-1.4.5 Images of Text | AA | Inspect images and graphics | Text is real text |
 | WCAG-1.4.10 Reflow | AA | Narrow, every screen and sheet | No sideways scrolling, nothing missing. Only a graphic that needs two dimensions is exempt |
-| WCAG-1.4.11 Non-text Contrast | AA | Measure control borders, icons, both sides of the step-free switch, the switches in the settings, focus indicators and badges | 3:1 against the colors next to them |
+| WCAG-1.4.11 Non-text Contrast | AA | Measure control borders, icons, both sides of the step-free switch, focus indicators and badges | 3:1 against the colors next to them |
 | WCAG-1.4.12 Text Spacing | AA | Set line height 1.5, paragraph spacing 2, letter spacing 0.12 and word spacing 0.16 times the font size | Nothing is cut off or lost |
 | WCAG-1.4.13 Content on Hover or Focus | AA | Hover and focus every control | If something appears, it can be dismissed and hovered, and it stays. If nothing does: not applicable |
-| WCAG-2.1.1 Keyboard | A | Keyboard, all four flows: open, filter, choose, confirm, switch back, check again, settings | Everything can be done |
+| WCAG-2.1.1 Keyboard | A | Keyboard, all three flows: open, filter, choose, confirm, switch back, check again | Everything can be done |
 | WCAG-2.1.2 No Keyboard Trap | A | Keyboard: enter and leave each screen and each step that opens on top | Focus can always leave, or a standard key closes the step |
 | WCAG-2.1.4 Character Key Shortcuts | A | Press letters, numbers and symbols outside text fields | Nothing happens. If there is a shortcut, it can be turned off or changed |
 | WCAG-2.2.1 Timing Adjustable | A | Look for time limits, including messages that disappear. Wait on each confirmation step | None set by the app. A departure time is a real-time event and exempt |
@@ -177,8 +165,8 @@ Run on every screen unless a check says otherwise. The short descriptions are ou
 | WCAG-2.4.1 Bypass Blocks | A | Keyboard and accessibility tree: get past repeated content | A mechanism exists, such as headings, landmarks or a skip link |
 | WCAG-2.4.2 Page Titled | A | Read the document title on every screen | It describes the screen and changes with it |
 | WCAG-2.4.3 Focus Order | A | Keyboard, all flows. Note where focus goes when a sheet opens and closes | The order follows the screen. Focus enters the sheet, and "Go back" returns it to the same journey. After a switch it goes to a sensible place on Home. The same counts after the back button, and after a tap as well as a key |
-| WCAG-2.4.4 Link Purpose (In Context) | A | Read the name and context of every link, such as "See details", "Change alerts" and "Open Tickets" | The purpose is clear |
-| WCAG-2.4.5 Multiple Ways | AA | Find each screen in two ways. Steps in the switching process are exempt | At least two ways to each screen that is not a step, such as the alert and the trip. The single way to Notifications is accepted (decision 39) |
+| WCAG-2.4.4 Link Purpose (In Context) | A | Read the name and context of every link, such as "See details" and "Open Tickets" | The purpose is clear |
+| WCAG-2.4.5 Multiple Ways | AA | Find each screen in two ways. Steps in the switching process are exempt | At least two ways to each screen that is not a step, such as the alert and the trip. A single way is accepted, because this is one app (decision 39). Notifications is gone, so this is now only Account |
 | WCAG-2.4.6 Headings and Labels | AA | Read all headings and labels | They describe the content or purpose. "Switch trip", "Switch anyway" and "Switch back" can be told apart |
 | WCAG-2.4.7 Focus Visible | AA | Keyboard, all controls | The focus indicator can always be seen |
 | WCAG-2.4.11 Focus Not Obscured (Minimum) | AA | Keyboard at Phone, Narrow and Large text. Watch the tab bar, headers, banners and fixed buttons | The focused control is never fully hidden |
@@ -189,15 +177,15 @@ Run on every screen unless a check says otherwise. The short descriptions are ou
 | WCAG-2.5.8 Target Size (Minimum) | AA | Measure every target | At least 24 × 24 CSS px, or enough spacing. Another exception must be named. Targets under the project's own 44 × 44 are listed too, but do not fail WCAG |
 | WCAG-3.1.1 Language of Page | A | Read the page language in the markup | It is set and matches the text |
 | WCAG-3.2.1 On Focus | A | Keyboard: focus every control | Focus alone never opens or changes a screen |
-| WCAG-3.2.2 On Input | A | Change the filter and each setting | The list updates in place. No other screen opens and focus stays |
+| WCAG-3.2.2 On Input | A | Change the filter | The list updates in place. No other screen opens and focus stays |
 | WCAG-3.2.3 Consistent Navigation | AA | Compare the tabs on all screens | Same order everywhere |
 | WCAG-3.2.4 Consistent Identification | AA | Compare controls that do the same thing, such as "Switch back" and "See other journeys" | Same name and icon everywhere |
 | WCAG-3.3.1 Error Identification | A | Leave or fill in wrongly any field, including on Plan | The field and the error are named in text. If the app has no fields that can be wrong: not applicable |
-| WCAG-3.3.2 Labels or Instructions | A | Inspect the filter, the alert settings and any field on Plan | Each has a label. The choices are explained. The step-free switch has no visible words: judge whether its icons are a sufficient label, and record the reason |
+| WCAG-3.3.2 Labels or Instructions | A | Inspect the filter and any field on Plan | Each has a label. The choices are explained. The step-free switch has no visible words: judge whether its icons are a sufficient label, and record the reason |
 | WCAG-3.3.3 Error Suggestion | AA | Same as 3.3.1 | A known correction is suggested. If no input can be wrong: not applicable |
 | WCAG-3.3.4 Error Prevention (Legal, Financial, Data) | AA | Switch, and switch back | A switch changes the rider's stored trip. It can be reviewed first or undone after |
 | WCAG-3.3.7 Redundant Entry | A | Flows 1 and 2: "Plan a different trip" | The start and destination are filled in |
-| WCAG-4.1.2 Name, Role, Value | A | Inspect every control in the accessibility tree: tabs, journeys, filter, settings, sheets | Name, role and state are correct and change with the control |
+| WCAG-4.1.2 Name, Role, Value | A | Inspect every control in the accessibility tree: tabs, journeys, filter, sheets | Name, role and state are correct and change with the control |
 | WCAG-4.1.3 Status Messages | AA | Use "Check again", turn the filter on and off, switch, and switch back | Each result is a status message in the accessibility tree and focus stays, unless a sheet or screen opens |
 
 ### Criteria that do not apply
@@ -224,8 +212,8 @@ These reasons come from the approved scope, not from the app. RUN-1 confirms the
 | ID | Steps | Expected result | Source |
 |---|---|---|---|
 | RUN-1 | Go through the finished app once and look for media, sound, sign-in, personal fields, motion control, help options and a second language | None. If one is found, its criterion moves to the checks | The table above |
-| RUN-2 | Phone: each of the four flows from start to end, then every other way out | Each flow can be finished without help. No screen is broken, empty or a dead end | Decision 34 |
-| RUN-3 | Reduced motion, all four flows | Movement is removed or replaced by a simple change. Nothing is lost. Not a WCAG A or AA criterion | Quality check brief |
+| RUN-2 | Phone and Computer: each of the three flows from start to end, then every other way out | Each flow can be finished without help. No screen is broken, empty or a dead end. On a computer, nothing on the first screen is cut off without a way to reach it | Decisions 34 and 41 |
+| RUN-3 | Reduced motion, all three flows | Movement is removed or replaced by a simple change. Nothing is lost. Not a WCAG A or AA criterion | Quality check brief |
 | RUN-4 | Run an automated accessibility scan on every screen and sheet, at Phone, Narrow and Large text | No violations. Results marked "needs review" are checked by hand | B6 |
 | RUN-5 | Read every screen, the page title and the published files for names of real companies and people | Only invented names | Decision 4 |
 | RUN-6 | Look at the colors, buttons and icons on every screen | No yellow. The main button is blue, at most one on a screen or sheet. Text, times and arrows in the content are black or grey. The step-free switch is the only control with icons and no words | Decisions 28 to 31 |
@@ -244,7 +232,7 @@ An agent cannot do these. The designer does them on a real iPhone. Until then th
 | HUMAN-3 | VoiceOver: open and close the check sheet, the sheet for a pass that is not valid, and both sheets for switching back | VoiceOver stays inside the sheet, then returns to a sensible place | 2.4.3, 4.1.2 |
 | HUMAN-4 | iPhone with the largest accessibility text sizes, flow 1 | Note what happens to the text. The 200% check in a browser does not prove this | 1.4.4 |
 | HUMAN-5 | A real push on the lock screen | Title and body can be read, and tapping opens the disruption screen. If the prototype only imitates push, this stays "not checked" | S1 |
-| HUMAN-6 | Safari on an iPhone: swipe back from the left edge on Notifications, on the disruption screen, on Plan and with a sheet open | One swipe goes back one screen, once. An open sheet closes and nothing is switched | First look, point 11 |
+| HUMAN-6 | Safari on an iPhone: swipe back from the left edge on the disruption screen, on Plan and with a sheet open | One swipe goes back one screen, once. An open sheet closes and nothing is switched | First look, point 11 |
 
 ## 6. Android, later
 
@@ -255,9 +243,9 @@ The iPhone version comes first (decision 27). These checks are **not in the tota
 | Checks | Why |
 |---|---|
 | REQ-B7, RUN-2 | Android versions of the tab bar and page header |
-| S1-1, REQ-B8, HUMAN-5 | Push looks and works differently |
+| S1-1, HUMAN-5 | Push looks and works differently |
 | S10-1, S16-1, S17-1 and S20-2, wherever a sheet opens | Android version of the sheet, and the back button |
-| S12-1, S3-2, REQ-U3 | Android versions of the switch and the setting |
+| S12-1 | Android version of the switch |
 | WCAG 1.3.1, 1.3.4, 1.4.1, 1.4.3, 1.4.4, 1.4.10, 1.4.11, 1.4.12, 2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.4.11, 2.5.1, 2.5.2, 2.5.7, 2.5.8, 4.1.2 and 4.1.3 | Other components, font and sizes |
 | RUN-3, RUN-4, RUN-6 | Other movement, markup and styling |
 | COPY-1 to COPY-13, on a sample of screens | Same words, but a wider or narrower font |
@@ -287,7 +275,11 @@ These checks are for states that `flows.md` leaves out, and for the wider versio
 | S2-1 | Trip leaves in more than 60 minutes | Home banner, no push | S2 |
 | S2-2 | S2: switch trips, then let the time reach 60 minutes before the original departure | No push about the original trip | S2, answer 5 |
 | S2-3 | S2: the disruption ends before 60 minutes | No push about the new disruption follows | S2 |
-| S2-4 | S2, S3 and S5: find the record of the alert | `trip.log.in-app`, not "Alert sent". In S2, `trip.log.sent` replaces it when the push goes out | S2, S3, S5 |
+| S2-4 | S1 to S5: open the record of alerts in the alert history | S1: `trip.log.sent`. S2, S3 and S5: `trip.log.in-app`. In S2, `trip.log.sent` replaces it when the push goes out. S4: `trip.log.off` with `home.trip.alerts-off.action` beside it, which opens the setting | S1 to S5, decision 45 |
+| S3-2 | Open the alert settings. Read the choices, change one, leave and come back | Push, in-app only and off, each with its explanation. One is chosen, and the choice is kept | S3, S4 |
+| S4-1 | Choose off, then start flow 1 | The flow starts on Home without a message. The trip says "Disrupted" and has "See other journeys" | S4 |
+| S4-2 | S4: use "See other journeys" | The disruption screen opens and works as in flow 1 | S4 |
+| S4-3 | Choose off, then start flows 2 and 3 | No alert and no message. Flow 2: the trip is marked "Disrupted". Flow 3: the trip is not marked any more. After a switch, "Switch back" is still there | S4, B8 |
 | S5-1 | Push chosen, phone permission denied. Trigger the disruption | Banner in the app, no push. The setting shows `settings.blocked.title`, the body and "Open phone settings" | S5 |
 | S5-2 | S5 with no journeys | The screen says `wait.no-push`. It does not promise an alert | S5, S6 |
 | S6-2 | S6: use "Check again" twice, with still no result | Something shows that the check ran. "Last checked" has the new time | S6 |
@@ -343,6 +335,7 @@ These checks are for states that `flows.md` leaves out, and for the wider versio
 | ANS-5 | Not switched, then switched, trigger each event: first journey found after none, end moved by 5 minutes, end becomes known, end withdrawn, new trip disrupted, ended | Before a switch: one alert for each that applies. After a switch: only new trip disrupted, ended, and first journey found if the new trip is disrupted too | Answers 5, 8 and 10 |
 | ANS-9 | Disrupt a trip that leaves after service ends for the night, a trip that was only searched for, and a planned trip today | Alert and banner only for the last one | Answer 9 |
 | RULE-4 | Change the planner and ticketing data for one journey | The screen follows the data | Rule 4 |
+| RULE-5 | Start with each of the three settings. Trigger alerts and go through the flow | The setting is never changed by the app | Rule 5 |
 | RULE-8 | Let the situation change after an alert, then open the old alert | The current situation, not the one from the alert | Rule 8 |
 | REQ-B1 (all states) | Open S1 once with a saved trip and once with a planned trip. Read the alert | Both trips get an alert. It says why, and what changes: the new arrival, the difference and the expected end | B1 |
 | REQ-B2 (all states) | Open the disruption screen in S1, S10 and S11. Count the journeys and read each one | The disruption is described. There are never more than three journeys. Each has a time difference and a ticket status. All have the same size and the same facts, and none is recommended | B2, direction A |
@@ -354,13 +347,14 @@ These checks are for states that `flows.md` leaves out, and for the wider versio
 | S12-2 (all states) | Close and reopen the app | The filter is still on. New alerts use it: the arrival time comes from a step-free journey | S12, answer 4 |
 | S16-3 (all states) | Choose the later train that depends on the disrupted line. Look at the sheet, confirm, and look at the new trip. Repeat with a ticket that does not cover it | `journey.depends` is in the list, in the check sheet, in the ticket sheet and on the new trip | S10, S16 |
 | S16-4 (all states) | Read the trip card after three switches: to a train that depends on the disrupted line, to a trip that is then disrupted too (S18), and to a trip after which the first disruption ends (S20, S21) | `home.trip.switched` in all three, and not `trip.switched` | S16, S18, S20, S21 |
-| S3-1 (all states) | Setting on in-app only, Plan tab open. Trigger the disruption, then a second alert for another trip | Badge on the Home tab, named `sr.badge`, then `sr.badge.many`. A banner on Home. No push. `trip.log.in-app` is below the trip | S3, S2 |
+| S3-1 (all states) | Setting on in-app only, Plan tab open. Trigger the disruption, then a second alert for another trip | Badge on the Home tab, named `sr.badge`, then `sr.badge.many`. A banner on Home. No push | S3 |
 | RULE-3 (all states) | Go through every state without choosing anything. Then switch, and open the saved trip | The app never switches by itself. The saved trip is unchanged | Rule 3 |
 | ANS-6 (all states) | Look for "Switch back" in every state after a switch. Use it | Available in S16, S18 and S20. The warning comes first if the original is still disrupted | Answer 6 |
 | ANS-13 (all states) | Filter on. Read every push and banner in S1 to S3, S7 to S9, S13 and S18 | None mentions step-free access, stairs or low floors. The disruption screen does say "step-free" | Answer 13 |
 | RULE-2 (all states) | S1: read the arrival times in order. Then remove the expected end | Earliest arrival first, whatever the ticket or step-free status. One place is for the later train, and it goes when there is no expected end | Rule 2, answer 3 |
 | RULE-7 (all states) | Keep focus on a control while S7, S8 and S15 happen | Focus does not move or disappear. A status message is present in the accessibility tree | Rule 7 |
 | RULE-9 (all states) | Read the Home banner in every state that has one | `screen.source` in S1, S2, S3, S5, S6, S8 and S18, with the issuer and times of that disruption. Not in S7, and not after the end. The rule does not list S9: write down what the banner shows there | Rule 9 |
+| COPY-10 | Same for the alert settings, section 10 | Same. `filter.label` and `filter.help` are not in the settings any more | S3, S4 |
 | COPY-1 (all states) | Compare all text of the alerts with section 1 of the copy, including the table "The whole alert" | Same words, order and punctuation. No alert body is longer than 120 characters | S1, S6 to S9, S18 to S21 |
 | RUN-2 (all states) | Phone, all 24 states in a row | Every state can be reached and no screen is broken, empty or a dead end | S1 to S24 |
 | HUMAN-2 (all states) | VoiceOver: S7, S8, S12 and S15 while the screen is open | Each change is spoken once, and reading does not jump | Rule 7, 4.1.3 |
