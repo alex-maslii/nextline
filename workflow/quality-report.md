@@ -1,6 +1,6 @@
 # Quality report
 
-Third run of the [quality checklist](quality-checklist.md), on December 27, 2026. Tested version: commit `e930238`, the four main flows, iPhone version.
+Fourth run of the [quality checklist](quality-checklist.md), on December 29, 2026. Tested version: commit `6f40f93`, the four main flows, iPhone version.
 
 | Result | Checks |
 |---|---|
@@ -11,29 +11,22 @@ Third run of the [quality checklist](quality-checklist.md), on December 27, 2026
 | Not checked | 6 |
 | **Total** | **129** |
 
-All four flows can be finished with touch and with the keyboard alone. The three problems of the second run are fixed. One problem is left: with a mouse on them, the outlined and text buttons are too pale. I had not measured that state in the first two runs, so it may have been there from the start.
+All four flows can be finished with touch and with the keyboard alone. The pale buttons of the third run are fixed, and so is the back link in the blue header. One small problem is left: while a journey is held down with the mouse, its green text is slightly too pale.
 
-This run repeated the four failed checks and what is next to them. The other results come from the full run of `68474da`, see [What this run repeated](#what-this-run-repeated).
+This run repeated only the two failed checks. Where the other results come from is in [What was repeated](#what-was-repeated).
 
 ## Failures
 
-### 1. Buttons without a fill are too pale under the mouse
+### 1. "Pass valid" is slightly too pale while a journey is held down
 
-**Check:** WCAG-1.4.3 Contrast (AA). **Severity: low.** It shows with a mouse or a trackpad, so it affects people who try the prototype on a computer. On a phone, the held-down colors may show for a moment under the finger. I did not measure that.
+**Check:** WCAG-1.4.3 Contrast (AA). **Severity: very low.** It is a small miss, only while the mouse button is down.
 
-- **Steps:** on a computer, move the mouse over "Plan a different trip", "Go back", "Switch back", "Keep my new trip", "Open Tickets" or "Change alerts". Then hold the button down.
-- **Expected:** text of at least 4.5:1 in every state.
-- **Actual**, measured on the picture of the screen:
-
-| State | Outlined and text buttons | Blue buttons |
-|---|---|---|
-| Normal | 6.99:1 or more | 7.69:1 |
-| Mouse over it | **2.96:1 to 3.16:1** | 5.12:1 |
-| Held down | **1.22:1 to 1.92:1** | 5.66:1 |
-
-- **Smallest change:** keep the normal text color in both states, and change only the background.
+- **Steps:** flow 1, open the alert, hold the mouse button down on the 08:02 or the 08:35.
+- **Expected:** text of at least 4.5:1.
+- **Actual:** the card turns light blue, and the green "Pass valid" has 4.38:1. All other text on the card has 4.76:1 or more. Normally and with the mouse over the card, "Pass valid" has 5.34:1.
+- **With a finger:** the color of the card did not change in the test.
+- **Smallest change:** a slightly lighter ground while pressed. `#E8EEF9` instead of `#E2E9F7` gives 4.58:1.
 - **Repeated:** twice, in Chromium and WebKit.
-- **Screenshot:** [normal, mouse over it, held down](quality/button-states.png).
 
 ### Failed because of the problem above
 
@@ -55,6 +48,7 @@ Both are strict readings of WCAG. The reasons are in [decision 39](decision-log.
 | First | `a5dc667` | 112 of 126 | 6 |
 | Second | `68474da` | 114 of 129 | 4 |
 | Third | `e930238` | 116 of 129 | 2 |
+| Fourth | `6f40f93` | 116 of 129 | 2 |
 
 | Failed then | Now |
 |---|---|
@@ -62,6 +56,7 @@ Both are strict readings of WCAG. The reasons are in [decision 39](decision-log.
 | Every screen had the same page title (WCAG-2.4.2) | Fixed |
 | Some taps were ignored for about a second (RUN-9) | Fixed |
 | A note on Plan and Tickets was not in the approved copy (COPY-13) | Solved. `copy.md` now says that it belongs to the presentation around the app |
+| Outlined and text buttons were too pale under the mouse and while held down (WCAG-1.4.3) | Fixed, also with a finger |
 | The spoken name of a journey (WCAG-2.5.3) and the single way to Notifications (WCAG-2.4.5) | Accepted |
 
 ## Not checked
@@ -132,18 +127,18 @@ Main measurements:
 - **Focus lines:** after a tap or click none shows, except in a text field. From the first Tab on, every control has one, in both engines.
 - **Sheets:** while one is open, a screen reader and the Tab key reach only the sheet.
 - **Text contrast, normal state:** lowest 5.34:1 (needed 4.5:1), the green of "Pass valid" and the L4 badge.
+- **Text contrast of buttons and the back link:** lowest 5.66:1 with the mouse over them, held down, or under a finger. 25 places in the four flows, including a journey, a tab and the step-free switch, in both engines. The finger was imitated.
 - **Contrast of icons and controls:** lowest 4.48:1 (needed 3:1), the side of the step-free switch that is not chosen.
 - **Touch targets:** none in the app is under 44 × 44.
 - **Layout:** 320 px wide, 200% text, both together, landscape and wider text spacing. Also on short screens, such as 402 × 714 px with normal text, 200% and 251%. Nothing was cut off and nothing scrolled sideways.
 - **Focus:** never hidden behind the tab bar, a header or a sheet, in five sizes.
-- **Automated scan (axe-core):** 30 screens in each of four sizes, no WCAG violations. Results marked "needs review" were checked by hand.
+- **Automated scan (axe-core):** 30 screens in each of four sizes, no WCAG violations. Results marked "needs review" were checked by hand. The end of flow 3 after switching back, at 320 px and 200% text, passed 40 of 40 times.
 
-## What this run repeated
+## What was repeated
 
-- WCAG-2.4.3, RUN-9, COPY-13 and REQ-B6, which had failed.
-- Next to them: RULE-7, RUN-8, WCAG-2.4.7, WCAG-2.4.11, WCAG-4.1.2, WCAG-1.4.4, WCAG-1.4.10, WCAG-1.4.3, WCAG-2.5.8, the wording, and the automated scan at normal size and at 200% text.
-
-Everything else was last checked in `68474da`.
+- **Fourth run, `6f40f93`:** WCAG-1.4.3 for every button, the back link and all text on journeys and settings rows, and REQ-B6. Also the automated scan at 390 and 320 px.
+- **Third run, `e930238`:** WCAG-2.4.3, RUN-9 and COPY-13. Next to them RULE-7, RUN-8, WCAG-2.4.7, WCAG-2.4.11, WCAG-4.1.2, WCAG-1.4.4, WCAG-1.4.10, WCAG-2.5.8, the wording, and the automated scan at normal size and at 200% text.
+- **Second run, `68474da`:** everything else.
 
 ## How it was tested
 
