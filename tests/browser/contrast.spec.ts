@@ -84,3 +84,36 @@ for (const [kind, clicks, name] of kinds) {
     if (process.env.SHOTS) console.log(kind, rest, hover, pressed);
   });
 }
+
+test('every text on a journey stays easy to read while it is pressed', async ({ page }) => {
+  await page.goto('/?flow=switch');
+  await page.getByRole('button', { name: start }).click();
+  await page.waitForTimeout(700);
+  const found: string[] = [];
+  const grounds = new Set<string>();
+  for (const departs of ['08:02', '08:10', '08:35']) {
+    const card = page.getByRole('button', { name: `Leaves ${departs}` });
+    const { x, y, width, height } = (await card.boundingBox())!;
+    for (const state of ['at rest', 'pressed']) {
+      if (state === 'pressed') {
+        await page.mouse.move(x + width / 2, y + height / 2);
+        await page.mouse.down();
+        await page.waitForTimeout(300);
+      }
+      for (const part of ['.times', '.difference', '.badge', '.beside', '.ticket', '.access']) {
+        const seen = await look(page, card.locator(part));
+        if (part === '.ticket') grounds.add(`${state} ${seen.ground}`);
+        if (process.env.SHOTS) console.log(departs, state, part, seen.contrast.toFixed(2), seen.text, seen.ground);
+        if (seen.contrast < 4.5) found.push(`${departs} ${state} ${part} ${seen.contrast.toFixed(2)}`);
+      }
+    }
+    // Let go somewhere else, so that no sheet opens. That lights up what can be clicked for a moment.
+    await page.mouse.move(1, 1);
+    await page.mouse.up();
+    await page.waitForTimeout(100);
+    await expect(page.locator('.hotspot')).toHaveCount(0);
+  }
+  expect(found).toEqual([]);
+  // One ground at rest, and another one while pressed.
+  expect(grounds.size).toBe(2);
+});

@@ -296,7 +296,7 @@ h2:focus,
 /* Journeys */
 .journeys { display: flex; flex-direction: column; gap: var(--card-gap); margin: 0; padding: 0; list-style: none; }
 .row { cursor: pointer; }
-.row:active { background: var(--pressed-light); }
+.row:active { background: var(--pressed-journey); }
 .journey { display: flex; flex-direction: column; gap: var(--line-gap); }
 .journey-top {
   display: flex;

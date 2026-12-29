@@ -10,6 +10,8 @@
   /* A button under the mouse or pressed: its own color, mixed with the color of its text. */
   --pressed-main: color-mix(in srgb, var(--transit-action-primary) 86%, var(--transit-action-primary-text));
   --pressed-light: color-mix(in srgb, var(--transit-action-secondary) 88%, var(--transit-action-secondary-text));
+  /* Lighter than a pressed button, because a journey has green text on it. */
+  --pressed-journey: color-mix(in srgb, var(--transit-action-secondary) 91%, var(--transit-action-secondary-text));
   --hover-light: color-mix(in srgb, var(--transit-action-secondary) 95%, var(--transit-action-secondary-text));
   --pressed-header: color-mix(in srgb, var(--transit-surface-header) 82%, var(--transit-text-inverse));
   --hover-header: color-mix(in srgb, var(--transit-surface-header) 92%, var(--transit-text-inverse));
