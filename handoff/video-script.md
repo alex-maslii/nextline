@@ -34,7 +34,7 @@
 | 3:22 | **Flow 3.** In the panel, click **You switched**. Tap the alert. Do not choose | Flow three. I switched, and now the disruption ends. I see both trips with their times. I can keep the new one, or go back. Nothing changes by itself. | 29 |
 | 3:36 | **Android.** In the panel, click **Android**. Tap the alert | This is the same flow on Android. The words and the steps are the same. The font, the buttons and the tabs follow Google’s guidelines. | 25 |
 | 3:47 | Slide 10 | Of 19 rider needs, 16 are covered. Three are left out on purpose: email and SMS, vouchers, and refunds. | 19 |
-| 3:56 | Slide 11 | The quality check ran five times on the iPhone version. Failed checks went from six to zero. But here is one real AI mistake. More than 160 browser tests and four quality checks had passed. Then I opened the prototype in my own window, and the tab bar cut off a button. The checks had only used the full height of a phone. Now they also use smaller sizes. | 69 |
+| 3:56 | Slide 11 | The quality check ran six times, the last time on Android. Failed checks went from six to zero. But here is one real AI mistake. I opened the prototype in my own window, and the tab bar cut off a button. More than 160 browser tests and four quality checks had missed it. They had only used the full height of a phone. Now they also use smaller sizes. | 69 |
 | 4:28 | Slide 12 | What comes next? Nobody has tried this on a real phone, with a screen reader, or with riders. The first thing to test is the step-free switch, because its icons have no visible words. We also have open questions for engineering about the data. Thank you for watching. | 48 |
 | 4:50 | End | | **629** |
 

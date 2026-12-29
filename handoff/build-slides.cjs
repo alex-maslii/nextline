@@ -183,7 +183,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 10
 {
   const s = content('Proof', 'The brief is covered, on iPhone and on Android',
-    'All 18 checks of the requirements passed on the iPhone version. The alert setting is in the notes for engineers and not in the prototype. The Android version is new. TO CONFIRM: its quality check.\n\n19 rider needs: 16 covered, 3 left out on purpose. The 16 are covered in the documents. Riders have not tested them.\n\nAndroid has the same flows, words and colors. It follows Google’s guidelines: Roboto, touch targets of 48 × 48, its own back button, tabs and buttons.\n\nSource: workflow/quality-report.md (Results by group), workflow/research-summary.md (Every need), decision 27, workflow/visual-direction.md.');
+    'All 18 checks of the requirements passed on the iPhone version. The alert setting is in the notes for engineers and not in the prototype. Android has 25 checks of its own: 21 passed, none failed, 4 need a person with an Android phone.\n\n19 rider needs: 16 covered, 3 left out on purpose. The 16 are covered in the documents. Riders have not tested them.\n\nAndroid has the same flows, words and colors. It follows Google’s guidelines: Roboto, touch targets of 48 × 48, its own back button, tabs and buttons.\n\nSource: workflow/quality-report.md (Results by group), workflow/research-summary.md (Every need), decision 27, workflow/visual-direction.md.');
   [['18 of 18', 'checks of the brief’s requirements passed on iPhone'], ['16 of 19', 'rider needs are covered'], ['3', 'left out on purpose: email and SMS alerts, vouchers, refunds']].forEach(([n, t], i) => {
     text(s, n, M, 1.75 + i * 1.65, 5.6, 0.8, { fontSize: 48, bold: true, color: ACTION, valign: 'middle' });
     text(s, t, M, 2.57 + i * 1.65, 5.4, 0.7, { fontSize: 20 });
@@ -196,21 +196,21 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 
 // 11
 {
-  const s = content('Proof', 'Five checks, and one bug only the designer saw',
-    'Failed checks in the five runs of the quality check: 6, 4, 2, 2, 0. The list changed with the scope: 126 checks in the first run, 129 in runs two to four, 122 in the last one. In the last run, 111 passed, 2 were accepted by the designer, 3 do not apply and 6 need a person with an iPhone. This is the iPhone version.\n\nThe mistake is number 18 of 18 in the AI error log. More than 160 browser tests and four quality checks had passed. All of them used the full height of the phone.\n\nTests now: 148 unit tests and 311 browser tests, for both phones, on commit f5a3ed8.\n\nSource: workflow/quality-report.md, workflow/ai-error-log.md (18), decision 41.');
+  const s = content('Proof', 'Six checks, and one bug only the designer saw',
+    'Failed checks in the six runs of the quality check: 6, 4, 2, 2, 0, 0. Runs one to five checked the iPhone version. The list changed with the scope: 126 checks in the first run, 129 in runs two to four, 122 in the fifth. Run six added 25 checks for Android: 21 passed, none failed, 4 need a person with an Android phone. Both phones together: 147 checks, 132 passed, 2 were accepted by the designer, 3 do not apply and 10 need a person with a phone.\n\nThe mistake is number 18 of 18 in the AI error log. More than 160 browser tests and four quality checks had missed it. All of them used the full height of the phone.\n\nTests now: 148 unit tests and 311 browser tests, for both phones, on commit f5a3ed8.\n\nSource: workflow/quality-report.md, workflow/ai-error-log.md (18), decision 41.');
   text(s, 'Failed checks in each run', M, 1.65, 6, 0.4, { fontSize: 20, bold: true });
-  [6, 4, 2, 2, 0].forEach((v, i) => {
-    const x = M + i * 1.2, h = v * 0.38, base = 4.95;
+  [6, 4, 2, 2, 0, 0].forEach((v, i) => {
+    const x = M + i * 0.98, h = v * 0.38, base = 4.95;
     if (v) s.addShape(pres.ShapeType.rect, { x, y: base - h, w: 0.8, h, fill: { color: ACTION }, line: { color: ACTION } });
     text(s, String(v), x, base - h - 0.45, 0.8, 0.4, { fontSize: 22, bold: true, align: 'center', color: v ? INK : GREEN });
     text(s, `Run ${i + 1}`, x, base + 0.1, 0.8, 0.35, { fontSize: 16, color: GREY, align: 'center' });
   });
   s.addShape(pres.ShapeType.line, { x: M, y: 4.95, w: 5.6, h: 0, line: { color: 'C5CAD3', width: 1 } });
-  text(s, 'Last run on iPhone: 111 of 122 passed, none failed. 6 need a person with a real iPhone.', M, 5.75, 5.9, 0.9, { fontSize: 18, color: GREY });
+  text(s, 'iPhone and Android together: 132 of 147 passed, none failed. 10 need a person with a real phone.', M, 5.75, 5.9, 0.9, { fontSize: 18, color: GREY });
   const x = 7.0, w = W - M - x;
   card(s, x, 1.65, w, 5.1);
   text(s, 'One real AI mistake', x + 0.35, 1.9, w - 0.7, 0.4, { fontSize: 20, bold: true, color: RED });
-  [['What was wrong', 'The tab bar cut off a button in the designer’s own window'], ['Why nobody saw it', 'More than 160 browser tests and four checks had passed, all at the full height of a phone'], ['How it was fixed', 'Less space on every screen, and a test for eight window and phone sizes']].forEach(([a, b], i) => {
+  [['What was wrong', 'The tab bar cut off a button in the designer’s own window'], ['Why nobody saw it', 'More than 160 browser tests and four checks missed it. All used the full height of a phone'], ['How it was fixed', 'Less space on every screen, and a test for eight window and phone sizes']].forEach(([a, b], i) => {
     text(s, [{ text: a, options: { bold: true, fontSize: 16, color: GREY, breakLine: true } }, { text: b, options: { fontSize: 20 } }], x + 0.35, 2.5 + i * 1.42, w - 0.7, 1.3);
   });
 }
