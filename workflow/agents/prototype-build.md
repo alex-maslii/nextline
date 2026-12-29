@@ -100,7 +100,7 @@ Commit after each step that passes its checks.
 
 **Done on December 27** in commit `a5dc667`.
 
-**Changed later:** the look and the list of flows, in decisions 36 to 42. Flow 4 and its rules below are gone.
+**Changed later:** the look and the list of flows, in decisions 36 to 46. Flow 4 and its rules below are gone.
 
 **Goal:** a person who opens the prototype for the first time sees four flows and can follow them without help. The designer cut the scope on December 27 (decision 34). The list is in [main flows](../flows.md).
 
@@ -143,7 +143,7 @@ Commit after each step that passes its checks.
 **Learned from the iPhone version**
 
 - Buttons need 4.5:1 at rest, under the mouse and while pressed. Ionic's Android style has its own pressed effect, so `contrast.spec.ts` runs for both phones.
-- The visible area in the browser is smaller than the screen of the phone. Look up the size for a common Android phone with the address bar shown, and check there that three journeys fit.
+- The visible area in the browser is smaller than the screen of the phone. Look up the size for a common Android phone with the address bar shown, and check there that three journeys and "Plan a different trip" fit (decision 41). At 360 × 640, the iPhone version cuts off that button.
 - Check that the text is not larger than planned, and that it follows the text size that the rider sets.
 - With a sheet open, only the sheet can be reached. A click right after new content must work, and the focus never gets lost.
 - There is no Android emulator on this Mac. A real phone and TalkBack stay "not checked", and the report says so.
