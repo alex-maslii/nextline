@@ -60,7 +60,7 @@ Sixth run of the [quality checklist](quality-checklist.md), on December 29, 2026
 **Seen, but not a failure:**
 
 - **The last line at 1453 × 843.** On Android, "Disruption from Network Control, issued 07:28" is mostly behind the tabs on the disruption screen. On the iPhone it is visible at that size. All journeys and "Plan a different trip" are visible, and the line appears after scrolling. For the presentation, the designer may want to know.
-- **"Transit" is not in `copy.md`.** It is the app name in the alert, and it is also read aloud. The rest of the lock screen, such as the day, is not in `copy.md` either. One line there would settle it.
+- **"Transit" is not in `copy.md`, and it is a real app.** It is the app name in the alert, and it is also read aloud. After this run I found that [a real public transport app](https://en.wikipedia.org/wiki/Transit_(app)) has this name, so it breaks the rule of RUN-5, only invented names. My Android checks did not include RUN-5, so the numbers above do not show it. The designer wants a new, invented name.
 - **Three sizes are the app's own.** The times are 25, some titles are 20 and the time on the lock screen is 80. I did not find 20, 25 or 80 among Google's sizes.
 
 ## Known, and it stays (both phones)
