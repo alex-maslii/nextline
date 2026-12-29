@@ -58,7 +58,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
   const s = content('Context', 'Most riders we asked did not know what to do',
     'Survey: 44 answers, 42 usable after two duplicates were removed. 26 of 42 did not know what to do instead. 18 of 42 did not find out in time. 33 of 42 rated ticket validity 4 or 5 on a scale of 5.\n\nIt is a small sample, and riders chose to take part. It shows a direction, not proof. Do not say that most riders were not told in time.\n\nSource: workflow/research-summary.md, insights 1 and 2.');
   const w = 3.84;
-  [['26', 'did not know what to do instead', ACTION], ['18', 'did not find out in time to change plans', ACTION], ['33', 'say it matters if their ticket is valid on the other journey', GREEN]].forEach(([n, t, color], i) => {
+  [['26', 'did not know what to do instead', ACTION], ['18', 'did not find out in time to change plans', ACTION], ['33', 'say it matters if their ticket is valid on the other journey', ACTION]].forEach(([n, t, color], i) => {
     const x = M + i * (w + 0.3);
     card(s, x, 1.85, w, 4.1);
     text(s, [{ text: n, options: { fontSize: 88, bold: true, color } }, { text: '  of 42', options: { fontSize: 24, color: GREY } }], x + 0.35, 2.1, w - 0.6, 1.6, { valign: 'middle' });
@@ -86,13 +86,13 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 4
 {
   const s = content('Process', 'Six decision points, and the designer decides',
-    'Every agent stops at its decision point. The options are saved before each choice, so the designer can go back. Decisions 1 to 4 are made: direction on December 26, states and wording on December 25, look on December 26, first build on December 29. Decision 5 (which problems to fix) and decision 6 (what is handed in) are still open.\n\nThe decision log has 50 entries. Some small ones were made by the Coordinator, and the designer can reverse them.\n\nSource: workflow/project-log.md (Decision points), workflow/decision-log.md.');
+    'Every agent stops at its decision point. The options are saved before each choice, so the designer can go back. Decisions 1 to 4 are made: direction on December 26, states and wording on December 25, look on December 26, first build on December 29. Decision 5 (which problems to fix) and decision 6 (what is handed in) are still open.\n\nThe decision log has 50 entries. Some small ones were made by the Coordinator, and the designer can reverse them.\n\nSource: workflow/project-log.md (Decision points, and Dec 29, 22:16 for the moodboard), workflow/decision-log.md.');
   s.addShape(pres.ShapeType.line, { x: M + 0.95, y: 2.5, w: 10.1, h: 0, line: { color: LIGHT, width: 4 } });
-  [['Direction', 'How the rider gets from the alert to a new trip'], ['States and words', '24 states and the text for each one'], ['Look', 'Colors, type and layout'], ['First build', 'What to keep, change or cut'], ['Audit', 'Which problems to fix'], ['Hand-in', 'What the reviewer gets']].forEach(([a, b], i) => {
+  [['Direction', 'How the rider gets from the alert to a new trip'], ['States and words', '24 states and the text for each one'], ['Look', 'Colors, type and layout. Moodboard: 18 screens from 14 apps'], ['First build', 'What to keep, change or cut'], ['Audit', 'Which problems to fix'], ['Hand-in', 'What the reviewer gets']].forEach(([a, b], i) => {
     const w = 1.9, x = M + i * 2.046;
     s.addText(String(i + 1), { shape: pres.ShapeType.ellipse, x: x + w / 2 - 0.4, y: 2.1, w: 0.8, h: 0.8, fontSize: 24, bold: true, color: WHITE, align: 'center', valign: 'middle', margin: 0, fill: { color: BLUE }, line: { color: BLUE } });
     text(s, a, x, 3.1, w, 0.7, { fontSize: 18, bold: true, align: 'center', valign: 'middle' });
-    text(s, b, x, 3.85, w, 1.1, { fontSize: 16, color: GREY, align: 'center' });
+    text(s, b, x, 3.85, w, 1.35, { fontSize: 16, color: GREY, align: 'center' });
   });
   card(s, M, 5.35, W - 2 * M, 1.4);
   text(s, [{ text: '50', options: { fontSize: 48, bold: true, color: ACTION } }], M + 0.35, 5.5, 1.2, 1.1, { valign: 'middle' });
@@ -197,7 +197,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 11
 {
   const s = content('Proof', 'Five checks, and one bug only the designer saw',
-    'Failed checks in the five runs of the quality check: 6, 4, 2, 2, 0. The list changed with the scope: 126 checks in the first run, 129 in runs two to four, 122 in the last one. In the last run, 111 passed, 2 were accepted by the designer, 3 do not apply and 6 need a person with an iPhone. This is the iPhone version.\n\nThe mistake is number 18 of 18 in the AI error log. More than 160 browser tests and four quality checks had passed. All of them used the full height of the phone.\n\nTests now: 148 unit tests and 311 browser tests, for both phones. TO CONFIRM by the Coordinator.\n\nSource: workflow/quality-report.md, workflow/ai-error-log.md (18), decision 41.');
+    'Failed checks in the five runs of the quality check: 6, 4, 2, 2, 0. The list changed with the scope: 126 checks in the first run, 129 in runs two to four, 122 in the last one. In the last run, 111 passed, 2 were accepted by the designer, 3 do not apply and 6 need a person with an iPhone. This is the iPhone version.\n\nThe mistake is number 18 of 18 in the AI error log. More than 160 browser tests and four quality checks had passed. All of them used the full height of the phone.\n\nTests now: 148 unit tests and 311 browser tests, for both phones, on commit f5a3ed8.\n\nSource: workflow/quality-report.md, workflow/ai-error-log.md (18), decision 41.');
   text(s, 'Failed checks in each run', M, 1.65, 6, 0.4, { fontSize: 20, bold: true });
   [6, 4, 2, 2, 0].forEach((v, i) => {
     const x = M + i * 1.2, h = v * 0.38, base = 4.95;
