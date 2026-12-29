@@ -603,8 +603,15 @@ test('1rem is 16px on an iPhone, and grows with the text size of the phone', asy
   expect(cut).toEqual([]);
 });
 
-for (const [width, height] of [[1453, 843], [1512, 858], [1440, 788], [1440, 755], [402, 874], [390, 844], [402, 714], [390, 664]] as const) {
-  test(`three journeys and "Plan a different trip" are in sight at ${width} × ${height}`, async ({ page }) => {
+// The window of a computer, and what a phone browser shows with its address bar. The Android sizes are those
+// of a Pixel 8, Pixel 8 Pro and Pixel 9 in Playwright's list of devices.
+const computers = [[1453, 843], [1512, 858], [1440, 788], [1440, 755]] as const;
+const iphones = [[402, 874], [390, 844], [402, 714], [390, 664]] as const;
+const androids = [[412, 839], [448, 921], [360, 732]] as const;
+for (const [width, height] of [...computers, ...iphones, ...androids]) {
+  test(`three journeys and "Plan a different trip" are in sight at ${width} × ${height}`, async ({ page, phone }) => {
+    const others: readonly (readonly [number, number])[] = phone === 'android' ? iphones : androids;
+    test.skip(others.some(([w, h]) => w === width && h === height), 'a size of the other phone');
     await page.setViewportSize({ width, height });
     await open(page, 'switch');
     const plan = (await button(page, 'Plan a different trip').boundingBox())!;
@@ -652,6 +659,41 @@ test('on a phone, back closes the list of flows, and the page behind stays', asy
   await page.goBack();
   await expect(button(page, 'Close')).toBeHidden();
   await onLockScreen(page, /is disrupted/);
+});
+
+test('the panel changes the phone, and the choice stays', async ({ page, phone }) => {
+  await page.setViewportSize(wide);
+  await page.goto('/?flow=ended');
+  const chosen = (name: string) => expect(page.getByRole('navigation', { name: 'Phone' }).locator('[aria-current]')).toHaveText(name);
+  await chosen(phone === 'android' ? 'Android' : 'iPhone');
+  await link(page, 'Android').click();
+  await chosen('Android');
+  await expect(page).toHaveURL('/?flow=ended&phone=android');
+  await expect(page.locator('html')).toHaveAttribute('data-phone', 'android');
+  await page.goto('/?flow=none');
+  await chosen('Android');
+  await link(page, 'iPhone').click();
+  await chosen('iPhone');
+  await expect(page).toHaveURL('/?flow=none');
+  await expect(page.locator('html')).toHaveAttribute('data-phone', 'iphone');
+});
+
+test('the app also starts where the browser blocks storage', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', { get: () => { throw new DOMException('blocked', 'SecurityError'); } });
+  });
+  await page.goto('/?flow=switch&phone=android');
+  await expect(push(page)).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-phone', 'android');
+});
+
+test('the font comes from the app itself', async ({ page, phone }) => {
+  const asked: string[] = [];
+  page.on('request', (request) => asked.push(request.url()));
+  await open(page, 'switch');
+  const roboto = await page.evaluate(async () => (await document.fonts.ready, [...document.fonts].some((f) => f.status === 'loaded')));
+  expect(roboto).toBe(phone === 'android');
+  expect(asked.filter((url) => !/^(http:\/\/localhost|data:)/.test(url))).toEqual([]);
 });
 
 test('the panel lists three flows', async ({ page }) => {

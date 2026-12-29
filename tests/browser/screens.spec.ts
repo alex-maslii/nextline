@@ -78,7 +78,7 @@ const settled = (page: Page, sheet: boolean, shows: string) =>
 
 for (const [name, shows, address, ...clicks] of screens) {
   for (const size of sizes) {
-    test(`${name} at ${size.name}`, async ({ page }) => {
+    test(`${name} at ${size.name}`, async ({ page, phone }) => {
       await page.setViewportSize(size);
       await page.goto(`/?flow=${address}`);
       await page.evaluate((text) => (document.documentElement.style.fontSize = `${text}%`), size.text);
@@ -97,7 +97,7 @@ for (const [name, shows, address, ...clicks] of screens) {
       await settled(page, name.includes('sheet'), shows);
       if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${size.width}-${size.text}-${name.replace(/[^\w]+/g, '-')}.png` });
 
-      const found = await page.evaluate(() => {
+      const found = await page.evaluate((least) => {
         const visible = (el: Element) => el.checkVisibility({ visibilityProperty: true });
         const app = document.querySelector('ion-app, .lock')!;
         const all = [...app.querySelectorAll('*')].filter(visible);
@@ -113,15 +113,15 @@ for (const [name, shows, address, ...clicks] of screens) {
           .map((el) => `${el.tagName}.${el.className}`);
         const small = [...app.querySelectorAll('button, ion-button, a, ion-tab-button, ion-back-button, input')]
           .filter(visible)
-          .filter((el) => { const r = el.getBoundingClientRect(); return r.width < 44 || r.height < 44; })
+          .filter((el) => { const r = el.getBoundingClientRect(); return r.width < least || r.height < least; })
           .map((el) => `${el.tagName} ${el.textContent}`);
         return { words, wide, small };
-      });
+      }, phone === 'android' ? 48 : 44);
       expect(found.words.length).toBeGreaterThan(2);
       // The words on the lock screen are checked in `flows.test.ts`.
       if (!locked) expect(found.words.filter((w) => !approved.test(w) && !data.test(w) && w !== '.'), 'words not in copy.md').toEqual([]);
       expect(found.wide, 'cut or too wide').toEqual([]);
-      expect(found.small, 'touch size below 44').toEqual([]);
+      expect(found.small, 'touch size too small').toEqual([]);
 
       const { violations } = await new AxeBuilder({ page })
         .include('.phone')

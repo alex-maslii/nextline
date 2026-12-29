@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FlowId } from '../data/scenarios';
+import { flowQuery, phone, type Phone } from '../phone';
 import { useSteps } from '../state/steps';
 
 type Flow = { name: string; text: string; starts: { id: FlowId; name: string }[] };
@@ -24,6 +25,12 @@ const flows: Flow[] = [
       { id: 'ended-kept', name: 'You kept your trip' },
     ],
   },
+];
+
+/** The iPhone has its own address here, so that it also counts after a look at Android. */
+const looks: { id: Phone; name: string; address: (flow: FlowId) => string }[] = [
+  { id: 'iphone', name: 'iPhone', address: (flow) => `/?flow=${flow}&phone=iphone` },
+  { id: 'android', name: 'Android', address: (flow) => `/${flowQuery(flow, 'android')}` },
 ];
 
 /** For reviewers. It is outside the phone and not part of the app. */
@@ -74,6 +81,13 @@ export function Panel({ current }: { current: FlowId }) {
         </button>
         <h2>Transit disruption prototype</h2>
         <p>Three flows to try on the phone.</p>
+        <nav className="looks" aria-label="Phone">
+          {looks.map(({ id, name, address }) => (
+            <a key={id} href={address(current)} aria-current={id === phone ? 'true' : undefined}>
+              {name}
+            </a>
+          ))}
+        </nav>
         <ol>
           {flows.map(({ name, text, starts }) => (
             <li key={name} className={starts.some(({ id }) => id === current) ? 'flow now' : 'flow'}>
@@ -82,7 +96,7 @@ export function Panel({ current }: { current: FlowId }) {
               {starts.map((start) => (
                 <a
                   key={start.id}
-                  href={`/?flow=${start.id}`}
+                  href={`/${flowQuery(start.id)}`}
                   aria-current={start.id === current ? 'true' : undefined}
                 >
                   <span>{start.name}</span>
@@ -93,7 +107,7 @@ export function Panel({ current }: { current: FlowId }) {
           ))}
         </ol>
         <p>
-          <a className="panel-again" href={`/?flow=${current}`}>Start again</a>
+          <a className="panel-again" href={`/${flowQuery(current)}`}>Start again</a>
         </p>
         <p className="panel-small">
           All stations, times and names are invented.

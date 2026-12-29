@@ -1,3 +1,4 @@
+@import '@fontsource-variable/roboto/wght.css';
 @import './palette.css';
 
 /*
@@ -9,6 +10,7 @@
 :root {
   /* A button under the mouse or pressed: its own color, mixed with the color of its text. */
   --pressed-main: color-mix(in srgb, var(--transit-action-primary) 86%, var(--transit-action-primary-text));
+  --hover-main: var(--pressed-main);
   --pressed-light: color-mix(in srgb, var(--transit-action-secondary) 88%, var(--transit-action-secondary-text));
   /* Lighter than a pressed button, because a journey has green text on it. */
   --pressed-journey: color-mix(in srgb, var(--transit-action-secondary) 91%, var(--transit-action-secondary-text));
@@ -20,17 +22,21 @@
   --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   /* At most 15vw, so that "Castle Quay" stays on one line at the largest text size. */
   --text-place: min(1.6875rem, 15vw);
+  --text-page: var(--text-place);
   --text-times: 1.5625rem;
   --text-question: 1.5rem;
   --text-headline: 1.4375rem;
   --text-title: 1.25rem;
   --text-main-action: 1.125rem;
   --text-action: 1.0625rem;
+  --text-small-action: 1rem;
   --text-main: 1rem;
   --text-small: 0.9375rem;
   --text-tiny: 0.875rem;
   --text-tab: 0.75rem;
   --weight-bold: 700;
+  --weight-title: 700;
+  --weight-action: 700;
   --weight-medium: 500;
   --leading: 1.3;
   --leading-title: 1.2;
@@ -61,6 +67,14 @@
   --beside-gap: 8px;
   --vehicle-gap: 5px;
   --switch-end: 2px;
+  --field-side: 12px;
+  --action-side: 1em;
+  --action-side-main: 1em;
+  --back-start: 8px;
+  --back-end: 12px;
+  --back-out: -8px;
+  --back-words: inline;
+  --top-bar-side: 16px;
   --sheet-top: 38px;
   --sheet-title-side: 6px;
 
@@ -69,6 +83,10 @@
   --second-height: 52px;
   --touch: 48px;
   --small-height: 44px;
+  /* The touch area of a small button above and below what shows. */
+  --small-around: 0px;
+  --field-height: 48px;
+  --back-height: 44px;
   --top-bar: 44px;
   --top-bar-empty: 8px;
   --icon: 1.25rem;
@@ -92,6 +110,13 @@
   --tab-icon: 1.75rem;
   --tab-bar-height: calc(16px + 2.75rem);
   --tab-bar-bottom: 8px;
+  /* The ground behind the icon of the open tab. */
+  --tab-ground: transparent;
+  --tab-around: 0px;
+  --tab-side: 2px;
+  --tab-corner: 0px;
+  --tab-gap: 0px;
+  --tab-content: flex-end;
   --line: 1px;
   --focus: 2px;
   --ring: 2px;
@@ -143,6 +168,84 @@
     --tab-bar-bottom: 6px;
     --sheet-top: 26px;
   }
+}
+
+/*
+ * Android: only what differs. From Google's guidelines, read on December 29, 2026. The numbers of the
+ * parts are in the pictures and tables of these pages, and the same as in the code of Jetpack Compose:
+ *   app bar     m3.material.io/components/app-bars/specs (small, and medium flexible)
+ *   tabs        m3.material.io/components/navigation-bar/specs
+ *   sheet       m3.material.io/components/bottom-sheets/specs
+ *   buttons     m3.material.io/components/buttons/specs (medium and small)
+ *   cards       m3.material.io/components/cards/specs
+ *   fields      m3.material.io/components/text-fields/specs
+ *   type        m3.material.io/styles/typography/type-scale-tokens
+ *   states      m3.material.io/foundations/interaction/states/state-layers
+ *   touch size  developer.android.com/guide/topics/ui/accessibility/apps
+ */
+:root[data-phone='android'] {
+  /* A button lies under 8% of the color of its text with the mouse on it, and under 10% while pressed. */
+  --pressed-main: color-mix(in srgb, var(--transit-action-primary) 90%, var(--transit-action-primary-text));
+  --hover-main: color-mix(in srgb, var(--transit-action-primary) 92%, var(--transit-action-primary-text));
+  --pressed-light: color-mix(in srgb, var(--transit-action-secondary) 90%, var(--transit-action-secondary-text));
+  --hover-light: color-mix(in srgb, var(--transit-action-secondary) 92%, var(--transit-action-secondary-text));
+  --pressed-header: color-mix(in srgb, var(--transit-surface-header) 90%, var(--transit-text-inverse));
+
+  --font: 'Roboto Variable', Roboto, sans-serif;
+  --text-page: 1.375rem;
+  --text-place: min(1.5rem, 13vw);
+  --text-headline: min(1.75rem, 14vw);
+  --text-main-action: 1rem;
+  --text-action: 1rem;
+  --text-small-action: 0.875rem;
+  --text-small: 0.875rem;
+  --weight-title: 500;
+  --weight-action: 500;
+  --tracking: 0;
+  --tracking-title: 0;
+
+  --head-side: 16px;
+  --head-bottom: 18px;
+  --card-gap: 8px;
+  --card-side: 16px;
+  --field-side: 16px;
+  --action-side: 16px;
+  --action-side-main: 24px;
+  --back-start: 12px;
+  --back-out: 0px;
+  /* The arrow alone. The word is still read aloud. */
+  --back-words: none;
+  --top-bar-side: 0px;
+
+  --main-height: 56px;
+  --second-height: 56px;
+  --small-height: 48px;
+  --small-around: 4px;
+  --field-height: 56px;
+  --back-height: 48px;
+  --top-bar: 64px;
+  --top-bar-empty: 18px;
+  --tab-icon: 1.5rem;
+  --tab-bar-height: calc(24px + 2.5rem);
+  --tab-bar-bottom: 0px;
+  --tab-ground: var(--transit-access-selection);
+  --tab-around: 4px min(16px, 4vw);
+  --tab-side: 0px;
+  --tab-corner: var(--corner-round);
+  --tab-gap: 4px;
+  --tab-content: center;
+  --focus: 3px;
+  --sheet-above: 72px;
+
+  --corner-page: 28px;
+  --corner-sheet: 28px;
+  --corner-card: 12px;
+  --corner-field: 4px;
+}
+
+/* The header is less high on a short screen here too. The tabs keep Google's height. */
+@media (max-height: 760px), (min-width: 800px) and (max-height: 820px) {
+  :root[data-phone='android'] { --head-bottom: 10px; }
 }
 
 /* The same values under Ionic's own names. */

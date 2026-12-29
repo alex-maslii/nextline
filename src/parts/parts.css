@@ -21,11 +21,12 @@
 .title,
 .times {
   color: var(--transit-text-heading);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-title);
   line-height: var(--leading-title);
   letter-spacing: var(--tracking-title);
 }
 .place { font-size: var(--text-place); overflow-wrap: anywhere; }
+.page-head .place { font-size: var(--text-page); }
 .headline { font-size: var(--text-headline); }
 .question { font-size: var(--text-question); }
 .title { font-size: var(--text-title); }
@@ -83,23 +84,25 @@ h2:focus,
 /* Dark behind the top edge too, so that no light line shows below the header. */
 .page > ion-content { --background: linear-gradient(var(--transit-surface-header) var(--space-1), var(--transit-surface-page) 0); }
 .top-bar { --min-height: var(--top-bar-empty); --padding-top: 0; --padding-bottom: 0; }
-.top-bar.with-back { --min-height: var(--top-bar); --padding-start: var(--space-4); }
+.top-bar.with-back { --min-height: var(--top-bar); --padding-start: var(--top-bar-side); }
 .back {
   --color: var(--transit-text-inverse);
   --icon-font-size: var(--icon-back);
-  min-height: var(--top-bar);
+  min-height: var(--back-height);
   font-size: var(--text-action);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking);
   --border-radius: var(--corner-round);
   /* Room for the ground beside the words, which stay where they are. */
-  --padding-start: var(--space-2);
-  --padding-end: var(--space-3);
-  --margin-start: calc(-1 * var(--space-2));
+  --padding-start: var(--back-start);
+  --padding-end: var(--back-end);
+  --margin-start: var(--back-out);
 }
+/* Without its word on Android */
+.back::part(text) { display: var(--back-words); }
 /* The ground is less high than the touch area, if the text leaves room for that. */
 /* Ionic's width does not count the margin, and would make the arrow smaller. */
-.back::part(native) { width: auto; border-block: clamp(0px, (var(--top-bar) - var(--icon-back)) / 2, var(--space-1)) solid transparent; background-clip: padding-box; }
+.back::part(native) { width: auto; border-block: clamp(0px, (var(--back-height) - var(--icon-back)) / 2, var(--space-1)) solid transparent; background-clip: padding-box; }
 @media (any-hover: hover) {
   .back:hover { --background: var(--hover-header); }
 }
@@ -174,13 +177,16 @@ h2:focus,
   min-height: var(--second-height);
   margin: 0;
   font-size: var(--text-action);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-action);
   letter-spacing: var(--tracking);
+  text-transform: none;
   white-space: normal;
   --border-radius: var(--corner-round);
   --box-shadow: none;
   --padding-top: var(--space-2);
   --padding-bottom: var(--space-2);
+  --padding-start: var(--action-side);
+  --padding-end: var(--action-side);
   --background: var(--transit-action-secondary);
   --background-activated: var(--pressed-light);
   --background-activated-opacity: 1;
@@ -199,11 +205,14 @@ h2:focus,
   font-size: var(--text-main-action);
   --background: var(--transit-action-primary);
   --background-activated: var(--pressed-main);
-  --background-hover: var(--pressed-main);
+  --background-hover: var(--hover-main);
+  --padding-start: var(--action-side-main);
+  --padding-end: var(--action-side-main);
   --border-width: 0;
   --color: var(--transit-action-primary-text);
 }
-.action.small { align-self: flex-start; min-height: var(--small-height); font-size: var(--text-main); line-height: normal; }
+.action.small { align-self: flex-start; min-height: var(--small-height); font-size: var(--text-small-action); line-height: normal; }
+.action.small::part(native) { height: calc(100% - 2 * var(--small-around)); min-height: calc(var(--small-height) - 2 * var(--small-around)); margin-block: var(--small-around); }
 .action.link { min-height: var(--touch); --background: transparent; --border-width: 0; --color: var(--transit-action-link); }
 /* Keyboard focus: white on the header, dark on everything else */
 .back.ion-focused::part(native) { outline: var(--focus) solid var(--transit-text-inverse); outline-offset: calc(-1 * var(--focus)); border-radius: var(--corner-badge); }
@@ -287,7 +296,7 @@ h2:focus,
   /* The first one counts when the minutes need their own line. */
   gap: var(--chip-above) var(--space-2);
 }
-.times { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--times-gap); font-size: var(--text-times); color: var(--transit-text-time); }
+.times { display: flex; font-weight: var(--weight-bold); flex-wrap: wrap; align-items: center; column-gap: var(--times-gap); font-size: var(--text-times); color: var(--transit-text-time); }
 .difference {
   padding: 0 var(--chip-side);
   border-radius: var(--corner-round);
@@ -339,8 +348,8 @@ h2:focus,
 /* Form */
 .field { display: flex; flex-direction: column; gap: var(--space-1); }
 .field input {
-  min-height: var(--touch);
-  padding: 0 var(--space-3);
+  min-height: var(--field-height);
+  padding: 0 var(--field-side);
   border: var(--line) solid var(--transit-access-inactive);
   border-radius: var(--corner-field);
   background: var(--transit-surface-card);
@@ -381,7 +390,9 @@ h2:focus,
   padding-bottom: max(var(--tab-bar-bottom), var(--safe-bottom));
 }
 .tab {
-  justify-content: flex-end;
+  --padding-start: var(--tab-side);
+  --padding-end: var(--tab-side);
+  justify-content: var(--tab-content);
   font-size: var(--text-tab);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking);
@@ -390,7 +401,9 @@ h2:focus,
 /* Ionic shows a tab under the mouse as if it were open. */
 .tab:not(.tab-selected) { --color-selected: var(--color); }
 .tab.tab-selected { font-weight: var(--weight-bold); }
-.tab ion-label { margin: 0; font-size: inherit; font-weight: inherit; line-height: var(--leading); }
+.tab-icon { box-sizing: content-box; padding: var(--tab-around); border-radius: var(--tab-corner); }
+.tab-selected .tab-icon { background: var(--tab-ground); }
+.tab ion-label { margin: var(--tab-gap) 0 0; font-size: inherit; font-weight: inherit; line-height: var(--leading); }
 .tab-selected .shape { fill: currentColor; }
 .tab-selected .inside { stroke: var(--transit-surface-tabs); }
 @media (prefers-reduced-motion: reduce) {

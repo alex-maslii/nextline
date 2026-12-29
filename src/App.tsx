@@ -17,6 +17,8 @@ import { AccountPage, PlanPage, TicketsPage } from './pages/OtherPages';
 import { Sheets } from './pages/Sheets';
 import { AccountIcon, HomeIcon, PlanIcon, TicketsIcon } from './parts/icons';
 import { newContent } from './parts/pause';
+import { slideDown, slideUp } from './parts/slide';
+import { phone } from './phone';
 
 import '@ionic/react/css/core.css';
 import '@ionic/react/css/normalize.css';
@@ -24,8 +26,11 @@ import '@ionic/react/css/structure.css';
 import '@ionic/react/css/typography.css';
 import './theme.css';
 
+const android = phone === 'android';
+
 setupIonicReact({
-  mode: 'ios',
+  mode: android ? 'md' : 'ios',
+  ...(android && { modalEnter: slideUp, modalLeave: slideDown }),
   animated: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   // After a change of page, screen readers start at its heading.
   focusManagerPriority: ['heading', 'content'],

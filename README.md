@@ -31,7 +31,9 @@ npm run dev
 
 Open the address that `npm run dev` prints. It starts with the alert on the lock screen. The panel beside the phone starts the three [main flows](workflow/flows.md), and each one has its own address: `/?flow=switch`, `/?flow=none` and `/?flow=ended` (or `/?flow=ended-kept`). On a phone, the panel is behind the "Flows" button.
 
-`npm run test:browser` builds the app and tests it in the Chrome on your computer: the three flows by click and by keyboard, and every screen of them at three sizes with an automated accessibility check.
+The panel also changes between iPhone and Android. `&phone=android` in the address opens a flow in the Android version, for example `/?flow=none&phone=android`. The choice stays while the browser tab is open. A real Android phone starts with the Android version. Its font, Roboto, comes with the app (`@fontsource-variable/roboto`, SIL Open Font License 1.1).
+
+`npm run test:browser` builds the app and tests it in the Chrome on your computer, for both phones: the three flows by click and by keyboard, and every screen of them at three sizes with an automated accessibility check.
 
 The version with all 24 states has the tag `all-states`.
 

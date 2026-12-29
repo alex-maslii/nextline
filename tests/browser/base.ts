@@ -1,4 +1,5 @@
 import { test as base } from '@playwright/test';
+import type { Phone } from '../../src/phone';
 
 export { expect, type Locator, type Page } from '@playwright/test';
 
@@ -7,8 +8,17 @@ export { expect, type Locator, type Page } from '@playwright/test';
  * counts as a double click, so near that place the next one waits half a second. The margin is wider
  * than in the app, because Playwright can scroll once more before it clicks.
  */
-export const test = base.extend({
-  page: async ({ page }, use) => {
+export interface Options {
+  phone: Phone;
+}
+
+export const test = base.extend<Options>({
+  phone: ['iphone', { option: true }],
+  page: async ({ page, phone }, use) => {
+    // As if the reviewer had chosen this phone in the panel before. An address with a phone still counts first.
+    await page.addInitScript((chosen) => {
+      if (window.origin !== 'null' && !sessionStorage.getItem('phone')) sessionStorage.setItem('phone', chosen);
+    }, phone);
     const problems: string[] = [];
     page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(m.text()));
     page.on('pageerror', (e) => problems.push(e.message));

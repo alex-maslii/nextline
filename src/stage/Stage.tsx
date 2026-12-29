@@ -3,6 +3,7 @@ import { App } from '../App';
 import { flowIds, openFlow } from '../data/scenarios';
 import { keepFocus, useFocus } from '../parts/focus';
 import { newContent, useRepeatedClicks } from '../parts/pause';
+import { flowQuery } from '../phone';
 import { RiderProvider, useRider } from '../state/rider';
 import { useSteps } from '../state/steps';
 import { clock } from '../state/time';
@@ -21,7 +22,7 @@ const PROJECT = document.title;
 export function openAddress() {
   const asked = new URLSearchParams(window.location.search).get('flow');
   const id = flowIds.find((flow) => flow === asked) ?? 'switch';
-  const query = `?flow=${id}`;
+  const query = flowQuery(id);
   // The lock screen is a step of its own, so the back button leads to it from the app.
   window.history.replaceState({ start: true }, '', `/${query}`);
   return { id, query, start: openFlow(id) };
