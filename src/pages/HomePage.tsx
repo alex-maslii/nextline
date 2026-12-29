@@ -45,7 +45,6 @@ export function HomePage() {
           </Actions>
         </Notice>
       )}
-      {(banner || !s.switchedTo) && <SectionHead title={plain(say('home.today'))} />}
       <Trip s={s} banner={banner !== undefined} onOpen={openDisruption} onSwitchBack={() => openSheet({ kind: 'back' })} />
     </Page>
   );
@@ -57,6 +56,7 @@ function openAction(s: TripState) {
   return nothing ? 'home.action.details' : 'home.action';
 }
 
+/** The trip under its heading. After a switch, the original trip and the way back stand below it. */
 function Trip({ s, banner, onOpen, onSwitchBack }: {
   s: TripState;
   banner: boolean;
@@ -71,42 +71,51 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
   };
 
   if (!s.switchedTo) {
-    // Without a banner, the trip itself is the way to the other journeys.
     return (
-      <JourneyCard journey={view}>
-        {currentDisruption(s) && !banner && (
-          <Button look="main" onPress={onOpen}>
-            {plain(say(openAction(s)))}
-          </Button>
-        )}
-      </JourneyCard>
+      <>
+        <SectionHead title={plain(say('home.today'))} />
+        <JourneyCard journey={view}>
+          {/* Without a banner, the trip itself is the way to the other journeys. */}
+          {currentDisruption(s) && !banner && (
+            <Button look="main" onPress={onOpen}>
+              {plain(say(openAction(s)))}
+            </Button>
+          )}
+        </JourneyCard>
+      </>
     );
   }
 
-  const holds = newArrivalHolds(s);
-  const note = holds
-    ? say('trip.switched', { arrives: clock(trip.arrives) })
-    : say('home.trip.switched', { departs: clock(s.original.departs) });
   const route = { from: trip.stops[0]!, to: trip.stops.at(-1)! };
   const original = { departs: clock(s.original.departs), journey: nameOf(s.original) };
 
   return (
-    <JourneyCard journey={view} note={{ text: plain(note), done: holds }}>
-      <p className="text">{plain(say('trip.route', route))}</p>
-      {trip.ticket === 'not-valid' && (
-        <Button look="small" onPress={openTickets}>
-          {plain(say('trip.ticket.action'))}
-        </Button>
+    <>
+      {newArrivalHolds(s) ? (
+        <SectionHead
+          title={plain(say('trip.switched'))}
+          done={plain(say('trip.switched.arrives', { arrives: clock(trip.arrives) }))}
+        />
+      ) : (
+        <SectionHead title={plain(say('home.trip.switched', { departs: original.departs }))} />
       )}
+      <JourneyCard journey={view}>
+        <p className="text">{plain(say('trip.route', route))}</p>
+        {trip.ticket === 'not-valid' && (
+          <Button look="small" onPress={openTickets}>
+            {plain(say('trip.ticket.action'))}
+          </Button>
+        )}
+      </JourneyCard>
       <Pair
         label={plain(say('trip.original.label'))}
         value={plain(
           originalDisruption(s) ? say('trip.original', original) : say('trip.original.ended', original),
         )}
       />
-      <Button look="small" onPress={onSwitchBack}>
+      <Button look="second" onPress={onSwitchBack}>
         {plain(say('trip.switch-back'))}
       </Button>
-    </JourneyCard>
+    </>
   );
 }

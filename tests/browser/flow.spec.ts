@@ -35,7 +35,8 @@ test('flow 1: from the alert to the new trip, and back', async ({ page }) => {
 
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(heading(page, 'Home')).toBeVisible();
-  await expect(page.getByText("You've switched. You now arrive at 08:43.")).toBeVisible();
+  await expect(heading(page, "You've switched")).toBeVisible();
+  await expect(page.getByText('You now arrive at 08:43.')).toBeVisible();
   await expect(said(page)).toHaveText('Trip switched. Leaves 08:02, arrives 08:43');
   await expect(page.getByText('From Alder Street to Castle Quay')).toBeVisible();
 
@@ -70,7 +71,7 @@ test('flow 1: a later train says that it needs the line back', async ({ page }) 
   await expect(page.getByText(`Runs only if ${NUMBER.blue} is back`, { exact: true })).toBeVisible();
   await button(page, 'Switch trip').click();
   await expect(page.getByRole('dialog')).toBeHidden();
-  await expect(page.getByText('Switched from the 08:05')).toBeVisible();
+  await expect(heading(page, 'Switched from the 08:05')).toBeVisible();
   await expect(page.getByText(`Runs only if ${NUMBER.blue} is back`, { exact: true })).toBeVisible();
 });
 
@@ -116,7 +117,8 @@ test('flow 2: "Check again" finds journeys, and the list opens', async ({ page }
   await expect(page.getByText('Times from the journey planner at 07:32')).toBeVisible();
   await row(page, '08:02').click();
   await button(page, 'Switch trip').click();
-  await expect(page.getByText("You've switched. You now arrive at 08:43.")).toBeVisible();
+  await expect(heading(page, "You've switched")).toBeVisible();
+  await expect(page.getByText('You now arrive at 08:43.')).toBeVisible();
 });
 
 test('flow 3 after a switch: keep the new trip', async ({ page }) => {
@@ -125,6 +127,30 @@ test('flow 3 after a switch: keep the new trip', async ({ page }) => {
   await button(page, 'Keep my new trip').click();
   await expect(page.getByText(`08:05 ${NUMBER.blue}, no longer affected`)).toBeVisible();
   await expect(heading(page, 'Home')).toBeVisible();
+});
+
+test('Home after a switch: the heading, the trip, the original trip and "Switch back", in this order', async ({ page }) => {
+  /** The text of each part of the page, without what is only read aloud. */
+  const parts = () => page.locator('.page:not(.ion-page-hidden) .page-body > *').evaluateAll((all) => all.map((el) => {
+    const copy = el.cloneNode(true) as Element;
+    copy.querySelectorAll('.spoken').forEach((spoken) => spoken.remove());
+    return copy.textContent;
+  }));
+  const card = `08:0208:43${NUMBER.green}via Northgate · 1 changePass validStairs at NorthgateFrom Alder Street to Castle Quay`;
+  await open(page, 'switch');
+  await row(page, '08:02').click();
+  await button(page, 'Switch trip').click();
+  await expect(heading(page, "You've switched")).toBeVisible();
+  await expect.poll(parts).toEqual([
+    "You've switchedYou now arrive at 08:43.", card, `Original trip08:05 ${NUMBER.blue}, disrupted`, 'Switch back',
+  ]);
+  await open(page, 'ended');
+  await button(page, 'Home').click();
+  await expect(heading(page, 'Switched from the 08:05')).toBeVisible();
+  await expect.poll(parts).toEqual([
+    expect.stringContaining(`The ${NUMBER.blue} disruption has ended`),
+    'Switched from the 08:05', card, `Original trip08:05 ${NUMBER.blue}, no longer affected`, 'Switch back',
+  ]);
 });
 
 test('flow 3 after a switch: switch back', async ({ page }) => {
@@ -209,7 +235,7 @@ test('flow 1 with the keyboard only', async ({ page }) => {
   await expect(row(page, '08:02')).toBeFocused();
   await page.keyboard.press('Enter');
   await press(page, /^Switch trip$/);
-  await expect(page.getByText("You've switched.")).toBeVisible();
+  await expect(heading(page, "You've switched")).toBeVisible();
   await press(page, /^Switch back$/);
   await press(page, /^Switch back anyway$/);
   await expect(page.getByText('to Castle Quay', { exact: true })).toBeVisible();
@@ -221,7 +247,7 @@ test('flow 2 with the keyboard only', async ({ page }) => {
   await press(page, /^Check again$/);
   await press(page, /^Leaves 08:02/);
   await press(page, /^Switch trip$/);
-  await expect(page.getByText("You've switched.")).toBeVisible();
+  await expect(heading(page, "You've switched")).toBeVisible();
 });
 
 test('flow 3 with the keyboard only', async ({ page }) => {
@@ -246,6 +272,17 @@ test('the focus follows after "Switch back anyway"', async ({ page }) => {
   await button(page, 'Switch back anyway').click();
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(heading(page, 'Home')).toBeFocused();
+});
+
+test('the focus stays on "Switch back" when its sheet closes without a choice', async ({ page }) => {
+  await open(page, 'switch');
+  await row(page, '08:02').click();
+  await button(page, 'Switch trip').click();
+  await button(page, 'Switch back').click();
+  await button(page, 'Keep my new trip').click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(button(page, 'Switch back')).toBeFocused();
+  await expect(heading(page, "You've switched")).toBeVisible();
 });
 
 test('the focus follows after "Check again"', async ({ page }) => {
@@ -420,14 +457,14 @@ test('back after a switch leads to the start of the flow, which begins anew', as
   await button(page, 'Switch back').click();
   await page.goBack();
   await expect(page.getByRole('dialog')).toBeHidden();
-  await expect(page.getByText("You've switched.")).toBeVisible();
+  await expect(heading(page, "You've switched")).toBeVisible();
   await page.goBack();
   await onLockScreen(page, /is disrupted/);
   await push(page).click();
   await expect(row(page, '08:02')).toBeVisible();
   await row(page, '08:02').click();
   await button(page, 'Switch trip').click();
-  await expect(page.getByText("You've switched.")).toBeVisible();
+  await expect(heading(page, "You've switched")).toBeVisible();
 });
 
 test('the message on Home leads to the journeys, and back goes one screen at a time', async ({ page }) => {
@@ -444,7 +481,7 @@ test('the message on Home leads to the journeys, and back goes one screen at a t
   await button(page, 'See other journeys').click();
   await row(page, '08:02').click();
   await button(page, 'Switch trip').click();
-  await expect(page.getByText("You've switched.")).toBeVisible();
+  await expect(heading(page, "You've switched")).toBeVisible();
   await page.goBack();
   await onLockScreen(page, /is disrupted/);
 });

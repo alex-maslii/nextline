@@ -38,6 +38,18 @@ test('a click where nothing can be clicked shows what can be, and then clears', 
   await expect(spots(page)).toHaveCount(0, { timeout: 2000 });
 });
 
+test('"Switch back" on Home is marked', async ({ page }) => {
+  await openList(page);
+  await page.getByRole('button', { name: 'Leaves 08:02' }).click();
+  await page.getByRole('button', { name: 'Switch trip' }).click();
+  await page.getByRole('heading', { name: "You've switched" }).click();
+  await expect(spots(page)).toHaveCount(5);
+  expect((await marked(page)).sort()).toEqual([
+    'ion-button.action',
+    'ion-tab-button.tab', 'ion-tab-button.tab', 'ion-tab-button.tab', 'ion-tab-button.tab',
+  ]);
+});
+
 test('a click on a control marks nothing', async ({ page }) => {
   await openList(page);
   const filter = page.getByRole('switch', { name: 'Step-free only' });

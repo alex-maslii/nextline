@@ -135,6 +135,7 @@ h2:focus,
   background: var(--transit-surface-page);
 }
 .section-head { padding-inline: var(--space-1); }
+.section-head .text { margin-top: var(--title-gap); }
 
 .news { display: flex; flex-direction: column; gap: var(--head-gap); }
 .news .with-icon { font-size: var(--text-headline); line-height: var(--leading-title); }
@@ -159,6 +160,7 @@ h2:focus,
   letter-spacing: inherit;
   text-align: start;
 }
+.section-head,
 .card > .with-icon:has(> .title) { font-size: var(--text-title); line-height: var(--leading-title); }
 .card > .actions,
 .card > .action { margin-top: var(--space-1); }
@@ -319,17 +321,18 @@ h2:focus,
 .not-valid { color: var(--transit-pass-invalid); }
 .access { flex: 1 1 var(--access-column); gap: var(--vehicle-gap); }
 
+/* Below a card, on a sheet and on Home */
 .pair {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-1) var(--space-3);
-  margin: 0;
+  margin: var(--space-1) 0 0;
+  padding-inline: var(--space-2);
 }
 .pair > * { font-weight: var(--weight-medium); }
 .pair > .value { color: var(--transit-text-heading); }
-.card > .pair { padding-top: var(--space-3); border-top: var(--line) solid var(--transit-navigation-divider); }
 
 /* Form */
 .field { display: flex; flex-direction: column; gap: var(--space-1); }
@@ -366,7 +369,6 @@ h2:focus,
 .sheet-body > .question,
 .sheet-body > .text { padding-inline: var(--sheet-title-side); }
 .sheet-body > .question + .text { margin-top: calc(-1 * var(--space-3)); }
-.sheet-body > .pair { margin-top: var(--space-1); padding-inline: var(--space-2); }
 
 /* A wide button inside a card. */
 .card > .action.second { margin-top: var(--space-2); }

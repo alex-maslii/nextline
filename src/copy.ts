@@ -79,7 +79,8 @@ export const copy = {
   'confirm.ticket.action': 'Switch anyway',
 
   // 8. After switching
-  'trip.switched': "You've switched. You now arrive at **{arrives}**.",
+  'trip.switched': "You've switched",
+  'trip.switched.arrives': 'You now arrive at **{arrives}**.',
   'trip.route': 'From **{from}** to **{to}**',
   'trip.original.label': 'Original trip',
   'trip.original': '**{departs}** **{journey}**, disrupted',

@@ -140,12 +140,22 @@ export function Notice({ icon, title, children }: {
 
 export const Card = ({ children }: { children: ReactNode }) => <div className="card">{children}</div>;
 
-/** A heading for the cards below it. */
-export const SectionHead = ({ title }: { title: string }) => (
-  <div className="section-head">
-    <h2 className="title">{title}</h2>
-  </div>
-);
+/** A heading for the card below it. */
+export function SectionHead({ title, done }: {
+  title: string;
+  /** What follows from something the rider has done. It also brings a check beside the title. */
+  done?: string;
+}) {
+  return (
+    <div className="section-head with-icon">
+      {done && <CheckIcon className="done" />}
+      <div>
+        <h2 className="title">{title}</h2>
+        {done && <p className="text">{done}</p>}
+      </div>
+    </div>
+  );
+}
 
 export function Waiting({ children }: { children: string }) {
   return (
@@ -254,25 +264,12 @@ export function JourneyRow({ journey, onChoose }: { journey: JourneyView; onChoo
 }
 
 /** One journey that is not a choice. Children stand below its facts. */
-export function JourneyCard({ journey, note, children }: {
-  journey: JourneyView;
-  /** Above the times, such as what has just changed. */
-  note?: { text: string; done: boolean };
-  children?: ReactNode;
-}) {
-  return (
-    <div className="card">
-      {note && (
-        <p className="with-icon text strong">
-          {note.done && <CheckIcon className="done" />}
-          <span>{note.text}</span>
-        </p>
-      )}
-      <Journey journey={journey} />
-      {children}
-    </div>
-  );
-}
+export const JourneyCard = ({ journey, children }: { journey: JourneyView; children?: ReactNode }) => (
+  <div className="card">
+    <Journey journey={journey} />
+    {children}
+  </div>
+);
 
 /** A grey label and its value, at the two ends of a line. */
 export function Pair({ label, value, spoken }: { label: string; value: string; spoken?: string }) {
