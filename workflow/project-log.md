@@ -23,9 +23,9 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | 1 | Direction: how the rider gets from an alert to a new trip | `directions` (first set), `directions-2` (new set), `directions-3` (new set after the survey check) | Build | Dec 26 | **Chosen: A, You choose** |
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved.** Extended on Dec 26 after the survey check and with the seven open choices |
 | 3 | Look: color, type, spacing, layout | `look-options`, `basic-ui` (main flow before the final look) | Audit | Dec 26 | **Chosen:** the designer's own look (decision 28). It replaces the basic UI. Blue replaced its yellow on Dec 27 (decision 31) |
-| 4 | First build: what to keep, change or cut | `first-build`, `all-states` (last version with all 24 states) | Audit | Dec 27 | **In review.** The changes that the designer asked for are in, and the prototype shows only the four [main flows](flows.md) (decisions 30 to 39) |
-| 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 28 | Not started |
-| 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 30 | Not started. Deadline: Jan 1, 17:02 CET |
+| 4 | First build: what to keep, change or cut | `first-build`, `all-states` (last version with all 24 states) | Audit | Dec 30 | **In review.** The changes that the designer asked for are in, and the prototype shows only the four [main flows](flows.md) (decisions 30 to 39) |
+| 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 30 | Not started |
+| 6 | Release: publish, share the chats, submit | `release-candidate` | Submission | Dec 31 | Not started. Deadline: Jan 1, 17:02 CET |
 
 ### Return to a decision point
 
@@ -96,12 +96,16 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 27, 21:12 | The alert says which train to take, and the end of a disruption shows both trips with their times (`68474da`). Eight bugs from the first look are fixed (`92748d6`) | Designer (decisions 37 and 38), first look | On a fresh copy, 161 unit tests and 149 browser tests pass. The Coordinator also went through the flows with a script, 15 times with the back button of the browser. `main` has this version. Quality check now runs its whole list again |
 | Dec 27, 21:21 | Second full quality check of `68474da`: 114 of 129 checks passed, 4 failed because of three problems | Quality check | The four flows work from start to end. Quick taps on something else were ignored, the focus was lost in some cases, and one text was not in the approved copy. The Coordinator repeated the first two |
 | Dec 27, 21:51 | The three problems are fixed (`0366bdd`). The Coordinator then opened the prototype in Safari on a simulated iPhone 17 and found four more, also fixed (`6e40392`, `e930238`): text was 6% too large on every iPhone, and on this one the third journey did not fit. Phones up to 760 px high now get the smaller spacing. Screen readers could leave an open sheet. At the two largest text sizes, words were cut | Quality check, Coordinator | On a fresh copy, 161 unit tests and 158 browser tests pass. All four flows work on the simulated iPhone with real touch events: see the [picture](quality/iphone-safari.png). `main` has this version. Quality check repeats the failed checks |
+| Dec 27, 21:56 | Third quality check, of `e930238`: 116 of 129 checks passed, 2 failed because of one problem | Quality check. Visual direction found the same problem on its own | The problems of the second check are solved. New: the text of buttons without a fill was too pale under the mouse and while pressed. Nobody had measured these states before |
+| Dec 27, 22:03 | Buttons keep the color of their text under the mouse and while pressed (`6f40f93`) | Quality check | On a fresh copy, 161 unit tests and 164 browser tests pass. The Coordinator measured the buttons in all four flows: at least 4.5:1 in every state. At rest, nothing looks different. One accessibility test failed once on a half-finished version, and the message was not kept. It has not come back: on Dec 29, all accessibility tests with large text ran ten times. 359 of 360 runs passed, and in the other one Chrome did not start |
+| Dec 27, 22:04 to Dec 29, 21:11 | Work paused | Pause | Nothing was lost, but two days of the plan are gone. The suggested dates of decisions 4 to 6 moved to Dec 30 and 31 |
+| Dec 29, 21:15 | `main` has the version with the fixed buttons | Designer's go | Quality check repeats the last two checks. Then the iPhone version is ready for decision 4 |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
-| Android is a new step without a place in the plan | Suggested: on Dec 28, right after decision 4. At the same time, Quality check audits the iPhone version. It checks Android when it is ready. If time gets short, Android is the first part to make smaller |
+| Android is a new step without a place in the plan | Suggested: on Dec 30, right after decision 4. Quality check has already checked the iPhone version, and checks Android when it is ready. If time gets short, Android is the first part to make smaller |
 | The log has no reason of the designer's own for direction A and for the final look | One sentence each from the designer, for the decision log and the engineering notes |
 | Choices made while building that the state matrix does not cover: when a disruption ends after a switch (S20), "Switch back" and "Keep my new trip" look the same. The warning for a ticket that is not valid (S10) has the layout of the check sheet, so it also says where the journey leaves from and that only today's trip changes | The designer checks them at decision 4 |
 | The prototype works in Safari on a simulated iPhone. Nothing has been checked on a real phone or with a screen reader yet | Designer, with an iPhone: checks HUMAN-1 to HUMAN-6 in the [quality checklist](quality-checklist.md) |

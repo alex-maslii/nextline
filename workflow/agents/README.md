@@ -2,7 +2,7 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 27, 2026, 21:51 CET
+**Last update:** December 29, 2026, 21:15 CET
 
 ## Now
 
@@ -11,7 +11,7 @@ Who does what, and what is happening now. The Coordinator updates this page at e
 - **States + copy** moved the new texts and the seven answers into the approved [copy](../copy.md) and [state matrix](../state-matrix.md). The shorter words of the final look are in there too: 170 texts in total.
 - **Prototype build** made the screens of [direction A](../directions.md), first with a [basic UI](../sketches/basic-ui.png), now in the final look. All changes from the review are in ([decisions 30 to 39](../decision-log.md)). The biggest one: the prototype shows only the four [main flows](../flows.md) instead of a list of 24 states. Android follows after decision 4.
 - **Visual direction** built the final look from the designer's files, with the shorter words of the picture. Its two pages wait for the designer's approval.
-- **Quality check** compared the four main flows with the brief, found one gap and shortened its [checklist](../quality-checklist.md) to 126 checks. It has run the list twice, the second time with 129 checks: 114 passed and 4 failed, see the [quality report](../quality-report.md). The fixes are in, and it repeats the failed checks. **Handoff + slides** waits for its turn.
+- **Quality check** compared the four main flows with the brief, found one gap and shortened its [checklist](../quality-checklist.md) to 126 checks. It has run the list three times, now with 129 checks: 116 passed and 2 failed because of one small problem with buttons, see the [quality report](../quality-report.md). The fix is in, and it repeats these two. **Handoff + slides** waits for its turn.
 - **Next for the designer:** review the prototype in the final look (decision 4). Run `npm run dev` in the project folder. Open points are in the [project log](../project-log.md#open-issues).
 
 ## Who does what
@@ -25,7 +25,7 @@ A linked name opens the agent's written brief. The others were briefed in their 
 | Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/` | Final look done. Two pages wait for approval | Decision 3 |
 | [User research](user-research.md) | 2 | Checks the rider survey again and makes sure the product covers what riders need | `research-summary.md`. Updated `directions.md`, `visual-direction.md` and the draft texts | Done | Before decisions 1 and 3 |
 | [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | Done: four main flows, also tested in Safari on a [simulated iPhone](../quality/iphone-safari.png) | Decision 4 |
-| [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Working: repeats the failed checks | Decision 5 |
+| [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Has not seen the build work | `quality-checklist.md`, `quality-report.md` | Working: repeats the last two checks | Decision 5 |
 | [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, video outline | `handoff/` | Waiting for decision 5 | Decision 6 |
 
 ## Chats
