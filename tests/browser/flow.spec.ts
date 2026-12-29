@@ -71,7 +71,7 @@ test('flow 1: a later train says that it needs the line back', async ({ page }) 
   await expect(page.getByText(`Runs only if ${NUMBER.blue} is back`, { exact: true })).toBeVisible();
   await button(page, 'Switch trip').click();
   await expect(page.getByRole('dialog')).toBeHidden();
-  await expect(heading(page, 'Switched from the 08:05')).toBeVisible();
+  await expect(page.getByText('Switched from the 08:05')).toBeVisible();
   await expect(page.getByText(`Runs only if ${NUMBER.blue} is back`, { exact: true })).toBeVisible();
 });
 
@@ -129,9 +129,9 @@ test('flow 3 after a switch: keep the new trip', async ({ page }) => {
   await expect(heading(page, 'Home')).toBeVisible();
 });
 
-test('Home after a switch: the heading, the trip, the original trip and "Switch back", in this order', async ({ page }) => {
-  /** The text of each part of the page, without what is only read aloud. */
-  const parts = () => page.locator('.page:not(.ion-page-hidden) .page-body > *').evaluateAll((all) => all.map((el) => {
+test('Home after a switch: the message in the header, the trip, the original trip and "Switch back", in this order', async ({ page }) => {
+  /** The text of the header and of each part below it, without what is only read aloud. */
+  const parts = () => page.locator('.page:not(.ion-page-hidden)').locator('.page-head, .page-body > *').evaluateAll((all) => all.map((el) => {
     const copy = el.cloneNode(true) as Element;
     copy.querySelectorAll('.spoken').forEach((spoken) => spoken.remove());
     return copy.textContent;
@@ -142,14 +142,15 @@ test('Home after a switch: the heading, the trip, the original trip and "Switch 
   await button(page, 'Switch trip').click();
   await expect(heading(page, "You've switched")).toBeVisible();
   await expect.poll(parts).toEqual([
-    "You've switchedYou now arrive at 08:43.", card, `Original trip08:05 ${NUMBER.blue}, disrupted`, 'Switch back',
+    "HomeYou've switchedYou now arrive at 08:43.", card, `Original trip08:05 ${NUMBER.blue}, disrupted`, 'Switch back',
   ]);
   await open(page, 'ended');
   await button(page, 'Home').click();
-  await expect(heading(page, 'Switched from the 08:05')).toBeVisible();
+  await expect(page.getByText('Switched from the 08:05')).toBeVisible();
   await expect.poll(parts).toEqual([
+    'HomeSwitched from the 08:05',
     expect.stringContaining(`The ${NUMBER.blue} disruption has ended`),
-    'Switched from the 08:05', card, `Original trip08:05 ${NUMBER.blue}, no longer affected`, 'Switch back',
+    'Today', card, `Original trip08:05 ${NUMBER.blue}, no longer affected`, 'Switch back',
   ]);
 });
 

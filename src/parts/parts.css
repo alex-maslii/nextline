@@ -123,7 +123,10 @@ h2:focus,
   background: inherit;
 }
 .page-head .place,
-.page-head .headline { color: inherit; }
+.page-head .headline,
+.page-head .title { color: inherit; }
+.page-head > .place + * { margin-top: var(--head-gap); }
+.page-head .title + .text { margin-top: var(--title-gap); }
 .page-body {
   position: relative;
   display: flex;
@@ -135,13 +138,12 @@ h2:focus,
   background: var(--transit-surface-page);
 }
 .section-head { padding-inline: var(--space-1); }
-.section-head .text { margin-top: var(--title-gap); }
 
 .news { display: flex; flex-direction: column; gap: var(--head-gap); }
 .news .with-icon { font-size: var(--text-headline); line-height: var(--leading-title); }
 /* White on the header, where blue and green are too dark. */
-.news .with-icon > .icon { color: var(--transit-text-inverse); }
-.news .with-icon > .icon .stroke.cut { stroke: var(--transit-surface-header); }
+.page-head .with-icon > .icon { color: var(--transit-text-inverse); }
+.page-head .with-icon > .icon .stroke.cut { stroke: var(--transit-surface-header); }
 
 /* Card */
 .card {
@@ -160,7 +162,7 @@ h2:focus,
   letter-spacing: inherit;
   text-align: start;
 }
-.section-head,
+.page-head > .with-icon,
 .card > .with-icon:has(> .title) { font-size: var(--text-title); line-height: var(--leading-title); }
 .card > .actions,
 .card > .action { margin-top: var(--space-1); }

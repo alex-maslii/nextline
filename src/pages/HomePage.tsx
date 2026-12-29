@@ -1,6 +1,6 @@
 import { useIonRouter } from '@ionic/react';
 import { plain, say } from '../copy';
-import { Actions, Button, JourneyCard, Notice, Page, Pair, SectionHead } from '../parts';
+import { Actions, Button, Done, JourneyCard, Notice, Page, Pair, SectionHead } from '../parts';
 import { useRider } from '../state/rider';
 import { clock } from '../state/time';
 import {
@@ -31,7 +31,7 @@ export function HomePage() {
   const openDisruption = () => router.push('/home/disruption', 'forward', 'push');
 
   return (
-    <Page title={plain(say('tab.home'))}>
+    <Page title={plain(say('tab.home'))} news={s.switchedTo && <Switched s={s} />}>
       {banner && (
         <Notice icon={BANNER_ICON[banner.kind]} title={alertText(banner).title}>
           <p className="text">{alertText(banner).body}</p>
@@ -45,6 +45,7 @@ export function HomePage() {
           </Actions>
         </Notice>
       )}
+      {(banner || !s.switchedTo) && <SectionHead title={plain(say('home.today'))} />}
       <Trip s={s} banner={banner !== undefined} onOpen={openDisruption} onSwitchBack={() => openSheet({ kind: 'back' })} />
     </Page>
   );
@@ -56,7 +57,16 @@ function openAction(s: TripState) {
   return nothing ? 'home.action.details' : 'home.action';
 }
 
-/** The trip under its heading. After a switch, the original trip and the way back stand below it. */
+/** Below "Home", after a switch. The arrival is there only as long as it holds. */
+function Switched({ s }: { s: TripState }) {
+  if (!newArrivalHolds(s)) {
+    return <p className="text">{plain(say('home.trip.switched', { departs: clock(s.original.departs) }))}</p>;
+  }
+  const arrives = clock(currentTrip(s).arrives);
+  return <Done title={plain(say('trip.switched'))} text={plain(say('trip.switched.arrives', { arrives }))} />;
+}
+
+/** After a switch, the original trip and the way back stand below the trip. */
 function Trip({ s, banner, onOpen, onSwitchBack }: {
   s: TripState;
   banner: boolean;
@@ -71,18 +81,15 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
   };
 
   if (!s.switchedTo) {
+    // Without a banner, the trip itself is the way to the other journeys.
     return (
-      <>
-        <SectionHead title={plain(say('home.today'))} />
-        <JourneyCard journey={view}>
-          {/* Without a banner, the trip itself is the way to the other journeys. */}
-          {currentDisruption(s) && !banner && (
-            <Button look="main" onPress={onOpen}>
-              {plain(say(openAction(s)))}
-            </Button>
-          )}
-        </JourneyCard>
-      </>
+      <JourneyCard journey={view}>
+        {currentDisruption(s) && !banner && (
+          <Button look="main" onPress={onOpen}>
+            {plain(say(openAction(s)))}
+          </Button>
+        )}
+      </JourneyCard>
     );
   }
 
@@ -91,14 +98,6 @@ function Trip({ s, banner, onOpen, onSwitchBack }: {
 
   return (
     <>
-      {newArrivalHolds(s) ? (
-        <SectionHead
-          title={plain(say('trip.switched'))}
-          done={plain(say('trip.switched.arrives', { arrives: clock(trip.arrives) }))}
-        />
-      ) : (
-        <SectionHead title={plain(say('home.trip.switched', { departs: original.departs }))} />
-      )}
       <JourneyCard journey={view}>
         <p className="text">{plain(say('trip.route', route))}</p>
         {trip.ticket === 'not-valid' && (

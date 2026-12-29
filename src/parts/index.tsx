@@ -120,6 +120,17 @@ export function News({ icon, title, children }: {
   );
 }
 
+/** What the rider has just done, below the title of a page. */
+export const Done = ({ title, text }: { title: string; text: string }) => (
+  <div className="with-icon">
+    <CheckIcon />
+    <div>
+      <h2 className="title">{title}</h2>
+      <p className="text">{text}</p>
+    </div>
+  </div>
+);
+
 /** A message on a card, among other things on the page. */
 export function Notice({ icon, title, children }: {
   icon: 'problem' | 'done';
@@ -140,22 +151,12 @@ export function Notice({ icon, title, children }: {
 
 export const Card = ({ children }: { children: ReactNode }) => <div className="card">{children}</div>;
 
-/** A heading for the card below it. */
-export function SectionHead({ title, done }: {
-  title: string;
-  /** What follows from something the rider has done. It also brings a check beside the title. */
-  done?: string;
-}) {
-  return (
-    <div className="section-head with-icon">
-      {done && <CheckIcon className="done" />}
-      <div>
-        <h2 className="title">{title}</h2>
-        {done && <p className="text">{done}</p>}
-      </div>
-    </div>
-  );
-}
+/** A heading for the cards below it. */
+export const SectionHead = ({ title }: { title: string }) => (
+  <div className="section-head">
+    <h2 className="title">{title}</h2>
+  </div>
+);
 
 export function Waiting({ children }: { children: string }) {
   return (
