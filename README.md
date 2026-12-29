@@ -1,4 +1,4 @@
-# Transit disruption prototype
+# NextLine, a transit disruption prototype
 
 An app feature that tells riders when their own trip is disrupted and helps them switch to another journey, and back. A designer makes it together with AI agents. Work in progress.
 
@@ -8,7 +8,7 @@ An app feature that tells riders when their own trip is disrupted and helps them
 |---|---|
 | [Project log](workflow/project-log.md) | Vision, decision points, main changes, and how to return to an earlier decision |
 | [Agents](workflow/agents/README.md) | Who does what, and what is happening now |
-| [Conversations](https://github.com/alex-maslii/transit-disruption-prototype/tree/conversations) | The designer's chats with the agents, without private details. Updated every hour |
+| [Conversations](https://github.com/alex-maslii/nextline/tree/conversations) | The designer's chats with the agents, without private details. Updated every hour |
 | [Decision log](workflow/decision-log.md) | Every decision, who made it and why |
 | [AI error log](workflow/ai-error-log.md) | Real AI mistakes, how they were found and fixed |
 | [Research summary](workflow/research-summary.md) | What riders need, and where the product covers it |

@@ -50,7 +50,7 @@ The first two chats belong to an older project folder. Resume them from there. T
 
 ## Read the chats, or give them to another person
 
-The chats are on GitHub as pages that are easy to read: [conversations](https://github.com/alex-maslii/transit-disruption-prototype/tree/conversations). Each page shows what the designer asked, what the agent answered and what was decided. Commands and file contents are left out. The client's name, people's names, quotes from the research and other private details are removed, and each place is marked.
+The chats are on GitHub as pages that are easy to read: [conversations](https://github.com/alex-maslii/nextline/tree/conversations). Each page shows what the designer asked, what the agent answered and what was decided. Commands and file contents are left out. The client's name, people's names, quotes from the research and other private details are removed, and each place is marked.
 
 - **Updates:** the routine "Sync chats to GitHub" in Orca, under Automations, runs every hour while Orca is open. It needs no agent, so Orca lists a normal run as "skipped". If something goes wrong it pushes nothing and starts an agent that explains the problem.
 - **Hide something:** tell the Coordinator. Do not edit the pages by hand, because the next run writes them again.
