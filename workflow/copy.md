@@ -20,6 +20,7 @@ The note on Plan and Tickets, the list of flows and the lines around clickable p
 **Changed on December 29**
 - The prototype has three flows and no alert settings any more (decision 42). The texts of the settings stay here for engineers.
 - After the designer went through the iPhone version (decisions 43 to 46): `trip.switched` is now a title, and the new `trip.switched.arrives` is the line below it. Together they have the same words as before. `confirm.kept` and `confirm.kept.tonight` are gone. The three `trip.log` texts are not on Home any more, see section 8.
+- For Android: the app has a name now, NextLine (decision 52). See section 1.
 
 **How to read it**
 - **Bold** marks parts that come from data. Keep them bold; the example values are fictional and listed at the end.
@@ -39,6 +40,8 @@ The note on Plan and Tickets, the list of flows and the lines around clickable p
 ## 1. Alerts
 
 Push and the Home banner use the same words.
+
+The app has an invented name, NextLine (decision 52). It shows in one place: on Android, the first line of an alert is "NextLine · now". An alert on iPhone shows only the icon. The name stands in `src/appName.ts`.
 
 | Key | State | Copy | Max |
 |---|---|---|---|

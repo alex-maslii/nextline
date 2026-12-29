@@ -154,7 +154,7 @@ Commit after each step that passes its checks.
 
 ## Rules
 
-- Use the neutral name `transit-disruption-prototype` everywhere, including the page title and package name.
+- The app and the project are called NextLine (decision 52), also in the page title and the package name. The name stands in `src/appName.ts`. The client's name appears nowhere.
 - Use invented stations, times and people only.
 - Do not publish or deploy. The designer approves that at decision 6.
 - Commit after each step that passes its checks, naming your own files. Then push the current branch.
