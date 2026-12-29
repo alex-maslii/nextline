@@ -123,6 +123,9 @@ for (const [name, shows, address, ...clicks] of screens) {
       expect(found.wide, 'cut or too wide').toEqual([]);
       expect(found.small, 'touch size too small').toEqual([]);
 
+      // At a larger text size, a few long titles grow less than the rest.
+      if (phone === 'android' && size.text === 100) expect(await otherSizes(page), 'not a text size of Google').toEqual([]);
+
       const { violations } = await new AxeBuilder({ page })
         .include('.phone')
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
@@ -131,6 +134,16 @@ for (const [name, shows, address, ...clicks] of screens) {
     });
   }
 }
+
+/** m3.material.io/styles/typography/type-scale-tokens. The clock and the button "Flows" are not part of the app. */
+const google = [11, 12, 14, 16, 22, 24, 28, 32, 36, 45, 57].map((size) => `${size}px`);
+
+const otherSizes = (page: Page) => page.evaluate((sizes) =>
+  [...document.querySelectorAll('.phone *')]
+    .filter((el) => el.checkVisibility() && !el.closest('.lock-clock, .panel-open'))
+    .filter((el) => el.matches('input') || [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()))
+    .filter((el) => !sizes.includes(getComputedStyle(el).fontSize))
+    .map((el) => `${getComputedStyle(el).fontSize} ${el.textContent}`), google);
 
 test('the panel for reviewers', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });

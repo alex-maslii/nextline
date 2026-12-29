@@ -233,11 +233,12 @@
 .push-now { color: var(--transit-text-secondary); font-size: 0.8125rem; }
 
 /* Android shows notifications below the clock: a round icon, then the name of the app and the time. */
+:root[data-phone='android'] .lock-day { font-size: 1rem; }
 :root[data-phone='android'] .lock-clock { font-weight: 400; }
-:root[data-phone='android'] .push { gap: 12px; margin-top: 0; padding: 16px; border-radius: 28px; font-size: 0.875rem; }
+:root[data-phone='android'] .push { gap: 12px; margin-top: 0; padding: 16px; border-radius: 28px; font-size: 0.875rem; line-height: calc(20 / 14); }
 :root[data-phone='android'] .push-icon { width: 24px; height: 24px; border-radius: 50%; }
 :root[data-phone='android'] .push-icon .icon { --size: 16px; }
-:root[data-phone='android'] .push-now { font-size: 0.75rem; line-height: 24px; }
+:root[data-phone='android'] .push-now { padding-block: 4px; font-size: 0.75rem; line-height: 1rem; }
 :root[data-phone='android'] .push-text strong { font-weight: 500; }
 :root[data-phone='android'] .push-text { gap: 0; }
 :root[data-phone='android'] .lock { padding-inline: 16px; }

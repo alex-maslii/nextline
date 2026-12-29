@@ -1,3 +1,4 @@
+import { APP_NAME } from '../appName';
 import { TrainIcon } from '../parts/icons';
 import { phone } from '../phone';
 
@@ -18,7 +19,7 @@ export function LockScreen({ time, alert, onOpen }: {
         <span className="push-text">
           {phone === 'android' ? (
             <>
-              <span className="push-now">Transit · now</span>
+              <span className="push-now">{APP_NAME} · now</span>
               <strong>{alert.title}</strong>
             </>
           ) : (

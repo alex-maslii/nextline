@@ -1,4 +1,5 @@
 import { NUMBER } from '../../src/data/scenarios';
+import { APP_NAME } from '../../src/appName';
 import { expect, test, type Locator, type Page } from './base';
 
 const row = (page: Page, departs: string) => page.getByRole('button', { name: `Leaves ${departs}` });
@@ -696,7 +697,7 @@ test('the alert and the frame are those of the phone', async ({ page, phone }) =
   await page.setViewportSize(wide);
   await page.goto('/?flow=switch');
   // Android also names the app.
-  await expect(push(page)).toHaveText(android ? /^Transit · nowYour 08:05/ : /^Your 08:05.*disruptednow/);
+  await expect(push(page)).toHaveText(android ? new RegExp(`^${APP_NAME} · nowYour 08:05`) : /^Your 08:05.*disruptednow/);
   await expect(page.locator('.gesture-line')).toBeVisible({ visible: android });
   // A real phone shows its own line.
   await page.setViewportSize({ width: 412, height: 839 });
