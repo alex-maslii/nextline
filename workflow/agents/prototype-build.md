@@ -138,7 +138,15 @@ Commit after each step that passes its checks.
 
 **Checks:** all browser tests run for both phones, also at 320 px and with 200% text. Compare every screen side by side with the iPhone. The iPhone version must not change at all.
 
-**If time gets short:** points 1 to 4 are enough for a first version.
+**Learned from the iPhone version**
+
+- Buttons need 4.5:1 at rest, under the mouse and while pressed. Ionic's Android style has its own pressed effect, so `contrast.spec.ts` runs for both phones.
+- The visible area in the browser is smaller than the screen of the phone. Look up the size for a common Android phone with the address bar shown, and check there that three journeys fit.
+- Check that the text is not larger than planned, and that it follows the text size that the rider sets.
+- With a sheet open, only the sheet can be reached. A click right after new content must work, and the focus never gets lost.
+- There is no Android emulator on this Mac. A real phone and TalkBack stay "not checked", and the report says so.
+
+**If time gets short:** points 1 to 4 are enough for a first version. Do them first, commit, and then go on with 5 to 7. If points 1 to 4 are not done after one hour, stop and report.
 
 **Stop** after the report. Quality check then checks Android with its own list.
 
