@@ -1,6 +1,6 @@
 # Visual direction
 
-**Decision 3 is made.** The look started with the designer's own files of December 26, 2026: a [picture](look/Transit-Route-Badges.svg) of "Compare" and "Check", and a [palette](look/Transit-Palette.css). The designer then tried it in the app and changed it on December 27 and 29. This page describes the look as it is now. See decisions 28 to 31, 36 to 38, 41 and 42 in the [decision log](decision-log.md).
+**Decision 3 is made.** The look started with the designer's own files of December 26, 2026: a [picture](look/Transit-Route-Badges.svg) of "Compare" and "Check", and a [palette](look/Transit-Palette.css). The designer then tried it in the app and changed it on December 27 and 29. This page describes the look as it is now. See decisions 28 to 31, 36 to 38 and 41 to 46 in the [decision log](decision-log.md).
 
 <img src="look/Transit-Route-Badges.svg" width="960" alt="The designer's picture, where the look started. Compare: the disruption screen with three journeys. Check: a sheet over it. The frames for Alert, Home and New trip are empty">
 
@@ -17,12 +17,13 @@
 | 21 between parts, 12 between journeys | 14 and 10, so that "Plan a different trip" is on the first screen | 41 |
 | "Updated 07:31" below the list | Two short lines: where the times come from, and who issued the disruption | 29, 38 |
 | "Step-free" for the bus | "Low-floor bus" | 29 |
+| "Today only. You can switch back." on the sheet | No such line. "Switch back" is on Home after a switch | 43 |
 
 **In the code:** colors are in `src/palette.css`, everything else in `src/theme.css`. Tests fail if a screen uses any other value or if a contrast is too low. The frame around the phone and the hotspots (decision 32) belong to the presentation, not to the app.
 
 ## Rules
 
-1. The dark header says what happened. White cards below it hold what the rider can do.
+1. The dark header says what has happened. Trips and buttons are below it. An alert on Home is the exception: it has its own white card, together with its button.
 2. Blue marks what the rider can tap. Apart from that, only the header, warning icons, and the L1 and bus badges are blue.
 3. At most one filled button on each screen or sheet. When two answers are equal, both are white with a blue border.
 4. Color never stands alone. A word, a number or an icon always says what is meant.
@@ -43,7 +44,7 @@
 | Black | `#2E2E2E` | Headings, times, minutes later, main text, vehicle icons, keyboard focus | On white 13.6:1, on the page 12.3:1, on the chip 11.5:1 |
 | Grey | `#525962` | Step-free status, small text, arrows, other tabs | On white 7.1:1, on the page 6.4:1 |
 | Control grey | `#737781` | Side of the switch that is not chosen, field border | On white 4.48:1 |
-| Green | `#087B47` | Valid pass, L4 badge, check mark after a switch | On white, and white on it: 5.3:1 |
+| Green | `#087B47` | Valid pass, L4 badge, check mark on the card about the end | On white, and white on it: 5.3:1 |
 | Red | `#C22632` | Pass not valid, disrupted trip | On white, and white on it: 5.8:1 |
 | Chip | `#EBECF0` | Behind the minutes later. Not in the designer's palette | Never carries meaning alone |
 | Page | `#F4F4F4` | Page and sheet. Cards are white | |
@@ -55,7 +56,7 @@ Icons on the header are white. Blue and green are too dark there, with 1.4:1 and
 ## Type, space and size
 
 - **Font:** Helvetica Neue, as in the picture. Sizes are in rem, and 1rem is 16 px at the normal text size of the phone. Text and icons grow with that setting until 1rem is a tenth of the screen width: 200% at 320 px, 251% on an iPhone 17.
-- **Bold:** 27 place and page title, 25 times, 24 title of a sheet, 23 title on the header, 20 title on a card, 18 main button, 17 second button, 16 small button, 14 badge.
+- **Bold:** 27 place and page title, 25 times, 24 title of a sheet, 23 title of the disruption screen, 20 title on a card and "You've switched", 18 main button, 17 second button, 16 small button, 14 badge.
 - **Regular:** 16 main text, 15 ticket, step-free status and details, 14 sources. **Medium:** 14 minutes later, 12 tabs, which are bold when open.
 - **Space:** 16 at the sides, 10 between journeys, 14 between other parts. Inside a card, 20 at the sides, or 16 on phones up to 400 px wide.
 - **Corners:** sheet 30, page 26, card 19, field 13, badge 4. Buttons and the chip have round ends.
@@ -71,7 +72,8 @@ The picture shows only "Compare" and "Check". The other screens of the [three fl
 |---|---|
 | Alert on the lock screen | The phone's own style, with the train icon on header blue |
 | Home with a disruption | Only the title is on the header. A white card has the warning icon, the news and the main button. The trip below it looks like a journey |
-| Home after a switch | The new trip looks like a journey, with a green check mark above it and its start and destination below. Then the original trip and a small "Switch back" |
+| Home after a switch | On the header, below "Home": a white check mark, "You've switched" and the new arrival. The card holds only the new trip, with its start and destination. Below the card, on the grey page: the original trip and a wide white "Switch back" |
+| Home after a switch to the later L1, or after the end | On the header only "Switched from the 08:05", as normal text without an icon. The rest is the same |
 | Pass not valid, switch back | Sheets like "Check", with their own title, sentence and button |
 | No other journeys | A white card says so. Below it: "Check again" in blue, then "Plan a different trip" |
 | The disruption has ended | A white check mark on the header. After a switch, two cards: the new trip with its chip, then the original one. Each has its own white button |
@@ -86,7 +88,7 @@ All text has at least 4.5:1, also under the mouse and while pressed. Every shape
 - **Blue and green each mean two things.** Blue is the next step and the disrupted L1. Green is a valid pass and L4. Only the words and numbers make the difference.
 - **White cards are faint on the grey page** (1.1:1). Their words identify them, so WCAG does not ask for more. If riders miss a card in a test, a line in control grey is enough.
 - **Tab names almost touch** at the largest text size: 4 px are left between "Tickets" and "Account". Nothing is cut.
-- **Not checked yet:** a real phone, VoiceOver, Android. The version of December 27 works in [Safari on a simulated iPhone 17](quality/iphone-safari.png) with iOS 27. The spacing has changed since then.
+- **Not checked yet:** a real phone, VoiceOver, Android. The Coordinator tried the version of December 29 in Safari on a simulated iPhone 17 and found no problem. The [picture](quality/iphone-safari.png) from that phone is older, from December 27.
 
 ## iPhone and Android
 
