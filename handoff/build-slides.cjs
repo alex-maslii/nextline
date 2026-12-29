@@ -9,7 +9,10 @@ const W = 13.333, H = 7.5, M = 0.6;
 
 const pres = new pptxgen();
 pres.layout = 'LAYOUT_WIDE';
-pres.title = 'Disruption alerts and other journeys: the design process';
+pres.title = 'NextLine: the design process';
+pres.subject = 'How NextLine was designed';
+pres.author = 'NextLine';
+pres.company = 'NextLine';
 pres.theme = { headFontFace: 'Arial', bodyFontFace: 'Arial' };
 
 pres.defineSlideMaster({
@@ -46,11 +49,12 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 {
   const s = pres.addSlide({ masterName: 'Dark', sectionTitle: 'Context' });
   s.addText('When a trip is disrupted, riders see another way', { placeholder: 'title' });
+  text(s, 'NextLine', M, 0.95, 6, 0.5, { fontSize: 28, bold: true, color: LIGHT });
   text(s, 'A feature for a transit app, and how it was designed with a team of AI agents', M, 4.35, 6.4, 1, { fontSize: 22, color: WHITE });
   text(s, 'December 2026', M, 6.55, 4, 0.35, { fontSize: 16, color: LIGHT });
   phone(s, 'iphone-alert', 7.75, 0.75, 2.45, 'iPhone lock screen with an alert: Your 08:05 to Castle Quay is disrupted');
   phone(s, 'iphone-journeys', 10.4, 1.95, 2.45, 'iPhone screen with three other journeys to Castle Quay');
-  s.addNotes('The two screens are from the iPhone version of the prototype. All stations, lines and times are invented.\n\nSource: README.md, workflow/flows.md (flow 1).');
+  s.addNotes('The two screens are from the iPhone version of the prototype. NextLine is an invented name for the app and the project (decision 52). All stations, lines and times are invented too.\n\nSource: README.md, workflow/flows.md (flow 1).');
 }
 
 // 2
@@ -86,7 +90,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 4
 {
   const s = content('Process', 'Six decision points, and the designer decides',
-    'Every agent stops at its decision point. The options are saved before each choice, so the designer can go back. Decisions 1 to 4 are made: direction on December 26, states and wording on December 25, look on December 26, first build on December 29. Decision 5 (which problems to fix) and decision 6 (what is handed in) are still open.\n\nThe decision log has 50 entries. Some small ones were made by the Coordinator, and the designer can reverse them.\n\nSource: workflow/project-log.md (Decision points, and Dec 29, 22:16 for the moodboard), workflow/decision-log.md.');
+    'Every agent stops at its decision point. The options are saved before each choice, so the designer can go back. Decisions 1 to 4 are made: direction on December 26, states and wording on December 25, look on December 26, first build on December 29. Decision 5 (which problems to fix) and decision 6 (what is handed in) are still open.\n\nThe decision log has more than 50 entries. Some small ones were made by the Coordinator, and the designer can reverse them.\n\nSource: workflow/project-log.md (Decision points, and Dec 29, 22:16 for the moodboard), workflow/decision-log.md.');
   s.addShape(pres.ShapeType.line, { x: M + 0.95, y: 2.5, w: 10.1, h: 0, line: { color: LIGHT, width: 4 } });
   [['Direction', 'How the rider gets from the alert to a new trip'], ['States and words', '24 states and the text for each one'], ['Look', 'Colors, type and layout. Moodboard: 18 screens from 14 apps'], ['First build', 'What to keep, change or cut'], ['Audit', 'Which problems to fix'], ['Hand-in', 'What the reviewer gets']].forEach(([a, b], i) => {
     const w = 1.9, x = M + i * 2.046;
@@ -95,8 +99,8 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
     text(s, b, x, 3.85, w, 1.35, { fontSize: 16, color: GREY, align: 'center' });
   });
   card(s, M, 5.35, W - 2 * M, 1.4);
-  text(s, [{ text: '50', options: { fontSize: 48, bold: true, color: ACTION } }], M + 0.35, 5.5, 1.2, 1.1, { valign: 'middle' });
-  text(s, 'decisions are in the log, each with who made it. The options before each choice are saved, so there is a way back.', M + 1.6, 5.5, 10.2, 1.1, { fontSize: 20, valign: 'middle' });
+  text(s, [{ text: '50+', options: { fontSize: 48, bold: true, color: ACTION } }], M + 0.35, 5.5, 1.5, 1.1, { valign: 'middle' });
+  text(s, 'decisions are in the log, each with who made it. The options before each choice are saved, so there is a way back.', M + 1.95, 5.5, 9.9, 1.1, { fontSize: 20, valign: 'middle' });
 }
 
 // 5
@@ -134,7 +138,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
     card(s, x, y, w, 1.0);
     text(s, [{ text: a, options: { bold: true, fontSize: 18, breakLine: true } }, { text: b, options: { fontSize: 16, color: GREY } }], x + 0.25, y, w - 0.4, 1.0, { valign: 'middle' });
   });
-  [['Claude Code', 'All seven agents, from research to tests'], ['ChatGPT', 'To confirm'], ['Figma Make', 'Prompts written, then dropped. To confirm']].forEach(([a, b], i) => {
+  [['Claude Code', 'All seven agents, from research to tests'], ['ChatGPT', 'Prompt for three looks of direction A'], ['Figma Make', 'Prompt for first concepts, later dropped']].forEach(([a, b], i) => {
     text(s, [{ text: a, options: { bold: true, fontSize: 18, color: ACTION, breakLine: true } }, { text: b, options: { fontSize: 16 } }], M + i * 4.146, 5.75, 3.84, 1.1);
   });
 }
@@ -197,7 +201,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 11
 {
   const s = content('Proof', 'Six checks, and one bug only the designer saw',
-    'Failed checks in the six runs of the quality check: 6, 4, 2, 2, 0, 0. Runs one to five checked the iPhone version. The list changed with the scope: 126 checks in the first run, 129 in runs two to four, 122 in the fifth. Run six added 25 checks for Android: 21 passed, none failed, 4 need a person with an Android phone. Both phones together: 147 checks, 132 passed, 2 were accepted by the designer, 3 do not apply and 10 need a person with a phone.\n\nThe mistake is number 18 of 18 in the AI error log. More than 160 browser tests and four quality checks had missed it. All of them used the full height of the phone.\n\nTests now: 148 unit tests and 311 browser tests, for both phones, on commit f5a3ed8.\n\nSource: workflow/quality-report.md, workflow/ai-error-log.md (18), decision 41.');
+    'Failed checks in the six runs of the quality check: 6, 4, 2, 2, 0, 0. Runs one to five checked the iPhone version. The list changed with the scope: 126 checks in the first run, 129 in runs two to four, 122 in the fifth. Run six added 25 checks for Android: 21 passed, none failed, 4 need a person with an Android phone. Both phones together: 147 checks, 132 passed, 2 were accepted by the designer, 3 do not apply and 10 need a person with a phone.\n\nThe mistake is number 18 in the AI error log. More than 160 browser tests and four quality checks had missed it. All of them used the full height of the phone.\n\nTests now: 148 unit tests and 311 browser tests, for both phones, on commit f5a3ed8.\n\nSource: workflow/quality-report.md, workflow/ai-error-log.md (18), decision 41.');
   text(s, 'Failed checks in each run', M, 1.65, 6, 0.4, { fontSize: 20, bold: true });
   [6, 4, 2, 2, 0, 0].forEach((v, i) => {
     const x = M + i * 0.98, h = v * 0.38, base = 4.95;

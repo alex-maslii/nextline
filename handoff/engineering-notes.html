@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Disruption alerts and other journeys: engineering notes</title>
+<title>NextLine: engineering notes</title>
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
@@ -31,14 +31,14 @@
 </head>
 <body>
 <header>
-  <h1>Disruption alerts and other journeys: engineering notes</h1>
-  <p>The app tells riders when their own trip is disrupted. It shows other journeys, and lets them switch and switch back.</p>
+  <h1>NextLine: engineering notes</h1>
+  <p>Disruption alerts for a transit app. NextLine tells riders when their own trip is disrupted, shows other journeys, and lets them switch and switch back.</p>
   <ul class="links">
     <li><b>1. Video</b>To be added</li>
     <li><b>2. Prototype</b>To be added</li>
-    <li><b>3. All screens</b><a href="https://www.figma.com/design/d25gMYMIoAG4UwbMbBeJww">Figma file</a></li>
-    <li><b>4. Moodboard</b><a href="https://www.figma.com/board/MT1Uo8aVrANxEa0YfKBixi">FigJam board</a></li>
-    <li><b>5. Code and process</b><a href="https://github.com/alex-maslii/transit-disruption-prototype">GitHub repository</a></li>
+    <li><b>3. All screens</b><a href="https://www.figma.com/design/noBEPhOLAJAJUsfqDdeSpF">Figma file</a></li>
+    <li><b>4. Moodboard</b><a href="https://www.figma.com/board/VikxNi4My6zP6om699D00p">FigJam board</a></li>
+    <li><b>5. Code and process</b><a href="https://github.com/alex-maslii/nextline">GitHub repository</a></li>
   </ul>
 </header>
 <main>
@@ -50,7 +50,7 @@
 </ol>
 
 <h2>States</h2>
-<p>Of 24 states, the prototype shows 8. The other 16 are in the <a href="https://github.com/alex-maslii/transit-disruption-prototype/blob/main/workflow/state-matrix.md">state matrix</a>. The ones that are easy to get wrong:</p>
+<p>Of 24 states, the prototype shows 8. The other 16 are in the <a href="https://github.com/alex-maslii/nextline/blob/main/workflow/state-matrix.md">state matrix</a>. The ones that are easy to get wrong:</p>
 <ul>
   <li><b>No end time, or it has passed:</b> say so. Never say “ended”.</li>
   <li><b>Pass or step-free access not known:</b> say so. Never show it as valid or step-free.</li>
@@ -93,7 +93,7 @@
   <tr><th>Later train</th><td>“Runs only if L1 is back”</td></tr>
 </tbody>
 </table>
-<p>Say “disrupted”, not “cancelled”: the data has no field for that. An alert never mentions step-free access, because others can read a locked phone. All texts: <a href="https://github.com/alex-maslii/transit-disruption-prototype/blob/main/workflow/copy.md">copy.md</a>.</p>
+<p>Say “disrupted”, not “cancelled”: the data has no field for that. An alert never mentions step-free access, because others can read a locked phone. All texts: <a href="https://github.com/alex-maslii/nextline/blob/main/workflow/copy.md">copy.md</a>.</p>
 </div>
 
 <h2>Interactions</h2>
@@ -115,7 +115,7 @@
 
 <h2>What differs on Android</h2>
 <ul>
-  <li><b>Type:</b> Roboto. Titles and buttons are medium, not bold.</li>
+  <li><b>Type:</b> Roboto, in Google’s text sizes. Titles and buttons are medium, not bold.</li>
   <li><b>Size:</b> touch targets 48 × 48 (iPhone 44 × 44), header and tabs 64 high, buttons 56. Corners: cards 12, sheet 28, fields 4.</li>
   <li><b>Parts:</b> a back arrow without a visible word, a pill behind the open tab’s icon, and a ripple on pressed buttons.</li>
   <li><b>Back gesture:</b> it closes an open sheet first. Not tried on a real phone.</li>
@@ -134,7 +134,7 @@
 </ol>
 
 <h2>AI tools and confidentiality</h2>
-<p>Agents in Claude Code did the research, texts, code and tests. The designer made the main decisions. 18 AI errors are logged. <span class="todo">ChatGPT and Figma Make: to confirm.</span> Raw research, quotes and the client’s name stay out of the repository. All names, lines and times are invented.</p>
+<p>Agents in Claude Code did the research, texts, code and tests. The designer made the main decisions. AI errors are logged. Prompts for early looks were also written for ChatGPT and Figma Make. Raw research, quotes and the client’s name stay out of the repository. All names, lines and times are invented.</p>
 </main>
 </body>
 </html>
