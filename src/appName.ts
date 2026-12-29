@@ -1,2 +1,2 @@
-/** How the app names itself. The project keeps its neutral name. */
+/** The name of the project and of the app. `index.html` has it too, and a test checks that both are the same. */
 export const APP_NAME = 'NextLine';

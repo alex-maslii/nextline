@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FlowId } from '../data/scenarios';
+import { APP_NAME } from '../appName';
 import { flowQuery, phone, type Phone } from '../phone';
 import { useSteps } from '../state/steps';
 
@@ -79,7 +80,7 @@ export function Panel({ current }: { current: FlowId }) {
         <button type="button" ref={closer} className="panel-close" onClick={close}>
           Close
         </button>
-        <h2>Transit disruption prototype</h2>
+        <h2>{APP_NAME}</h2>
         <p>Three flows to try on the phone.</p>
         <nav className="looks" aria-label="Phone">
           {looks.map(({ id, name, address }) => (

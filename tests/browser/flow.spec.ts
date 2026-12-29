@@ -329,7 +329,7 @@ test('the focus follows after "Open Tickets"', async ({ page }) => {
 
 test('the page title names the screen', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('transit-disruption-prototype');
+  await expect(page).toHaveTitle(APP_NAME);
   await push(page).click();
   await expect(page).toHaveTitle(`08:05 ${NUMBER.blue} disrupted`);
   for (const tab of ['Plan', 'Tickets', 'Account']) {
@@ -515,7 +515,7 @@ test('back at the start, the title and the focus are those of the lock screen', 
   await push(page).click();
   await expect(page).toHaveTitle(/disrupted/);
   await page.goBack();
-  await expect(page).toHaveTitle('transit-disruption-prototype');
+  await expect(page).toHaveTitle(APP_NAME);
   await expect(push(page)).toBeFocused();
 });
 
@@ -717,6 +717,7 @@ test('the panel lists three flows', async ({ page }) => {
   await page.setViewportSize(wide);
   // An address from before opens the first one.
   await page.goto('/?flow=alerts');
+  await expect(heading(page, APP_NAME)).toBeVisible();
   await expect(page.getByText('Three flows to try on the phone.')).toBeVisible();
   await expect(page.locator('.flow a')).toHaveText([
     'Switch to another journey', 'No other journeys yet', 'You switched', 'You kept your trip',
