@@ -171,7 +171,7 @@ The tabs already exist in the app. Page titles and back links use the same words
 | journey.disrupted | S15 | Now disrupted too | 32 |
 | journey.source | S1 | Times from the journey planner at **07:31** | 60 |
 
-- **Heading:** "Other ways to" stands small above the place.
+- **Heading:** the screen shows only the place. "Other ways to" is read aloud.
 - **Badge:** the number of the line or bus, from the operator. The text after it does not repeat the number.
 - **A train that needs the line back:** `journey.direct.depends` on the list. The check sheet, the ticket sheet and the new trip say `journey.depends`. So does a journey with a change on the list, on a line of its own. A rider who picks that train has to know it.
 - **Icons** stand beside words. Only the step-free switch has icons alone, see section 5. The wheelchair beside "Low-floor bus" means step-free, so the text read aloud says both.

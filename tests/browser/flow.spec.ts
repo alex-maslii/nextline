@@ -607,13 +607,15 @@ test('1rem is 16px on an iPhone, and grows with the text size of the phone', asy
   expect(cut).toEqual([]);
 });
 
-test('in Safari on an iPhone 17, all journeys and "Plan a different trip" are in sight', async ({ page }) => {
-  await page.setViewportSize({ width: 402, height: 714 });
-  await open(page, 'switch');
-  const plan = (await button(page, 'Plan a different trip').boundingBox())!;
-  const bar = (await page.locator('ion-tab-bar').boundingBox())!;
-  expect(plan.y + plan.height).toBeLessThanOrEqual(bar.y);
-});
+for (const [width, height] of [[1453, 843], [1512, 858], [1440, 788], [1440, 755], [402, 874], [390, 844], [402, 714], [390, 664]] as const) {
+  test(`three journeys and "Plan a different trip" are in sight at ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await open(page, 'switch');
+    const plan = (await button(page, 'Plan a different trip').boundingBox())!;
+    const bar = (await page.locator('ion-tab-bar').boundingBox())!;
+    expect(bar.y - plan.y - plan.height).toBeGreaterThanOrEqual(8);
+  });
+}
 
 test('with a sheet open, only the sheet can be reached', async ({ page }) => {
   await open(page, 'switch');

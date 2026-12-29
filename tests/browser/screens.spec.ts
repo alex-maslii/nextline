@@ -50,7 +50,7 @@ const screens: [name: string, shows: string, address: string, ...clicks: (string
   ['flow 2, alerts off', 'See details', 'none&alerts=off'],
   ['flow 3, lock screen', 'Nothing changes unless you choose', 'ended'],
   ['flow 3, after a switch', 'Confirmed 07:50', 'ended', /has ended/],
-  ['flow 3, switched back', 'to Castle Quay', 'ended', /has ended/, 'Switch back'],
+  ['flow 3, switched back', 'Today', 'ended', /has ended/, 'Switch back'],
   ['flow 3, new trip kept', 'Switched from the 08:05', 'ended', /has ended/, 'Keep my new trip'],
   ['flow 3, sheet to switch back', 'Planned arrival 08:31.', 'ended', /has ended/, 'Keep my new trip', 'Switch back'],
   ['flow 3, in the app', 'Nothing changes unless you choose', 'ended&alerts=in-app'],

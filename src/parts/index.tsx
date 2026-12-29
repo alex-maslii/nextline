@@ -313,7 +313,7 @@ export function Pair({ label, value, spoken }: { label: string; value: string; s
 
 /** Where the rider wants to go. The filter stands beside it. */
 export function ListHead({ title, text, children }: {
-  /** Its value is the place. That part is large. */
+  /** Its value is the place. Only that part shows, the rest is read aloud. */
   title: { text: string; value: boolean }[];
   text: string;
   children: ReactNode;
@@ -323,7 +323,7 @@ export function ListHead({ title, text, children }: {
       <div>
         <h2 className="place">
           {title.map((part) => (
-            <span key={part.text} className={part.value ? undefined : 'lead'}>{part.text}</span>
+            <span key={part.text} className={part.value ? undefined : 'spoken'}>{part.text}</span>
           ))}
         </h2>
         <p className="small quiet">{text}</p>

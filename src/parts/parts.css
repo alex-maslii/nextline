@@ -26,14 +26,6 @@
   letter-spacing: var(--tracking-title);
 }
 .place { font-size: var(--text-place); overflow-wrap: anywhere; }
-.lead {
-  display: block;
-  color: var(--transit-text-secondary);
-  font-size: var(--text-small);
-  font-weight: normal;
-  line-height: var(--leading);
-  letter-spacing: var(--tracking);
-}
 .headline { font-size: var(--text-headline); }
 .question { font-size: var(--text-question); }
 .title { font-size: var(--text-title); }
@@ -243,7 +235,7 @@ h2:focus,
 .list-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 0 var(--space-3);
   padding-inline: var(--space-1) var(--switch-end);
@@ -257,7 +249,7 @@ h2:focus,
   display: flex;
   align-items: center;
   min-height: var(--small-height);
-  margin: var(--switch-down) 0 0 auto;
+  margin: 0 0 0 auto;
   padding: 0;
   border: 0;
   border-radius: var(--corner-round);
