@@ -2,17 +2,17 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 30, 2026, 22:20 CET
+**Last update:** December 30, 2026, 22:30 CET
 
 ## Now
 
 - **User research** checked the rider survey again. Of [19 rider needs](../research-summary.md), 16 are covered, 3 left out on purpose and none missing. The Coordinator checked the result and put its five fixes into the approved states and copy, the trip rules, the tests and the pictures.
 - **The designer chose direction A** and answered the seven open choices. The [final look](../visual-direction.md) came from the designer the same day: dark blue header, white cards, line badges and icons. It is now in the app. On December 27, blue replaced its yellow.
 - **States + copy** moved the new texts and the seven answers into the approved [copy](../copy.md) and [state matrix](../state-matrix.md). The shorter words of the final look are in there too: 167 texts in total.
-- **Prototype build** made the screens of [direction A](../directions.md), first with a [basic UI](../sketches/basic-ui.png), now in the final look. All changes from the review are in ([decisions 30 to 46](../decision-log.md)). The biggest one: the prototype shows only the three [main flows](../flows.md) instead of a list of 24 states. The Android version is ready too. Both show the name NextLine, and Android has Google's text sizes (decisions 52 and 53).
+- **Prototype build** made the screens of [direction A](../directions.md), first with a [basic UI](../sketches/basic-ui.png), now in the final look. All changes from the review are in ([decisions 30 to 46](../decision-log.md)). The biggest one: the prototype shows only the three [main flows](../flows.md) instead of a list of 24 states. The Android version is ready too. Both show the name NextLine, and Android has Google's text sizes (decisions 52 and 53). Now it gives each phone a body like a real one (decision 54).
 - **Visual direction** built the final look from the designer's files, with the shorter words of the picture. The designer has approved its pages, also the last changes to the look. Its [FigJam moodboard](https://www.figma.com/board/VikxNi4My6zP6om699D00p) shows 18 screens from 14 other apps, and what we took from each one.
 - **Quality check** compared the four main flows with the brief, found one gap and shortened its [checklist](../quality-checklist.md) to 126 checks. It has checked the prototype seven times. For both phones together, 132 of 147 checks passed and none failed, see the [quality report](../quality-report.md). 10 checks need a person with a real phone. It has also compared the notes, the slides and the script with the facts, and tried every click of the script.
-- **Handoff + slides** has written the engineering notes, 12 slides and the script for the video. The slides are also in [Google Slides](https://docs.google.com/presentation/d/1xQxIZh1zbLJ_v5zzko0egQ-paDHyouXsHpN3Wb88mSc/edit), in the designer's own account. It now adds the address of the prototype and the corrections from the fact check. The link to the video is still open.
+- **Handoff + slides** has written the engineering notes, 12 slides and the script for the video. The slides are also in [Google Slides](https://docs.google.com/presentation/d/1xQxIZh1zbLJ_v5zzko0egQ-paDHyouXsHpN3Wb88mSc/edit), in the designer's own account. The notes and the script have the address of the prototype, and all three have the corrections from the fact check. The slides get new pictures of the phones next. The link to the video is still open.
 - **Coordinator** has made the [Figma file](https://www.figma.com/design/noBEPhOLAJAJUsfqDdeSpF) with all screens of both phones in their flows. The prototype is online: [nextline-prototype.vercel.app](https://nextline-prototype.vercel.app).
 - **Next for the designer:** read two sentences in the [video script](../../handoff/video-script.md), record the video, and decide how the reviewer gets into this repository. Open points are in the [project log](../project-log.md#open-issues).
 
@@ -26,9 +26,9 @@ A linked name opens the agent's written brief. The others were briefed in their 
 | States + copy | 2 | States, edge cases and wording | `state-matrix.md`, `copy.md` | Done | Decision 2 |
 | Visual direction | 2 | The look, then research into transit apps and the business, then new UX directions | `visual-direction.md`, `directions.md`, `sketches/` | Done: final look and moodboard | Decision 3 |
 | [User research](user-research.md) | 2 | Checks the rider survey again and makes sure the product covers what riders need | `research-summary.md`. Updated `directions.md`, `visual-direction.md` and the draft texts | Done | Before decisions 1 and 3 |
-| [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | iPhone and Android done: three main flows, also tested in Safari on a [simulated iPhone](../quality/iphone-safari.png) | Decision 5 |
+| [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | iPhone and Android done: three main flows, also tested in Safari on a [simulated iPhone](../quality/iphone-safari.png). Working on the phone bodies | Decision 5 |
 | [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Did not take part in the build, and tests the running app | `quality-checklist.md`, `quality-report.md` | Seventh check done, no failures | Decision 5 |
-| [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, script for the video | `handoff/` | Last corrections. The link to the video is open | Decision 6 |
+| [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, script for the video | `handoff/` | Done. New pictures of the phones come next. The link to the video is open | Decision 6 |
 
 ## Chats
 
