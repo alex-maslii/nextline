@@ -24,7 +24,7 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved.** Extended on Dec 26 after the survey check and with the seven open choices |
 | 3 | Look: color, type, spacing, layout | `look-options`, `basic-ui` (main flow before the final look) | Audit | Dec 26 | **Chosen:** the designer's own look (decision 28). It replaces the basic UI. Blue replaced its yellow on Dec 27 (decision 31) |
 | 4 | First build: what to keep, change or cut | `first-build`, `all-states` (last version with all 24 states) | Audit | Dec 30 | **Done on Dec 29.** All changes from the designer's review are in, and the prototype shows only the three [main flows](flows.md) (decisions 30 to 48) |
-| 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 30 | Not started |
+| 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 30 | **Waits for the designer.** After seven checks, no failure is left, see the [quality report](quality-report.md). Two points were accepted on Dec 29, and 10 checks need a real phone |
 | 6 | Hand-in: what the reviewer gets, and how. Until then, only the prototype goes online (decision 49) | `release-candidate` | Submission | Dec 31 | Not started. Deadline: Jan 1, 17:02 CET |
 
 ### Return to a decision point
@@ -110,14 +110,16 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 29, 22:35 | First full version of the engineering notes, the slides (12) and the script for the video (`0a7a0dc`, `e1569e5`, `88d2cbb`) | Handoff + slides (decisions 47 and 50) | Still open: two sentences from the designer, the link to the video and the address on Vercel |
 | Dec 29, 22:46 | The app and the project are called NextLine. The repository has a new address, and the old one leads there | Designer (decision 52) | The app, the notes, the slides, the Figma files and the preview get the new name too. The folder on the designer's Mac keeps the old name until all agents have stopped |
 | Dec 29, 22:49 | The Figma file has all 31 screens of the iPhone version in their flows. They are made of components, with the colors and text styles of the app, and can be clicked through | Coordinator (decisions 47 and 51) | The Android screens follow. This file and the moodboard are in the designer's own team |
+| Dec 29, 23:01 | Seventh quality check, a short run: the name NextLine, Google's text sizes and the space on Android are right, and the iPhone screens did not change (`869ec47`) | Quality check (decisions 52 and 53) | None failed. For both phones together, it stays at 132 of 147 checks passed, and 10 need a person with a real phone |
+| Dec 30, 22:04 | The slides are in Google Slides, in the designer's own account. All 12 were checked there, and small layout points were fixed (`f69bd9d`) | Handoff + slides, Coordinator (decision 50) | Nobody else can open them until the designer shares them. Two sentences in the video script still need the designer |
+| Dec 30, 22:06 | The Figma file has all 31 Android screens too, with the same links as the iPhone screens. The three look files are called NextLine as well (`fc3e378`) | Coordinator (decisions 47, 48 and 52) | On a fresh copy, 148 unit tests and 311 browser tests pass, and the app is the same as before. The newest version waits on Vercel for the designer's code |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
-| Android was not in the first plan | Started on Dec 29, right after decision 4. Quality check checks it when it is ready. If time gets short, Android is the first part to make smaller |
 | The log has no reason of the designer's own for direction A and for the final look | One sentence each from the designer, for the decision log and the engineering notes |
-| Choices made while building that the state matrix does not cover: when a disruption ends after a switch (S20), "Switch back" and "Keep my new trip" look the same. The warning for a ticket that is not valid (S10) has the layout of the check sheet, so it also says where the journey leaves from and that only today's trip changes | The designer checks them at decision 4 |
+| Choices made while building that the state matrix does not cover: when a disruption ends after a switch (S20), "Switch back" and "Keep my new trip" look the same. The warning for a ticket that is not valid (S10) has the layout of the check sheet, so it also says where the journey leaves from and that only today's trip changes | They are in the build that decision 4 accepted. The designer can still change them at decision 5 |
 | The prototype works in Safari on a simulated iPhone. Nothing has been checked on a real phone or with a screen reader yet | Designer, with an iPhone: checks HUMAN-1 to HUMAN-6 in the [quality checklist](quality-checklist.md) |
 | The hand-in list asks for links that open without signing in. The prototype goes to Vercel (decision 49), but this repository is private | The Coordinator tests every link in a private window. The designer decides how the reviewer gets into the repository |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
