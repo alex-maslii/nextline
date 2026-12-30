@@ -124,9 +124,16 @@
   flex-direction: column;
   align-items: center;
   padding: 72px 12px 48px;
-  background: #1b2a4a;
+  /*
+   * The picture stays where it is when the lock screen scrolls. It starts at the top, where it is dark enough
+   * for white text. The color is its average, for the time it loads.
+   */
+  background: var(--wallpaper-color) var(--wallpaper) top / cover no-repeat;
   color: #fff;
 }
+/* Our own pictures. The browser loads only the one of the phone in use. */
+:root[data-phone='iphone'] .lock { --wallpaper-color: #7053aa; --wallpaper: url('./wallpaper-iphone.webp'); }
+:root[data-phone='android'] .lock { --wallpaper-color: #5772af; --wallpaper: url('./wallpaper-android.webp'); }
 .lock-day { margin: 0; font-size: 1.125rem; font-weight: 500; }
 .lock-clock { margin: 4px 0 24px; font-size: min(5rem, 24vw); line-height: 1; font-weight: 600; }
 .push {
@@ -142,6 +149,17 @@
   font: 1rem/1.3 var(--font);
   text-align: start;
   cursor: pointer;
+}
+/* A little see-through, as on a real phone. Even above black, the small gray text keeps 4.5:1. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .push {
+    background: rgb(247 248 250 / 0.84);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .push { background: #f7f8fa; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 .push:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .push-icon {
