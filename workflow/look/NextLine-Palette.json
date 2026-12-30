@@ -1,6 +1,6 @@
 {
   "name": "A. You choose",
-  "source": "Transit-Route-Badges.svg",
+  "source": "NextLine-Route-Badges.svg",
   "colorSpace": "sRGB",
   "usage": [
     "Use tokens by role. Opacity ranges from 0 to 1. Apply it only to the specified layer.",

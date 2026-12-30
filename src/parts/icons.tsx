@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /**
- * The icons of the designer's picture, `workflow/look/Transit-Route-Badges.svg`, with its shapes.
+ * The icons of the designer's picture, `workflow/look/NextLine-Route-Badges.svg`, with its shapes.
  * They take the color of the text around them. `cut` lies on top, in the color of what is behind.
  * Words stand beside them, or are read aloud instead, so screen readers skip them.
  */

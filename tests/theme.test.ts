@@ -21,7 +21,7 @@ const palette = readFileSync('src/palette.css', 'utf8');
 test("the palette has every color role of the designer's file, and no yellow", () => {
   const roles = (css: string) => css.match(/--transit-[\w-]+(?=:)/g);
   const ours = ['--transit-delay-chip'];
-  expect(roles(palette)!.filter((role) => !ours.includes(role))).toEqual(roles(readFileSync('workflow/look/Transit-Palette.css', 'utf8')));
+  expect(roles(palette)!.filter((role) => !ours.includes(role))).toEqual(roles(readFileSync('workflow/look/NextLine-Palette.css', 'utf8')));
   const all = readdirSync('src', { recursive: true, encoding: 'utf8' })
     .filter((name) => /\.(css|tsx?)$/.test(name))
     .map((name) => readFileSync(join('src', name), 'utf8'));

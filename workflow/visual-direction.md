@@ -1,8 +1,8 @@
 # Visual direction
 
-**Decision 3 is made.** The look started with the designer's own files of December 26, 2026: a [picture](look/Transit-Route-Badges.svg) of "Compare" and "Check", and a [palette](look/Transit-Palette.css). The designer then tried it in the app and changed it on December 27 and 29. This page describes the look as it is now. See decisions 28 to 31, 36 to 38 and 41 to 46 in the [decision log](decision-log.md).
+**Decision 3 is made.** The look started with the designer's own files of December 26, 2026: a [picture](look/NextLine-Route-Badges.svg) of "Compare" and "Check", and a [palette](look/NextLine-Palette.css). The designer then tried it in the app and changed it on December 27 and 29. This page describes the look as it is now. See decisions 28 to 31, 36 to 38 and 41 to 46 in the [decision log](decision-log.md).
 
-<img src="look/Transit-Route-Badges.svg" width="960" alt="The designer's picture, where the look started. Compare: the disruption screen with three journeys. Check: a sheet over it. The frames for Alert, Home and New trip are empty">
+<img src="look/NextLine-Route-Badges.svg" width="960" alt="The designer's picture, where the look started. Compare: the disruption screen with three journeys. Check: a sheet over it. The frames for Alert, Home and New trip are empty">
 
 ## What changed since the picture
 
