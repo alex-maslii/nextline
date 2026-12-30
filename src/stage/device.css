@@ -36,14 +36,22 @@
     --fits-width: tan(atan2(100vw - var(--panel) - 2 * var(--around), var(--width)));
     --fits-height: tan(atan2(100vh - 2 * var(--around), var(--height)));
 
+    /* The whole phone gets smaller with the window, never larger than it is. */
+    --scale: min(1, var(--fits-width), var(--fits-height));
+    /* The size of the screen as it shows, and its upper left corner in the window. */
+    --shown-width: calc(var(--screen-width) * var(--scale));
+    --shown-height: calc(var(--screen-height) * var(--scale));
+    --screen-left: calc((100vw + var(--panel) - var(--shown-width)) / 2);
+    --screen-top: calc((100vh - var(--shown-height)) / 2);
+
     position: absolute;
-    top: calc(50% - var(--height) / 2);
-    left: calc(50% + (var(--panel) - var(--width)) / 2);
+    top: calc(var(--screen-top) - var(--edge));
+    left: calc(var(--screen-left) - var(--edge) - var(--key));
     display: block;
     width: var(--width);
     height: var(--height);
-    /* The whole phone gets smaller with the window, never larger than it is. */
-    transform: scale(min(1, var(--fits-width), var(--fits-height)));
+    transform: scale(var(--scale));
+    transform-origin: calc(var(--edge) + var(--key)) var(--edge);
   }
   :root[data-phone='android'] .device {
     --screen-width: 412px;
@@ -55,6 +63,20 @@
     --metal-light: #5b5f65;
     --metal-color: #2a2c30;
     --metal-dark: #101113;
+  }
+
+  /* The screen starts and ends on whole pixels. Between two pixels, the page shows as a light line at its edge. */
+  @supports (width: round(down, 1px, 1px)) {
+    .device {
+      --shown-width: round(down, var(--screen-width) * min(1, var(--fits-width), var(--fits-height)), 1px);
+      --scale: tan(atan2(var(--shown-width), var(--screen-width)));
+      --shown-height: round(var(--screen-height) * var(--scale), 1px);
+      --screen-left: round((100vw + var(--panel) - var(--shown-width)) / 2, 1px);
+      --screen-top: round((100vh - var(--shown-height)) / 2, 1px);
+    }
+    /* Less than one pixel away from its real height. */
+    .phone,
+    .device::after { height: calc(var(--shown-height) / var(--scale)); }
   }
 
   .device-body {
@@ -107,6 +129,15 @@
     --ion-safe-area-top: var(--status);
     --safe-bottom: 34px;
   }
+  /* The inner edge of the black border, above the screen: a moving page can reach one pixel too far. */
+  .device::after {
+    content: '';
+    position: absolute;
+    inset: var(--edge) calc(var(--edge) + var(--key));
+    border-radius: var(--screen-corner);
+    box-shadow: 0 0 0 2px #000;
+    pointer-events: none;
+  }
   /* The gesture line lies 10 dp above the edge, in an area of 24 dp (`navigation_*` in Android's `dimens.xml`). */
   :root[data-phone='android'] .phone { --safe-bottom: 24px; }
 
@@ -153,7 +184,7 @@
  * A low window, for example with the browser zoomed in: the phone keeps its size, so that the text gets
  * larger with the zoom, and its screen gets shorter instead.
  */
-@media (min-width: 800px) and (max-height: 719px) {
+@media (min-width: 800px) and (max-height: 599px) {
   .device {
     --screen-height: calc(100vh - 2 * (var(--around) + var(--edge)));
     --fits-height: 1;

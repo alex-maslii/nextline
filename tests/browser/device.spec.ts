@@ -4,7 +4,7 @@ const alert = (page: Page) => page.getByRole('button', { name: /Your 08:05 to Ca
 const scale = (page: Page) =>
   page.locator('.device').evaluate((el: HTMLElement) => el.getBoundingClientRect().width / el.offsetWidth);
 
-const windows = [[800, 1000], [1440, 755], [1440, 788], [1453, 843], [1512, 858], [1280, 900], [1920, 1080], [1280, 720], [1366, 650], [960, 540]] as const;
+const windows = [[800, 1000], [1440, 755], [1440, 788], [1453, 843], [1512, 858], [1280, 900], [1920, 1080], [1280, 720], [1440, 680], [1366, 640], [1280, 600], [1280, 560], [960, 540]] as const;
 for (const [width, height] of windows) {
   test(`the whole phone is in a window of ${width} × ${height}`, async ({ page, phone }) => {
     await page.setViewportSize({ width, height });
@@ -29,25 +29,27 @@ for (const [width, height] of windows) {
     }
     expect(found.page).toEqual([width, height]);
     expect(await scale(page)).toBeLessThanOrEqual(1);
-    // The screen keeps its real size. In a low window it is shorter instead.
+    // On whole pixels, or a light line shows at the edge of the screen.
+    for (const side of Object.values(found.parts.at(-1)!)) expect(Math.abs(side - Math.round(side))).toBeLessThan(0.02);
+    // The screen keeps its real size, but for less than one pixel. In a low window it is shorter instead.
     const [wide, high] = phone === 'android' ? [412, 915] : [402, 874];
     expect(found.screen[0]).toBe(wide);
-    if (height >= 720) expect(found.screen[1]).toBe(high);
+    if (height >= 600) expect(Math.abs(found.screen[1]! - high)).toBeLessThanOrEqual(1);
     else expect(found.screen[1]).toBeLessThan(high);
   });
 }
 
 test('zooming in makes the text larger', async ({ page }) => {
   // The browser's zoom makes the window smaller, in its own pixels.
-  const sizes: number[] = [];
-  for (const zoom of [1, 1.25, 1.5, 2]) {
-    await page.setViewportSize({ width: Math.round(1920 / zoom), height: Math.round(1080 / zoom) });
+  const size = async (width: number, height: number, zoom: number) => {
+    await page.setViewportSize({ width: Math.round(width / zoom), height: Math.round(height / zoom) });
     await page.goto('/?flow=switch');
-    sizes.push(zoom * (await scale(page)));
-  }
-  // Up to 720 px the phone still fits the window, so for one step the text stays as large as it was.
-  for (const [i, size] of sizes.slice(1).entries()) expect(size).toBeGreaterThan(0.99 * sizes[i]!);
-  expect(sizes.at(-1)! / sizes[0]!).toBeCloseTo(2, 1);
+    return zoom * (await scale(page));
+  };
+  expect((await size(1920, 1080, 2)) / (await size(1920, 1080, 1))).toBeCloseTo(2, 1);
+  // Here the phone is smaller at first. Zoomed in, it has its full size, times the zoom.
+  expect(await size(1453, 843, 1)).toBeLessThan(1);
+  expect(await size(1453, 843, 1.5)).toBeCloseTo(1.5, 1);
 });
 
 test('the marks lie on their controls when the phone is smaller', async ({ page }) => {

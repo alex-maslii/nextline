@@ -606,7 +606,7 @@ test('1rem is 16px on an iPhone, and grows with the text size of the phone', asy
 
 // The window of a computer, and what a phone browser shows with its address bar. The Android sizes are those
 // of a Pixel 8, Pixel 8 Pro and Pixel 9 in Playwright's list of devices.
-const computers = [[1453, 843], [1512, 858], [1440, 788], [1440, 755]] as const;
+const computers = [[1453, 843], [1512, 858], [1440, 788], [1440, 755], [1440, 680], [1366, 640], [1280, 600]] as const;
 const iphones = [[402, 874], [390, 844], [402, 714], [390, 664]] as const;
 const androids = [[412, 839], [448, 921], [360, 732]] as const;
 for (const [width, height] of [...computers, ...iphones, ...androids]) {
