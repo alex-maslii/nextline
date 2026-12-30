@@ -2,6 +2,8 @@
 
 An app feature that tells riders when their own trip is disrupted and helps them switch to another journey, and back. A designer makes it together with AI agents. Work in progress.
 
+**Try it:** https://nextline-prototype.vercel.app
+
 ## Where to look
 
 | Page | What you find there |
