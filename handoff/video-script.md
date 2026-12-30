@@ -1,6 +1,6 @@
 # Script for the video
 
-627 words. At 130 words a minute, that is 4:49 minutes. The prototype takes 2:17 of it. The limit is 5:00, so 11 seconds are left for clicks and pauses.
+622 words. At 130 words a minute, that is 4:47 minutes. The prototype takes 2:17 of it. The limit is 5:00, so 13 seconds are left for clicks and pauses.
 
 ## Before you record
 
@@ -9,6 +9,7 @@
 - **Window size:** about 1450 × 840 or larger. Then the whole phone and the panel beside it are visible, and no button is cut off.
 - **Browser:** zoom at 100%. Hide bookmarks, other tabs and notifications, so that no private detail is in the video.
 - **Two sentences to check:** they are in square brackets, on slides 5 and 6. The agents wrote them, and the project files do not prove them. Change them if they are not right. Keep about the same length.
+- **Question about slide 6:** did you run the prompts for ChatGPT and Figma Make, and what did each one make? The files prove only that the prompts were written. If you did not run them, change the sentence and leave slide 6 as it is.
 - **Do one practice run.** If something goes wrong in a flow, click “Start again” in the panel.
 
 ## Script
@@ -34,9 +35,9 @@
 | 3:21 | **Flow 3.** In the panel, click **You switched**. Tap the alert. Do not choose | Flow three. I switched, and now the disruption ends. I see both trips with their times. I can keep the new one, or go back. Nothing changes by itself. | 29 |
 | 3:35 | **Android.** In the panel, click **Android**. Tap the alert | This is the same flow on Android. The words and the steps are the same. The font, the buttons and the tabs follow Google’s guidelines. | 25 |
 | 3:46 | Slide 10 | Of 19 rider needs, 16 are covered. Three are left out on purpose: email and SMS, vouchers, and refunds. | 19 |
-| 3:55 | Slide 11 | The quality check ran six times, the last time on Android. Failed checks went from six to zero. But here is one real AI mistake. I opened the prototype in my own window, and the tab bar cut off a button. More than 160 browser tests and four quality checks had missed it. They had only used the full height of a phone. Now they also use smaller sizes. | 69 |
-| 4:27 | Slide 12 | What comes next? Nobody has tried this on a real phone, with a screen reader, or with riders. The first thing to test is the step-free switch, because its icons have no visible words. We also have open questions for engineering about the data. Thank you for watching. | 48 |
-| 4:49 | End | | **627** |
+| 3:55 | Slide 11 | The quality check ran seven times. Failed checks went from six to zero. But here is one real AI mistake. I opened the prototype in my own window, and the tab bar cut off a button. More than 160 browser tests and four quality checks had missed it. They had only used the full height of a phone. Now they also use smaller sizes. | 64 |
+| 4:24 | Slide 12 | What comes next? Nobody has tried this on a real phone, with a screen reader, or with riders. The first thing to test is the step-free switch, because its icons have no visible words. We also have open questions for engineering about the data. Thank you for watching. | 48 |
+| 4:47 | End | | **622** |
 
 ## If it is too long
 

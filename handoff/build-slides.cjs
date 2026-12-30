@@ -106,7 +106,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 5
 {
   const s = content('Process', 'Three directions, and “You choose” hides nothing',
-    'The designer chose A on December 26. The research recommended it: A hides nothing, works in every approved state and needs no new ones. The designer has not written down a reason of their own yet.\n\nFirst choice of 42 riders: later departure 14, other line 12, bus 10, voucher 6. 27 of 41 riders trust the app to suggest a journey, but only 8 of 18 daily commuters do.\n\nThe three pictures are early sketches from before the final look. They use old names: Blue line is now L1, Green line is now L4.\n\nSource: workflow/directions.md, workflow/research-summary.md (insights 3 and 4), decision 23.');
+    'The designer chose A on December 26. The research recommended it: A hides nothing, works in every approved state and needs no new ones.\n\nFirst choice of 42 riders: later departure 14, other line 12, bus 10, voucher 6. 27 of 41 riders trust the app to suggest a journey, but only 8 of 18 daily commuters do.\n\nThe three pictures are early sketches from before the final look. They use old names: Blue line is now L1, Green line is now L4.\n\nSource: workflow/directions.md, workflow/research-summary.md (insights 3 and 4), decision 23.');
   [['a2-compare', 'A. You choose', 'Up to three equal journeys', true], ['b2-suggestion', 'B. We suggest', 'One journey first, others behind it'], ['c2-wait-or-go', 'C. Wait or go', 'One question first']].forEach(([f, a, b, chosen], i) => {
     const w = 2.35, x = M + i * 2.75, h = (w * 1328) / 780;
     s.addShape(pres.ShapeType.rect, { x: x - 0.05, y: 2.75, w: w + 0.1, h: h + 0.1, fill: { color: WHITE }, line: { color: chosen ? ACTION : 'C5CAD3', width: chosen ? 4 : 1 } });
@@ -129,7 +129,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 6
 {
   const s = content('Process', 'Seven agents with one job each, led by a designer',
-    'All seven agents run in Claude Code. No more than two work at once besides the Coordinator, so the designer can review every result. Quality check has not seen the build work.\n\nFigma Make: prompts for visual concepts were written on December 26 and dropped the same day (decisions 20 and 22). TO CONFIRM with the designer: if they ran them.\n\nChatGPT: the designer asked for a prompt for it on December 26. TO CONFIRM with the designer: what it made. The project files do not say.\n\nSource: workflow/agents/README.md, workflow/project-log.md (Working rules), workflow/decision-log.md.');
+    'All seven agents run in Claude Code. No more than two work at once besides the Coordinator, so the designer can review every result. Quality check has not seen the build work.\n\nFigma Make: a prompt for visual concepts was written on December 26. The concepts were dropped the same day (decisions 20 and 22). ChatGPT: a prompt for three looks of direction A was written on December 26, at the designer’s request.\n\nSource: workflow/agents/README.md, workflow/project-log.md (Working rules), workflow/decision-log.md.');
   s.addText([{ text: 'Designer', options: { bold: true, fontSize: 22, breakLine: true } }, { text: 'Decides', options: { fontSize: 16 } }], { shape: pres.ShapeType.roundRect, rectRadius: 0.16, x: M, y: 1.75, w: 2.75, h: 1.05, fill: { color: BLUE }, line: { color: BLUE }, color: WHITE, align: 'center', valign: 'middle', margin: 0 });
   s.addShape(pres.ShapeType.line, { x: M + 2.8, y: 2.275, w: 0.4, h: 0, line: { color: ACTION, width: 2.5, endArrowType: 'triangle', beginArrowType: 'triangle' } });
   s.addText([{ text: 'Coordinator', options: { bold: true, fontSize: 22, breakLine: true } }, { text: 'Briefs the agents, checks their work, keeps the logs', options: { fontSize: 16 } }], { shape: pres.ShapeType.roundRect, rectRadius: 0.16, x: M + 3.25, y: 1.75, w: W - 2 * M - 3.25, h: 1.05, fill: { color: LIGHT }, line: { color: LIGHT }, color: DARK, align: 'center', valign: 'middle', margin: 0 });
@@ -200,16 +200,16 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 
 // 11
 {
-  const s = content('Proof', 'Six checks, and one bug only the designer saw',
-    'Failed checks in the six runs of the quality check: 6, 4, 2, 2, 0, 0. Runs one to five checked the iPhone version. The list changed with the scope: 126 checks in the first run, 129 in runs two to four, 122 in the fifth. Run six added 25 checks for Android: 21 passed, none failed, 4 need a person with an Android phone. Both phones together: 147 checks, 132 passed, 2 were accepted by the designer, 3 do not apply and 10 need a person with a phone.\n\nThe mistake is number 18 in the AI error log. More than 160 browser tests and four quality checks had missed it. All of them used the full height of the phone.\n\nTests now: 148 unit tests and 311 browser tests, for both phones, on commit f5a3ed8.\n\nSource: workflow/quality-report.md, workflow/ai-error-log.md (18), decision 41.');
+  const s = content('Proof', 'Seven checks, and one bug only the designer saw',
+    'Failed checks in the seven runs of the quality check: 6, 4, 2, 2, 0, 0, 0. Runs one to five checked the iPhone version. The list changed with the scope: 126 checks in the first run, 129 in runs two to four, 122 in the fifth. Run six added 25 checks for Android: 21 passed, none failed, 4 need a person with an Android phone. Run seven was a short run on commit 52e35fd: the new name, the text sizes and the space on Android, and that the iPhone screens did not change. All of it passed. Both phones together: 147 checks, 132 passed, 2 were accepted by the designer, 3 do not apply and 10 need a person with a phone.\n\nThe mistake is number 18 in the AI error log. More than 160 browser tests and four quality checks had missed it. All of them used the full height of the phone.\n\nTests now: 148 unit tests and 311 browser tests, for both phones, on commit f5a3ed8.\n\nSource: workflow/quality-report.md, workflow/ai-error-log.md (18), decision 41.');
   text(s, 'Failed checks in each run', M, 1.65, 6, 0.4, { fontSize: 20, bold: true });
-  [6, 4, 2, 2, 0, 0].forEach((v, i) => {
-    const x = M + i * 0.98, h = v * 0.38, base = 4.95;
-    if (v) s.addShape(pres.ShapeType.rect, { x, y: base - h, w: 0.8, h, fill: { color: ACTION }, line: { color: ACTION } });
+  [6, 4, 2, 2, 0, 0, 0].forEach((v, i) => {
+    const x = M + i * 0.84, h = v * 0.38, base = 4.95;
+    if (v) s.addShape(pres.ShapeType.rect, { x: x + 0.07, y: base - h, w: 0.66, h, fill: { color: ACTION }, line: { color: ACTION } });
     text(s, String(v), x, base - h - 0.45, 0.8, 0.4, { fontSize: 22, bold: true, align: 'center', color: v ? INK : GREEN });
     text(s, `Run ${i + 1}`, x, base + 0.1, 0.8, 0.35, { fontSize: 16, color: GREY, align: 'center' });
   });
-  s.addShape(pres.ShapeType.line, { x: M, y: 4.95, w: 5.6, h: 0, line: { color: 'C5CAD3', width: 1 } });
+  s.addShape(pres.ShapeType.line, { x: M, y: 4.95, w: 5.84, h: 0, line: { color: 'C5CAD3', width: 1 } });
   text(s, 'iPhone and Android together: 132 of 147 passed, none failed. 10 need a person with a real phone.', M, 5.75, 5.9, 0.9, { fontSize: 18, color: GREY });
   const x = 7.0, w = W - M - x;
   card(s, x, 1.65, w, 5.1);
