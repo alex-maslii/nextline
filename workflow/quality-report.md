@@ -17,7 +17,7 @@ Seventh run of the [quality checklist](quality-checklist.md), on December 29, 20
 
 | Asked | Result |
 |---|---|
-| Name | NextLine is in the Android alert ("NextLine · now", also the first words of its spoken name), in the page title at the start and in the heading of the panel. Checked in both engines. The old names are gone from the app, its tests and the package files. Two files there still point to `Transit-Palette.css` and `Transit-Route-Badges.svg`, which are the names of the designer's files |
+| Name | NextLine is in the Android alert ("NextLine · now", also the first words of its spoken name), in the page title at the start and in the heading of the panel. Checked in both engines. The old names are gone from the app, its tests and the package files. The designer's look files are called NextLine too, since `fc3e378` |
 | Text sizes on Android | Every text of the app has a size from [Google's page](https://m3.material.io/styles/typography/type-scale-tokens): 12, 14, 16, 22, 24 or 28. The line heights are Google's too, except inside three small labels: the line badges have 22 instead of 20, the time differences ("+12 min") 24 instead of 20, and the note of the prototype on Plan and Tickets 19.6. Buttons and fields set no line height of their own. No text is cut because of that |
 | Space on Android | At 1453 × 843 the last line of the list is whole, 14 px above the tabs, and "Plan a different trip" is on the first screen. Nothing is cut off or overlaps in six layouts, also at 320 px with 200% text |
 | iPhone | Unchanged. 75 screens in three sizes are the same as in `f5a3ed8`, pixel by pixel and in every spoken word. Only the page title at the start and the heading of the panel are new |
@@ -27,6 +27,15 @@ Also repeated on Android: all three flows and their words, the automated scan in
 **Not repeated:** the contrast of buttons under the mouse and while pressed, the back button, the double click and reduced motion. Their colors and behavior were not part of this change.
 
 **Seen, but not a failure:** at 320 px with 200% text, the tab names "Tickets" and "Account" touch on Android and look like one word, "TicketsAccount". No letter is cut, and the icons above are apart. It was the same in `f5a3ed8`, and I missed it then. At 360 px there are 6 px between them, and on the iPhone 4 px at 320 px.
+
+## Notes, slides and script
+
+Checked on December 30, 2026, on commit `b5ec765`: the engineering notes (PDF), the 12 slides with their speaker notes, and the video script.
+
+- **Clicks:** every click of the script works in the written order, in both engines, in a window of 1450 × 840. No button is cut off.
+- **Old name:** not in the texts, speaker notes, picture descriptions or file details, and not in `README.md`.
+- **Facts:** the survey numbers, states, decisions and check results are right, except for the points sent to the Coordinator. The two that matter most: the 18 requirement checks are not all from the brief (10 are, 8 are rider needs), and the earlier checks did not only use the full height of a phone.
+- **Not checked:** the slides in Google Slides itself, the links in the notes, and how long the script takes when it is spoken.
 
 ## Android
 
