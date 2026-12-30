@@ -60,7 +60,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 2
 {
   const s = content('Context', 'Most riders we asked did not know what to do',
-    'Survey: 44 answers, 42 usable after two duplicates were removed. 26 of 42 did not know what to do instead. 18 of 42 did not find out in time. 33 of 42 rated ticket validity 4 or 5 on a scale of 5.\n\nIt is a small sample, and riders chose to take part. It shows a direction, not proof. Do not say that most riders were not told in time.\n\nSource: workflow/research-summary.md, insights 1 and 2.');
+    'Survey: 44 answers, 42 usable after two duplicates were removed. 26 of 42 did not know what to do instead. 18 of 42 did not find out in time. 33 of 42 rated ticket validity 4 or 5 on a scale of 5.\n\nIt is a small sample, and riders chose to take part. It shows a direction, not proof. 18 of 42 is less than half, so this is not most riders.\n\nSource: workflow/research-summary.md, insights 1 and 2.');
   const w = 3.84;
   [['26', 'did not know what to do instead', ACTION], ['18', 'did not find out in time to change plans', ACTION], ['33', 'say it matters if their ticket is valid on the other journey', ACTION]].forEach(([n, t, color], i) => {
     const x = M + i * (w + 0.3);
@@ -90,7 +90,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 4
 {
   const s = content('Process', 'Six decision points, and the designer decides',
-    'Every agent stops at its decision point. The options are saved before each choice, so the designer can go back. Decisions 1 to 4 are made: direction on December 26, states and wording on December 25, look on December 26, first build on December 29. Decision 5 (which problems to fix) and decision 6 (what is handed in) are still open.\n\nThe decision log has more than 50 entries. Some small ones were made by the Coordinator, and the designer can reverse them.\n\nSource: workflow/project-log.md (Decision points, and Dec 29, 22:16 for the moodboard), workflow/decision-log.md.');
+    'Every agent stops at its decision point. The options are saved before each choice, so the designer can go back. Decisions 1 to 4 are made: direction on December 26, states and wording on December 25, look on December 26, first build on December 29. Decision 5 (which problems to fix) and decision 6 (what is handed in) come at the end.\n\nThe decision log has more than 50 entries. Some small ones were made by the Coordinator, and the designer can reverse them.\n\nSource: workflow/project-log.md (Decision points, and Dec 29, 22:16 for the moodboard), workflow/decision-log.md.');
   s.addShape(pres.ShapeType.line, { x: M + 0.95, y: 2.5, w: 10.1, h: 0, line: { color: LIGHT, width: 4 } });
   [['Direction', 'How the rider gets from the alert to a new trip'], ['States and words', '24 states and the text for each one'], ['Look', 'Colors, type and layout. Moodboard: 18 screens from 14 apps'], ['First build', 'What to keep, change or cut'], ['Audit', 'Which problems to fix'], ['Hand-in', 'What the reviewer gets']].forEach(([a, b], i) => {
     const w = 1.9, x = M + i * 2.046;
@@ -130,9 +130,9 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 {
   const s = content('Process', 'Seven agents with one job each, led by a designer',
     'All seven agents run in Claude Code. No more than two work at once besides the Coordinator, so the designer can review every result. Quality check has not seen the build work.\n\nFigma Make: a prompt for visual concepts was written on December 26. The concepts were dropped the same day (decisions 20 and 22). ChatGPT: a prompt for three looks of direction A was written on December 26, at the designer’s request.\n\nSource: workflow/agents/README.md, workflow/project-log.md (Working rules), workflow/decision-log.md.');
-  s.addText([{ text: 'Designer', options: { bold: true, fontSize: 22, breakLine: true } }, { text: 'Decides', options: { fontSize: 16 } }], { shape: pres.ShapeType.roundRect, rectRadius: 0.16, x: M, y: 1.75, w: 2.75, h: 1.05, fill: { color: BLUE }, line: { color: BLUE }, color: WHITE, align: 'center', valign: 'middle', margin: 0 });
-  s.addShape(pres.ShapeType.line, { x: M + 2.8, y: 2.275, w: 0.4, h: 0, line: { color: ACTION, width: 2.5, endArrowType: 'triangle', beginArrowType: 'triangle' } });
-  s.addText([{ text: 'Coordinator', options: { bold: true, fontSize: 22, breakLine: true } }, { text: 'Briefs the agents, checks their work, keeps the logs', options: { fontSize: 16 } }], { shape: pres.ShapeType.roundRect, rectRadius: 0.16, x: M + 3.25, y: 1.75, w: W - 2 * M - 3.25, h: 1.05, fill: { color: LIGHT }, line: { color: LIGHT }, color: DARK, align: 'center', valign: 'middle', margin: 0 });
+  s.addText([{ text: 'Designer', options: { bold: true, fontSize: 22, breakLine: true } }, { text: 'Decides', options: { fontSize: 16 } }], { shape: pres.ShapeType.roundRect, rectRadius: 0.16, x: M, y: 1.75, w: 2.6, h: 1.05, fill: { color: BLUE }, line: { color: BLUE }, color: WHITE, align: 'center', valign: 'middle', margin: 0 });
+  s.addShape(pres.ShapeType.line, { x: M + 2.68, y: 2.275, w: 0.59, h: 0, line: { color: ACTION, width: 2.5, endArrowType: 'triangle' } });
+  s.addText([{ text: 'Coordinator', options: { bold: true, fontSize: 22, breakLine: true } }, { text: 'Briefs the agents, checks their work, keeps the logs', options: { fontSize: 16 } }], { shape: pres.ShapeType.roundRect, rectRadius: 0.16, x: M + 3.35, y: 1.75, w: W - 2 * M - 3.35, h: 1.05, fill: { color: LIGHT }, line: { color: LIGHT }, color: DARK, align: 'center', valign: 'middle', margin: 0 });
   [['User research', 'Checks the survey again'], ['States + copy', 'States and wording'], ['Visual direction', 'Directions and look'], ['Prototype build', 'App and tests'], ['Quality check', 'Tests against the brief'], ['Handoff + slides', 'Notes, slides, script']].forEach(([a, b], i) => {
     const w = 3.84, x = M + (i % 3) * (w + 0.306), y = 3.05 + Math.floor(i / 3) * 1.2;
     card(s, x, y, w, 1.0);
@@ -157,13 +157,13 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 8
 {
   const s = content('Concept', 'Every journey says if the pass is valid',
-    '33 of 42 riders rated ticket validity 4 or 5, and none rated it 1 or 2. The answer comes from the ticketing system. The app never guesses. If the pass is not valid, the rider gets a warning and may still switch.\n\n“Pass not checked” is a state for engineers. The prototype does not show it.\n\nIn the train and transit result lists that we looked at, none showed if a ticket the rider already holds is valid. It was a small sample, so do not say that no app does this.\n\nSource: workflow/research-summary.md (insight 2), workflow/state-matrix.md (S10, S11), workflow/copy.md (section 4), workflow/references.md.');
+    '33 of 42 riders rated ticket validity 4 or 5, and none rated it 1 or 2. The answer comes from the ticketing system. The app never guesses. If the pass is not valid, the rider gets a warning and may still switch.\n\n“Pass not checked” is a state for engineers. The prototype does not show it.\n\nIn the train and transit result lists that we looked at, none showed if a ticket the rider already holds is valid. It was a small sample, so it does not prove that no app does this.\n\nSource: workflow/research-summary.md (insight 2), workflow/state-matrix.md (S10, S11), workflow/copy.md (section 4), workflow/references.md.');
   phone(s, 'iphone-journeys', M, 1.65, 2.9, 'Three journeys. The pass is valid on two of them and not valid on the bus');
   phone(s, 'iphone-pass-not-valid', M + 3.2, 1.65, 2.9, 'Sheet that says: Your pass is not valid on this journey');
   const x = 7.35;
   [['Pass valid', GREEN, 'Nothing more to do'], ['Pass not valid', RED, 'A warning first. The rider can still switch'], ['Pass not checked', GREY, 'Never shown as valid. Only in the notes for engineers']].forEach(([a, color, b], i) => {
     card(s, x, 1.75 + i * 1.32, W - M - x, 1.12);
-    text(s, [{ text: a, options: { bold: true, fontSize: 22, color, breakLine: true } }, { text: b, options: { fontSize: 16 } }], x + 0.3, 1.75 + i * 1.32, W - M - x - 0.5, 1.12, { valign: 'middle' });
+    text(s, [{ text: a, options: { bold: true, fontSize: 22, color, breakLine: true } }, { text: b, options: { fontSize: 16 } }], x + 0.3, 1.87 + i * 1.32, W - M - x - 0.5, 0.95);
   });
   text(s, 'The ticketing system gives the answer. The app never guesses.', x, 5.95, W - M - x, 0.9, { fontSize: 20, bold: true });
 }
@@ -201,7 +201,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
 // 11
 {
   const s = content('Proof', 'Seven checks, and one bug only the designer saw',
-    'Failed checks in the seven runs of the quality check: 6, 4, 2, 2, 0, 0, 0. Runs one to five checked the iPhone version. The list changed with the scope: 126 checks in the first run, 129 in runs two to four, 122 in the fifth. Run six added 25 checks for Android: 21 passed, none failed, 4 need a person with an Android phone. Run seven was a short run on commit 52e35fd: the new name, the text sizes and the space on Android, and that the iPhone screens did not change. All of it passed. Both phones together: 147 checks, 132 passed, 2 were accepted by the designer, 3 do not apply and 10 need a person with a phone.\n\nThe mistake is number 18 in the AI error log. More than 160 browser tests and four quality checks had missed it. All of them used the full height of the phone.\n\nTests now: 148 unit tests and 311 browser tests, for both phones, on commit f5a3ed8.\n\nSource: workflow/quality-report.md, workflow/ai-error-log.md (18), decision 41.');
+    'Failed checks in the seven runs of the quality check: 6, 4, 2, 2, 0, 0, 0. Runs one to five checked the iPhone version. The list changed with the scope: 126 checks in the first run, 129 in runs two to four, 122 in the fifth. Run six added 25 checks for Android: 21 passed, none failed, 4 need a person with an Android phone. Run seven was a short run on commit 52e35fd: the new name, the text sizes and the space on Android, and that the iPhone screens did not change. All of it passed. Both phones together: 147 checks, 132 passed, 2 were accepted by the designer, 3 do not apply and 10 need a person with a phone.\n\nThe mistake is number 18 in the AI error log. More than 160 browser tests and four quality checks had missed it. All of them used the full height of the phone.\n\nTests now: 148 unit tests and 311 browser tests, for both phones, on commit 52e35fd.\n\nSource: workflow/quality-report.md, workflow/ai-error-log.md (18), decision 41.');
   text(s, 'Failed checks in each run', M, 1.65, 6, 0.4, { fontSize: 20, bold: true });
   [6, 4, 2, 2, 0, 0, 0].forEach((v, i) => {
     const x = M + i * 0.84, h = v * 0.38, base = 4.95;
@@ -214,9 +214,10 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
   const x = 7.0, w = W - M - x;
   card(s, x, 1.65, w, 5.1);
   text(s, 'One real AI mistake', x + 0.35, 1.9, w - 0.7, 0.4, { fontSize: 20, bold: true, color: RED });
-  [['What was wrong', 'The tab bar cut off a button in the designer’s own window'], ['Why nobody saw it', 'More than 160 browser tests and four checks missed it. All used the full height of a phone'], ['How it was fixed', 'Less space on every screen, and a test for eight window and phone sizes']].forEach(([a, b], i) => {
-    text(s, [{ text: a, options: { bold: true, fontSize: 16, color: GREY, breakLine: true } }, { text: b, options: { fontSize: 20 } }], x + 0.35, 2.5 + i * 1.42, w - 0.7, 1.3);
-  });
+  text(s, [['What was wrong', 'The tab bar cut off a button in the designer’s own window'], ['Why nobody saw it', 'More than 160 browser tests and four checks missed it. All used the full height of a phone'], ['How it was fixed', 'Less space on every screen, and a test for eight window and phone sizes']].flatMap(([a, b], i) => [
+    { text: a, options: { bold: true, fontSize: 16, color: GREY, breakLine: true, paraSpaceBefore: i ? 18 : 0 } },
+    { text: b, options: { fontSize: 20, breakLine: i < 2, paraSpaceBefore: 0 } },
+  ]), x + 0.35, 2.5, w - 0.7, 4.05);
 }
 
 // 12
@@ -226,7 +227,7 @@ const phone = (s, name, x, y, w, altText, ratio = IPHONE) => s.addImage({ path: 
   [['Real phones', 'Try both versions on a phone, with VoiceOver and TalkBack. Nobody has done this yet'], ['Real riders', 'Test the step-free switch first. Its two icons have no visible words'], ['Real data', 'Ask engineering: does the data name the trains, and confirm the end?'], ['After launch', 'Count who opens the other journeys, who switches, and who still asks support']].forEach(([a, b], i) => {
     const w = 5.92, x = M + (i % 2) * (w + 0.293), y = 1.85 + Math.floor(i / 2) * 2.4;
     card(s, x, y, w, 2.1, WHITE);
-    text(s, [{ text: a, options: { bold: true, fontSize: 24, color: BLUE, breakLine: true } }, { text: b, options: { fontSize: 20 } }], x + 0.35, y + 0.1, w - 0.7, 1.9, { valign: 'middle', paraSpaceAfter: 5 });
+    text(s, [{ text: a, options: { bold: true, fontSize: 24, color: BLUE, breakLine: true } }, { text: b, options: { fontSize: 20 } }], x + 0.35, y + 0.3, w - 0.7, 1.6, { paraSpaceAfter: 5 });
   });
   text(s, 'The engineering notes link to the video, the prototype, all screens, the moodboard and the repository.', M, 6.7, 12, 0.4, { fontSize: 16, color: WHITE });
   s.addNotes('Not checked by anyone yet: a real phone, VoiceOver, TalkBack, and riders. The step-free switch is the first thing to test, because two reviews by AI agents found its icons hard to understand (decision 37).\n\nSource: workflow/quality-report.md (Not checked), workflow/visual-direction.md (What is weak), workflow/state-matrix.md (Questions for engineering 1, 2 and 9), workflow/directions.md (The business).');
