@@ -1,0 +1,161 @@
+/*
+ * The phones on a computer. On a real phone, none of this shows.
+ *
+ * The size of the body comes from the makers, in points of the screen (width of the phone / width of the
+ * screen): iPhone 16 Pro 71.5 mm with 402 points, 460 ppi. Pixel 9 72.0 mm with 1080 pixels, 422 ppi.
+ * Island, camera, corners and the places of the buttons are drawn by eye.
+ */
+.device { display: contents; }
+.device-body,
+.system-bars { display: none; }
+
+@media (min-width: 800px) {
+  .device {
+    /* iPhone */
+    --screen-width: 402px;
+    --screen-real: 874px;
+    --screen-corner: 62px;
+    --glass: 9px;
+    --metal: 6px;
+    --status: 62px;
+    /* Silver, and black for Android */
+    --metal-light: #f4f5f6;
+    --metal-color: #b9bbbf;
+    --metal-dark: #7d8085;
+
+    --panel: 340px;
+    /* How far a button stands out. */
+    --key: 3px;
+    /* Free at each side of the body. */
+    --around: 12px;
+    --edge: calc(var(--glass) + var(--metal));
+    --screen-height: var(--screen-real);
+    --width: calc(var(--screen-width) + 2 * (var(--edge) + var(--key)));
+    --height: calc(var(--screen-height) + 2 * var(--edge));
+    /* The angle of two lengths, and back: the only way to divide them that every browser knows. */
+    --fits-width: tan(atan2(100vw - var(--panel) - 2 * var(--around), var(--width)));
+    --fits-height: tan(atan2(100vh - 2 * var(--around), var(--height)));
+
+    position: absolute;
+    top: calc(50% - var(--height) / 2);
+    left: calc(50% + (var(--panel) - var(--width)) / 2);
+    display: block;
+    width: var(--width);
+    height: var(--height);
+    /* The whole phone gets smaller with the window, never larger than it is. */
+    transform: scale(min(1, var(--fits-width), var(--fits-height)));
+  }
+  :root[data-phone='android'] .device {
+    --screen-width: 412px;
+    --screen-real: 915px;
+    --screen-corner: 44px;
+    --glass: 13px;
+    --metal: 7px;
+    --status: 50px;
+    --metal-light: #5b5f65;
+    --metal-color: #2a2c30;
+    --metal-dark: #101113;
+  }
+
+  .device-body {
+    position: absolute;
+    inset: 0 var(--key);
+    display: block;
+    border-radius: calc(var(--screen-corner) + var(--edge));
+    background: var(--metal-color);
+    box-shadow: 0 2px 6px rgb(16 24 48 / 0.22), 0 18px 32px rgb(16 24 48 / 0.24);
+    pointer-events: none;
+  }
+  /* A line of light in the middle of the metal, then the black border around the screen. */
+  .device-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--metal-dark), inset 0 0 1px 2.5px var(--metal-light);
+  }
+  .device-body::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--metal) - 1px);
+    border: 1px solid var(--metal-dark);
+    border-radius: calc(var(--screen-corner) + var(--glass) + 1px);
+    background: #000;
+  }
+  .device-key {
+    position: absolute;
+    right: calc(-1 * var(--key));
+    width: calc(var(--key) + 1px);
+    border-radius: 0 2px 2px 0;
+    background: linear-gradient(90deg, var(--metal-dark), var(--metal-light) 60%, var(--metal-dark));
+  }
+  .device-key.action,
+  .device-key.louder,
+  .device-key.quieter { right: auto; left: calc(-1 * var(--key)); border-radius: 2px 0 0 2px; background: linear-gradient(270deg, var(--metal-dark), var(--metal-light) 60%, var(--metal-dark)); }
+  .device-key.action { top: 18.5%; height: 3.8%; }
+  .device-key.louder { top: 25.5%; height: 7%; }
+  .device-key.quieter { top: 34.5%; height: 7%; }
+  .device-key.side { top: 29%; height: 11.4%; }
+  .device-key.power { top: 25%; height: 6.6%; }
+  .device-key.volume { top: 36%; height: 13.4%; }
+
+  .phone {
+    /* Black, or a light line shows at the edge of the screen when the phone is smaller. */
+    background: #000;
+    inset: var(--edge) calc(var(--edge) + var(--key));
+    border-radius: var(--screen-corner);
+    --ion-safe-area-top: var(--status);
+    --safe-bottom: 34px;
+  }
+  /* The gesture line lies 10 dp above the edge, in an area of 24 dp (`navigation_*` in Android's `dimens.xml`). */
+  :root[data-phone='android'] .phone { --safe-bottom: 24px; }
+
+  .system-bars {
+    position: absolute;
+    z-index: 30000;
+    inset: 0;
+    display: block;
+    color: #fff;
+    pointer-events: none;
+  }
+  /* The time and the icons stand in the middle of the space beside the island. */
+  .status-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    justify-items: center;
+    height: 65px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .status-icons { display: flex; align-items: center; gap: 7px; }
+  .device-camera { width: 126px; height: 37px; border-radius: 19px; background: radial-gradient(circle at calc(100% - 18.5px) 50%, #1d2b52 0 2px, #0c1020 3px 6px, #000 7px); }
+  .gesture-line {
+    position: absolute;
+    bottom: 8px;
+    left: calc(50% - 69.5px);
+    width: 139px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--transit-text-body);
+  }
+  .lock ~ .system-bars .gesture-line { background: #fff; }
+
+  :root[data-phone='android'] .status-bar { height: var(--status); padding: 0 24px; font-size: 14px; font-weight: 500; }
+  :root[data-phone='android'] .status-time { justify-self: start; }
+  :root[data-phone='android'] .status-icons { justify-self: end; gap: 5px; }
+  :root[data-phone='android'] .device-camera { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, #1d2b52 0 2px, #0c1020 3px 6px, #000 7px); }
+  :root[data-phone='android'] .gesture-line { bottom: 10px; left: calc(50% - 54px); width: 108px; height: 4px; }
+}
+
+/*
+ * A low window, for example with the browser zoomed in: the phone keeps its size, so that the text gets
+ * larger with the zoom, and its screen gets shorter instead.
+ */
+@media (min-width: 800px) and (max-height: 719px) {
+  .device {
+    --screen-height: calc(100vh - 2 * (var(--around) + var(--edge)));
+    --fits-height: 1;
+  }
+}

@@ -157,9 +157,9 @@
 
 /*
  * A short screen, such as a phone browser with its bars: three journeys and the button below them
- * still fit. On a computer, the phone is lower than the window.
+ * still fit. On a computer, the screen gets shorter only in a low window. See `stage/device.css`.
  */
-@media (max-height: 760px), (min-width: 800px) and (max-height: 820px) {
+@media (max-width: 799.98px) and (max-height: 760px), (max-height: 719px) {
   :root {
     --head-bottom: 10px;
     --body-top: 10px;
@@ -262,15 +262,9 @@
   --corner-field: 4px;
 }
 
-/*
- * The header is less high on a short screen here too. The tabs keep Google's height. On a computer it starts
- * earlier than on the iPhone, so that the whole list fits in a window of 843.
- */
-@media (max-height: 760px), (min-width: 800px) and (max-height: 880px) {
-  :root[data-phone='android'] { --head-bottom: 10px; }
-}
-@media (max-height: 760px), (min-width: 800px) and (max-height: 820px) {
-  :root[data-phone='android'] { --body-top: 8px; --line-gap: 4px; --card-top: 8px; --card-bottom: 8px; }
+/* The header is less high on a short screen here too. The tabs keep Google's height. */
+@media (max-width: 799.98px) and (max-height: 760px), (max-height: 719px) {
+  :root[data-phone='android'] { --head-bottom: 10px; --body-top: 8px; --line-gap: 4px; --card-top: 8px; --card-bottom: 8px; }
 }
 
 /* The same values under Ionic's own names. */

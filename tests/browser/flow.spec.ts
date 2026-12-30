@@ -618,10 +618,10 @@ for (const [width, height] of [...computers, ...iphones, ...androids]) {
     const plan = (await button(page, 'Plan a different trip').boundingBox())!;
     const bar = (await page.locator('ion-tab-bar').boundingBox())!;
     expect(bar.y - plan.y - plan.height).toBeGreaterThanOrEqual(8);
-    // On a lower screen, the small lines at the end need a little scrolling. The iPhone has 7 px left at 843.
-    if (height < 830) return;
+    // On a low phone, the small lines at the end need a little scrolling. On a computer, the whole phone gets smaller.
+    if (width < 800 && height < 830) return;
     const last = (await page.getByText('Disruption from Network Control').filter({ visible: true }).boundingBox())!;
-    expect(bar.y - last.y - last.height).toBeGreaterThanOrEqual(phone === 'android' ? 8 : 6);
+    expect(bar.y - last.y - last.height).toBeGreaterThanOrEqual(8);
   });
 }
 
@@ -692,16 +692,10 @@ test('the app also starts where the browser blocks storage', async ({ page }) =>
   await expect(page.locator('html')).toHaveAttribute('data-phone', 'android');
 });
 
-test('the alert and the frame are those of the phone', async ({ page, phone }) => {
-  const android = phone === 'android';
-  await page.setViewportSize(wide);
+test('the alert is that of the phone', async ({ page, phone }) => {
   await page.goto('/?flow=switch');
   // Android also names the app.
-  await expect(push(page)).toHaveText(android ? new RegExp(`^${APP_NAME} · nowYour 08:05`) : /^Your 08:05.*disruptednow/);
-  await expect(page.locator('.gesture-line')).toBeVisible({ visible: android });
-  // A real phone shows its own line.
-  await page.setViewportSize({ width: 412, height: 839 });
-  await expect(page.locator('.gesture-line')).toBeHidden();
+  await expect(push(page)).toHaveText(phone === 'android' ? new RegExp(`^${APP_NAME} · nowYour 08:05`) : /^Your 08:05.*disruptednow/);
 });
 
 test('the font comes from the app itself', async ({ page, phone }) => {

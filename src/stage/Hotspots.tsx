@@ -24,8 +24,19 @@ function corner(el: Element): string | undefined {
 }
 
 /** Everything that can be clicked now, relative to the phone. With a sheet open, only what is on it. */
-function findSpots(phone: Element): CSSProperties[] {
+function findSpots(phone: HTMLElement): CSSProperties[] {
   const frame = phone.getBoundingClientRect();
+  // On a computer, the phone can be smaller than it is. The marks are inside it, so they get smaller with it.
+  const scale = frame.width / phone.offsetWidth;
+  const place = (el: Element) => {
+    const { left, right, top, bottom } = el.getBoundingClientRect();
+    return {
+      left: (left - frame.left) / scale,
+      right: (right - frame.left) / scale,
+      top: (top - frame.top) / scale,
+      bottom: (bottom - frame.top) / scale,
+    };
+  };
   const scope = phone.querySelector('ion-modal.show-modal') ?? phone;
   return [...scope.querySelectorAll(CONTROLS)].flatMap((el) => {
     if (el.matches(OFF) || el.parentElement?.closest(CONTROLS)) return [];
@@ -33,9 +44,9 @@ function findSpots(phone: Element): CSSProperties[] {
     const radius = corner(el);
     // Tabs already fill the bar from side to side.
     const wider = radius || el.matches('ion-tab-button') ? 0 : WIDER;
-    const { left, right, top, bottom, height, width } = el.getBoundingClientRect();
-    const box = { left: left - wider, right: right + wider, top, bottom, height, width: width + 2 * wider };
-    const view = (el.closest('ion-content, ion-modal .ion-page') ?? phone).getBoundingClientRect();
+    const { left, right, top, bottom } = place(el);
+    const box = { left: left - wider, right: right + wider, top, bottom, height: bottom - top, width: right - left + 2 * wider };
+    const view = place(el.closest('ion-content, ion-modal .ion-page') ?? phone);
     // What has scrolled out of sight is cut off, so that it does not cover the tabs.
     const cut = [
       view.top - box.top,
@@ -45,8 +56,8 @@ function findSpots(phone: Element): CSSProperties[] {
     ];
     if (cut[0]! >= box.height || cut[2]! >= box.height) return [];
     return {
-      top: box.top - frame.top,
-      left: box.left - frame.left,
+      top: box.top,
+      left: box.left,
       width: box.width,
       height: box.height,
       borderRadius: radius ?? CORNER,

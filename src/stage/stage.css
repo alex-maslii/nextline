@@ -10,7 +10,6 @@
   overflow: hidden;
   background: var(--transit-surface-page);
 }
-.status-bar { display: none; }
 
 /* It is as high as a finger. What shows is smaller, so that it does not cover a title. */
 .panel-open {
@@ -73,83 +72,12 @@
 .panel-open:focus-visible span { outline: 2px solid #fff; outline-offset: 2px; }
 
 :root[data-phone='android'] .panel-open { min-width: 48px; min-height: 48px; }
-.gesture-line { display: none; }
 
 /* A computer: the phone in the middle, the panel beside it. */
 @media (min-width: 800px) {
-  .stage { display: flex; gap: 48px; background: var(--transit-board-background); }
+  .stage { display: flex; background: var(--transit-board-background); }
   .panel { position: static; display: block; flex: 0 0 340px; box-sizing: border-box; }
   .panel-open, .panel-close { display: none; }
-  .phone {
-    position: relative;
-    inset: auto;
-    flex: none;
-    width: 402px;
-    height: min(874px, calc(100% - 32px));
-    margin: auto;
-    border-radius: 33px;
-    box-shadow: 0 0 0 1px var(--transit-board-phone-border);
-    --ion-safe-area-top: 35px;
-    --safe-bottom: 24px;
-  }
-  .status-bar {
-    position: absolute;
-    z-index: 30000;
-    inset: 0 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 36px;
-    padding: 10px 26px 0;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 700;
-    pointer-events: none;
-  }
-  .battery {
-    box-sizing: border-box;
-    width: 24px;
-    height: 12px;
-    margin-inline-end: 3px;
-    border: 1px solid currentColor;
-    border-radius: 3px;
-    background: linear-gradient(currentColor, currentColor) 1px 1px / 17px 8px no-repeat;
-  }
-}
-
-@media (min-width: 800px) and (max-height: 820px) {
-  .phone { height: calc(100% - 16px); --safe-bottom: 12px; }
-}
-
-/*
- * The frame of an Android phone, on a computer only. A real phone shows its own. The line for gestures is
- * 108 x 4 dp, 10 dp above the edge, in an area of 24 dp (`navigation_*` in Android's own `dimens.xml`).
- */
-@media (min-width: 800px) {
-  :root[data-phone='android'] .phone { width: 412px; height: min(915px, calc(100% - 32px)); --safe-bottom: 24px; }
-  :root[data-phone='android'] .status-bar { justify-content: flex-start; gap: 4px; font-size: 14px; font-weight: 500; }
-  :root[data-phone='android'] .status-bar::before { content: ''; order: 1; width: 13px; height: 13px; margin-inline-start: auto; background: currentColor; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-  :root[data-phone='android'] .battery { order: 2; width: 8px; height: 13px; margin-inline-end: 0; border: 0; border-radius: 2px; background: currentColor; }
-  /* The camera */
-  :root[data-phone='android'] .status-bar::after { content: ''; position: absolute; top: 10px; left: calc(50% - 10px); width: 20px; height: 20px; border-radius: 50%; background: #000; }
-  .gesture-line {
-    position: absolute;
-    z-index: 30000;
-    bottom: 10px;
-    left: calc(50% - 54px);
-    display: block;
-    width: 108px;
-    height: 4px;
-    border-radius: 2px;
-    background: var(--transit-text-body);
-    pointer-events: none;
-  }
-  .lock ~ .gesture-line { background: #fff; }
-}
-@media (min-width: 800px) and (max-height: 880px) {
-  :root[data-phone='android'] .phone { height: calc(100% - 16px); --ion-safe-area-top: 28px; }
-  :root[data-phone='android'] .status-bar { height: 30px; padding-top: 6px; }
-  :root[data-phone='android'] .status-bar::after { top: 6px; }
 }
 
 /* On a page of the app, but not part of it. */

@@ -3,15 +3,17 @@ import { App } from '../App';
 import { flowIds, openFlow } from '../data/scenarios';
 import { keepFocus, useFocus } from '../parts/focus';
 import { newContent, useRepeatedClicks } from '../parts/pause';
-import { flowQuery, phone } from '../phone';
+import { flowQuery } from '../phone';
 import { RiderProvider, useRider } from '../state/rider';
 import { useSteps } from '../state/steps';
 import { clock } from '../state/time';
 import { alertText } from '../state/trip';
+import { Device, SystemBars } from './Device';
 import { Hotspots } from './Hotspots';
 import { LockScreen } from './LockScreen';
 import { Panel } from './Panel';
 import './stage.css';
+import './device.css';
 
 const PROJECT = document.title;
 
@@ -59,7 +61,9 @@ export function Stage(first: Opening) {
     <div className="stage">
       <Panel current={id} />
       <RiderProvider key={run} start={start}>
-        <Phone query={query} locked={locked} onOpen={openAlert} />
+        <Device>
+          <Phone query={query} locked={locked} onOpen={openAlert} />
+        </Device>
       </RiderProvider>
     </div>
   );
@@ -84,16 +88,12 @@ function Phone({ query, locked, onOpen }: { query: string; locked: boolean; onOp
 
   return (
     <div className="phone">
-      <div className="status-bar" aria-hidden="true">
-        <span>{clock(locked ? alert.sent : s.now)}</span>
-        <span className="battery" />
-      </div>
       {locked ? (
         <LockScreen time={clock(alert.sent)} alert={alertText(alert)} onOpen={onOpen} />
       ) : (
         <App query={query} />
       )}
-      {phone === 'android' && <span className="gesture-line" aria-hidden="true" />}
+      <SystemBars time={clock(locked ? alert.sent : s.now)} />
       <Hotspots />
     </div>
   );
