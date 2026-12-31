@@ -2,7 +2,7 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 31, 2026, 17:00 CET
+**Last update:** December 31, 2026, 17:10 CET
 
 ## Now
 

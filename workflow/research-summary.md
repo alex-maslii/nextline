@@ -16,7 +16,7 @@
 
 Checked again on December 26 from the raw survey, before reading this page. The reviewer had already seen the AI error log, which mentions R022, so the check was not fully blind. 19 needs: 16 covered, 3 left out on purpose, none missing. Five of the 16 were only partly covered until December 26. Their fixes are now in the approved documents (decision 21).
 
-"Covered" means that the approved documents describe it. No screen is built yet, and no rider has tested one. S numbers are in the [state matrix](state-matrix.md). R1 to R6 are interviews, R001 to R044 are survey answers.
+"Covered" means that the approved documents describe it. The prototype shows the three main flows. No rider has tested it yet. S numbers are in the [state matrix](state-matrix.md). R1 to R6 are interviews, R001 to R044 are survey answers.
 
 | # | Riders need to | Evidence | Where | Status |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ Checked again on December 26 from the raw survey, before reading this page. The 
 - **Trust falls with use.** 8 of 10 occasional riders, 11 of 13 who travel a few times a week and 8 of 18 daily commuters rated trust 4 or 5. Among riders with 10 or more trips a week, it is 4 of 13.
 - **Most riders still want help.** 23 of 41 disagree that they would rather work it out themselves; 6 agree.
 - **Hearing too late:** 10 of 19 daily commuters and 5 of 10 occasional riders, but only 3 of 13 who travel a few times a week.
-- **Phones:** more iPhone riders trust suggestions (17 of 22, Android 10 of 19), but more of the Android riders commute daily. Among daily commuters, it is 4 of 7 and 4 of 11. These groups are too small to design for. Android itself is not small: 19 of 42 use it. The prototype shows iOS only, so the engineering notes say what changes on Android.
+- **Phones:** more iPhone riders trust suggestions (17 of 22, Android 10 of 19), but more of the Android riders commute daily. Among daily commuters, it is 4 of 7 and 4 of 11. These groups are too small to design for. Android itself is not small: 19 of 42 use it. The prototype therefore shows both phones, and the engineering notes say what differs on Android.
 
 **Counts.** All earlier figures were right. This check left R022 out everywhere, because its answers contradict each other. That gives 41 riders instead of 42 and explains every difference: ticket 32 instead of 33, later departure 13 instead of 14, email 5 instead of 6. The tables here keep 42, with 41 for trust and for working it out themselves.
 
