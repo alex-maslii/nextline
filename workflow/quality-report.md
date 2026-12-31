@@ -11,7 +11,7 @@ Seventh run of the [quality checklist](quality-checklist.md), on December 29, 20
 | Not checked | 6 | 4 | 10 |
 | **Total** | **122** | **25** | **147** |
 
-The table is for `52e35fd`. In the [last look before hand-in](#last-look-before-hand-in-dec-31), on `3e5a944`, **one iPhone check failed**, the focus line of the alert (F1). Until it is fixed, that makes 131 passed and 1 failed.
+The table is for `52e35fd`. In the [last look before hand-in](#last-look-before-hand-in-dec-31), on `3e5a944`, one more iPhone check did not pass: the focus line of the alert (F1). The designer decided on December 31 not to fix it. For `3e5a944` that makes 131 passed, none failed and 3 accepted.
 
 **On `52e35fd`, no check failed.** On both phones, all three flows can be finished with touch and with the keyboard alone. The four Android checks that are open need a person with an Android phone.
 
@@ -34,7 +34,7 @@ Also repeated on Android: all three flows and their words, the automated scan in
 
 The second part of the seventh run, on commit `3e5a944`: only what changed since `52e35fd`, which is the phone bodies, the wallpapers and the see-through alert. Tested in Chromium and WebKit, on both phones, at 1453 × 843, 1280 × 640 and 390 × 844 (where the body goes away).
 
-**One check failed.**
+**One check did not pass. The designer decided on December 31 to leave it as it is.**
 
 **F1. The keyboard focus on the iPhone alert is hard to see.** Check: WCAG-1.4.11 (AA). The focus line is white, 2 px wide, and lies on the pink and orange part of the wallpaper. Only 9 to 19% of its length has the 3:1 it needs, and the lowest point has 1.9:1. "More contrast" does not change it. Before, the lock screen was dark and the line was clear. It affects people who use the keyboard, not touch or mouse. On Android, about 80% of the line has 3:1 or more, the lowest point 2.5:1. That is easy to see, so I do not count it as a failure.
 
@@ -119,12 +119,13 @@ This section is from the sixth run. The sizes in the table are still right.
 
 ## Accepted by the designer
 
-Both are strict readings of WCAG. The reasons are in [decision 39](decision-log.md).
+The first two are strict readings of WCAG. The reasons are in [decision 39](decision-log.md). The third is from the last look on December 31.
 
 | Check | What stays | Reason |
 |---|---|---|
 | WCAG-2.5.3 Label in Name (A) | The spoken name of a journey has other words than the screen, for example "12 minutes later than planned" for "+12 min" ([screenshot](quality/disruption-screen.png)) | It has all the facts, as a sentence that is easier to follow. Engineers can give voice control names of its own in an iPhone app |
 | WCAG-2.4.5 Multiple Ways (AA) | Some screens have only one way to them. The decision was about Notifications, which is gone. Now it is only Account, through its tab | For software, W3C applies this only to a set of programs, and this is one app |
+| WCAG-1.4.11 Non-text Contrast (AA), only on `3e5a944` | The focus line of the iPhone alert is pale on the wallpaper (F1) | The designer decided not to fix it and gave no reason. It affects people who use the keyboard |
 
 ## Home after a switch
 
