@@ -11,7 +11,9 @@ Seventh run of the [quality checklist](quality-checklist.md), on December 29, 20
 | Not checked | 6 | 4 | 10 |
 | **Total** | **122** | **25** | **147** |
 
-**No check failed.** On both phones, all three flows can be finished with touch and with the keyboard alone. The four Android checks that are open need a person with an Android phone.
+The table is for `52e35fd`. In the [last look before hand-in](#last-look-before-hand-in-dec-31), on `3e5a944`, **one iPhone check failed**, the focus line of the alert (F1). Until it is fixed, that makes 131 passed and 1 failed.
+
+**On `52e35fd`, no check failed.** On both phones, all three flows can be finished with touch and with the keyboard alone. The four Android checks that are open need a person with an Android phone.
 
 ## The seventh run
 
@@ -27,6 +29,32 @@ Also repeated on Android: all three flows and their words, the automated scan in
 **Not repeated:** the contrast of buttons under the mouse and while pressed, the back button, the double click and reduced motion. Their colors and behavior were not part of this change.
 
 **Seen, but not a failure:** at 320 px with 200% text, the tab names "Tickets" and "Account" touch on Android and look like one word, "TicketsAccount". No letter is cut, and the icons above are apart. It was the same in `f5a3ed8`, and I missed it then. At 360 px there are 6 px between them, and on the iPhone 4 px at 320 px.
+
+## Last look before hand-in, Dec 31
+
+The second part of the seventh run, on commit `3e5a944`: only what changed since `52e35fd`, which is the phone bodies, the wallpapers and the see-through alert. Tested in Chromium and WebKit, on both phones, at 1453 × 843, 1280 × 640 and 390 × 844 (where the body goes away).
+
+**One check failed.**
+
+**F1. The keyboard focus on the iPhone alert is hard to see.** Check: WCAG-1.4.11 (AA). The focus line is white, 2 px wide, and lies on the pink and orange part of the wallpaper. Only 9 to 19% of its length has the 3:1 it needs, and the lowest point has 1.9:1. "More contrast" does not change it. Before, the lock screen was dark and the line was clear. It affects people who use the keyboard, not touch or mouse. On Android, about 80% of the line has 3:1 or more, the lowest point 2.5:1. That is easy to see, so I do not count it as a failure.
+
+| Checked | Result |
+|---|---|
+| Lock screens | All four are easy to read on both phones. Lowest contrast, against the brightest point behind each text: clock 5.08:1 (needed 3:1), "now" 5.19:1, title and text of the alert 9.65:1, day 8.13:1, time in the status bar 14.67:1 (needed 4.5:1) |
+| Alert as a control | A button with its full text as the name. Enter and Space open it. At its smallest, 244 × 87 px. Its focus line: F1 |
+| Phone body | Covers no button, tab or text in 72 walks through the flows. "Plan a different trip" and the sheet are whole in all three windows |
+| Text at 200% | Nothing is cut off at the sides, from the alert to Home after the switch |
+| Reduce transparency, more contrast | The alert becomes solid, and its text has at least 6.67:1. Reduce transparency was measured in Chromium only |
+| Reduce motion | No movement from the alert to Home after the switch. Measured in Chromium |
+| Three flows | Finished by click and by keyboard, on both phones, in all three windows and both engines. No errors in the console |
+
+**Seen, but not failures:**
+
+- **Low windows:** the whole phone gets smaller to fit. At 1280 × 640 it has about two thirds of its size, so the smallest text is about 8 px high on the screen. The smallest buttons are 31 × 31 px. WCAG asks for 24. Zooming in a little (125%) gives the full size, but then the list has to be scrolled.
+- **Browser zoom:** at first, zoom does not make the phone larger, because it shrinks to fit. In the designer's window this ends between 125% and 150%. At 200% the text is more than twice as large, so WCAG 1.4.4 passes.
+- **200% text on a computer:** the big clock almost fills the width of the lock screen. On Android, 7% of it is then on a paler part of the wallpaper (lowest 2.57:1). It is still readable, and the status bar shows the same time. On the iPhone, the top edge of the sheet touches the time in the status bar.
+
+**Not checked:** real phones and screen readers, as before, and the version online.
 
 ## Notes, slides and script
 
