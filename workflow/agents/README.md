@@ -2,7 +2,7 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 30, 2026, 23:10 CET
+**Last update:** December 31, 2026, 16:46 CET
 
 ## Now
 
@@ -14,7 +14,7 @@ Who does what, and what is happening now. The Coordinator updates this page at e
 - **Quality check** compared the four main flows with the brief, found one gap and shortened its [checklist](../quality-checklist.md) to 126 checks. It has checked the prototype seven times. For both phones together, 132 of 147 checks passed and none failed, see the [quality report](../quality-report.md). 10 checks need a person with a real phone. It has also compared the notes, the slides and the script with the facts, and tried every click of the script.
 - **Handoff + slides** has written the engineering notes, the first 12 slides and the script for the video. The slides are now in [Google Slides](https://docs.google.com/presentation/d/1xQxIZh1zbLJ_v5zzko0egQ-paDHyouXsHpN3Wb88mSc/edit), in the designer's own account. The notes and the script have the address of the prototype, and all three have the corrections from the fact check. The designer gave the slides a new look, and there are 15 now (decision 56). The script follows them and takes 4:49 minutes. The link to the video is still open.
 - **Coordinator** has added three slides to the designer's deck, and made the [Figma file](https://www.figma.com/design/noBEPhOLAJAJUsfqDdeSpF) with all screens of both phones in their flows. The prototype is online: [nextline-prototype.vercel.app](https://nextline-prototype.vercel.app).
-- **Next for the designer:** confirm the code on Vercel, so that the version with the wallpapers goes online. Then read two sentences in the [video script](../../handoff/video-script.md), record the video, and decide how the reviewer gets into this repository. Open points are in the [project log](../project-log.md#open-issues).
+- **Next for the designer:** read two sentences in the [video script](../../handoff/video-script.md), record the video, and decide how the reviewer gets into this repository. Open points are in the [project log](../project-log.md#open-issues).
 
 ## Who does what
 
