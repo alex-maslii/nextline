@@ -6,33 +6,34 @@
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
-  body { margin: 0; width: 210mm; font: 9.2pt/1.29 "Helvetica Neue", Arial, sans-serif; color: #2e2e2e; -webkit-print-color-adjust: exact; }
+  body { margin: 0; width: 210mm; font: 9.2pt/1.36 "Helvetica Neue", Arial, sans-serif; color: #2e2e2e; -webkit-print-color-adjust: exact; }
   header { padding: 4.5mm 8mm 2.8mm; background: #073590; color: #fff; }
   h1 { margin: 0 0 1mm; font-size: 16pt; line-height: 1.15; }
   header p { margin: 0; font-size: 9.4pt; }
   .links { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; margin: 1.8mm 0 0; padding: 0; list-style: none; }
   .links b { display: block; }
   .links a { color: #fff; }
-  main { columns: 2; column-gap: 5.5mm; padding: 2.4mm 8mm 0; }
-  h2 { margin: 1.7mm 0 .4mm; font-size: 10.6pt; line-height: 1.2; color: #073590; break-after: avoid; }
+  main { columns: 2; column-gap: 5.5mm; padding: 4mm 8mm 0; }
+  h2 { margin: 3.4mm 0 1mm; font-size: 10.6pt; line-height: 1.2; color: #073590; break-after: avoid; }
   h2:first-child { margin-top: 0; }
-  p { margin: 0 0 .7mm; }
+  p { margin: 0 0 1mm; }
   ul, ol { margin: 0; padding-left: 3.2mm; }
-  li { margin-bottom: .25mm; }
+  li { margin-bottom: .8mm; }
   main a { color: #0d49c0; }
-  table { width: 100%; border-collapse: collapse; margin: .4mm 0 .8mm; }
+  table { width: 100%; border-collapse: collapse; margin: .4mm 0 1.4mm; }
   tr { break-inside: avoid; }
-  th, td { padding: .35mm 1.5mm .35mm 0; border-bottom: .2mm solid #dedfe5; text-align: left; vertical-align: top; }
+  th, td { padding: .8mm 1.5mm .8mm 0; border-bottom: .2mm solid #dedfe5; text-align: left; vertical-align: top; }
   thead th { color: #525962; font-weight: 500; }
   tbody th { font-weight: 700; white-space: nowrap; }
-  .keep { break-inside: avoid; }
+  .keep { break-before: column; break-inside: avoid; }
+  .keep h2 { margin-top: 0; }
   .todo { padding: 0 1mm; background: #cdd7e9; color: #062b71; }
 </style>
 </head>
 <body>
 <header>
   <h1>NextLine: engineering notes</h1>
-  <p>Disruption alerts for a transit app. NextLine tells riders when their own trip is disrupted, shows other journeys, and lets them switch and switch back.</p>
+  <p>NextLine tells transit riders when their own trip is disrupted, shows other journeys, and lets them switch and switch back.</p>
   <ul class="links">
     <li><b>1. Video</b>To be added</li>
     <li><b>2. Prototype</b><a href="https://nextline-prototype.vercel.app">nextline-prototype.vercel.app</a></li>
@@ -54,34 +55,37 @@
 <ul>
   <li><b>No end time, or it has passed:</b> say so. Never say “ended”.</li>
   <li><b>Pass or step-free access not known:</b> say so. Never show it as valid or step-free.</li>
-  <li><b>A journey drops out:</b> it stays in place with the reason, and cannot be chosen.</li>
-  <li><b>New trip disrupted too:</b> new alert and list. The first trip stays the original.</li>
-  <li><b>Offline:</b> show the last known facts with their time. Switching waits.</li>
+  <li><b>A journey drops out:</b> it stays, disabled, with the reason.</li>
+  <li><b>New trip disrupted too:</b> new alert and list. The original stays.</li>
+  <li><b>Offline:</b> show the last facts and their time. Switching waits.</li>
   <li><b>Loading fails:</b> do not say that there are no journeys.</li>
 </ul>
 
 <h2>Rules</h2>
 <ul>
-  <li>The app never switches by itself. A switch changes only today’s trip.</li>
+  <li>The app never switches by itself. A switch is for today only.</li>
   <li>Sort by arrival. Keep one of three places for a later train on the same line, if an end time is known. When the end moves, remove a later train that no longer fits.</li>
-  <li>An alert promises an arrival time only if the pass covers the journey, it fits the step-free choice, and it does not need the disrupted line.</li>
-  <li>Push starts 60 minutes before departure. Before that, the message is only in the app.</li>
-  <li>Alert again when a first journey is found, when the end time moves by 5 minutes or more, appears or is withdrawn, when the new trip is disrupted, and when the disruption ends. After a switch, only the last two count, and a first journey if the new trip is disrupted.</li>
+  <li>An alert promises an arrival time only if the pass is valid, the step-free choice is met, and the disrupted line is not needed.</li>
+  <li>Push starts 60 minutes before departure. Earlier: app only.</li>
+  <li>Alert again when a first journey is found, the end time appears, is withdrawn or moves by 5 minutes or more, the new trip is disrupted, or the disruption ends. After a switch, only the last two count, and a first journey if the new trip is disrupted.</li>
   <li>Alerts cover saved trips and trips planned in the app, until service ends that night. A search alone does not count.</li>
   <li>Only an update ends a disruption, never the clock.</li>
-  <li>Ticketing decides if the pass is valid. If not, warn the rider, who may still switch.</li>
+  <li>Ticketing decides if the pass is valid. If not, warn, but allow it.</li>
 </ul>
 <p>The 60 and 5 minutes are assumptions. Please check them.</p>
 
 <h2>Alert setting (not in the prototype)</h2>
 <ul>
-  <li><b>Push:</b> lock screen and app. <b>In-app only,</b> or push blocked by the phone: only the app. <b>Off:</b> no alert, but the trip is still marked “Disrupted”.</li>
+  <li><b>Push:</b> lock screen and app. <b>In-app only,</b> or push blocked: only the app. <b>Off:</b> no alert, but the trip still says “Disrupted”.</li>
   <li>The setting counts for every alert, also later ones. Start from the rider’s current choice.</li>
   <li>An alert history, a screen of its own, shows if and when an alert was sent, and why not.</li>
 </ul>
 
 <h2>Out of scope</h2>
 <p>The operator’s tool, the trip planner, riders already traveling, email and SMS, vouchers, refunds.</p>
+
+<h2>How to measure success</h2>
+<p>Log: alert sent, journeys opened, switched, switched back. Watch how many affected riders open the journeys, how many ask support what to do, and how many say nobody told them.</p>
 
 <div class="keep">
 <h2>Key wording</h2>
@@ -106,23 +110,20 @@
 
 <h2>Accessibility: WCAG 2.2 AA</h2>
 <ul>
-  <li>Status is always in words. Text has at least 4.5:1, also while pressed.</li>
+  <li>Status is always in words. Text is 4.5:1 or more, also pressed.</li>
   <li>Nothing is cut at 200% text or at 320 px width.</li>
   <li>Changes on a screen are read aloud without moving the focus. An open sheet keeps the focus inside.</li>
-  <li>iPhone and Android passed 132 of 147 checks. None failed, 2 were accepted, 3 do not apply, 10 need a person with a phone.</li>
+  <li>iPhone and Android passed 132 of 147 checks. None failed, 2 accepted, 3 do not apply, 10 need a person with a phone.</li>
   <li><b>Not checked yet:</b> real phones, VoiceOver, TalkBack, riders. Test the step-free switch first: its icons have no visible words.</li>
 </ul>
 
 <h2>What differs on Android</h2>
 <ul>
-  <li><b>Type:</b> Roboto, in Google’s text sizes. Titles and buttons are medium, not bold.</li>
+  <li><b>Type:</b> Roboto, Google’s sizes. Titles and buttons: medium.</li>
   <li><b>Size:</b> touch targets 48 × 48 (iPhone 44 × 44), header and tabs 64 high, buttons 56. Corners: cards 12, sheet 28, fields 4.</li>
   <li><b>Parts:</b> a back arrow without a visible word, a pill behind the open tab’s icon, and a ripple on pressed buttons.</li>
-  <li><b>Back gesture:</b> it closes an open sheet first. Not tried on a real phone.</li>
+  <li><b>Back gesture:</b> closes an open sheet first. Not tried on phones.</li>
 </ul>
-
-<h2>How to measure success</h2>
-<p>Log: alert sent, journeys opened, switched, switched back. Watch how many affected riders open the journeys, how many ask support what to do, and how many say nobody told them.</p>
 
 <h2>Open questions about the data</h2>
 <ol>
