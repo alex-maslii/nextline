@@ -7,8 +7,9 @@
 
 Reads the chat list from workflow/agents/README.md and writes workflow/conversations/ from
 scratch, so changes made there by hand are lost. To hide something, add it to the settings.
-With --push, the pages go to their own branch, "conversations". The branch and files that the
-agents are working on are not touched. If anything looks wrong, nothing is written or pushed.
+With --push, the pages go to their own branch, "conversations", in the private working repository
+and nowhere else. The branch and files that the agents are working on are not touched. If anything
+looks wrong, nothing is written or pushed.
 Keeps the designer's messages, the agents' answers, the choices made and the messages
 between agents. Leaves out commands and file contents. Removes private details and marks
 each place with [square brackets].
@@ -38,6 +39,8 @@ PRIVATE = Path.home() / "orca/projects/transit-disruption-prototype-private"
 CHATS = Path.home() / ".claude/projects"
 QUOTE = 6  # this many words in a row from the source pack count as a quote
 BRANCH = "refs/heads/conversations"
+HOME = "https://github.com/alex-maslii/nextline-private.git"  # the chats never go to another repository
+ABOUT = "https://github.com/alex-maslii/nextline/blob/main/workflow/agents/README.md#chats"  # public, so every reader can open it
 CET = ZoneInfo("Europe/Berlin")  # by name, because the clock of the Mac changes when the designer travels
 
 CHAT_ROW = re.compile(r"^\| (.+?) \| `([0-9a-f-]{36})` \| (.+?) \| (.+?) \|$", re.M)
@@ -221,6 +224,9 @@ def git(*command, check=True, **variables):
 
 def push_pages():
     """Save the pages as a new commit on their own branch, if they changed."""
+    address = git("remote", "get-url", "--push", "origin").stdout.strip()
+    if address != HOME:
+        sys.exit(f"PROBLEM  the chats belong in {HOME}, but this folder sends to {address}. Nothing was pushed.")
     remote = git("ls-remote", "origin", BRANCH, check=False)
     if remote.returncode:
         if "Could not resolve host" in remote.stderr:
@@ -291,7 +297,6 @@ def export(push):
     if unlisted:
         print(f"NOT LISTED in agents/README.md: {', '.join(unlisted)}")
     details = ", ".join(f"{shown} {count}" for shown, count in removed_total.most_common() if count and shown != "~")
-    repository = git("remote", "get-url", "origin").stdout.strip().removesuffix(".git")
     pages["README.md"] = "\n".join([
         "# Conversations", "",
         "The designer's chats with the AI agents, in the order they started. "
@@ -301,7 +306,7 @@ def export(push):
         "**Left out:** commands, file contents, and the work of helper agents. The designer keeps the original chats.", "",
         f"**Replaced with a mark in square brackets:** {details or 'nothing'}.", "",
         *([f"**Not included yet:** {len(unlisted)} newer chats.", ""] if unlisted else []),
-        f"Who the agents are, and which chats are left out on purpose: [agents]({repository}/blob/main/workflow/agents/README.md#chats).", "",
+        f"Who the agents are, and which chats are left out on purpose: [agents]({ABOUT}).", "",
     ])
     PAGES.mkdir(exist_ok=True)
     for old_page in PAGES.glob("*.md"):
