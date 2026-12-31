@@ -24,8 +24,8 @@ Each tag saves the options as they were **before** the choice. The choice and it
 | 2 | Scope and wording: states, edge cases, copy | `states-draft` | Build | Dec 26 | **Approved.** Extended on Dec 26 after the survey check and with the seven open choices |
 | 3 | Look: color, type, spacing, layout | `look-options`, `basic-ui` (main flow before the final look) | Audit | Dec 26 | **Chosen:** the designer's own look (decision 28). It replaces the basic UI. Blue replaced its yellow on Dec 27 (decision 31) |
 | 4 | First build: what to keep, change or cut | `first-build`, `all-states` (last version with all 24 states) | Audit | Dec 30 | **Done on Dec 29.** All changes from the designer's review are in, and the prototype shows only the three [main flows](flows.md) (decisions 30 to 48) |
-| 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 30 | **Waits for the designer.** After seven checks, no failure is left, see the [quality report](quality-report.md). Two points were accepted on Dec 29, and 10 checks need a real phone |
-| 6 | Hand-in: what the reviewer gets, and how. Until then, only the prototype goes online (decision 49) | `release-candidate` | Submission | Dec 31 | Not started. Deadline: Jan 1, 17:02 CET |
+| 5 | Audit: which problems to fix | `audit-findings` | Notes, slides, video | Dec 30 | **Done on Dec 31: the app is final** (decision 57). After seven checks and a last look, no failure is left, see the [quality report](quality-report.md). The designer accepted three points (decisions 39 and 60), and 10 checks need a real phone |
+| 6 | Hand-in: what the reviewer gets, and how | `release-candidate` | Submission | Dec 31 | **In progress.** The prototype and this repository are public (decisions 49 and 58). Open: the link to the video. Deadline: Jan 1, 17:02 CET |
 
 ### Return to a decision point
 
@@ -50,7 +50,7 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 1. No more than two agents work at once, besides the Coordinator, so the designer can review every result.
 2. Each file has one owner. In the shared logs (decisions, AI errors, timings), agents only add rows.
 3. Commit files by name, never with `git add -A`. The agents share one folder, so it would also pick up someone else's unfinished work.
-4. Only the Coordinator switches branches. Work is now on `phase-3-build`. After each decision or finished part, the Coordinator merges it into `main`. Open proposals come along and say that they are not approved.
+4. Only the Coordinator switches branches. Work is now on `phase-3-build`. After each decision or finished part, the Coordinator merges it into `main`, and since December 31 also updates the public copy. Open proposals come along and say that they are not approved.
 5. The designer's look (decision 28) guides color, type, spacing and layout. The components stay Ionic.
 6. Before the Coordinator opens or briefs an agent, it reads the latest messages in every open chat.
 7. Every agent stops at its decision point. The designer decides, then the Coordinator briefs the next agent.
@@ -118,17 +118,16 @@ Roles, status and chats are on their own page: [agents](agents/README.md). The d
 | Dec 30, 22:52 | The slides have a new look from the designer, and three new slides: the moodboard, a button that opens the prototype, and the project in numbers. Now there are 15 | Designer (decision 56), Coordinator | All links on the new slides were tested. Two sentences and three speaker notes on older slides now say exactly what the quality report says |
 | Dec 30, 23:10 | The two lock screens have wallpapers, made with our own script, and the alert is a little see-through, as on a real phone (`be3cf51`, `3e5a944`). Slides 8 and 11 (`253529f`) and the eight lock screens in the Figma file show them too. The script for the video follows the 15 slides (`066e774`) | Designer (decisions 55 and 56), Visual direction, Prototype build, Handoff + slides, Coordinator | On a fresh copy, 148 unit tests and 367 browser tests pass. New tests measure every text on the lock screen against the pixels behind it. This version is not online yet: Vercel asks the designer for a code |
 | Dec 31, 16:43 | The version with the wallpapers is online, at the same address: https://nextline-prototype.vercel.app. It is the build of `3e5a944` | Designer (decisions 49 and 55), Coordinator | The files online are the same as the tested ones. All three flows were opened there on both phones, and the lock screen in Safari on a simulated iPhone |
+| Dec 31, 16:58 | The app is final. Quality check took a last look at the phone bodies and the wallpapers (`8fff5fc`, `e5f705b`): everything passes except one point, the keyboard focus on the iPhone alert. The designer leaves it as it is. The script for the video follows the new order of the slides (`f58e9fa`), and the engineering notes have more space between their lines (`8e09505`) | Designer (decisions 57, 59 and 60), Quality check, Handoff + slides | The files of the app are the same as in `3e5a944`, the version online |
 
 ## Open issues
 
 | Issue | Next step |
 |---|---|
 | The log has no reason of the designer's own for direction A and for the final look | One sentence each from the designer, for the decision log and the engineering notes |
-| Choices made while building that the state matrix does not cover: when a disruption ends after a switch (S20), "Switch back" and "Keep my new trip" look the same. The warning for a ticket that is not valid (S10) has the layout of the check sheet, so it also says where the journey leaves from and that only today's trip changes | They are in the build that decision 4 accepted. The designer can still change them at decision 5 |
+| Choices made while building that the state matrix does not cover: when a disruption ends after a switch (S20), "Switch back" and "Keep my new trip" look the same. The warning for a ticket that is not valid (S10) has the layout of the check sheet, so it also says where the journey leaves from and that only today's trip changes | Done: they are in the final app (decision 57) |
 | The prototype works in Safari on a simulated iPhone. Nothing has been checked on a real phone or with a screen reader yet | Designer, with an iPhone: checks HUMAN-1 to HUMAN-6 in the [quality checklist](quality-checklist.md) |
-| The hand-in list asks for links that open without signing in. The prototype and both Figma files do, tested in a fresh browser and on a simulated iPhone. This repository is private, so the reviewer sees an error page | The designer decides how the reviewer gets into the repository |
 | npm reports 7 high-severity entries, all from an HTML parser inside Ionic 9. They concern very large HTML documents, which this app never loads | Check again before release |
 | Mobbin's terms allow images elsewhere only "in limited extent" and with credit. They do not mention sharing slides by public link | Credit and link every screen. Decided for the FigJam moodboard (decision 47). For the slides, the designer decides before sharing |
-| The chats contain confidential input and private details | The export removes them, and the repository is private. The designer reads every page before anyone else gets access |
-| Seven short phrases in the state matrix and the quality checklist are nearly the words of the brief | Reword them before anyone else gets access to the repository (decision 6). It is private until then |
+| The chats contain confidential input and private details | The export removes them, and they stay in the private repository (decision 58). The designer reads every page before anyone else gets them |
 | The full plan is only on the designer's Mac, because it names the client | Agents read it there. The parts everyone needs are in this file |

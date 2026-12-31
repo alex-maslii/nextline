@@ -1,6 +1,6 @@
 # NextLine, a transit disruption prototype
 
-An app feature that tells riders when their own trip is disrupted and helps them switch to another journey, and back. A designer makes it together with AI agents. Work in progress.
+An app feature that tells riders when their own trip is disrupted and helps them switch to another journey, and back. Made by a designer together with AI agents.
 
 **Try it:** https://nextline-prototype.vercel.app
 
@@ -8,9 +8,9 @@ An app feature that tells riders when their own trip is disrupted and helps them
 
 | Page | What you find there |
 |---|---|
+| [Engineering notes](handoff/engineering-notes.pdf) | One page for engineers, with links to everything else |
 | [Project log](workflow/project-log.md) | Vision, decision points, main changes, and how to return to an earlier decision |
 | [Agents](workflow/agents/README.md) | Who does what, and what is happening now |
-| [Conversations](https://github.com/alex-maslii/nextline/tree/conversations) | The designer's chats with the agents, without private details. Updated every hour |
 | [Decision log](workflow/decision-log.md) | Every decision, who made it and why |
 | [AI error log](workflow/ai-error-log.md) | Real AI mistakes, how they were found and fixed |
 | [Research summary](workflow/research-summary.md) | What riders need, and where the product covers it |
@@ -18,7 +18,9 @@ An app feature that tells riders when their own trip is disrupted and helps them
 | [State matrix](workflow/state-matrix.md) and [interface copy](workflow/copy.md) | Approved scope and wording |
 | [Directions](workflow/directions.md) and [look](workflow/visual-direction.md) | Three directions, why A is chosen, and the rules behind the final look |
 
-`main` holds finished and checked work. Proposals that wait for the designer say so at the top. Work in progress is on `phase-3-build`.
+The tags save the project as it was before each decision. The [project log](workflow/project-log.md#decision-points) says what each one is for.
+
+**github.com/alex-maslii/nextline is the public copy of a private working repository.** The history is complete, with three differences. Some phrases are reworded, because they were close to the confidential brief or gave a private detail. Two files with details of the rider survey are left out. The commit numbers are those of the public copy. The designer's chats with the agents stay private. The designer can show them to a reviewer.
 
 ## Run it
 
