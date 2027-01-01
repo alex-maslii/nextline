@@ -2,6 +2,8 @@
 
 628 words. At 130 words a minute, that is 4:49 minutes. The prototype takes 2:14 of it. The limit is 5:00, so 10 seconds are left for clicks and pauses.
 
+This was the plan. The [recorded video](https://drive.google.com/file/d/1-sMJVGFZ7Y6RRI3c1iP3I8dabw9IMjkY/view) is longer, 12:46 minutes, and goes through the slides only.
+
 ## Before you record
 
 - **Slides:** open them in Google Slides, in presentation mode, on slide 1. There are 15 slides. On slide 7, type 11 and press Enter. This jumps over slides 8 to 10. They show the same screens as the prototype, for people who read the deck later.

@@ -4,6 +4,8 @@ An app feature that tells riders when their own trip is disrupted and helps them
 
 **Try it:** https://nextline-prototype.vercel.app
 
+**Watch it:** [video walkthrough, 13 minutes](https://drive.google.com/file/d/1-sMJVGFZ7Y6RRI3c1iP3I8dabw9IMjkY/view)
+
 ## Where to look
 
 | Page | What you find there |

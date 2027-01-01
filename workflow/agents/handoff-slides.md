@@ -9,7 +9,7 @@
 
 One page, as PDF. At the very top are five links ([decision 47](../decision-log.md)), in this order:
 
-1. the video (Loom, from the designer)
+1. the video (from the designer)
 2. the prototype
 3. the Figma file with all screens in their flows
 4. the FigJam moodboard

@@ -2,7 +2,7 @@
 
 Who does what, and what is happening now. The Coordinator updates this page at every decision point.
 
-**Last update:** December 31, 2026, 17:10 CET
+**Last update:** January 1, 2027, 14:51 CET
 
 ## Now
 
@@ -12,9 +12,9 @@ Who does what, and what is happening now. The Coordinator updates this page at e
 - **Prototype build** made the screens of [direction A](../directions.md), first with a [basic UI](../sketches/basic-ui.png), now in the final look. All changes from the review are in ([decisions 30 to 46](../decision-log.md)). The biggest one: the prototype shows only the three [main flows](../flows.md) instead of a list of 24 states. The Android version is ready too. Both show the name NextLine, and Android has Google's text sizes (decisions 52 and 53). On a computer, each phone has a body like a real one, and the lock screens have wallpapers (decisions 54 and 55).
 - **Visual direction** built the final look from the designer's files, with the shorter words of the picture. The designer has approved its pages, also the last changes to the look. Its [FigJam moodboard](https://www.figma.com/board/VikxNi4My6zP6om699D00p) shows 18 screens from 14 other apps, and what we took from each one. It also made the two wallpapers of the lock screens, with a [script](../scripts/wallpapers.mjs).
 - **Quality check** compared the four main flows with the brief, found one gap and shortened its [checklist](../quality-checklist.md) to 126 checks. It has checked the prototype seven times, with a last look at the phone bodies and the wallpapers on December 31. For both phones together, 131 of 147 checks passed, none failed and 3 were accepted by the designer, see the [quality report](../quality-report.md). 10 checks need a person with a real phone. It has also compared the notes, the slides and the script with the facts, and tried every click of the script.
-- **Handoff + slides** has written the engineering notes, the first 12 slides and the script for the video. The slides are now in [Google Slides](https://docs.google.com/presentation/d/1xQxIZh1zbLJ_v5zzko0egQ-paDHyouXsHpN3Wb88mSc/edit), in the designer's own account. The notes and the script have the address of the prototype, and all three have the corrections from the fact check. The designer gave the slides a new look, and there are 15 now (decision 56). The script follows their newest order and takes 4:49 minutes. The link to the video is still open.
+- **Handoff + slides** has written the engineering notes, the first 12 slides and the script for the video. The slides are now in [Google Slides](https://docs.google.com/presentation/d/1xQxIZh1zbLJ_v5zzko0egQ-paDHyouXsHpN3Wb88mSc/edit), in the designer's own account. The notes and the script have the address of the prototype, and all three have the corrections from the fact check. The designer gave the slides a new look, and there are 15 now (decision 56). The script follows their newest order and takes 4:49 minutes. The designer recorded the [video](https://drive.google.com/file/d/1-sMJVGFZ7Y6RRI3c1iP3I8dabw9IMjkY/view), and its link is in the notes.
 - **Coordinator** has added three slides to the designer's deck, and made the [Figma file](https://www.figma.com/design/noBEPhOLAJAJUsfqDdeSpF) with all screens of both phones in their flows. The prototype is online: [nextline-prototype.vercel.app](https://nextline-prototype.vercel.app).
-- **Next for the designer:** record the video with the [script](../../handoff/video-script.md), and send the link for the engineering notes. Open points are in the [project log](../project-log.md#open-issues).
+- **Next for the designer:** hand in the prototype, the engineering notes and the video. Open points are in the [project log](../project-log.md#open-issues).
 
 ## Who does what
 
@@ -28,7 +28,7 @@ A linked name opens the agent's written brief. The others were briefed in their 
 | [User research](user-research.md) | 2 | Checks the rider survey again and makes sure the product covers what riders need | `research-summary.md`. Updated `directions.md`, `visual-direction.md` and the draft texts | Done | Before decisions 1 and 3 |
 | [Prototype build](prototype-build.md) | 3 | Working prototype and tests | `src/`, `tests/` | iPhone and Android done: three main flows, also tested in Safari on a [simulated iPhone](../quality/iphone-safari.png). The phones have real bodies and wallpapers | Decision 5 |
 | [Quality check](quality-check.md) | 4 | Checks the prototype against the brief, the approved states and WCAG. Did not take part in the build, and tests the running app | `quality-checklist.md`, `quality-report.md` | Done: seven checks and a last look | Decision 5 |
-| [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, script for the video | `handoff/` | Done. The link to the video is open | Decision 6 |
+| [Handoff + slides](handoff-slides.md) | 5 | Engineering notes, slides, script for the video | `handoff/` | Done | Decision 6 |
 
 ## Chats
 
